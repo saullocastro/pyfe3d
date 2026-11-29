@@ -28,6 +28,24 @@ def test_tria3r_static_point_load(plot=False, refinement=1):
     for ``refinement=1``, with a value pre-determined by this test; the
     internal forces are checked against the external and reaction forces.
 
+    With the default transverse shear, the discrete shear gap
+    field of ``shear_model = 1``, the deflection converges to the
+    reference from below, measured with this test (``b/h = 1400``,
+    quadrilaterals split in two triangles, time on one thread):
+
+        refinement   mesh      w_max          error    time
+        1            6x10      3.8417e-05    -41.78 %   0.0 s
+        2            14x22     6.0875e-05     -7.75 %   0.0 s
+        3            20x32     6.4079e-05     -2.89 %   0.1 s
+        4            28x44     6.5155e-05     -1.26 %   0.3 s
+        6            42x66     6.5670e-05     -0.48 %   0.9 s
+        8            56x88     6.5821e-05     -0.25 %   3.4 s
+
+    With the centroid-sampled shear of ``shear_model = 0`` and
+    ``alpha_shear_locking = 0.7``, the deflection is 26.2 % above the
+    reference with 6x10 elements and settles 9.6 % below it with 112x176,
+    see :mod:`pyfe3d.tria3r`.
+
     Notes
     -----
     The exact deflection at the centre of the Kirchhoff plate is
@@ -46,29 +64,13 @@ def test_tria3r_static_point_load(plot=False, refinement=1):
     where the transverse shear deflection of the Mindlin plate is shown to be
     negligible here.
 
-    With the default transverse shear, the discrete shear gap
-    field of ``shear_model = 1``, the deflection converges to that
-    reference from below, measured with this test (``b/h = 1400``,
-    quadrilaterals split in two triangles, time on one thread):
-
-        refinement   mesh      w_max          error    time
-        1            6x10      3.8417e-05    -41.78 %   0.0 s
-        2            14x22     6.0875e-05     -7.75 %   0.0 s
-        3            20x32     6.4079e-05     -2.89 %   0.1 s
-        4            28x44     6.5155e-05     -1.26 %   0.3 s
-        6            42x66     6.5670e-05     -0.48 %   0.9 s
-        8            56x88     6.5821e-05     -0.25 %   3.4 s
-
     The coarse mesh is stiff because the elements are 100 times longer
     than they are thick. Following the coarse-mesh policy of the tests,
     ``refinement=1`` is compared with the value pre-determined by this test,
     with ``rtol=1e-6`` for the round-off of the direct solution, and with
     grade D of MacNeal and Harder [2]_, p. 14, as the bound against the
     reference; finer meshes are graded against the reference alone, B from
-    ``refinement=2`` and A from ``refinement=4``. With the centroid-sampled
-    shear of ``shear_model = 0`` and ``alpha_shear_locking = 0.7``, the
-    deflection is 26.2 % above the reference with 6x10 elements and
-    settles 9.6 % below it with 112x176, see :mod:`pyfe3d.tria3r`.
+    ``refinement=2`` and A from ``refinement=4``.
 
     References
     ----------

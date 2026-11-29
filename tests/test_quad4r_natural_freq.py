@@ -26,6 +26,15 @@ def test_nat_freq_plate(plot=False, mode=0, mtypes=range(3), refinement=3):
     exact solution of Leissa (1969), Sec. 4.1, p. 44, Eq. (4.20), with
     ``rtol=0.01``.
 
+    With 26x32 elements the frequencies of the three mass matrices are from
+    0.33 % to 0.03 % below the reference, with 17x21 elements 0.40 % below to
+    0.31 % above it, with 8x10 elements 0.78 % below to 2.43 % above it, with
+    35x43 elements 0.14 to 0.31 % below it, with 53x65 elements 0.22 to 0.30 %
+    below it, converging to the value of the Mindlin plate, 0.28 % below the
+    reference, with the physical stabilisation of the bending and of the
+    transverse shear of Belytschko and Leviathan (1994) that Quad4R uses,
+    see :mod:`pyfe3d.quad4r`.
+
     Notes
     -----
     The reference is the exact solution of [1]_, Sec. 4.1, p. 44, Eq. (4.20),
@@ -42,14 +51,8 @@ def test_nat_freq_plate(plot=False, mode=0, mtypes=range(3), refinement=3):
     converge to about 1 % below the reference, through the boundary layer
     of the Mindlin plate along the edges.
 
-    With 26x32 elements the frequencies of the three mass matrices are from
-    0.33 % to 0.03 % below the reference, with 17x21 elements 0.40 % below to
-    0.31 % above it, with 8x10 elements 0.78 % below to 2.43 % above it, with
-    35x43 elements 0.14 to 0.31 % below it, with 53x65 elements 0.22 to 0.30 %
-    below it, converging to the Mindlin value above, 
-    with the physical stabilisation of the bending and of the transverse shear
-    of Belytschko and Leviathan (1994) [3]_ that Quad4R uses, see
-    :mod:`pyfe3d.quad4r`.
+    The physical stabilisation of the bending and of the transverse shear
+    that Quad4R uses is that of Belytschko and Leviathan (1994) [3]_.
 
     References
     ----------

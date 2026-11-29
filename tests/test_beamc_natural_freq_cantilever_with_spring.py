@@ -78,6 +78,12 @@ def test_nat_freq_cantilever(refinement=1, mtypes=range(2)):
     (``mtype=0``) and the lumped (``mtype=1``) mass matrices, with
     ``50*refinement`` beam nodes.
 
+    With 49 beam elements the frequencies of the consistent mass matrix are
+    0.0085, 0.025 and 0.055 % below the Timoshenko reference of the clamped
+    beam, with 24 elements 0.0085 to 0.052 %; those of the lumped mass
+    matrix are 0.028, 0.091 and 0.163 % below with 49 elements, 0.088 to
+    0.51 % below with 24 elements.
+
     Notes
     -----
     The flexibility of the spring lowers the converged frequencies by
@@ -100,12 +106,6 @@ def test_nat_freq_cantilever(refinement=1, mtypes=range(2)):
     Petyt's Table 10.2, p. 303. For this beam, ``L/r = 208``, shear
     deformation and rotary inertia lower the three frequencies by 0.022,
     0.154 and 0.366 % with respect to the Euler-Bernoulli ones.
-
-    With 49 beam elements the frequencies of the consistent mass matrix are
-    0.0085, 0.025 and 0.055 % below the Timoshenko reference of the clamped
-    beam, with 24 elements 0.0085 to 0.052 %; those of the lumped mass
-    matrix are 0.028, 0.091 and 0.163 % below with 49 elements, 0.088 to
-    0.51 % below with 24 elements.
 
     References
     ----------

@@ -90,6 +90,11 @@ def test_nat_freq_cantilever(refinement=1, mtypes=range(2)):
     Timoshenko beam under axial load, for the consistent (``mtype=0``) and
     the lumped (``mtype=1``) mass matrices, with ``50*refinement`` nodes.
 
+    With 49 elements the frequencies of the consistent mass matrix are at
+    most 0.0005 % above the Timoshenko reference, with 20 elements 0.0045 %;
+    those of the lumped mass matrix are 0.021, 0.067 and 0.109 % below with
+    49 elements, 0.13 to 0.65 % below with 20 elements.
+
     Notes
     -----
     The pre-stress comes from a linear static solution under the tip load
@@ -115,11 +120,6 @@ def test_nat_freq_cantilever(refinement=1, mtypes=range(2)):
     Omega**2)**0.5)**0.5``. For this beam, ``L/r = 208``, shear deformation
     and rotary inertia lower the three frequencies by 0.028, 0.160 and 0.371
     % with respect to these Euler-Bernoulli ones.
-
-    With 49 elements the frequencies of the consistent mass matrix are at
-    most 0.0005 % above the Timoshenko reference, with 20 elements 0.0045 %;
-    those of the lumped mass matrix are 0.021, 0.067 and 0.109 % below with
-    49 elements, 0.13 to 0.65 % below with 20 elements.
 
     References
     ----------

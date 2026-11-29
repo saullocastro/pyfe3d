@@ -149,15 +149,10 @@ def test_fung_kaplan_beam_arch(method, convergence_criterion, monkeypatch):
     as bound (at most 2 %). The round-off floor of the convergence criteria
     must accept at least one iteration, see the module documentation.
 
-    Notes
-    -----
     The limit loads of 40 elements differ from those of Fung and Kaplan by
     -0.0106 (upper) and +0.0026 (lower), measured with arc-length increments
     of 0.025; with 80 and 160 elements these differences become -0.0056 and
-    -0.0009, and -0.0043 and -0.0017. The converged point of extreme load is
-    within about `3 B_{1,lim} h^2 + h^3 = 0.006` of the limit load of the
-    model, with `B_{1,lim} = 1.13` and `h = 0.042` the largest increment of
-    `B_1` of a step, as in Eq. (23). Measured with the
+    -0.0009, and -0.0043 and -0.0017. Measured with the
     increments of this test, 0.05, the same for both methods and both
     criteria within 2e-10 (time of one analysis):
 
@@ -170,8 +165,16 @@ def test_fung_kaplan_beam_arch(method, convergence_criterion, monkeypatch):
     320       -0.0054     -0.0019     3.1 s
     ========  ==========  ==========  ======
 
-    the upper limit load converging to the sampling difference above, the
-    lower one to about -0.002, which does not depend on the increment.
+    the upper limit load converging to the difference due to the sampling
+    with these increments, the lower one to about -0.002, which does not
+    depend on the increment.
+
+    Notes
+    -----
+    The converged point of extreme load is
+    within about `3 B_{1,lim} h^2 + h^3 = 0.006` of the limit load of the
+    model, with `B_{1,lim} = 1.13` and `h = 0.042` the largest increment of
+    `B_1` of a step, as in Eq. (23).
     With the pointwise axial strain instead of the element-averaged one of
     BeamC (see its notes), the lower limit load of 40 elements is +0.0406
     from that of Fung and Kaplan, the membrane locking of the pointwise

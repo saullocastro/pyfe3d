@@ -25,19 +25,6 @@ def test_nat_freq_curved_beam(refinement=1, mtypes=range(2)):
     test, ``rtol = 1e-4``; for the consistent (``mtype=0``) and the lumped
     (``mtype=1``) mass matrices.
 
-    Notes
-    -----
-    The reference is Table 6, p. 1186, of Yoon et al. (2006): 396.98, 931.22
-    and 1797.31 rad/s for the hinged-hinged arch of Sec. 5.5 and Fig. 8, p. 1185, with
-    ``R = 2.438 m``, an angle of 97 degrees, ``A = 4.071e-3 m**2``, ``I_z =
-    6.456e-6 m**4``, ``E = 206.8 GPa``, ``G = 77.9 GPa`` and ``rho = 7855
-    kg/m**3``. These values come from the curved finite element of the
-    paper, whose mesh is not given; they differ from those of Chaudhuri in
-    the same table by 2.1, 0.7 and 7.6 %. The element follows the
-    Euler-Bernoulli hypothesis, Sec. 2.1, assumption (3), p. 1177, i.e. it
-    has no shear deformation, and its kinetic energy, Eq. (5), is that of
-    the displacements (1) of the whole cross section, with rotary inertia.
-
     The arch is modelled twice:
 
     - with shear deformation, shear correction factor 5/6, the frequencies
@@ -51,6 +38,19 @@ def test_nat_freq_curved_beam(refinement=1, mtypes=range(2)):
       0.15 and 0.10 % below the reference; with 49 elements they are 0.03 to
       0.09 % below, with 24 elements 0.04 to 0.11 % above. Without the rotary
       inertia as well they would converge 0.06, 0.16 and 0.56 % above.
+
+    Notes
+    -----
+    The reference is Table 6, p. 1186, of Yoon et al. (2006): 396.98, 931.22
+    and 1797.31 rad/s for the hinged-hinged arch of Sec. 5.5 and Fig. 8, p. 1185, with
+    ``R = 2.438 m``, an angle of 97 degrees, ``A = 4.071e-3 m**2``, ``I_z =
+    6.456e-6 m**4``, ``E = 206.8 GPa``, ``G = 77.9 GPa`` and ``rho = 7855
+    kg/m**3``. These values come from the curved finite element of the
+    paper, whose mesh is not given; they differ from those of Chaudhuri in
+    the same table by 2.1, 0.7 and 7.6 %. The element follows the
+    Euler-Bernoulli hypothesis, Sec. 2.1, assumption (3), p. 1177, i.e. it
+    has no shear deformation, and its kinetic energy, Eq. (5), is that of
+    the displacements (1) of the whole cross section, with rotary inertia.
 
     Following the policy of the tests whose reference is not reached on the
     mesh used, the frequencies are compared with the values pre-determined by

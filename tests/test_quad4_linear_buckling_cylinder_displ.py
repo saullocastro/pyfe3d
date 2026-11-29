@@ -48,6 +48,27 @@ def test_linear_buckling_cylinder(mode=0, plot_pyvista=False, refinement=1):
     displacement field through ``update_probe_ue`` and ``update_KG``.
     ``plot_pyvista`` plots the mode ``mode``.
 
+    Measured with this test, ``Pcr`` in kN, with the default Quad4, the
+    assumed transverse shear strains of the MITC4 element and the slopes of
+    `w` of the geometric stiffness at the two-by-two points, and with the
+    slopes at the centroid, the one-point
+    transverse shear of ``shear_model = 0`` except in row 1, measured with
+    ``shear_model = 1`` and ``centroid_slopes = 1``, with the
+    approximate wall time of the latter::
+
+        refinement  ntheta  elements   default   centroid    time
+             1         40       440     -494.8     -590.0      1 s
+             2         80      1920     -330.0     -352.0     20 s
+             4        160      8000     -291.5     -297.0    145 s
+             6        240     18240     -284.4     -286.7    385 s
+             8        320     32640               -283.2    942 s
+        extrapolated                    -278.8     -278.9
+
+    With ``shear_model = 0`` row 1 is -590.3 kN, 0.05 per cent more than
+    with ``centroid_slopes = 1``. The extrapolation fits ``a +
+    c*ntheta**-p`` to the three finest meshes, p = 2.0 for the default and
+    p = 2.1 with the slopes at the centroid.
+
     Notes
     -----
     Twice the shortening halves the load multiplier and leaves ``Pcr``
@@ -77,28 +98,8 @@ def test_linear_buckling_cylinder(mode=0, plot_pyvista=False, refinement=1):
     static analysis, not uniform near the edges, its kinematics is FSDT,
     lower than CLPT by 2.0 per cent with SS2 in Table 6, and its shear
     correction is not forced to the 5/6 of the paper (Sec. 6, p. 307).
-    Measured with this test, ``Pcr`` in kN, with the default Quad4, the
-    assumed transverse shear strains of the MITC4 element and the slopes of
-    `w` of the geometric stiffness at the two-by-two points, and with the
-    slopes at the centroid, the one-point
-    transverse shear of ``shear_model = 0`` except in row 1, measured with
-    ``shear_model = 1`` and ``centroid_slopes = 1``, with the
-    approximate wall time of the latter::
 
-        refinement  ntheta  elements   default   centroid    time
-             1         40       440     -494.8     -590.0      1 s
-             2         80      1920     -330.0     -352.0     20 s
-             4        160      8000     -291.5     -297.0    145 s
-             6        240     18240     -284.4     -286.7    385 s
-             8        320     32640               -283.2    942 s
-        extrapolated                    -278.8     -278.9
-
-    With ``shear_model = 0`` row 1 is -590.3 kN, 0.05 per cent more than
-    with ``centroid_slopes = 1``.
-
-    The extrapolation fits ``a + c*ntheta**-p`` to the three finest
-    meshes, p = 2.0 for the default and p = 2.1 with the slopes at the
-    centroid. The load converges as the square of the element size,
+    The load measured with this test converges as the square of the element size,
     to 0.4 per cent below the lower end of the CLPT interval, which is where
     an FSDT value is expected, but that is no literature value to assert
     against. The default ``refinement=1`` therefore also compares ``Pcr``

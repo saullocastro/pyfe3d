@@ -183,15 +183,6 @@ def test_thin_plate_converges():
     the Kirchhoff plate of Timoshenko and Woinowsky-Krieger (1959), Art. 30,
     Table 8, within 2 %.
 
-    Notes
-    -----
-    The reference is the Kirchhoff plate of Timoshenko and
-    Woinowsky-Krieger [1]_, Art. 30, Table 8, p. 120: `w_{max} = 0.00406 q
-    a^4/D` for `b/a = 1` and `\nu = 0.3`; the double series of the Navier
-    solution summed to 400 terms in each direction gives 0.00406235, used
-    here. At `a/h = 1000` the transverse shear deflection of the Mindlin
-    plate adds 0.0005 per cent to it.
-
     Measured error of the centre deflection, ``shear_model = 1`` with
     ``alpha_shear_locking = 0``, i.e. the field of Tria3DSG, against the
     centroid-sampled shear of ``shear_model = 0`` with
@@ -204,7 +195,18 @@ def test_thin_plate_converges():
         128x128         -0.02 %            -14.32 %
 
     The DSG field converges at second order once the mesh resolves the
-    plate; ``shear_model = 0`` stalls at -14 per cent. The 32x32 mesh is asserted
+    plate; ``shear_model = 0`` stalls at -14 per cent.
+
+    Notes
+    -----
+    The reference is the Kirchhoff plate of Timoshenko and
+    Woinowsky-Krieger [1]_, Art. 30, Table 8, p. 120: `w_{max} = 0.00406 q
+    a^4/D` for `b/a = 1` and `\nu = 0.3`; the double series of the Navier
+    solution summed to 400 terms in each direction gives 0.00406235, used
+    here. At `a/h = 1000` the transverse shear deflection of the Mindlin
+    plate adds 0.0005 per cent to it.
+
+    The 32x32 mesh is asserted
     with the tolerance of grade A of MacNeal and Harder [2]_, p. 14, 2 %.
 
     References

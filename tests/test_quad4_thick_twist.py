@@ -9,6 +9,24 @@ value (Timoshenko and Goodier, 1951) within grade A of MacNeal and Harder
 (1985); for the default ``shear_model = 1`` and for
 ``shear_model = 0``.
 
+The tip twist (x100) of the isotropic I-beam of Yu et al. (2005), Table 5,
+as a cantilever of length 10 under a unit tip torque, meshed with 20 + 20
+elements across the flanges and 20 along the web, with the walls at their
+mid-planes (flanges at `z = \pm 0.23`), `E = 10^7`, `\nu = 0.3`, the
+clamped root, the unit torque applied as moments about the beam axis at the
+tip nodes, uniform per unit length of the contour, and the twist taken as
+the mean rotation about the axis of the tip nodes, is, with 100, 150 and
+200 elements along the length (with ``shear_model = 0``, the web and then
+the flanges crossing `h/\ell = 1`)::
+
+    Quad4, shear_model = 0   2.9995  2.9983  2.9906
+    Quad4, default           2.9881  2.9896  2.9906
+    Quad4R                   2.9853  2.9881  2.9897
+    Tria3DSG                 2.9578  2.9723  2.9788
+
+the Tria3DSG mesh splitting each quadrilateral along its diagonal from the
+first node.
+
 Notes
 -----
 For the elements with `h/\ell \ge 1`, Hughes, Taylor and Kanoknukulchai
@@ -28,24 +46,6 @@ and Bathe and Dvorkin (1985); with ``shear_model = 0`` its thin elements,
 `h/\ell < 1`, keep the one-point rule. With the default ``shear_model =
 1`` the thin elements take the assumed strains as well and there is no
 gate; the tests below check both.
-
-The tip twist (x100) of the isotropic I-beam of Yu et al. (2005), Table 5,
-as a cantilever of length 10 under a unit tip torque, meshed with 20 + 20
-elements across the flanges and 20 along the web, with the walls at their
-mid-planes (flanges at `z = \pm 0.23`), `E = 10^7`, `\nu = 0.3`, the
-clamped root, the unit torque applied as moments about the beam axis at the
-tip nodes, uniform per unit length of the contour, and the twist taken as
-the mean rotation about the axis of the tip nodes, is, with 100, 150 and
-200 elements along the length (with ``shear_model = 0``, the web and then
-the flanges crossing `h/\ell = 1`)::
-
-    Quad4, shear_model = 0   2.9995  2.9983  2.9906
-    Quad4, default           2.9881  2.9896  2.9906
-    Quad4R                   2.9853  2.9881  2.9897
-    Tria3DSG                 2.9578  2.9723  2.9788
-
-the Tria3DSG mesh splitting each quadrilateral along its diagonal from the
-first node.
 
 References
 ----------
@@ -263,16 +263,27 @@ def strip_twist(nx, ny, Lx=2., b=0.5, h=0.04, E=10.e6, nu=0.3,
 def test_strip_torsion_is_continuous_across_the_gate():
     r"""Clamped strip 2 x 0.5, h = 0.04, square elements, unit end torque
 
-    Notes
-    -----
     Tip twist with 12 elements across the width, `h/\ell = 0.96`, and with
     14, `h/\ell = 1.12`: 0.048122 and 0.048278 with the default
     ``shear_model = 1``, the assumed strains of the MITC4 element on both
     meshes; 0.048880 and 0.048278 with ``shear_model = 0``, one point for
     the thin elements. Continuity across the gate is asserted within 2 %
     for both values of ``shear_model``, the grade A of MacNeal and Harder
-    (1985), see below.
+    (1985), p. 14.
 
+    `G J \theta'/T` of the twist rate, measured, against Saint-Venant:
+
+        elements across   h/l    G J theta'/T - 1
+        12                0.96      +1.45 %  (-0.02 % with shear_model = 0)
+        14                1.12      +1.18 %
+        24                1.92      +0.50 %
+        48                3.84      +0.13 %
+
+    the MITC4 elements converging to the reference; 12 and 14 are asserted
+    within 2 %, the grade A of MacNeal and Harder (1985), p. 14.
+
+    Notes
+    -----
     The reference is the Saint-Venant twist rate `\theta' = T/(G J)` of the
     `b \times h` rectangle, `b/h = 12.5`, with the series of
 
@@ -299,16 +310,7 @@ def test_strip_torsion_is_continuous_across_the_gate():
     agree within 0.003 %, and the clamped root reduces the tip twist of the
     2 long strip by 0.0024, 4.8 %, on all the meshes below.
 
-    `G J \theta'/T` of the twist rate, measured, against Saint-Venant:
-
-        elements across   h/l    G J theta'/T - 1
-        12                0.96      +1.45 %  (-0.02 % with shear_model = 0)
-        14                1.12      +1.18 %
-        24                1.92      +0.50 %
-        48                3.84      +0.13 %
-
-    the MITC4 elements converging to the reference; 12 and 14 are asserted
-    within 2 %, the grade A of
+    The grade A is that of
 
         MacNeal, R. H. and Harder, R. L., 1985, "A proposed standard set of
         problems to test finite element accuracy", Finite Elements in

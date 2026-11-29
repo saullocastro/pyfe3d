@@ -231,18 +231,19 @@ def test_linear_buckling_plate():
     r"""End-to-end against the buckling load of Leissa (1969), Eq. (10.46),
     and against the hand-rolled recipe used elsewhere in this suite
 
+    With the default Quad4, the MITC4 transverse shear and the slopes of
+    `w` of KG at the two-by-two points, the buckling load is 0.44 % above
+    the reference with 60x18 elements, 4.31 % with 20x6 elements, 1.03 %
+    with 40x12 elements and 0.23 % with 80x24 elements; with the slopes at
+    the centroid, 0.69 %, 6.81 %, 1.61 % and 0.37 % with ``centroid_slopes
+    = 1``, and 0.41 %, 4.67 %, 1.09 % and 0.16 % with ``shear_model = 0``.
+
     Notes
     -----
     The reference load is Eq. (10.46) of Leissa (1969), given in the module
     Notes, minimised over ``m = 1, ..., 20``; the tolerance is 1 %.
 
     With ``b/h = 250`` the Mindlin plate buckles 0.01 % below the reference.
-    With the default Quad4, the MITC4 transverse shear and the slopes of
-    `w` of KG at the two-by-two points, the buckling load is 0.44 % above
-    it with 60x18 elements, 4.31 % with 20x6 elements, 1.03 % with 40x12
-    elements and 0.23 % with 80x24 elements; with the slopes at the
-    centroid, 0.69 %, 6.81 %, 1.61 % and 0.37 % with ``centroid_slopes =
-    1``, and 0.41 %, 4.67 %, 1.09 % and 0.16 % with ``shear_model = 0``.
 
     The load multiplier of :func:`.linear_buckling` and that of the
     hand-rolled recipe are not bit-identical because the shift differs,
@@ -291,16 +292,17 @@ def test_natural_frequency_plate():
     r"""End-to-end against the natural frequency of a simply supported
     plate of Leissa (1969), Eq. (4.20)
 
+    With 60x18 elements and the consistent mass matrix the frequency is
+    0.35 % above the reference, with 20x6 elements 3.28 %, with 40x12
+    elements 0.80 %, with 80x24 elements 0.19 %.
+
     Notes
     -----
     The reference is Eq. (4.20) of Leissa (1969), given in the module Notes,
     with ``m = n = 1``; the tolerance is 1 %.
 
     With ``b/h = 250`` the frequency of the Mindlin plate, with its rotary
-    inertia, is 0.003 % below the reference. With 60x18 elements and the
-    consistent mass matrix the frequency is 0.35 % above it, with 20x6
-    elements 3.28 %, with 40x12 elements 0.80 %, with 80x24 elements
-    0.19 %.
+    inertia, is 0.003 % below the reference.
     """
     KC0uu, KGuu, Muu = plate_matrices(with_mass=True, nx=61, ny=19)
     omegan, eigvecs = natural_frequency(KC0uu, Muu, num_eigvalues=4)

@@ -24,6 +24,10 @@ def test_static_plate_quad_point_load(plot=False):
     the Kirchhoff plate, ``rtol = 0.01``, and the internal forces with the
     external forces; ``plot`` plots the deflection.
 
+    With 18x30 elements the deflection at the centre is 0.35 % below the
+    reference, with 6x10 elements 2.61 %, with 12x20 elements 0.74 %, with
+    24x40 elements 0.20 %.
+
     Notes
     -----
     The reference is the Navier solution of Timoshenko and
@@ -43,10 +47,6 @@ def test_static_plate_quad_point_load(plot=False):
     ``a/h = 600`` it is small: truncated at the wavenumbers that the meshes
     below resolve, ``m < 2*(nx - 1)`` and ``n < 2*(ny - 1)``, it adds
     2.0e-5 to 3.6e-5 of the reference deflection.
-
-    With 18x30 elements the deflection at the centre is 0.35 % below the
-    reference, with 6x10 elements 2.61 %, with 12x20 elements 0.74 %, with
-    24x40 elements 0.20 %.
 
     References
     ----------

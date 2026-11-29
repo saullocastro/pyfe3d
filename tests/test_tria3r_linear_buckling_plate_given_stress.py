@@ -29,21 +29,6 @@ def test_tria3r_linear_buckling_plate_given_stress(mode=0, refinement=1):
     this test. The global ``N_xx`` is rotated to the axes of each triangle
     before it is given to ``update_KG_given_stress``.
 
-    Notes
-    -----
-    The resultants given to ``update_KG_given_stress`` are in the element
-    coordinate system, so the global ``N_xx`` is rotated to the axes of each
-    triangle, whose x axis is along the diagonal for one triangle out of
-    two. Passed unrotated, it would apply a different load to those
-    triangles: with the default element below, the unrotated load gives a
-    buckling load 1.96 % under the reference with 248x120 elements, and not
-    approaching it.
-
-    The reference is the exact solution of Leissa [1]_, Sec. 10.2.1,
-    p. 277, Eq. (10.46), minimised over the number ``m`` of half-waves along
-    ``x``: ``N_xx,cr = -k_c*pi**2*D/b**2``, ``k_c = (m*b/a + a/(m*b))**2``.
-    With ``b/h = 250`` the Mindlin plate buckles 0.01 % below it.
-
     With the default transverse shear, the discrete shear gap
     field of ``shear_model = 1``, the buckling load converges to the
     reference, measured with this test (quadrilaterals split in two
@@ -55,6 +40,21 @@ def test_tria3r_linear_buckling_plate_given_stress(mode=0, refinement=1):
         3            92x44     -12030.0     +0.32 %   1.3 s
         4            124x60    -12009.5     +0.15 %   3.5 s
         6            186x90    -11994.8     +0.03 %   8.8 s
+
+    Notes
+    -----
+    The resultants given to ``update_KG_given_stress`` are in the element
+    coordinate system, so the global ``N_xx`` is rotated to the axes of each
+    triangle, whose x axis is along the diagonal for one triangle out of
+    two. Passed unrotated, it would apply a different load to those
+    triangles: with the default element, the unrotated load gives a
+    buckling load 1.96 % under the reference with 248x120 elements, and not
+    approaching it.
+
+    The reference is the exact solution of Leissa [1]_, Sec. 10.2.1,
+    p. 277, Eq. (10.46), minimised over the number ``m`` of half-waves along
+    ``x``: ``N_xx,cr = -k_c*pi**2*D/b**2``, ``k_c = (m*b/a + a/(m*b))**2``.
+    With ``b/h = 250`` the Mindlin plate buckles 0.01 % below it.
 
     ``refinement=1`` is compared with the value pre-determined by this test,
     with ``rtol=1e-4`` for the round-off of the eigensolver, and with grade B

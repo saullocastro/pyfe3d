@@ -637,8 +637,6 @@ def test_torsion_of_a_one_element_wide_strip():
     compared with their theoretical value and with values pre-determined by
     this test, for Quad4, Quad4R and Tria3R.
 
-    Notes
-    -----
     Straight cantilever of MacNeal and Harder (1985), Fig. 4, p. 7: length 6, width 0.2, thickness 0.1, `E = 10^7`, `\nu =
     0.3`, 6 by 1 mesh, clamped root; twist under a unit tip torque, here a
     couple of normal forces at the two tip corners, theoretical value
@@ -653,12 +651,7 @@ def test_torsion_of_a_one_element_wide_strip():
 
     "Quad4, default" is
     ``shear_model = 1``, the assumed transverse shear strains of the MITC4
-    element, whose twists agree with those of Quad4R within 1e-12: on a
-    rectangle the two elements have the same out-of-plane stiffness, the
-    bending stabilisation of Quad4R making its one-point bending equal to
-    the two-by-two bending of Quad4, and the transverse shear of Belytschko
-    and Leviathan (1994) of Quad4R being equal to the MITC4 shear with
-    two-by-two points, see ``test_the_default_has_no_zero_energy_mode``.
+    element, whose twists agree with those of Quad4R within 1e-12.
 
     The grades of MacNeal and Harder (1985), p. 14, are used as the
     thresholds: A for an error of at most 2 %, B at most 10 %, C at most
@@ -678,6 +671,29 @@ def test_torsion_of_a_one_element_wide_strip():
     :class:`pyfe3d.Tria3DSG`, with six pairs of triangles along the length;
     it is asserted at ny=1 only.
 
+    Quad4 and Quad4R converge to the same twist, about 1.067 times 0.03208,
+    measured with the torque applied as normal forces proportional to the
+    distance from the axis (ratio to 0.03208):
+
+    ========  ======  ======  ======  ======  ======  ======  =======
+    element   6x2     6x4     12x4    24x8    48x8    96x16   192x32
+    ========  ======  ======  ======  ======  ======  ======  =======
+    Quad4     1.0188  1.0583  1.0651  1.0499  1.0518  1.0622  1.0655
+    Quad4R    0.9407  1.0135  1.0182  1.0499  1.0518  1.0622  1.0655
+    ========  ======  ======  ======  ======  ======  ======  =======
+
+    and with the corner forces of this test, whose deflection is singular,
+    1.0700 for both with 192x32 elements.
+
+    Notes
+    -----
+    On a rectangle Quad4 with ``shear_model = 1`` and Quad4R have the same
+    out-of-plane stiffness, the
+    bending stabilisation of Quad4R making its one-point bending equal to
+    the two-by-two bending of Quad4, and the transverse shear of Belytschko
+    and Leviathan (1994) of Quad4R being equal to the MITC4 shear with
+    two-by-two points, see ``test_the_default_has_no_zero_energy_mode``.
+
     The theoretical value of the table is 0.94 times the Saint-Venant twist
     `T L/(G J)` of the 0.2 x 0.1 rectangle, 0.03411, `J = 0.2287 b h^3`
     from the series of Timoshenko, S. P. and Goodier, J. N., Theory of
@@ -690,19 +706,7 @@ def test_torsion_of_a_one_element_wide_strip():
     grades refer to it.
 
     The 6 % between Quad4 with 6x4 elements and 0.03208 is not a mesh error
-    that refinement removes: Quad4 and Quad4R converge to the same twist,
-    about 1.067 times 0.03208, measured with the distributed
-    torque above (ratio to 0.03208):
-
-    ========  ======  ======  ======  ======  ======  ======  =======
-    element   6x2     6x4     12x4    24x8    48x8    96x16   192x32
-    ========  ======  ======  ======  ======  ======  ======  =======
-    Quad4     1.0188  1.0583  1.0651  1.0499  1.0518  1.0622  1.0655
-    Quad4R    0.9407  1.0135  1.0182  1.0499  1.0518  1.0622  1.0655
-    ========  ======  ======  ======  ======  ======  ======  =======
-
-    and with the corner forces of this test, whose deflection is singular,
-    1.0700 for both with 192x32 elements. The converged value, 0.0342, is
+    that refinement removes. The converged value, 0.0342, is
     0.3 % above the Saint-Venant twist; the difference to 0.03208 is one of
     the reference, whose derivation is not given in MacNeal and Harder, and
     no mesh is graded A against it. Following the policy of the tests whose

@@ -186,8 +186,6 @@ def cook(n, drilling_model):
 def test_C1_cook_skew_membrane():
     r"""Tip displacement at (48, 52), reference 23.91
 
-    Notes
-    -----
     Measured, against Table III of Ibrahimbegovic et al. (1990), p. 454, with
     the grade of MacNeal and Harder (1985), p. 14, against ``COOK_REF`` =
     23.91 in brackets::
@@ -204,18 +202,22 @@ def test_C1_cook_skew_membrane():
 
     The enriched element earns the grade of the displacement-type element of
     Ibrahimbegovic et al. on every mesh, and one or two grades more than the
-    penalty. The remaining gap to their values comes from the interior bubble
-    that Ibrahimbegovic et al. condense out of their element, their Eq. 24,
+    penalty. Both models of pyfe3d approach 23.956, the extrapolated value
+    of Felippa (2003), p. 2157, monotonically, errors -1.73, -0.60, -0.20
+    and -0.05 % enriched and -7.83, -2.19, -0.58 and -0.13 % penalty from
+    8x8 to 64x64, and at 64x64 they lie between the two published values.
+    The Aitken extrapolation of the 32x32, 64x64 and 128x128 results gives
+    23.967 for both models, 0.04 % above the value of Felippa and 0.24 %
+    above the 23.91 of Ibrahimbegovic et al.
+
+    Notes
+    -----
+    The remaining gap to the values of Ibrahimbegovic et al. comes from the
+    interior bubble that they condense out of their element, their Eq. 24,
     which pyfe3d does not have.
 
     The reference is not exact. Ibrahimbegovic et al. obtained 23.91 with a
-    refined model, Felippa (2003), p. 2157, 23.956 by extrapolation. Both
-    models of pyfe3d approach 23.956 monotonically, errors -1.73, -0.60,
-    -0.20 and -0.05 % enriched and -7.83, -2.19, -0.58 and -0.13 % penalty
-    from 8x8 to 64x64, and at 64x64 they lie between the two published
-    values. The Aitken extrapolation of the 32x32, 64x64 and 128x128 results
-    gives 23.967 for both models, 0.04 % above the value of Felippa and
-    0.24 % above the 23.91 of Ibrahimbegovic et al.
+    refined model, Felippa (2003), p. 2157, 23.956 by extrapolation.
 
     """
     for n in (1, 2, 4, 8):
@@ -312,8 +314,6 @@ def straight_cantilever(shape, load, drilling_model, nx=6, ny=1,
 def test_C2_macneal_harder_straight_cantilever():
     r"""Tip displacement of the 6 by 1 cantilever, three element shapes
 
-    Notes
-    -----
     Measured, with the references of Table 3, p. 10, in brackets:
 
         load                  mesh            penalty    enriched     ref
@@ -333,8 +333,7 @@ def test_C2_macneal_harder_straight_cantilever():
     within 1.9 %; against 0.986, 0.968 and 0.977 of the reference for the
     QUAD4 of MacNeal and Harder (1985), Table 8, p. 15.
 
-    In-plane shear is the drilling-sensitive case, and the one that motivates
-    the enrichment. Normalised by the reference and graded with the rule of
+    In-plane shear, normalised by the reference and graded with the rule of
     MacNeal and Harder (1985), p. 14, next to the QUAD4 of MSC/NASTRAN of
     their Table 8, p. 15:
 
@@ -344,13 +343,18 @@ def test_C2_macneal_harder_straight_cantilever():
         parallelogram   0.034 (F)   0.838 (C)   0.080 (F)
 
     The unenriched element fails on every mesh, the enriched element passes
-    on every mesh and is never worse than the QUAD4 of Table 8. The residual
-    error of the enriched element on the distorted meshes is the
-    over-stiffness that Allman's formulation is known to keep. On the
+    on every mesh and is never worse than the QUAD4 of Table 8. On the
     regular mesh refined with the same aspect ratio the enriched element
     converges monotonically from below: 0.904, 0.971, 0.991 and 0.997 with 6
     by 1, 12 by 2, 24 by 4 and 48 by 8 elements, the penalty 0.093, 0.291 and
     0.621 up to 24 by 4.
+
+    Notes
+    -----
+    In-plane shear is the drilling-sensitive case, and the one that motivates
+    the enrichment. The residual error of the enriched element on the
+    distorted meshes is the over-stiffness that Allman's formulation is known
+    to keep.
 
     """
     for shape in ('regular', 'trapezoidal', 'parallelogram'):
@@ -394,8 +398,6 @@ def test_C2_macneal_harder_straight_cantilever():
 def test_C2_twist_of_the_strip():
     r"""Twist of the 6 by ny strip, unit tip torque, both drilling models
 
-    Notes
-    -----
     Measured, regular mesh, reference 0.03208, Table 3, p. 10:
 
         elements across   shear_model = 1     shear_model = 0     eigmin/eigmax
@@ -403,16 +405,19 @@ def test_C2_twist_of_the_strip():
         2                 0.030179 (B)        0.03268 (A)         6.4e-9
         4                 0.032516 (A)        0.03398 (B)         1.5e-9
 
-    (eigmin/eigmax with ``shear_model = 0``.) With the one-point transverse
-    shear of ``shear_model = 0`` the torsional response of a
-    one-element-wide strip is unusable, which is asserted as a limitation,
-    not as an accuracy result, and it is identical for both drilling
-    models, see the module docstring and
-    ``test_quad4_spurious_shear_mode.py``. The assumed transverse shear
+    (eigmin/eigmax with ``shear_model = 0``.) The assumed transverse shear
     strains of the MITC4 element of the default ``shear_model = 1`` give
     0.941 of the reference with one element across, the value of the QUAD4
     of MacNeal and Harder (1985), Table 8, p. 15, and the twist of Quad4R,
     see ``test_torsion_of_a_one_element_wide_strip``.
+
+    Notes
+    -----
+    With the one-point transverse shear of ``shear_model = 0`` the torsional
+    response of a one-element-wide strip is unusable, which is asserted as a
+    limitation, not as an accuracy result, and it is identical for both
+    drilling models, see the module docstring and
+    ``test_quad4_spurious_shear_mode.py``.
 
     The differences from the reference 0.03208 on these coarse meshes are
     not mesh errors that refinement removes in full: the strip converges to
@@ -490,8 +495,6 @@ def curved_beam(load, drilling_model, nx=6, ny=1, shear_model=1):
 def test_C3_macneal_harder_curved_beam():
     r"""Tip displacement of the 6 by 1 curved cantilever
 
-    Notes
-    -----
     Measured, references 0.08734 in-plane and 0.5022 out-of-plane, Table 3,
     p. 10, of MacNeal and Harder (1985):
 
@@ -503,27 +506,34 @@ def test_C3_macneal_harder_curved_beam():
         2                        out-of-plane   0.473      0.473
         4                        out-of-plane   0.482      0.482
 
-    In-plane is the drilling-sensitive case. On the benchmark mesh the
-    penalty reaches 0.073 of the reference, grade F of MacNeal and Harder
-    (1985), p. 14, the enriched element 0.908, grade B, against 0.833, grade
-    C, for the QUAD4 of their Table 9, p. 15. The error of the enriched
-    element decreases monotonically with the elements across the width, 9.2,
-    5.2 and 3.9 %. Refining along the arc as well, 12 by 2, 24 by 4 and 48 by
-    8 elements give 0.991, 1.008 and 1.012 of the reference, which is reached
-    from below and then passed. MacNeal and Harder call their value
-    theoretical without saying how it was obtained, and here the tip load is
-    applied as equal nodal forces, so the 1.2 % is a difference of models
-    that is not resolved here, and the refinement in both directions is not
-    asserted.
+    In-plane, on the benchmark mesh the penalty reaches 0.073 of the
+    reference, grade F of MacNeal and Harder (1985), p. 14, the enriched
+    element 0.908, grade B, against 0.833, grade C, for the QUAD4 of their
+    Table 9, p. 15. The error of the enriched element decreases
+    monotonically with the elements across the width, 9.2, 5.2 and 3.9 %.
+    Refining along the arc as well, 12 by 2, 24 by 4 and 48 by 8 elements
+    give 0.991, 1.008 and 1.012 of the reference, which is reached from
+    below and then passed.
 
-    The out-of-plane case loads the strip in torsion. It is identical for
-    both drilling models and, with the default ``shear_model = 1``, gives
-    0.942 of the reference with one element across, grade B, against 0.951
-    for the QUAD4 of MacNeal and Harder, Table 9. With the one-point
-    transverse shear of ``shear_model = 0`` it needs at least two elements
-    across the width for the reason given in the module docstring: 13.473
-    with one element, 26.8 times the reference, and 0.474 and 0.476 with two
-    and four.
+    Out-of-plane, the tip displacement is identical for both drilling
+    models and, with the default ``shear_model = 1``, gives 0.942 of the
+    reference with one element across, grade B, against 0.951 for the QUAD4
+    of MacNeal and Harder, Table 9. With the one-point transverse shear of
+    ``shear_model = 0`` it needs at least two elements across the width:
+    13.473 with one element, 26.8 times the reference, and 0.474 and 0.476
+    with two and four.
+
+    Notes
+    -----
+    In-plane is the drilling-sensitive case. MacNeal and Harder call their
+    value theoretical without saying how it was obtained, and here the tip
+    load is applied as equal nodal forces, so the 1.2 % is a difference of
+    models that is not resolved here, and the refinement in both directions
+    is not asserted.
+
+    The out-of-plane case loads the strip in torsion. With ``shear_model =
+    0`` it needs at least two elements across the width for the reason given
+    in the module docstring.
 
     """
     ref = MH_CURVED_REF['in-plane']
@@ -611,8 +621,6 @@ def allman_cantilever(nx, ny, drilling_model):
 def test_C4_allman_cantilever():
     r"""Tip deflection of Allman's cantilever, reference 0.3558
 
-    Notes
-    -----
     Measured, with Allman's own triangular element from his Table 3 and the
     displacement-type element of Ibrahimbegovic et al. Table II::
 
@@ -625,16 +633,20 @@ def test_C4_allman_cantilever():
 
     At mesh III, 16 by 4, the enriched element gives 0.3533 with 255 in-plane
     degrees-of-freedom, against 0.3556 for the six-node linear strain
-    triangle with 594 degrees-of-freedom in the same table of Allman. That is
-    99.4% of the higher-order result at 43% of the unknowns, which is the
-    claim that the enrichment is meant to support.
+    triangle with 594 degrees-of-freedom in the same table of Allman, 99.4%
+    of the higher-order result at 43% of the unknowns.
 
     On the coarsest mesh, 4 by 1, the error of the enriched element is
     7.8 %, grade B of MacNeal and Harder (1985), p. 14, against 24.2 %, grade
     D, for the triangles of Allman and 31.9 %, grade D, for the penalty. The
-    reference is itself numerical; the Aitken extrapolation of the 16 by 4,
-    32 by 8 and 64 by 16 results of the enriched element is 0.3561, 0.07 %
-    above it.
+    Aitken extrapolation of the 16 by 4, 32 by 8 and 64 by 16 results of the
+    enriched element is 0.3561, 0.07 % above the reference.
+
+    Notes
+    -----
+    The comparison at mesh III with the six-node linear strain triangle is
+    the claim that the enrichment is meant to support. The reference is
+    itself numerical.
 
     """
     for (nx, ny), allman in ALLMAN_TABLE.items():
