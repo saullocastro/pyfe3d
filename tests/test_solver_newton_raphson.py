@@ -26,7 +26,7 @@ frac*2/(3*sqrt(3))``, see ``exact_apex_deflection``.
 References
 ----------
 .. [1] Crisfield, M. A., Non-linear Finite Element Analysis of Solids and
-   Structures, Vol. 1, Wiley, 1991.
+   Structures, Volume 1: Essentials, John Wiley & Sons, Chichester, 1991.
 
 """
 import numpy as np
