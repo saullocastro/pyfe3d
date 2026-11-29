@@ -658,6 +658,6 @@ def test_C4_allman_cantilever():
 if __name__ == '__main__':
     test_C1_cook_skew_membrane()
     test_C2_macneal_harder_straight_cantilever()
-    test_C2_twist_needs_two_elements_across_the_width()
+    test_C2_twist_of_the_strip()
     test_C3_macneal_harder_curved_beam()
     test_C4_allman_cantilever()
