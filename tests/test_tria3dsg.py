@@ -335,8 +335,8 @@ def test_membrane_constant_strain_patch_test():
 
     The drilling constraint is part of the element, so the test field has to
     satisfy it: otherwise the Hughes and Brezzi term correctly charges
-    energy for the mismatch, measured at 0.8 per cent, and the state is not
-    a constant-strain one at all.
+    energy for the mismatch, and the state is not a constant-strain one at
+    all.
 
     """
     K, el, prop = element_K(Tria3DSG, Tria3DSGData, Tria3DSGProbe,
@@ -1006,8 +1006,8 @@ def test_unsymmetric_laminate_couples_membrane_and_bending_exactly():
 
     Both parts are sensitive to the material rotation checked in
     :func:`test_material_direction_matches_tria3r`: a defect there makes the
-    energy wrong by a mesh-independent factor, 0.714 in one measured case,
-    while every isotropic test in this file stays exact.
+    energy wrong by a mesh-independent factor, while every isotropic test in
+    this file stays exact.
 
     For a state of constant membrane strain and constant curvature, see
     :func:`combined_state_energy`, the strain energy is
