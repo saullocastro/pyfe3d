@@ -36,13 +36,14 @@ Convergence tolerance. The analyses use the default criterion of
 floor of :mod:`pyfe3d.solver.convergence`, and no ``absTOL``. The
 co-rotational elements take the current nodal positions relative to the
 base centroid of each element, see :class:`pyfe3d.corotational.CorotationalShell`.
-Positions computed as `\boldsymbol{X} + \boldsymbol{u}` carry a round-off of
-the order of `\varepsilon |\boldsymbol{K}_{C0}| |\boldsymbol{X}|`,
-`\boldsymbol{X}` the nodal coordinates, above the round-off floor: with
-them the iterations of the first increments of the cantilever with 64
-BeamC elements, or with 16x1 Tria3R, stagnated at `\zeta` of 3e-9 to 1e-8,
-unless ``absTOL`` was set to ten times `\varepsilon \max_j
-(|\boldsymbol{K}_{C0}| \boldsymbol{z})_j`, see :func:`round_off_absTOL`.
+Positions computed as `\boldsymbol{X} + \boldsymbol{u}` would carry a
+round-off of the order of `\varepsilon |\boldsymbol{K}_{C0}|
+|\boldsymbol{X}|`, `\boldsymbol{X}` the nodal coordinates, above the
+round-off floor: with them the iterations of the first increments of the
+cantilever with 64 BeamC elements, or with 16x1 Tria3R, would stagnate at
+`\zeta` of 3e-9 to 1e-8, unless ``absTOL`` were set to ten times
+`\varepsilon \max_j (|\boldsymbol{K}_{C0}| \boldsymbol{z})_j`, see
+:func:`round_off_absTOL`.
 ``test_cantilever_end_shear_translated`` checks that the iterations do not
 depend on the origin of the coordinates.
 
@@ -440,12 +441,12 @@ def test_cantilever_end_shear_translated(element, num_elements):
     internal and external force vectors and thus the convergence criterion
     unchanged, but not the round-off of positions computed as `\boldsymbol{X}
     + \boldsymbol{u}`, of the order of `\varepsilon |\boldsymbol{X}|`.
-    Measured with 64 BeamC elements and the positions computed
-    as `\boldsymbol{X} + \boldsymbol{u}`: the iterations of the first
-    increment stagnated at `\zeta` of about 1e-8, 1e-7 and 1e-6 with the
-    root at ``X = 0``, 100 and 1000, at 0.12 to 0.19 times `\varepsilon \|
+    Were the positions of 64 BeamC elements computed as `\boldsymbol{X} +
+    \boldsymbol{u}`, the iterations of the first increment would stagnate
+    at `\zeta` of about 1e-8, 1e-7 and 1e-6 with the root at ``X = 0``, 100
+    and 1000, at 0.12 to 0.19 times `\varepsilon \|
     |\boldsymbol{K}_{C0}| |\boldsymbol{X}| \|_{\boldsymbol{d}}`, and no
-    increment converged. With the positions relative to the base centroid
+    increment would converge. With the positions relative to the base centroid
     of each element, see :class:`pyfe3d.corotational.CorotationalShell`, the
     iterations are the same at both origins.
 
