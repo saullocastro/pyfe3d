@@ -1859,8 +1859,8 @@ def ss1_plate_center_deflection(prop, a, n):
 
 
 def test_laminated_plates_against_navier():
-    r"""Convergence of Quad4R to the FSDT Navier solution, and the effect of
-    the bending moduli in the hourglass stiffnesses
+    r"""Convergence of Quad4R to the FSDT Navier solution for isotropic,
+    cross-ply and sandwich plates
 
     Simply supported square plates under uniform pressure, 8 by 8, 16 by 16
     and 32 by 32 Quad4R, against :func:`navier_ss1_center_deflection`, the
