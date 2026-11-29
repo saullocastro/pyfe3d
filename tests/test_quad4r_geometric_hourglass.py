@@ -41,14 +41,15 @@ hourglass stiffness, converging to the Mindlin solution, and +1.5, +0.8,
 Leviathan [4]_ used by Quad4R.
 
 The Mindlin solution of the hard simply supported plate, ``w = 0`` and the
-rotation about the axis of each edge equal to zero, is the Navier solution
+rotation about the in-plane normal of each edge equal to zero, Eq.
+(4.7.10b) of Wang, Wang and Reddy [2]_, is the Navier solution
 of a plate with transverse shear stiffness ``D_Q``, given by Seide and
 Stowell [1]_, Eq. (1), p. 2, derived in Appendix A, Eq. (A7), p. 7, with
 the shear stiffness ``D_Q`` of the sandwich core taken equal to ``A55``:
 for the square plate, with one half-wave in each direction, ``N_cr =
 4*pi**2*D/b**2/(1 + 2*pi**2*D/(b**2*A55))``. The same load follows from
 Wang, Wang and Reddy [2]_, Sec. 4.7.2, Eq. (4.7.17), with the foundation
-moduli equal to zero and ``gamma = 0`` (page not verified). With ``A44 =
+moduli equal to zero and ``gamma = 0``. With ``A44 =
 A55`` reduced to 1/1000, two half-waves along the load give a load only
 0.4 % higher.
 
