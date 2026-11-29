@@ -109,7 +109,7 @@ def test_linear_buckling_cylinder_Nxy(mode=0, plot_pyvista=False, refinement=1):
     cent of the semi-analytical prediction for both laminates, which is the
     precision with which the figure can be read, and to the values of the
     enriched Quad4 within 0.2 per cent, whose extrapolated values are 16684
-    and 9136 Nm, see
+    and 9138 Nm, see
     tests/test_quad4_linear_buckling_cylinder_Nxy.py, where the model is also
     run with ``Nxy > 0`` and reproduces the negative intercepts. The
     geometric stiffness takes the slopes of `w` at the centroid; under a
