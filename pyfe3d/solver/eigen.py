@@ -593,22 +593,15 @@ def _relative_residuals(A, B, lam, u, rigid_rtol=None):
     eigenpair is accurate when `\|\boldsymbol{A}\|_F` is set by stiff springs, e.g. the
     penalty connections of multi-domain models: the eigenpairs that satisfy
     the connections give `\|\boldsymbol{A} \boldsymbol{u}\|` many orders of magnitude smaller
-    than `\|\boldsymbol{A}\|_F \|\boldsymbol{u}\|`. For the lowest load multipliers of a
-    blade-stiffened panel with penalty connections, `\|\boldsymbol{K}\|_F = 5.1 \cdot
-    10^{12}`, :func:`linear_buckling` with ``precondition=False`` and
-    ``check=False`` returns eigenpairs with relative residuals of 1 to 2 %
-    and a lowest load multiplier 0.08 % too low, whose backward errors are
-    `6.5 \cdot 10^{-14}` to `2.7 \cdot 10^{-13}` and whose `(\|\boldsymbol{K} \boldsymbol{u}\| +
-    |\lambda| \, \|\boldsymbol{K}_G \boldsymbol{u}\|)/((\|\boldsymbol{K}\|_F + |\lambda| \, \|\boldsymbol{K}_G\|_F)
-    \|\boldsymbol{u}\|)` are `6.5 \cdot 10^{-12}` to `1.6 \cdot 10^{-11}`. A floor
-    `\epsilon_f (\|\boldsymbol{A}\|_F + |\lambda| \, \|\boldsymbol{B}\|_F)\|\boldsymbol{u}\|` of the
-    denominator with `\epsilon_f = 10^{-8}` would accept them. The
-    rigid-body modes of :func:`natural_frequency` give `(\|\boldsymbol{K} \boldsymbol{u}\| +
-    |\omega_n^2| \, \|\boldsymbol{M} \boldsymbol{u}\|)/((\|\boldsymbol{K}\|_F + |\omega_n^2| \, \|\boldsymbol{M}\|_F)
-    \|\boldsymbol{u}\|)` below the machine precision, with the sparse and the dense
-    solvers, for the chains of springs of the tests, also when a penalty
-    spring `10^6` or `10^8` times stiffer than the others connects two
-    chains, hence ``RIGID_BODY_RTOL``.
+    than `\|\boldsymbol{A}\|_F \|\boldsymbol{u}\|`. Inaccurate eigenpairs of the lowest
+    load multipliers of a blade-stiffened panel with penalty connections,
+    with relative residuals of the order of 1 %, have backward errors at the
+    round-off, and a floor `\epsilon_f (\|\boldsymbol{A}\|_F + |\lambda| \,
+    \|\boldsymbol{B}\|_F)\|\boldsymbol{u}\|` of the denominator, e.g. with
+    `\epsilon_f = 10^{-8}`, would accept them. The rigid-body modes of
+    :func:`natural_frequency`, instead, are null below the machine precision
+    relative to the matrix norms, also when penalty springs connect the
+    parts of the model, hence ``RIGID_BODY_RTOL``.
     :func:`check_eigenpairs` uses the relative residual only: a finite load
     multiplier is never null. The eigenpairs of :func:`natural_frequency`
     whose relative residual is larger than ``check_rtol`` are also accepted
@@ -683,39 +676,27 @@ def _backward_errors(A, B, lam, u):
     as accurate as the matrices allow; see :func:`_quadratic_backward_errors`
     for :func:`complex_frequency`.
 
-    Measured with SciPy 1.17.1 and Intel MKL 2025.0.0 for the cantilever of
+    The threshold separates the two cases of the tests. The lowest
+    eigenpairs of the cantilever of
     ``tests/test_beamc_natural_freq_cantilever_pre_stress.py``, pre-stressed
-    to 0.9999 of its buckling load, whose two lowest eigenvalues are
-    `\omega_n^2 = 0.0895`: the relative residuals of these eigenpairs are
-    `2.3 \cdot 10^{-6}` to `1.3 \cdot 10^{-5}`, larger than the default
-    ``check_rtol=1e-6``, with ``eigsh``, ``eigs`` and the dense solvers,
-    with and without the preconditioner, and `(\|\boldsymbol{K} \boldsymbol{u}\| + |\omega_n^2|
-    \, \|\boldsymbol{M} \boldsymbol{u}\|)/((\|\boldsymbol{K}\|_F + |\omega_n^2| \, \|\boldsymbol{M}\|_F)\|\boldsymbol{u}\|) =
-    5.0 \cdot 10^3 \epsilon`, while their backward errors are `0.011
-    \epsilon` to `0.063 \epsilon`, i.e. ``BACKWARD_ERROR_RTOL`` is 16 times
-    the largest one. The inaccurate eigenpairs of ``eigsh`` for the lowest load
-    multipliers of the blade-stiffened panel with penalty connections of
-    ``tests/data/blade_stiffened_penalty_*.npz``, see
-    :func:`_relative_residuals`, and of six variants with other blade
-    heights, numbers of terms and 1000 times the penalty constants, have
-    relative residuals of `1.6 \cdot 10^{-3}` to `9.7 \cdot 10^{-2}` and
-    backward errors of `14 \epsilon` to `1200 \epsilon`: the smallest one is
-    14 times ``BACKWARD_ERROR_RTOL``, and they are rejected. The backward
-    error of an inaccurate eigenpair is its relative residual times the
-    ratio above, which decreases as the penalty constants increase; the
-    smallest one, `14 \epsilon`, was measured with 1000 times the penalty
-    constants of the panel of ``tests/data``.
+    close to its buckling load, have relative residuals larger than the
+    default ``check_rtol=1e-6`` with every solver, and backward errors below
+    `\epsilon`; they are accepted. The inaccurate eigenpairs of ``eigsh``
+    for the lowest load multipliers of the blade-stiffened panel with
+    penalty connections of ``tests/data/blade_stiffened_penalty_*.npz``, see
+    :func:`_relative_residuals`, and of its variants with larger penalty
+    constants, have backward errors larger than ``BACKWARD_ERROR_RTOL``, by
+    more than an order of magnitude; they are rejected. The backward error
+    of an inaccurate eigenpair is its relative residual times the ratio
+    above, which decreases as the penalty constants increase.
 
-    :func:`check_eigenpairs` keeps the relative residual only. For the
-    cantilever above, with `\boldsymbol{K} = \boldsymbol{K}_{C0} + f \lambda_{cr} \boldsymbol{K}_G`, the load
-    multipliers `(1 - f) \lambda_{cr}` close to zero of the dense solver
-    have relative residuals from `4.7 \cdot 10^{-7}` for `f = 0.9999` to
-    `5.1 \cdot 10^{-4}` for `f = 1 - 10^{-7}`, below the default
-    ``check_rtol=1e-3`` of :func:`linear_buckling`. With a tolerance of
-    `10^{-3}` the backward error would only accept eigenpairs whose ratio
-    above is lower than `1000 \epsilon`, the range of the penalty
-    connections with 1000 times the penalty constants, where the inaccurate
-    eigenpairs above lie.
+    :func:`check_eigenpairs` keeps the relative residual only: for the
+    cantilever above, the load multipliers close to zero of the dense solver
+    have relative residuals below the default ``check_rtol=1e-3`` of
+    :func:`linear_buckling`, and with a tolerance of `10^{-3}` the backward
+    error would only accept eigenpairs whose ratio above is lower than `1000
+    \epsilon`, the range where the inaccurate eigenpairs of the penalty
+    connections lie.
 
     References
     ----------
@@ -946,13 +927,13 @@ def _null_mu_pencil(a, b, mu, vl, vr):
     \eta`, i.e. `|\mu| \approx (\gamma \epsilon)^{1/m} \|[a]\|`, and
     `d\mu/d\eta = \mu/(m \eta)`: their condition number gives `\epsilon
     \|[a]\| \kappa \approx |\mu|/(m \gamma)`, i.e. `|\mu|` is about `m
-    \gamma` times the bound whatever `m`. Measured with ``zggev``: 0.14 for
-    Ziegler's double pendulum, `|\mu| = 9.4 \cdot 10^{-10}`, and 0.005 to
-    2.5 for Jordan blocks of size 2 to 4 in pencils of size 2 to 600,
-    where the genuine eigenvalues down to `10^{-8} \max |\mu|` were at
-    least 73 times their bound, except those within the modulus of the
-    split null eigenvalues, which the round-off does not determine and
-    which are null as well. A well-conditioned genuine eigenvalue is null
+    \gamma` times the bound whatever `m`. With ``zggev``, the split null
+    eigenvalues of Ziegler's double pendulum and of Jordan blocks of size 2
+    to 4 are at most a few times `\epsilon \|[a]\| \kappa`, below the factor
+    ``NULL_MU_PERTURBATION_FACTOR``, and the genuine eigenvalues down to
+    `10^{-8} \max |\mu|` lie well above that factor, except those
+    within the modulus of the split null eigenvalues, which the round-off
+    does not determine and which are null as well. A well-conditioned genuine eigenvalue is null
     only when `|\mu| \le 2.2 \cdot 10^{-15} \|[a]\|`, below the
     :func:`_null_mu` threshold when `\|[a]\|` is of the order of `\max
     |\mu|`. For symmetric matrices no Jordan block exists, and `\boldsymbol{x}^\top [b]
@@ -1903,13 +1884,10 @@ def _complete_repeated(A, M, w, V, shift, tol, num_missing, wanted, k):
     whereas the structures with a symmetry have repeated eigenvalues equal
     up to the round-off, e.g. the pairs of modes `\cos n\theta` and `\sin
     n\theta` of a cylinder with a rotationally symmetric mesh, see
-    :func:`.deflated_eigsh`. Measured with SciPy 1.17.1 and Intel MKL
-    2025.0.0 for the torsion of the cylinder Z33 of
+    :func:`.deflated_eigsh`; e.g. for the torsion of the cylinder Z33 of
     ``tests/test_quad4_linear_buckling_cylinder_Nxy.py`` with 80 elements
-    around the circumference: ``eigsh()`` in Cayley mode with 4 load
-    multipliers requested returns one copy of each of the four lowest
-    pairs, 3 copies are missing, and with 2 or 3 requested 1 or 2. The
-    inertia counts of the verification, see
+    around the circumference, ``eigsh()`` in Cayley mode can return one copy
+    only of each of the lowest pairs. The inertia counts of the verification, see
     :func:`check_eigenpairs` and :func:`_check_freq`, detect the missing
     copies below the highest eigenvalue found. Each pass counts them, with
     the relative gap ``COMPLETION_REL_GAP`` below the ``k``-th lowest
@@ -3009,15 +2987,12 @@ def _quadratic_backward_errors(K, C, M, lam, u):
     Eq. (4.7), pp. 264-265). :func:`complex_frequency` accepts an eigenpair
     whose relative residual of :func:`_quadratic_residuals` is larger than
     ``check_rtol`` when its backward error is not larger than
-    ``BACKWARD_ERROR_RTOL``, the machine precision. Measured with SciPy
-    1.17.1 and Intel MKL 2025.0.0 for the cantilever of
-    ``tests/test_beamc_natural_freq_cantilever_pre_stress.py`` pre-stressed
-    to 0.9999 of its buckling load, with `\boldsymbol{C}` null, `10^{-6} \boldsymbol{K}_{C0}` or
-    `10^{-4} \boldsymbol{K}_{C0} + 10^{-2} \boldsymbol{M}`: the lowest eigenpairs of ``eigs`` on
-    the linearization, `|\lambda| = 0.30`, have relative residuals of `2.6
-    \cdot 10^{-6}` to `7.0 \cdot 10^{-6}`, larger than the default
-    ``check_rtol=1e-6``, and backward errors of `0.022 \epsilon` to `0.035
-    \epsilon`.
+    ``BACKWARD_ERROR_RTOL``, the machine precision. As for
+    :func:`_backward_errors`, the lowest eigenpairs of the cantilever of
+    ``tests/test_beamc_natural_freq_cantilever_pre_stress.py``, pre-stressed
+    close to its buckling load, with or without damping, have relative
+    residuals larger than the default ``check_rtol=1e-6`` and backward
+    errors below the machine precision.
 
     References
     ----------

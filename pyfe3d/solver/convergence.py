@@ -154,37 +154,28 @@ round-off that depends on the nodal coordinates `\boldsymbol{X}`, e.g. of
 current positions computed as `\boldsymbol{X} + \boldsymbol{u}`: a
 translation of the origin changes `|\boldsymbol{X}|` but none of the
 quantities the criterion receives, `\boldsymbol{K}_{C0}`, `\boldsymbol{c}`,
-`\boldsymbol{F}_{int}` and `\boldsymbol{F}_{ext}`. On the cantilever of Sze et al. under an end shear force with 64
-co-rotational :class:`.BeamC` elements, positions computed as
-`\boldsymbol{X} + \boldsymbol{u}`: with the root at `X = 0`, 100 and 1000,
-the iterations of the first increment stagnated at `\zeta` of about
-`10^{-8}`, `10^{-7}` and `10^{-6}`, at 0.12 to 0.19 times `\varepsilon \|
-|\boldsymbol{K}_{C0}| |\boldsymbol{X}| \|_{\boldsymbol{d}}`, whereas
-`\boldsymbol{K}_{C0}`, the iterates and the floor were the same, see
-``test_cantilever_end_shear_translated`` in
-``tests/test_corotational_benchmarks.py``. Such a
-model should compute the positions relative to a nearby point, as
+`\boldsymbol{F}_{int}` and `\boldsymbol{F}_{ext}`. Were the positions of the
+co-rotational :class:`.BeamC` elements of the cantilever of Sze et al.
+under an end shear force computed as `\boldsymbol{X} + \boldsymbol{u}`, the
+iterations of the first increment would stagnate at a `\zeta` that grows
+with the distance of the root from the origin, at a fraction of
+`\varepsilon \| |\boldsymbol{K}_{C0}| |\boldsymbol{X}| \|_{\boldsymbol{d}}`,
+although `\boldsymbol{K}_{C0}`, the iterates and the floor would not
+change, see ``test_cantilever_end_shear_translated`` in
+``tests/test_corotational_benchmarks.py``. A model should therefore
+compute the positions relative to a nearby point, as
 :mod:`pyfe3d.corotational` does with the base centroid of each element,
 or else set ``absTOL``.
 
-Measured on the low sinusoidal arch of Fung and Kaplan [4]_, hinged at both
-ends under a sinusoidal load, `\lambda_1 = 2.2`, modelled with 40
-:class:`.BeamC` elements, traced with both arc-length methods and both
-criteria, with arc-length increments of 0.05 and `\epsilon = 10^{-9}`, and
-a reference load of 1.25 times the upper limit load, reached at the load
-factor 0.80: without the floor, the four analyses stop at load factors of
-0.026 to 0.032, close to the null load between the limit points; after the
-last converged step, the residuals of the iterations that follow the first
-correction of each attempt remain between 0.29 and 0.47 times
-`\varepsilon \| |\boldsymbol{K}_{C0}| \, |\boldsymbol{c}| \|`, with `\zeta_i \ge 1.0 \times 10^{-9}`,
-and no residual of the analyses is below 0.21 times this level. With 80
-elements they stop at load factors of 0.20 to 0.21, between the limit
-points, and with 160 elements at 0.67 to 0.71, before the upper limit
-point. With the floor, all of them reach the load factor 1.0, the floor
-accepting 9 to 31 of the about 360 iterations with 40 elements, with
-`\zeta_i` up to `8.8 \times 10^{-9}` and residuals of 0.30 to 2.9 times
-`\varepsilon \| |\boldsymbol{K}_{C0}| \, |\boldsymbol{c}| \|`, and 83 to 86 iterations with 160
-elements.
+On the low sinusoidal arch of Fung and Kaplan [4]_, hinged at both ends
+under a sinusoidal load and modelled with :class:`.BeamC` elements, traced
+with both arc-length methods and both criteria up to a load beyond the
+upper limit load: without the floor, the analyses stop before the end of
+the path, between the limit points or, with the finer meshes, before the
+upper one, the residuals of the iterations stagnating at a fraction of
+`\varepsilon \| |\boldsymbol{K}_{C0}| \, |\boldsymbol{c}| \|`; with the
+floor, all of them reach the end of the path, the floor accepting a small
+part of the iterations.
 
 References
 ----------
