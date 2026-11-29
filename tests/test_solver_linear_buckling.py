@@ -273,8 +273,8 @@ def test_plate_buckling_fsdt_ritz():
     sandwich core taken equal to `A_{55}`, their governing equation (A5)
     being that of a plate with transverse shear stiffness `D_Q`; the same
     load follows from Wang, Wang and Reddy [2]_, Sec. 4.7.2, Eq. (4.7.17),
-    with the foundation moduli equal to zero and `\gamma = 0` (page not
-    verified). It is 0.51 % below the classical load `4 \pi^2 D/b^2`. The
+    with the foundation moduli equal to zero and `\gamma = 0`. It is 0.51 %
+    below the classical load `4 \pi^2 D/b^2`. The
     rotations are zero across the edges they are tangent to, the hard simple
     support of their Navier solution, Eq. (4.7.10b) of [2]_. With 20x10
     terms the load agrees with the reference to 1e-8, with 10x5 terms it is
@@ -440,9 +440,10 @@ def test_penalty_connections(precondition):
     The matrices were assembled with a semi-analytical model for Figure 7
     (Section 3.2.2) of Stamatelos and Labeas (2023): a square plate, ``a = b = 0.5`` m, of
     11 ``[0_3/90_3]s`` skin strips, ply thickness 0.134 mm, with 10
-    ``[0/90]s`` blades of height 2 mm, every domain a ``plate_clpt_donnell``
-    with 12 x 6 (skin) and 12 x 4 (blades) terms, connected by penalty
-    springs 100 times those of ``calc_kt_kr``, under a uniform compression
+    ``[0/90]s`` blades of height 2 mm, every domain a plate of classical
+    laminated plate theory with Donnell kinematics, with 12 x 6 (skin) and
+    12 x 4 (blades) terms, connected by penalty springs 100 times the
+    default penalty stiffnesses of that model, under a uniform compression
     of 1 N/m.
 
     References
