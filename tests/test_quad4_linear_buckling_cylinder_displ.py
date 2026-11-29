@@ -132,10 +132,10 @@ def test_linear_buckling_cylinder(mode=0, plot_pyvista=False, refinement=1):
         full constitutive matrix, as in pyfe3d, Fig. 6(c) gives 35.27 kN,
         0.984 of the reference.
 
-        Every case went through pyfe3d.solver.linear_buckling, which
+        Every case is solved with pyfe3d.solver.linear_buckling, which
         estimates the Cayley shift and verifies that no lower load
-        multiplier was missed; where it reported missed multipliers of the
-        close clusters with 4 requested, the case was repeated with 8. n
+        multiplier is missed; where it reports missed multipliers of the
+        close clusters with 4 requested, 8 are requested. n
         is the number of circumferential waves of the critical mode, n = 0
         an axisymmetric mode:
 
@@ -157,7 +157,7 @@ def test_linear_buckling_cylinder(mode=0, plot_pyvista=False, refinement=1):
                 Quad4R      1      240   18240   -37157.8   1.036   0
                 Quad4R      1      480   73920   -35694.9   0.995   0
 
-        The Quad4 rows were measured with
+        The Quad4 rows are those of
         shear_model = 0 and the slopes of w at the centroid. With the
         default Quad4, the MITC4 transverse shear and the slopes
         of w at the two-by-two points, drilling_model = 0: -88117.6,
@@ -220,12 +220,10 @@ def test_linear_buckling_cylinder(mode=0, plot_pyvista=False, refinement=1):
 
         which reduces to (N, 0, 0) exactly when the element x axis is
         along the axis. That is why the quadrilateral tables above need
-        no correction at all, and Quad4 was re-run to confirm it: every
-        one of its six entries came back bit-identical with and without
-        the rotation.
+        no correction at all: the entries of Quad4 are bit-identical with
+        and without the rotation.
 
-        How wrong it is, and the reason it cannot be waved away as a
-        small modelling choice: the three cyclic numberings of the
+        The size of the error: the three cyclic numberings of the
         second triangle describe the same triangle and give the same
         KC0 to 1e-15, so they must give the same buckling load. At
         ntheta = 60 they give, with (Nxx, 0, 0) passed blindly,
@@ -268,9 +266,9 @@ def test_linear_buckling_cylinder(mode=0, plot_pyvista=False, refinement=1):
         the number of circumferential waves wanders between meshes, 30,
         16 and 4 for Tria3R, which means several eigenvalues are close
         together and the critical one is not the same physical mode at
-        every mesh; and ntheta = 480 has not been run for either
-        triangle, so no converged value is claimed here. What the table
-        does establish is that the factor-of-four deficit of the "as
+        every mesh; and the table of the triangles stops at
+        ntheta = 240, so no converged value is claimed for them. What the
+        table does establish is that the factor-of-four deficit of the "as
         passed" column is an artefact of the prestress.
 
         The energy split of the critical mode, obtained as described in
@@ -317,11 +315,8 @@ def test_linear_buckling_cylinder(mode=0, plot_pyvista=False, refinement=1):
         also closing to 1e-15. The transverse shear share is the whole
         point: 1.24 per cent for the discrete shear gap triangle and 23.82
         for the stabilised one, at a mesh where the stabilisation factor
-        is still 437. Tria3DSG's drilling share of 10.17 per cent is worth
-        a second look some time, being far above the 0.01 of Quad4 at
-        ntheta = 60, and is the
-        largest single thing left unexplained in this element on this
-        problem.
+        is still 437. Tria3DSG's drilling share of 10.17 per cent, far
+        above the 0.01 of Quad4 at ntheta = 60, is not explained here.
         Pinning gamma_rz is needed because the element derives it from
         the ELEMENT frame A66, which differs between the two triangles of
         a cell since their frames are 44.3 degrees apart. Without pinning
@@ -331,7 +326,7 @@ def test_linear_buckling_cylinder(mode=0, plot_pyvista=False, refinement=1):
         the identity throughout, closed at 1e-15. Pinning moves Pcr by
         2.0e-3 for Tria3DSG and 3.8e-3 for Tria3R at ntheta = 60, and by
         1.6e-2 and 2.6e-2 at ntheta = 120, against 1.1e-13 for Quad4 at
-        both. Worth noting on its own account: the drilling coefficient
+        both. The drilling coefficient
         of a triangulated mesh therefore differs between the two
         triangles of a cell, by enough to move this buckling load a per
         cent or two. Tria3R behaves the same way, so it is consistent
