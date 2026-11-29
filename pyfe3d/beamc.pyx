@@ -681,10 +681,10 @@ cdef class BeamC:
     element and call, from ``C``, which must then be positive definite,
     otherwise a ``ValueError`` is raised. This evaluation reproduces the
     arrays of the closed-form expressions to 1.3e-14 of their largest
-    entries, see ``tests/test_beam_sectional_stiffness.py``, and costs
-    about 4 to 7 µs more per element and call than the 1.5 to 2 µs of
-    ``update_KC0``, ``update_M``, ``update_KG`` and ``update_fint`` with
-    the closed-form expressions, in calls from Python.
+    entries, see ``tests/test_beam_sectional_stiffness.py``, and makes
+    the calls of ``update_KC0``, ``update_M``, ``update_KG`` and
+    ``update_fint`` from Python about 3 to 6 times as long as with the
+    closed-form expressions.
 
     The element is therefore exact under nodal loads for any `\boldsymbol{C}`:
     one element gives the tip displacements of a cantilever under any tip
