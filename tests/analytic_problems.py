@@ -98,7 +98,7 @@ def von_mises_truss(frac=0.99, ks=10.):
     References
     ----------
     Crisfield, M. A., Non-linear Finite Element Analysis of Solids and
-    Structures, Vol. 1, Wiley, 1991.
+    Structures, Volume 1: Essentials, John Wiley & Sons, Chichester, 1991.
 
     """
     Flim = 2/(3*np.sqrt(3))

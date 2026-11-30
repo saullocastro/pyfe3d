@@ -29,13 +29,6 @@ def test_tria3r_nat_freq(plot=False, mode=0, mtypes=range(3), refinement=1):
     Eq. (4.20), and, for ``refinement=1``, with values pre-determined by
     this test.
 
-    Notes
-    -----
-    The reference is the exact solution of Leissa [1]_, Sec. 4.1, p. 44,
-    Eq. (4.20), ``omega = sqrt(D/rho)*((m*pi/a)**2 + (n*pi/b)**2)``, with
-    ``m = n = 1`` and Leissa's ``rho`` the mass per unit area, here
-    ``rho*h``.
-
     The edges are soft simply supported, rotations free. With the default
     transverse shear, the discrete shear gap field of
     ``shear_model = 1``, the errors against the reference, measured with
@@ -53,6 +46,18 @@ def test_tria3r_nat_freq(plot=False, mode=0, mtypes=range(3), refinement=1):
         12           107x131   -1.07 %                        5.1 s
         16           143x175   -1.10 %                       14.9 s
 
+    With the centroid-sampled shear of ``shear_model = 0`` and
+    ``alpha_shear_locking = 0.7``, the errors are -1.47 to +1.31 % with
+    8x10 elements and rise to +2.65 to +3.29 % with 17x21 before falling,
+    see :mod:`pyfe3d.tria3r`.
+
+    Notes
+    -----
+    The reference is the exact solution of Leissa [1]_, Sec. 4.1, p. 44,
+    Eq. (4.20), ``omega = sqrt(D/rho)*((m*pi/a)**2 + (n*pi/b)**2)``, with
+    ``m = n = 1`` and Leissa's ``rho`` the mass per unit area, here
+    ``rho*h``.
+
     The soft simple support of the Mindlin plate, `h/a = 1/30`, lies below
     the Kirchhoff reference: Richardson extrapolation of the last three
     meshes, at second order, gives about -1.15 %, against -0.28 % for the
@@ -61,10 +66,7 @@ def test_tria3r_nat_freq(plot=False, mode=0, mtypes=range(3), refinement=1):
     this test, with ``rtol=1e-4`` for the round-off of the eigensolver, and
     with grade B of MacNeal and Harder [2]_, p. 14, as the bound against
     the reference; from ``refinement=2`` grade A is asserted against the
-    reference alone. With the centroid-sampled shear of ``shear_model = 0``
-    and ``alpha_shear_locking = 0.7``, the errors are -1.47 to +1.31 % with
-    8x10 elements and rise to +2.65 to +3.29 % with 17x21 before falling,
-    see :mod:`pyfe3d.tria3r`.
+    reference alone.
 
     References
     ----------

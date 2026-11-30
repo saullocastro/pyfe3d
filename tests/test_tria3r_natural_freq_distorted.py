@@ -33,13 +33,6 @@ def test_tria3r_nat_freq_distorted(plot=False, mode=0, refinement=1):
     Eq. (4.20), and, for ``refinement=1``, with a value pre-determined by
     this test.
 
-    Notes
-    -----
-    The reference is the exact solution of Leissa [1]_, Sec. 4.1, p. 44,
-    Eq. (4.20), ``omega = sqrt(D/rho)*((m*pi/a)**2 + (n*pi/b)**2)``, with
-    ``m = n = 1`` and Leissa's ``rho`` the mass per unit area, here
-    ``rho*h``.
-
     The edges are soft simply supported, rotations free. With the default
     transverse shear, the discrete shear gap field of
     ``shear_model = 1``, the error against the reference, measured with
@@ -55,15 +48,23 @@ def test_tria3r_nat_freq_distorted(plot=False, mode=0, refinement=1):
 
     approaching from above the limit of the regular mesh of
     :func:`test_tria3r_natural_freq.test_tria3r_nat_freq`, about -1.15 %,
-    the soft simple support of the Mindlin plate. ``refinement=1`` is
-    compared with the value pre-determined by this test, with ``rtol=1e-4``
-    for the round-off of the eigensolver, and with grade B of MacNeal and
-    Harder [2]_, p. 14, as the bound against the reference; from
-    ``refinement=2`` grade A is asserted against the reference alone.
+    the soft simple support of the Mindlin plate.
     With the centroid-sampled shear of ``shear_model = 0`` and
     ``alpha_shear_locking = 0.7``, the frequency is 1.65 % above the
     reference with 8x10 elements and rises to 3.58 % with 16x20 before
     falling to 1.82 % with 48x60.
+
+    Notes
+    -----
+    The reference is the exact solution of Leissa [1]_, Sec. 4.1, p. 44,
+    Eq. (4.20), ``omega = sqrt(D/rho)*((m*pi/a)**2 + (n*pi/b)**2)``, with
+    ``m = n = 1`` and Leissa's ``rho`` the mass per unit area, here
+    ``rho*h``.
+
+    ``refinement=1`` is compared with the value pre-determined by this test,
+    with ``rtol=1e-4`` for the round-off of the eigensolver, and with grade
+    B of MacNeal and Harder [2]_, p. 14, as the bound against the reference;
+    from ``refinement=2`` grade A is asserted against the reference alone.
 
     References
     ----------

@@ -784,6 +784,30 @@ def test_sandwich_antiplane_core_converges_to_allen_1969():
     stiffness of Allen (1969), Chap. 2, Eq. (2.15b), against bounds derived
     from the terms Allen neglects, which tend to zero.
 
+    The family has faces of thickness ``t = c 10^-k/2`` and ``G_c/G_f =
+    10^-k/10``, i.e. a constant share of the core in ``Abar = sum_i G_i
+    h_i``. Measured, with ``E_f = 70 GPa``, ``nu = 0.3``, a core of
+    thickness ``c = 10 mm``, ``eps`` the ratio of the face to the core shear
+    energy, ``phi = 1 + t^2/(3 d^2)``, ``d = c + t`` the distance between
+    the mid-planes of the faces, ``A_Allen = G_c d^2/c`` and ``K =
+    A/Abar``:
+
+    ===  =======  =========  =============  ===========  ======
+    k    eps      phi^2-1    A/A_Allen - 1  pyfe3d vs    K
+                                            Eq. (45)
+    ===  =======  =========  =============  ===========  ======
+    1    3.4e-4   1.51e-3    1.17e-3        7e-16        0.1003
+    2    3.3e-6   1.65e-5    1.32e-5        1e-14        0.0918
+    3    3.3e-8   1.67e-7    1.33e-7        7e-14        0.0910
+    ===  =======  =========  =============  ===========  ======
+
+    The deviation from Allen decreases by a factor 100 per step, as the
+    bounds ``-eps`` and ``phi^2 - 1``, while K tends to 1/11, such that the
+    constant 5/6 overestimates the shear stiffness 9.2 times. The column
+    "pyfe3d vs Eq. (45)" is the largest relative difference of ``A44`` and
+    ``A55`` of ``'rohwer'`` and ``'vlachoutsis'`` and of the independent
+    ``rohwer_stiffness`` from ``K_ant sum_i G_i h_i``.
+
     Notes
     -----
     An antiplane core is "an idealized core in which the modulus of elasticity in planes parallel
@@ -810,25 +834,7 @@ def test_sandwich_antiplane_core_converges_to_allen_1969():
 
         -eps <= A/(G_c d^2/c) - 1 <= phi^2 - 1
 
-    The family below has ``t/c = 10^-k/2`` and ``G_c/G_f = 10^-k/10``, i.e. a
-    constant share of the core in ``Abar = sum_i G_i h_i``. Measured, with
-    ``E_f = 70 GPa``, ``nu = 0.3``, ``c = 10 mm``:
-
-    ===  =======  =========  =============  ===========  ======
-    k    eps      phi^2-1    A/A_Allen - 1  pyfe3d vs    K
-                                            Eq. (45)
-    ===  =======  =========  =============  ===========  ======
-    1    3.4e-4   1.51e-3    1.17e-3        7e-16        0.1003
-    2    3.3e-6   1.65e-5    1.32e-5        1e-14        0.0918
-    3    3.3e-8   1.67e-7    1.33e-7        7e-14        0.0910
-    ===  =======  =========  =============  ===========  ======
-
-    The deviation from Allen decreases by a factor 100 per step, as both
-    bounds, while K tends to 1/11, such that the constant 5/6 overestimates
-    the shear stiffness 9.2 times. The column "pyfe3d vs Eq. (45)" is the
-    largest relative difference of ``A44`` and ``A55`` of ``'rohwer'`` and
-    ``'vlachoutsis'`` and of the independent ``rohwer_stiffness`` from
-    ``K_ant sum_i G_i h_i``. With ``E_c = 0``, Eq. (44) of Vlachoutsis
+    With ``E_c = 0``, Eq. (44) of Vlachoutsis
     reduces to Eq. (45), ``K = K_ant``, checked exactly, and the only
     allowance added to the derived bounds is 1e-12 for round-off, also the
     tolerance against Eq. (45).

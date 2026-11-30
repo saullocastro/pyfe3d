@@ -563,8 +563,6 @@ def test_hinged_roof_thick():
     Crisfield's arc-length method against Table 9a of Sze et al. (2004),
     computed with 16x16 S4R elements on the quarter
 
-    Notes
-    -----
     The path of :func:`run_hinged_roof` against the mesh, ``initialInc =
     maxInc = 0.05``: the limit loads, relative to
     Table 9a, 0.7421 and 0.1729, the largest difference of the load at the
@@ -585,8 +583,11 @@ def test_hinged_roof_thick():
 
     (Tria3DSG: 2 x n x n elements.) Quad4R and Tria3DSG converge to the
     same path: the upper limit load within 0.1 % of Table 9a, the lower one
-    about 3.5 % below it, Table 9a being itself a 16x16 S4R result. The
-    bending and the transverse shear of Quad4R have the physical
+    about 3.5 % below it, Table 9a being itself a 16x16 S4R result.
+
+    Notes
+    -----
+    The bending and the transverse shear of Quad4R have the physical
     stabilisation of Belytschko and Leviathan (1994), see
     ``test_constant_twist_patch_test`` in
     ``tests/test_quad4r_hourglass_control.py``.
@@ -643,9 +644,7 @@ def test_hinged_roof_thin_snap_back():
     elements and Crisfield's arc-length method against Table 9d of Sze et
     al. (2004), computed with 24x24 S4R elements on the quarter
 
-    Notes
-    -----
-    The path turns back in ``-W_C`` twice. Limit loads against the mesh,
+    Limit loads against the mesh,
     with the arc-length increments ``initialInc = maxInc = 0.02``, which
     sample the lower limit point more finely than the 0.075 of
     :func:`thin_roof_path`, measured with ``OMP_NUM_THREADS=1``:
@@ -666,6 +665,10 @@ def test_hinged_roof_thin_snap_back():
     n x n elements, gives 0.19558 and -0.12916 with 16x16, 0.19511 and
     -0.12903 with 32x32. Both limit loads converge to Table 9d, see
     :func:`test_hinged_roof_thin_lower_limit_load`.
+
+    Notes
+    -----
+    The path turns back in ``-W_C`` twice.
 
     Following the policy of the tests whose reference is reached only on
     fine meshes, this test uses the path of :func:`thin_roof_path`, 8x8
@@ -736,11 +739,7 @@ def test_hinged_roof_hourglass_sensitivity():
     shear of Quad4R, ``hgfactor_physical`` times the default, with 16x16
     meshes
 
-    Notes
-    -----
-    The bending and the transverse shear of Quad4R have the
-    physical stabilisation of Belytschko and Leviathan (1994), which has no
-    parameter; ``hgfactor_physical`` multiplies it. The deflection grows
+    The deflection grows
     monotonically as ``hgfactor_physical`` decreases from 1 to 0.002, by
     1.7 %. With the transverse shear stiffnesses multiplied by 100, close
     to the Kirchhoff theory, Tria3DSG and Quad4R converge to the
@@ -759,10 +758,17 @@ def test_hinged_roof_hourglass_sensitivity():
     =====  ========  ===============  ===============  ======
 
     the two elements ending about 0.1 % above the Ritz solution with
-    128x128 elements, 0.061 % (Tria3DSG) and 0.085 % (Quad4R), the residual
-    transverse shear flexibility of the stiffnesses x100. With the actual
-    transverse shear stiffness Quad4R with the default is 1.05, 0.51 and
-    0.34 % more flexible than Tria3DSG on the three meshes.
+    128x128 elements, 0.061 % (Tria3DSG) and 0.085 % (Quad4R). With the
+    actual transverse shear stiffness Quad4R with the default is 1.05, 0.51
+    and 0.34 % more flexible than Tria3DSG on the three meshes.
+
+    Notes
+    -----
+    The bending and the transverse shear of Quad4R have the
+    physical stabilisation of Belytschko and Leviathan (1994), which has no
+    parameter; ``hgfactor_physical`` multiplies it. The difference of about
+    0.1 % from the Ritz solution with 128x128 elements is the residual
+    transverse shear flexibility of the stiffnesses x100.
 
     Following the policy of the tests whose reference is reached only on
     fine meshes, this test uses the 16x16 meshes and compares the ten

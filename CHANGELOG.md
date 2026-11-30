@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.12.2 (2026-11-26)
+## 0.12.3 (2026-11-30)
 
 ### New features
 
@@ -251,6 +251,17 @@
   and `D = D0 + 2 e B0 + e^2 A` (Vasiliev and Morozov, 2001, Eq. (5.28),
   p. 235) and reproduce `laminated_plate()` to round-off; the created
   property stores the offset. Results with `offset = 0` are unchanged.
+
+### Fix: rotation matrix of `Truss` along the direction `{1, 1, 1}`
+
+- `Truss.update_rotation_matrix()` takes as off-axis vector the cyclic
+  permutation of the components of the element axis, which is parallel to
+  the axis when the three components are equal, e.g. for an element from
+  `(0, 0, 0)` to `(1, 1, 1)`, giving `nan` entries in the rotation matrix
+  and in the mass matrix. When the cross product of the axis with that
+  vector is shorter than `1e-6`, the global `X` axis is the off-axis
+  vector. Every other element keeps its triad bit for bit. Tested in
+  `tests/test_truss_rotation_matrix.py`.
 
 ### Behaviour change: transverse shear of thick `Quad4` elements
 
@@ -997,8 +1008,7 @@
 - Docstrings of the library: the `Notes` of `update_rotation_matrix` of
   `BeamC`, `BeamLR`, `Truss` and `Spring` give the element triad as
   formulae and the cause of `nan` entries, and those of the probe updates
-  are completed; the summary of `Truss.update_rotation_matrix` states that
-  an axis with three equal global components gives `nan`. In
+  are completed. In
   `pyfe3d.solver`, the summaries of `linear_buckling`, `natural_frequency`,
   `complex_frequency` and `capped_eigsh` keep what the parameters and the
   result need, and the algorithms are described in their `Notes`. Comments
@@ -1016,12 +1026,24 @@
 - Tutorials `tut-corotational-large-rotations`,
   `tut-nafems-cap-axisymmetric` and
   `tut-prescribed-displacement-dome-riks`: the print of the version of
-  pyfe3d is removed.
-- Docstrings of the tests, in 73 files of `tests/`: the summary states what
-  is verified and against what, with the source named, and the theory and
-  the reasons are in `Notes`; new `Notes` in the eight `*_mat_coord.py`
-  tests, in `test_quad4_probe_in_plane.py` and in
-  `test_solver_nonlinear_static.py`. No test is added or removed.
+  pyfe3d is removed; the last two no longer insert the repository root in
+  `sys.path`, so that the installed pyfe3d is imported.
+  `tut-opt-topology` says that SLSQP stops at its iteration limit.
+- Docstrings of the tests: the summary states what is verified and against
+  what, with the source named, together with the tables and values of the
+  measured errors, and the theory and the reasons are in `Notes`; new
+  `Notes` in the eight `*_mat_coord.py` tests, in
+  `test_quad4_probe_in_plane.py`, in `test_solver_nonlinear_static.py` and
+  in `test_gyroscopic_undamped`. The tables of the torsion of cylinders
+  with Quad4 are those of the default `shear_model = 1`; the `Notes` of
+  `test_drilling_rank.py` give the zero eigenvalues of the full element
+  with each `shear_model`; the hard simple support of the tests after
+  Wang, Wang and Reddy (2005) is that of their Eq. (4.7.10b).
+- `pyfe3d.solver`: the measurements in the `Notes` of the eigenvalue
+  solvers and of the convergence criteria are given by their conclusion;
+  the API pages of `pyfe3d.solver` link the pages of the theory.
+- `BeamC`: the cost of the numerical evaluation of the shape functions is
+  given as a ratio of the calls with the closed-form expressions.
 
 ### Continuous integration
 

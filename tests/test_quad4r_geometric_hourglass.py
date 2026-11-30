@@ -10,6 +10,23 @@ hourglass mode; a third test checks that the geometric stiffness KG is the
 one-point quadrature of its integrand and gives no geometric stiffness to
 the hourglass pattern of `w`.
 
+Simply supported square plate, side 0.5, uniaxial compression, lowest
+buckling load against the Mindlin solution, with the slopes at the
+two-by-two points and an artificial hourglass stiffness in place of the
+physical stabilisation::
+
+    plate                                 mesh     h/l     error
+    b/h = 10, hard simple supports        12x12    1.20    -3.0 %
+                                          16x16    1.60   -40.8 %
+                                          48x48    4.80   -85.7 %
+    b/h = 100, A44 = A55 = 1/1000 of the  8x8      0.08   -59.9 %
+    isotropic value, hard simple supports
+
+With the slopes at the centroid, as in Quad4R, the same cases give +4.7,
++2.6, +0.3 and +7.0 % with that artificial hourglass stiffness, converging
+to the Mindlin solution, and +1.5, +0.8, +0.09 and +2.7 % with the physical
+stabilisation of Belytschko and Leviathan (1994) used by Quad4R.
+
 Notes
 -----
 KG of :class:`pyfe3d.Quad4R`, and the geometrically nonlinear terms that
@@ -22,33 +39,19 @@ points, the hourglass pattern of `w`, `w = \xi \eta` with zero rotations,
 has the geometric stiffness of the full quadrature, whereas KC0, integrated
 at the centroid, resists it only with the hourglass stiffness. A linear
 buckling analysis can then return a spurious mode of `w` alternating in
-sign from node to node below the physical buckling load. Simply supported
-square plate, side 0.5, uniaxial compression, lowest buckling load against
-the Mindlin solution, with the slopes at the two-by-two points and an
-artificial hourglass stiffness in place of the physical stabilisation::
-
-    plate                                 mesh     h/l     error
-    b/h = 10, hard simple supports        12x12    1.20    -3.0 %
-                                          16x16    1.60   -40.8 %
-                                          48x48    4.80   -85.7 %
-    b/h = 100, A44 = A55 = 1/1000 of the  8x8      0.08   -59.9 %
-    isotropic value, hard simple supports
-
-With the slopes at the centroid the pattern carries no geometric stiffness
-and the same cases give +4.7, +2.6, +0.3 and +7.0 % with that artificial
-hourglass stiffness, converging to the Mindlin solution, and +1.5, +0.8,
-+0.09 and +2.7 % with the physical stabilisation of Belytschko and
-Leviathan [4]_ used by Quad4R.
+sign from node to node below the physical buckling load. With the slopes at
+the centroid the pattern carries no geometric stiffness.
 
 The Mindlin solution of the hard simply supported plate, ``w = 0`` and the
-rotation about the axis of each edge equal to zero, is the Navier solution
+rotation about the in-plane normal of each edge equal to zero, Eq.
+(4.7.10b) of Wang, Wang and Reddy [2]_, is the Navier solution
 of a plate with transverse shear stiffness ``D_Q``, given by Seide and
 Stowell [1]_, Eq. (1), p. 2, derived in Appendix A, Eq. (A7), p. 7, with
 the shear stiffness ``D_Q`` of the sandwich core taken equal to ``A55``:
 for the square plate, with one half-wave in each direction, ``N_cr =
 4*pi**2*D/b**2/(1 + 2*pi**2*D/(b**2*A55))``. The same load follows from
 Wang, Wang and Reddy [2]_, Sec. 4.7.2, Eq. (4.7.17), with the foundation
-moduli equal to zero and ``gamma = 0`` (page not verified). With ``A44 =
+moduli equal to zero and ``gamma = 0``. With ``A44 =
 A55`` reduced to 1/1000, two half-waves along the load give a load only
 0.4 % higher.
 

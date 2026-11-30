@@ -1134,15 +1134,8 @@ def test_one_element_wide_strip_in_torsion():
     0.032672815829645464, with ``rtol = 1e-6`` for the round-off of the
     linear solution, and with grade B against 0.03208 as a bound.
 
-    Notes
-    -----
-    Brockman's coefficient `E^{(h)}_w`, applied to the hourglass mode of
-    `w`, also stiffens a uniform twist, see
-    :func:`test_constant_twist_patch_test`: on a single element across the
-    width the twist is the hourglass pattern `w = xy`. In Quad4R the bending
-    and the transverse shear have the physical stabilisation of Belytschko
-    and Leviathan (1994) instead, and the 6x1 strip gives 0.941 times the reference,
-    grade B, as the QUAD4 of MacNeal and Harder. Tip twist over 0.03208,
+    The 6x1 strip of Quad4R gives 0.941 times the reference, grade B, as the
+    QUAD4 of MacNeal and Harder. Tip twist over 0.03208,
     the torque applied as the corner forces of this
     test (corner) or as normal forces proportional to the distance from the
     axis (distributed), with the default stabilisation
@@ -1162,19 +1155,32 @@ def test_one_element_wide_strip_in_torsion():
     ======  =========  ===========  ===========
 
     the meshes from 24x8 on giving the values of :class:`pyfe3d.Quad4` with
-    the corner forces to four digits, its thick elements having the same
-    assumed shear strains. With the distributed torque the
+    the corner forces to four digits. With the distributed torque the
     twist converges to about 1.067 times 0.03208, 0.0342, the value to which
     Quad4 and Tria3DSG converge too, 0.3 % above the Saint-Venant twist of
     the 0.2 x 0.1 rectangle, 0.03411, see
     ``test_torsion_of_a_one_element_wide_strip`` in
     ``test_quad4_spurious_shear_mode.py``; with the corner forces it keeps
-    growing slowly, the deflection under concentrated forces being singular
-    in a Mindlin plate. The 6.7 % between the converged plate and 0.03208 is
-    a difference of the reference, whose derivation MacNeal and Harder do
-    not give. With 1/100 of the stabilisation the 6x1 strip is again far too
-    flexible: one element across the width cannot represent the twist
-    without the nonconstant strains that the stabilisation resists.
+    growing slowly. With 1/100 of the stabilisation the 6x1 strip is again
+    far too flexible.
+
+    Notes
+    -----
+    Brockman's coefficient `E^{(h)}_w`, applied to the hourglass mode of
+    `w`, also stiffens a uniform twist, see
+    :func:`test_constant_twist_patch_test`: on a single element across the
+    width the twist is the hourglass pattern `w = xy`. In Quad4R the bending
+    and the transverse shear have the physical stabilisation of Belytschko
+    and Leviathan (1994) instead.
+
+    From 24x8 on Quad4R gives the values of Quad4 because the thick elements
+    of Quad4 have the same assumed shear strains. With the corner forces
+    the twist keeps growing because the deflection under concentrated forces
+    is singular in a Mindlin plate. The 6.7 % between the converged plate
+    and 0.03208 is a difference of the reference, whose derivation MacNeal
+    and Harder do not give. With 1/100 of the stabilisation one element
+    across the width cannot represent the twist without the nonconstant
+    strains that the stabilisation resists.
 
     The reference tip twist 0.03208 is that of Table 3, p. 10, of MacNeal
     and Harder (1985); the full reference is in the module documentation.
@@ -1859,8 +1865,8 @@ def ss1_plate_center_deflection(prop, a, n):
 
 
 def test_laminated_plates_against_navier():
-    r"""Convergence of Quad4R to the FSDT Navier solution, and the effect of
-    the bending moduli in the hourglass stiffnesses
+    r"""Convergence of Quad4R to the FSDT Navier solution for isotropic,
+    cross-ply and sandwich plates
 
     Simply supported square plates under uniform pressure, 8 by 8, 16 by 16
     and 32 by 32 Quad4R, against :func:`navier_ss1_center_deflection`, the

@@ -239,20 +239,23 @@ def test_Ibeam_isotropic_Table5(constraint):
     199.944` lb in.\ :sup:`2` and `C_{55} = 3553.43` lb in.\ :sup:`4`, and
     the thin-walled warping rigidity
 
-    Notes
-    -----
-    The reference values are the VABS values of Table 5 of [1]_, with the mesh
-    of its Section 5.2.1. With the mesh of the paper, 2 elements through the
+    With the mesh of the paper, 2 elements through the
     thickness, 20 across each flange and 10 along the web (``nf = 9`` elements
     on each side of the junction), `C_{22}` is 0.78 per cent above the
     published value; refining the mesh by 2 and 4 (18 x 20 and 36 x 40) reduces
-    the difference to 0.46 and 0.33 per cent, a discretisation error, within
+    the difference to 0.46 and 0.33 per cent, within
     the 1 per cent of the assertion. `C_{55}` is 0.97 per cent below the
     published value with the constraints ``'yu2002'`` and 1.08 per cent below
     with ``'yu2012'``, and 0.94 and 0.93 (``'yu2002'``), 1.05 and 1.03 per cent
-    (``'yu2012'``) below with the refined meshes: this difference is not a
-    discretisation error and its origin is not identified; with 4-node and
-    9-node elements it is 1.06 and 0.95 per cent (``'yu2002'``). The
+    (``'yu2012'``) below with the refined meshes; with 4-node and
+    9-node elements it is 1.06 and 0.95 per cent (``'yu2002'``).
+
+    Notes
+    -----
+    The reference values are the VABS values of Table 5 of [1]_, with the mesh
+    of its Section 5.2.1. The difference of `C_{22}` is a discretisation
+    error; that of `C_{55}` is not a discretisation error and its origin is
+    not identified. The
     thin-walled value of [2]_, Ch. II, Sec. 1, p. 59, `E t b^3 h^2/24` =
     3526.67, with `h` between the flange mid-planes, is 0.76 per cent below the
     published value, and `C_{55}` tends to it as the walls become thinner, see
@@ -518,14 +521,17 @@ def test_Ibeam_anisotropic_Table6(constraint):
 
     The lay-up is reconstructed, see :func:`ibeam_table6_layup`.
 
+    With the reconstructed lay-up, the effective torsional rigidity
+    `\bar{C}_{22} = C_{22} - C_{23}^2/C_{33}` is 1.05 per cent and `C_{55}`
+    4.0 per cent above the published values, with both constraints; refining
+    the mesh to 40 elements per half flange and along the web changes them to
+    0.75 and 3.95 per cent.
+
     Notes
     -----
     The reference values are the VABS values of Table 6 of [1]_, with the
     effective torsional rigidity `\bar{C}_{22} = C_{22} - C_{23}^2/C_{33}`.
-    With the reconstructed lay-up, `\bar{C}_{22}` is 1.05 per cent and `C_{55}`
-    4.0 per cent above the published values, with both constraints; refining
-    the mesh to 40 elements per half flange and along the web changes them to
-    0.75 and 3.95 per cent. The isotropic I-beam of Table 5, with the same
+    The isotropic I-beam of Table 5, with the same
     geometry and mesh, is 0.9 per cent below VABS, so that the difference of
     `C_{55}` is attributed to the lay-up, of which the paper gives only the
     drawing, and not to the geometry or to the formulation. With the ``theta``
@@ -685,6 +691,23 @@ def test_Ibeam_Pandey_Hodges_Peters(theta, constraint):
     the error of the thin-walled theory and the rounding of the published
     data
 
+    The measured differences from the published values, with the mesh of
+    this test, ``(nf, nt, nw) = (8, 4, 16)``, and its refinements by 2 and
+    4 (896 and 3584 elements), and the values extrapolated with the rate
+    `h^{4/3}` of the re-entrant corners, observed ratios of successive
+    differences 2.4 to 2.75, are, in per cent:
+
+    ===================  =====  =====  =====  ============  =========
+    elements             224    896    3584   extrapolated  tolerance
+    ===================  =====  =====  =====  ============  =========
+    D11, 0 degrees       -0.92  -1.17  -1.27  -1.33         3.45
+    D11, 45 degrees      -2.08  -2.30  -2.40  -2.46         2.90
+    D44, 0, 'yu2002'     -0.35  -0.32  -0.30  -0.29         1.31
+    D44, 0, 'yu2012'     -0.49  -0.45  -0.43  -0.42         1.31
+    D44, 45, 'yu2002'    -0.58  -0.54  -0.52  -0.51         1.31
+    D44, 45, 'yu2012'    -0.60  -0.56  -0.55  -0.53         1.31
+    ===================  =====  =====  =====  ============  =========
+
     Notes
     -----
     The paper [1]_ is not available here: the data and the constants are those
@@ -752,23 +775,6 @@ def test_Ibeam_Pandey_Hodges_Peters(theta, constraint):
       difference has no term of first order in `t/b`; the first neglected
       term, of order `(t/b)^2`, taken with a unit coefficient, plus 0.5/735
       and the rounding of the data: 1.31 per cent.
-
-    The measured differences from the published values, with the mesh of
-    this test, ``(nf, nt, nw) = (8, 4, 16)``, and its refinements by 2 and
-    4 (896 and 3584 elements), and the values extrapolated with the rate
-    `h^{4/3}` of the re-entrant corners, observed ratios of successive
-    differences 2.4 to 2.75, are, in per cent:
-
-    ===================  =====  =====  =====  ============  =========
-    elements             224    896    3584   extrapolated  tolerance
-    ===================  =====  =====  =====  ============  =========
-    D11, 0 degrees       -0.92  -1.17  -1.27  -1.33         3.45
-    D11, 45 degrees      -2.08  -2.30  -2.40  -2.46         2.90
-    D44, 0, 'yu2002'     -0.35  -0.32  -0.30  -0.29         1.31
-    D44, 0, 'yu2012'     -0.49  -0.45  -0.43  -0.42         1.31
-    D44, 45, 'yu2002'    -0.58  -0.54  -0.52  -0.51         1.31
-    D44, 45, 'yu2012'    -0.60  -0.56  -0.55  -0.53         1.31
-    ===================  =====  =====  =====  ============  =========
 
     At 45 degrees the converged `D_{11}` is within the tolerance only
     through the half unit of the printed 610 and the rounding of the data:
@@ -863,16 +869,10 @@ def test_Ibeam_Pandey_thin_walled_limit(theta, constraint):
     thin-walled values of :func:`pandey_thin_walled`, which reproduce the
     published values at the actual `t`, decrease as `t/b` and as `(t/b)^2`
 
-    Notes
-    -----
-    The meshes have 2 elements through the thickness and elements of length
-    about `t` along the walls, so that they are geometrically similar near
-    the edges and the junctions. The ratio of successive differences is
-    asserted between the geometric means of the ratios of adjacent orders,
-    `2^{-1/2}` and `2^{-3/2}` for the first order (1/2), and `2^{-3/2}` and
-    `2^{-5/2}` for the second (1/4), which separates the orders. Measured
-    differences in per cent, `t/b` = 0.0938, 0.0469, 0.0234 and 0.0117,
-    with these meshes and with the meshes refined by 2 in both directions:
+    Measured differences in per cent, `t/b` = 0.0938, 0.0469, 0.0234 and
+    0.0117, with meshes of 2 elements through the thickness and elements of
+    length about `t` along the walls, and with these meshes refined by 2 in
+    both directions:
 
     =========================  =================================
     quantity                   differences, per cent
@@ -887,6 +887,15 @@ def test_Ibeam_Pandey_thin_walled_limit(theta, constraint):
     D44, 45, 'yu2002'          -0.588, -0.142, -0.035, -0.009
     D44, 45, 'yu2012'          -0.616, -0.150, -0.037, -0.009
     =========================  =================================
+
+    Notes
+    -----
+    The meshes have 2 elements through the thickness and elements of length
+    about `t` along the walls, so that they are geometrically similar near
+    the edges and the junctions. The ratio of successive differences is
+    asserted between the geometric means of the ratios of adjacent orders,
+    `2^{-1/2}` and `2^{-3/2}` for the first order (1/2), and `2^{-3/2}` and
+    `2^{-5/2}` for the second (1/4), which separates the orders.
 
     The difference of `D_{11}` is therefore of first order in `t/b`,
     `-0.127 t/b` at 0 and `-0.236 t/b` at 45 degrees for the converged

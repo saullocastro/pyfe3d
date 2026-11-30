@@ -27,6 +27,16 @@ def test_linear_buckling_plate(plot=False, mode=0):
     buckling load of each orientation is compared with the Navier solution
     of the Mindlin plate, ``rtol = 0.02``.
 
+    Measured against the Navier solution of the Mindlin plate, with the
+    13 x 13 mesh: +0.91 % with the default, the MITC4 transverse shear with
+    the slopes of `w` of KG at the two-by-two points, +1.49 % with the
+    slopes at the centroid, ``shear_model = 0`` or ``centroid_slopes = 1``,
+    see ``tests/test_quad4_geometric_hourglass.py``. The modified one-point
+    shear rule of Hughes, Taylor and Kanoknukulchai (1977) for the thick
+    elements, which :class:`pyfe3d.Quad4` does not use, gives +11.2 %, and
+    with a soft simple support the result is within 3 % of the Kirchhoff
+    value.
+
     Notes
     -----
     With these boundary conditions the Navier solution of the Mindlin plate,
@@ -37,16 +47,11 @@ def test_linear_buckling_plate(plot=False, mode=0):
         \left(\frac{m \pi}{a}\right)^2 + \left(\frac{\pi}{b}\right)^2
 
     with `N_{cr,K}` the Kirchhoff value, is the exact reference; it is 5.6 %
-    below the Kirchhoff value here. Measured against it, with the 13 x 13
-    mesh: +0.91 % with the default, the MITC4 transverse shear with the
-    slopes of `w` of KG at the two-by-two points, +1.49 % with the slopes
-    at the centroid, ``shear_model = 0`` or ``centroid_slopes = 1``, see
-    ``tests/test_quad4_geometric_hourglass.py``. The modified one-point
-    shear rule of Hughes, Taylor and Kanoknukulchai (1977) for the thick
-    elements, which :class:`pyfe3d.Quad4` does not use, gives +11.2 % through
-    its spurious twist stiffness, see ``tests/test_quad4_thick_twist.py``,
-    and with a soft simple support the same spurious stiffness brings the
-    result within 3 % of the Kirchhoff value.
+    below the Kirchhoff value here. The modified one-point shear rule of
+    Hughes, Taylor and Kanoknukulchai (1977) for the thick elements is
+    stiffer through its spurious twist stiffness, see
+    ``tests/test_quad4_thick_twist.py``, and with a soft simple support the
+    same spurious stiffness brings the result close to the Kirchhoff value.
 
     With ``K6ROT = 1e4`` the thick plate (``h = 0.05`` m) has a worse
     drilling-to-bending stiffness ratio, causing an ill-conditioned

@@ -225,7 +225,20 @@ def test_nonproportional_against_dense(skew):
 def test_gyroscopic_undamped():
     r"""Symmetric positive definite `\boldsymbol{K}` and `\boldsymbol{M}` with a skew-symmetric
     `\boldsymbol{C}` (gyroscopic, without damping): the eigenvalues are purely
-    imaginary"""
+    imaginary
+
+    Notes
+    -----
+    Premultiplying `(\lambda^2 \boldsymbol{M} + \lambda \boldsymbol{C} +
+    \boldsymbol{K}) \boldsymbol{u} = \boldsymbol{0}` by `\boldsymbol{u}^H`
+    gives `m \lambda^2 + i g \lambda + k = 0`, with `m =
+    \boldsymbol{u}^H \boldsymbol{M} \boldsymbol{u} > 0` and `k =
+    \boldsymbol{u}^H \boldsymbol{K} \boldsymbol{u} > 0` real, and `i g =
+    \boldsymbol{u}^H \boldsymbol{C} \boldsymbol{u}` imaginary, `g` real,
+    because `\boldsymbol{C}` is real and skew-symmetric. The roots `\lambda
+    = i (-g \pm \sqrt{g^2 + 4 m k})/(2 m)` are purely imaginary, since
+    `g^2 + 4 m k > 0`.
+    """
     K, _, M = nonproportional(seed=3)
     G = sprandom(60, 60, density=0.05, random_state=np.random.RandomState(4))
     G = csr_matrix(G - G.T)

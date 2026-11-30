@@ -25,6 +25,11 @@ def test_nat_freq_plate(plot=False, mode=0, mtypes=range(3), refinement=3):
     The frequency is compared with the exact solution of Leissa (1969),
     ``rtol = 0.01``, for ``mtype`` 0, 1 and 2.
 
+    With 26x32 elements the frequencies of the three mass matrices are
+    0.03 to 0.33 % below the reference, with 17x21 elements from 0.40 %
+    below to 0.31 % above it, with 8x10 elements from 0.78 % below to 2.42 %
+    above it, with 35x43 elements 0.14 to 0.31 % below it.
+
     Notes
     -----
     The reference is the exact solution of Leissa (1969), Sec. 4.1, p. 44,
@@ -41,11 +46,6 @@ def test_nat_freq_plate(plot=False, mode=0, mtypes=range(3), refinement=3):
     value. With the soft simple support, rotations free, they
     converge to about 1 % below the reference, through the boundary layer
     of the Mindlin plate along the edges.
-
-    With 26x32 elements the frequencies of the three mass matrices are
-    0.03 to 0.33 % below the reference, with 17x21 elements from 0.40 %
-    below to 0.31 % above it, with 8x10 elements from 0.78 % below to 2.42 %
-    above it, with 35x43 elements 0.14 to 0.31 % below it.
 
     References
     ----------

@@ -317,9 +317,9 @@ cdef class Truss:
         is normal to the `x` axis and to the vector obtained by a cyclic
         permutation of the components of the `x` axis, ``(xj, xk, xi)``, the
         `y` axis completes the right-handed system, and the three axes are
-        normalized. An element whose `x` axis has three equal global
-        components gives a null `z` axis and a rotation matrix with ``nan``
-        entries.
+        normalized. For an element whose `x` axis is along the global
+        direction `\{1, 1, 1\}^\top` or close to it, that vector is
+        parallel to the `x` axis and the global `X` axis takes its place.
 
 
         Parameters
@@ -357,8 +357,12 @@ cdef class Truss:
         three are equal: `\boldsymbol{v}_{xy}` is parallel to
         `\boldsymbol{e}_x` for an element along the global direction
         `\{1, 1, 1\}^\top`, where `\|\boldsymbol{e}_x \times
-        \boldsymbol{v}_{xy}\|` vanishes and the division gives the ``nan``
-        entries.
+        \boldsymbol{v}_{xy}\|` vanishes. When `\|\boldsymbol{e}_x \times
+        \boldsymbol{v}_{xy}\| < 10^{-6}` the off-axis vector is
+        `\boldsymbol{v}_{xy} = \{1, 0, 0\}^\top` instead, which makes an
+        angle of about 54.7 degrees with such an axis; the threshold keeps
+        the cancellation in the cross product from degrading the
+        orthogonality of the triad.
 
         """
         cdef double vxyi, vxyj, vxyk
@@ -390,6 +394,15 @@ cdef class Truss:
             zj = -xi*vxyk + xk*vxyi
             zk = xi*vxyj - xj*vxyi
             tmp = (zi**2 + zj**2 + zk**2)**0.5
+            if tmp < 1e-6:
+                # NOTE axis (nearly) along {1, 1, 1}: global X axis instead
+                vxyi = 1.
+                vxyj = 0.
+                vxyk = 0.
+                zi = 0.
+                zj = xk
+                zk = -xj
+                tmp = (zj**2 + zk**2)**0.5
             zi /= tmp
             zj /= tmp
             zk /= tmp

@@ -36,13 +36,14 @@ Convergence tolerance. The analyses use the default criterion of
 floor of :mod:`pyfe3d.solver.convergence`, and no ``absTOL``. The
 co-rotational elements take the current nodal positions relative to the
 base centroid of each element, see :class:`pyfe3d.corotational.CorotationalShell`.
-Positions computed as `\boldsymbol{X} + \boldsymbol{u}` carry a round-off of
-the order of `\varepsilon |\boldsymbol{K}_{C0}| |\boldsymbol{X}|`,
-`\boldsymbol{X}` the nodal coordinates, above the round-off floor: with
-them the iterations of the first increments of the cantilever with 64
-BeamC elements, or with 16x1 Tria3R, stagnated at `\zeta` of 3e-9 to 1e-8,
-unless ``absTOL`` was set to ten times `\varepsilon \max_j
-(|\boldsymbol{K}_{C0}| \boldsymbol{z})_j`, see :func:`round_off_absTOL`.
+Positions computed as `\boldsymbol{X} + \boldsymbol{u}` would carry a
+round-off of the order of `\varepsilon |\boldsymbol{K}_{C0}|
+|\boldsymbol{X}|`, `\boldsymbol{X}` the nodal coordinates, above the
+round-off floor: with them the iterations of the first increments of the
+cantilever with 64 BeamC elements, or with 16x1 Tria3R, would stagnate at
+`\zeta` of 3e-9 to 1e-8, unless ``absTOL`` were set to ten times
+`\varepsilon \max_j (|\boldsymbol{K}_{C0}| \boldsymbol{z})_j`, see
+:func:`round_off_absTOL`.
 ``test_cantilever_end_shear_translated`` checks that the iterations do not
 depend on the origin of the coordinates.
 
@@ -359,9 +360,7 @@ def test_cantilever_end_shear(element, num_elements):
     against Table 2a (16x1 S4R) at its 20 load levels and against the
     elastica of :func:`elastica_end_force`
 
-    Notes
-    -----
-    The tip rotates by 64 degrees at ``P_max``. Measured with the 16
+    Measured with the 16
     elements of Table 2a and increments of ``0.05*P_max`` (no cut-back),
     the largest differences over the 20 levels: from Table 2a, 0.004 (-U)
     and 0.005 (W) with BeamC, within the rounding of its three decimals
@@ -370,6 +369,10 @@ def test_cantilever_end_shear(element, num_elements):
     (BeamC), 0.2 s (Quad4R), 0.3 s (Tria3R), measured with
     the compiled :mod:`pyfe3d.corotational`. The convergence of BeamC is
     in :func:`test_cantilever_end_shear_convergence`.
+
+    Notes
+    -----
+    The tip rotates by 64 degrees at ``P_max``.
 
     Tolerance: 1 % of the value of Table 2a plus 0.0005 for its rounding,
     and 0.2 % from the elastica at ``P_max``.
@@ -397,15 +400,17 @@ def test_cantilever_end_shear_convergence():
     with 8, 16, 32 and 64 BeamC against the elastica of
     :func:`elastica_end_force`
 
-    Notes
-    -----
     Measured: the error of ``-U`` -0.070, -0.017, -0.003 and +0.001 %, of
     observed order 2.07 from 8 to 16 elements; that of ``W`` +0.166,
     +0.046, +0.017 and +0.009 %, of observed order 1.85 from 8 to 16 and
-    tending to a floor of about +0.01 %, the transverse shear flexibility
-    of BeamC (Timoshenko), absent from the elastica, of the order of ``P
-    L/(k G A)/W = 1e-4``. Sze report 8x1 S4R as adequate. Total time 0.6
-    s.
+    tending to a floor of about +0.01 %. Sze report 8x1 S4R as adequate.
+    Total time 0.6 s.
+
+    Notes
+    -----
+    The floor of the error of ``W``, about +0.01 %, is the transverse
+    shear flexibility of BeamC (Timoshenko), absent from the elastica, of
+    the order of ``P L/(k G A)/W = 1e-4``.
     """
     L = CANTILEVER_SHEAR['L']
     Ue, We = elastica_end_force(4.)
@@ -440,12 +445,12 @@ def test_cantilever_end_shear_translated(element, num_elements):
     internal and external force vectors and thus the convergence criterion
     unchanged, but not the round-off of positions computed as `\boldsymbol{X}
     + \boldsymbol{u}`, of the order of `\varepsilon |\boldsymbol{X}|`.
-    Measured with 64 BeamC elements and the positions computed
-    as `\boldsymbol{X} + \boldsymbol{u}`: the iterations of the first
-    increment stagnated at `\zeta` of about 1e-8, 1e-7 and 1e-6 with the
-    root at ``X = 0``, 100 and 1000, at 0.12 to 0.19 times `\varepsilon \|
+    Were the positions of 64 BeamC elements computed as `\boldsymbol{X} +
+    \boldsymbol{u}`, the iterations of the first increment would stagnate
+    at `\zeta` of about 1e-8, 1e-7 and 1e-6 with the root at ``X = 0``, 100
+    and 1000, at 0.12 to 0.19 times `\varepsilon \|
     |\boldsymbol{K}_{C0}| |\boldsymbol{X}| \|_{\boldsymbol{d}}`, and no
-    increment converged. With the positions relative to the base centroid
+    increment would converge. With the positions relative to the base centroid
     of each element, see :class:`pyfe3d.corotational.CorotationalShell`, the
     iterations are the same at both origins.
 
@@ -510,16 +515,8 @@ def test_cantilever_end_shear_corotational_von_karman(element):
     with ``kinematics='corotational_von_karman'``, against
     ``'corotational'``, Table 2a and the elastica
 
-    Notes
-    -----
-    Quad4R and Tria3R: their von Kármán terms vanish in the CR frame (see
-    :class:`pyfe3d.corotational.CorotationalShell`), so the path is that of
-    ``'corotational'`` to round-off. BeamC: its von Kármán axial strain,
-    averaged over the element, adds in the CR frame the local
-    "higher-order terms" of Crisfield, Vol. 2, Eq. (17.56a), see
-    :class:`pyfe3d.corotational.CorotationalBeam`, which make the coarse
-    meshes more accurate. Measured at ``P_max`` against the elastica (``-U
-    = 3.2894``, ``W = 6.6996``):
+    Errors of BeamC measured at ``P_max`` against the elastica (``-U =
+    3.2894``, ``W = 6.6996``):
 
     ===========  ================  =========================
     BeamC        corotational      corotational_von_karman
@@ -529,18 +526,29 @@ def test_cantilever_end_shear_corotational_von_karman(element):
     16           -0.02 %, +0.05 %  +0.002 %, +0.007 %
     ===========  ================  =========================
 
-    the same, to the five digits printed, as a prototype of the local
-    element with the strain of Eq. (17.56a). With 16 elements the errors
-    are at the level of the transverse shear flexibility of BeamC, absent
-    from the elastica, see :func:`test_cantilever_end_shear_convergence`.
     With 16 BeamC the largest differences from Table 2a over the 20 levels
     are 0.0035 (``-U``) and 0.0029 (``W``), within the tolerance of
     :func:`test_cantilever_end_shear`; ``-U`` is above and ``W`` below
     that of ``'corotational'`` at every level, by at most 0.08 % and 0.04
-    %. The von Kármán path, see
+    %. Times 0.3 s (BeamC), 0.6 s (Quad4R), 0.8 s (Tria3R), and 0.2, 0.3
+    and 0.4 s with ``'corotational'``.
+
+    Notes
+    -----
+    Quad4R and Tria3R: their von Kármán terms vanish in the CR frame (see
+    :class:`pyfe3d.corotational.CorotationalShell`), so the path is that of
+    ``'corotational'`` to round-off. BeamC: its von Kármán axial strain,
+    averaged over the element, adds in the CR frame the local
+    "higher-order terms" of Crisfield, Vol. 2, Eq. (17.56a), see
+    :class:`pyfe3d.corotational.CorotationalBeam`, which make the coarse
+    meshes more accurate. The errors of BeamC with
+    ``'corotational_von_karman'`` are the same, to the five digits printed,
+    as those of a prototype of the local element with the strain of Eq.
+    (17.56a). With 16 elements the errors are at the level of the
+    transverse shear flexibility of BeamC, absent from the elastica, see
+    :func:`test_cantilever_end_shear_convergence`. The von Kármán path, see
     :func:`test_cantilever_end_shear_von_karman`, ends at twice the ``W``
-    of Table 2a. Times 0.3 s (BeamC), 0.6 s (Quad4R), 0.8 s (Tria3R), and
-    0.2, 0.3 and 0.4 s with ``'corotational'``.
+    of Table 2a.
 
     Following the policy of the module documentation, BeamC is compared
     with its values at ``P_max`` pre-determined by this same test with
@@ -598,6 +606,12 @@ def test_cantilever_end_moment_full_circle(element, inc):
     the end moment ``M_max = 2*pi*E*I/L`` that rolls it up into a full
     circle, the tip rotation reaching `2 \pi`, Newton-Raphson
 
+    Measured at the 20 levels of Table 3a: all three elements on the
+    polygon of :func:`polygon_tip` within 1e-8 L, and within 0.0005 of the
+    S4R columns of Table 3a, also 16x1; 0.2 s (BeamC), 0.6 s (Quad4R,
+    increments of 0.025: with 0.05 Newton-Raphson cuts back three
+    increments and misses the levels), 0.4 s (Tria3R).
+
     Notes
     -----
     The rotation-vector map is singular at `|\boldsymbol{\psi}| = 2 \pi`,
@@ -612,12 +626,7 @@ def test_cantilever_end_moment_full_circle(element, inc):
     symmetry.)
 
     The discretised solution is the polygon of :func:`polygon_tip`, which
-    differs from the exact circle of Table 3a by at most 0.0011 L. Measured
-    at the 20 levels of Table 3a: all three elements on the polygon within
-    1e-8 L, and within 0.0005 of the S4R columns of Table 3a, also 16x1;
-    0.2 s (BeamC), 0.6 s (Quad4R, increments of 0.025: with 0.05 Newton-
-    Raphson cuts back three increments and misses the levels), 0.4 s
-    (Tria3R).
+    differs from the exact circle of Table 3a by at most 0.0011 L.
 
     The von Kármán path of ``tests/test_nonlinear_benchmarks_sze2004.py``,
     :func:`von_karman_tip`, verified there with the same strip of Quad4R,
@@ -713,9 +722,6 @@ def test_slit_annular_plate():
     force, with 6x30 Quad4R elements and Newton-Raphson in 40 increments of
     ``0.025*P_max``, against Table 4a (10x80 S4R) at its 23 load levels
 
-    Notes
-    -----
-    The plate twists into a helix with large rotations, Fig. 4c of Sze.
     Measured at ``P_max`` (Table 4a: ``W_A = 13.891``, ``W_B =
     17.528``), Newton-Raphson, with ``OMP_NUM_THREADS=1`` and the compiled
     :mod:`pyfe3d.corotational`:
@@ -737,6 +743,10 @@ def test_slit_annular_plate():
     report 6x30 S4R within 0.1 % of 10x80; Quad4R and Tria3R are stiffer
     on coarse meshes. The largest error of 6x30 Quad4R over the 23 levels
     is that at ``P_max``; at ``0.025*P_max`` it is -1.2 % and -1.0 %.
+
+    Notes
+    -----
+    The plate twists into a helix with large rotations, Fig. 4c of Sze.
 
     Following the policy of the module documentation, this test compares
     the 6x30 path with the values pre-determined by this same test at
@@ -848,8 +858,6 @@ def test_hemisphere():
     on the quarter, the mesh of Table 5a (S4R), and Newton-Raphson in 20
     increments of ``0.05*P_max``, against Table 5a at its 20 load levels
 
-    Notes
-    -----
     Measured at ``P_max`` (Table 5a: ``V_A = 4.067``, ``-U_B = 8.178``),
     Newton-Raphson with increments of 0.05 and no cut-back, with
     ``OMP_NUM_THREADS=1``, and the linear radial deflection at A under
@@ -865,11 +873,15 @@ def test_hemisphere():
     32x32  4.0536 (-0.3 %)  8.0872 (-1.1 %)   -0.4 %   50 s
     =====  ===============  ================  ======  =====
 
+    Tria3R is stiffer still: linear -14 % with 16x16 and -1.3 % with
+    32x32.
+
+    Notes
+    -----
     The non-linear paths converge to Table 5a, at the rate of the linear
     solution, i.e. the error comes from the flat Quad4R on the doubly
     curved shell, not from the co-rotational kinematics. Sze report 12x12
-    S4R as reasonably accurate. Tria3R is stiffer still: linear -14 % with
-    16x16 and -1.3 % with 32x32.
+    S4R as reasonably accurate.
 
     Following the policy of the module documentation, this test compares
     the 16x16 path with the values pre-determined by this same test at
@@ -926,12 +938,6 @@ def test_hinged_roof_thick_corotational():
     against Table 9a (16x16 S4R) and against the von Kármán path of
     :func:`run_hinged_roof`, same mesh and increments
 
-    Notes
-    -----
-    The rotations stay small, and the two paths agree up to the upper limit
-    point, ``-W_C = 11``, within 0.001 P_max; they then part, by up to
-    0.006 P_max in the snap-through and 0.020 P_max at the end of Table 9a,
-    ``-W_C = 29.4``, where the deflection is about two thicknesses.
     Measured, the limit loads and the load at the last point of Table 9a
     (0.7421, 0.1729 and 1.0835):
 
@@ -943,8 +949,16 @@ def test_hinged_roof_thick_corotational():
     ============  ======================  ======================  =====
 
     With the mesh of Table 9a the co-rotational path is 0.4 % above it at
-    the last point, the von Kármán one 1.4 % below: S4R, whose kinematics
-    are those of finite rotations, follows the co-rotational path.
+    the last point, the von Kármán one 1.4 % below.
+
+    Notes
+    -----
+    The rotations stay small, and the two paths agree up to the upper limit
+    point, ``-W_C = 11``, within 0.001 P_max; they then part, by up to
+    0.006 P_max in the snap-through and 0.020 P_max at the end of Table 9a,
+    ``-W_C = 29.4``, where the deflection is about two thicknesses. S4R,
+    whose kinematics are those of finite rotations, follows the
+    co-rotational path.
 
     Following the policy of the module documentation, this test uses the
     8x8 mesh, its two limit loads pre-determined with ``rtol = 1e-4``, and
@@ -984,8 +998,6 @@ def test_hinged_roof_thin_corotational():
     and against the von Kármán path of :func:`thin_roof_path`, same mesh
     and increments
 
-    Notes
-    -----
     Measured, the upper and lower limit loads (Table 9d: 0.1953 and
     -0.1288):
 
@@ -996,6 +1008,8 @@ def test_hinged_roof_thin_corotational():
     16x16  0.19537 -0.12828    0.19552 -0.12930    6.9 s
     =====  ==================  ==================  =====
 
+    Notes
+    -----
     The co-rotational limit loads converge to Table 9d as the von Kármán
     ones, see ``test_hinged_roof_thin_snap_back`` of
     ``tests/test_nonlinear_benchmarks_sze2004.py``; the sampling with the

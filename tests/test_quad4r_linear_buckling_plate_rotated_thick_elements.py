@@ -36,7 +36,8 @@ def test_linear_buckling_plate(plot=False, mode=0):
     Notes
     -----
     The edges are hard simply supported, ``w = 0`` and the rotation about the
-    axis of each edge equal to zero, for which the Navier solution of the
+    in-plane normal of each edge equal to zero, Eq. (4.7.10b) of [2]_, for
+    which the Navier solution of the
     plate with transverse shear deformation is exact. The reference is that
     solution as given by [1]_, Eq. (1), p. 2, derived in Appendix A, Eq. (A7),
     p. 7: ``N_xx,cr = -k*pi**2*D/b**2``,
@@ -45,10 +46,9 @@ def test_linear_buckling_plate(plot=False, mode=0):
     stiffness ``D_Q`` of the sandwich core taken equal to ``A55``, minimised
     over ``m``; their governing equation (A5) is that of a plate with
     transverse shear stiffness ``D_Q``. The same load follows from [2]_,
-    Sec. 4.7.2, Eq. (4.7.17), with the
-    foundation moduli equal to zero and ``gamma = 0`` (page not verified,
-    the PDF consulted has no page numbers). It is 5.6 % below the Kirchhoff
-    solution of [3]_, Sec. 10.2.1, p. 277, Eq. (10.46).
+    Sec. 4.7.2, Eq. (4.7.17), with the foundation moduli equal to zero and
+    ``gamma = 0``. It is 5.6 % below the Kirchhoff solution of [3]_, Sec.
+    10.2.1, p. 277, Eq. (10.46).
 
     The buckling load must not depend on the orientation of the plate. With
     30x14 elements it is 1.41 % above the reference,

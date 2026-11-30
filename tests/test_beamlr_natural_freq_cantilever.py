@@ -72,6 +72,12 @@ def test_nat_freq_cantilever(refinement=1, mtypes=range(2)):
     3.10), for the consistent (``mtype=0``) and the lumped (``mtype=1``)
     mass matrices, with ``50*refinement`` nodes.
 
+    BeamLR converges quadratically. With 49 elements the frequencies of the
+    consistent mass matrix are 0.005, 0.10 and 0.29 % above the Timoshenko
+    reference, with 99 elements 0.001, 0.025 and 0.070 %; those of the
+    lumped mass matrix are within 0.011, 0.010 and 0.025 % with 49 elements,
+    0.07, 0.06 and 0.15 % with 20 elements.
+
     Notes
     -----
     The reference frequency coefficients ``omega*sqrt(rho*A*L**4/(E*I))``
@@ -89,12 +95,6 @@ def test_nat_freq_cantilever(refinement=1, mtypes=range(2)):
     Petyt's Table 10.2, p. 303. For this beam, ``L/r = 208``, shear
     deformation and rotary inertia lower the three frequencies by 0.022,
     0.154 and 0.366 % with respect to the Euler-Bernoulli ones.
-
-    BeamLR converges quadratically. With 49 elements the frequencies of the
-    consistent mass matrix are 0.005, 0.10 and 0.29 % above the Timoshenko
-    reference, with 99 elements 0.001, 0.025 and 0.070 %; those of the
-    lumped mass matrix are within 0.011, 0.010 and 0.025 % with 49 elements,
-    0.07, 0.06 and 0.15 % with 20 elements.
 
     References
     ----------

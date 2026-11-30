@@ -335,8 +335,8 @@ def test_membrane_constant_strain_patch_test():
 
     The drilling constraint is part of the element, so the test field has to
     satisfy it: otherwise the Hughes and Brezzi term correctly charges
-    energy for the mismatch, measured at 0.8 per cent, and the state is not
-    a constant-strain one at all.
+    energy for the mismatch, and the state is not a constant-strain one at
+    all.
 
     """
     K, el, prop = element_K(Tria3DSG, Tria3DSGData, Tria3DSGProbe,
@@ -1006,8 +1006,8 @@ def test_unsymmetric_laminate_couples_membrane_and_bending_exactly():
 
     Both parts are sensitive to the material rotation checked in
     :func:`test_material_direction_matches_tria3r`: a defect there makes the
-    energy wrong by a mesh-independent factor, 0.714 in one measured case,
-    while every isotropic test in this file stays exact.
+    energy wrong by a mesh-independent factor, while every isotropic test in
+    this file stays exact.
 
     For a state of constant membrane strain and constant curvature, see
     :func:`combined_state_energy`, the strain energy is
@@ -1264,6 +1264,42 @@ def test_optional_stabilisation_is_off_by_default_and_mild_when_on():
     and the error of Tria3DSG without stabilisation with a value
     pre-determined by this test.
 
+    The mesh restrains only the translations of the edges, a soft simple
+    support. Without stabilisation the error of Tria3DSG is +2.75, +0.20,
+    -0.61 and -0.96 % with 9x11, 17x21, 33x41 and 65x81 nodes, toward a
+    limit near -1.2 % (the hard simple support of the Mindlin plate, with
+    rotary inertia, gives -0.28 %), and that of Tria3R +96.1, +34.7, +10.0
+    and +1.9 % on the same meshes. With 9x11, 17x21, 33x41, 65x81 and
+    129x161 nodes, the errors are, in %,
+
+    ==============  ======  ======  ======  ======  =======
+    nodes           9x11    17x21   33x41   65x81   129x161
+    ==============  ======  ======  ======  ======  =======
+    Tria3DSG, soft  +2.747  +0.197  -0.612  -0.958  -1.092
+    Quad4, soft     +0.291  -0.757  -1.049  -1.035  -1.115
+    Quad4R, soft    +2.785  -0.144  -0.894  -1.082  -1.130
+    Tria3DSG, hard  +3.215  +0.528  -0.083  -0.233  -0.271
+    Quad4, hard     +1.333  +0.117  -0.183  -0.258  -0.277
+    Quad4R, hard    +3.946  +0.763  -0.022  -0.218  -0.267
+    ==============  ======  ======  ======  ======  =======
+
+    the hard support also restraining the rotation about the edge.
+
+    On the 9x11 mesh, measured, in %:
+
+    ======  ========  =======
+    alpha   Tria3DSG  Tria3R
+    ======  ========  =======
+    0       +2.75     +96.09
+    0.07    +1.69     +38.08
+    0.1     +1.27     +30.64
+    0.7     -5.41     +0.60
+    ======  ========  =======
+
+    The value 0.07 checked below is the lower bound of the range of `\alpha`
+    recommended by Castro et al. (2019), the value the attribute documentation
+    recommends for a coarse mesh of a thin plate.
+
     Notes
     -----
     In both papers [1]_ [2]_ the factor `1/(1 + \alpha \ell^2/h^2)` is
@@ -1279,30 +1315,13 @@ def test_optional_stabilisation_is_off_by_default_and_mild_when_on():
     pi**2*(1/a**2 + 1/b**2)*sqrt(D/(rho*h))``, with ``m = n = 1``. The mesh
     restrains only the translations of
     the edges, a soft simple support of the Mindlin plate, which is more
-    flexible than the Kirchhoff plate: the error of Tria3DSG without
-    stabilisation is +2.75, +0.20, -0.61 and -0.96 % with 9x11, 17x21, 33x41
-    and 65x81 nodes, toward a limit near -1.2 % (the hard simple support of
-    the Mindlin plate, with rotary inertia, gives -0.28 %). Tria3R without
-    stabilisation gives +96.1, +34.7, +10.0 and +1.9 % on the same meshes.
+    flexible than the Kirchhoff plate.
 
     The error of Tria3DSG on the 9x11 mesh is one of the mesh, and its limit
-    one of the model, not of the formulation: with 9x11, 17x21, 33x41, 65x81
-    and 129x161 nodes, the errors are, in %,
-
-    ==============  ======  ======  ======  ======  =======
-    nodes           9x11    17x21   33x41   65x81   129x161
-    ==============  ======  ======  ======  ======  =======
-    Tria3DSG, soft  +2.747  +0.197  -0.612  -0.958  -1.092
-    Quad4, soft     +0.291  -0.757  -1.049  -1.035  -1.115
-    Quad4R, soft    +2.785  -0.144  -0.894  -1.082  -1.130
-    Tria3DSG, hard  +3.215  +0.528  -0.083  -0.233  -0.271
-    Quad4, hard     +1.333  +0.117  -0.183  -0.258  -0.277
-    Quad4R, hard    +3.946  +0.763  -0.022  -0.218  -0.267
-    ==============  ======  ======  ======  ======  =======
-
-    the hard support also restraining the rotation about the edge: the
+    one of the model, not of the formulation: the
     three elements converge to the same limits, about -1.1 % (soft) and
-    -0.27 % (hard, the -0.28 % above), and Leissa's Kirchhoff value is not
+    -0.27 % (hard, close to the -0.28 % of the hard simple support of the
+    Mindlin plate), and Leissa's Kirchhoff value is not
     the limit of either. Following the policy of the tests whose reference
     is reached only on fine meshes, the error of Tria3DSG without
     stabilisation on the 9x11 mesh is compared with the value pre-determined
@@ -1312,20 +1331,7 @@ def test_optional_stabilisation_is_off_by_default_and_mild_when_on():
 
     The accuracy on the 9x11 mesh is graded with the rules of MacNeal and
     Harder [4]_, p. 14: A for an error of at most 2 %, B 10 %, C 20 %, D
-    50 %, F above 50 %. Measured, in %:
-
-    ======  ========  =======
-    alpha   Tria3DSG  Tria3R
-    ======  ========  =======
-    0       +2.75     +96.09
-    0.07    +1.69     +38.08
-    0.1     +1.27     +30.64
-    0.7     -5.41     +0.60
-    ======  ========  =======
-
-    The value 0.07 checked below is the lower bound of the range of `\alpha`
-    recommended by Castro et al. [1]_, the value the attribute documentation
-    recommends for a coarse mesh of a thin plate.
+    50 %, F above 50 %.
 
     References
     ----------

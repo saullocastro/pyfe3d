@@ -25,6 +25,37 @@ def test_linear_nat_freq_cylinder(mode=0, plot_pyvista=False, refinement=1):
     pre-determined by this same test, with a tolerance for the round-off of
     other platforms only.
 
+    The frequencies converge from above. Relative errors of the ``n = 2`` and
+    ``n = 3`` pairs against Table 2.8 of Leissa (1973), for ``ntheta``
+    elements around the circumference and nearly square elements::
+
+        ntheta    n = 2      n = 3
+           16    +4.78 %   +16.57 %
+           24    +2.19 %    +6.86 %
+           32    +1.13 %    +3.69 %
+           48    +0.48 %    +1.56 %
+           64    +0.25 %    +0.83 %
+           96    +0.09 %    +0.31 %
+
+    measured with the default stabilisation of Quad4R, see below. The same
+    meshes of the enriched Quad4 in tests/test_quad4_natural_freq_cylinder.py
+    are somewhat closer, +0.36 and +1.48 % at ``ntheta = 48``.
+
+    From ``ntheta = 48``, the default ``refinement=1``, the errors are within
+    grade A, 2 per cent, of MacNeal and Harder (1985), p. 14, which the test
+    checks. It also compares Omega with the values pre-determined by this
+    same test, with a tolerance for the round-off of other platforms only;
+    approximate wall times::
+
+        refinement  ntheta  elements   n = 2       n = 3       time
+            1         48      1440    0.12182617  0.13190618    2 s
+            2         96      5760    0.12135407  0.13027999   17 s
+
+    measured with the default stabilisation of Quad4R, the
+    physical stabilisation of the bending and of the transverse shear of
+    Belytschko and Leviathan (1994), +0.48 and +1.56 % and +0.09 and
+    +0.31 % from the table.
+
     Notes
     -----
     The reference is [1]_, Sec. 2.3, Table 2.8, p. 55: lowest frequency parameters according to the
@@ -42,40 +73,11 @@ def test_linear_nat_freq_cylinder(mode=0, plot_pyvista=False, refinement=1):
     half-wave therefore has the ``n = 2`` pair as its two lowest frequencies
     and the ``n = 3`` pair as the next two.
 
-    The frequencies converge from above. Relative errors of the ``n = 2`` and
-    ``n = 3`` pairs against the table, for ``ntheta`` elements around the
-    circumference and nearly square elements::
-
-        ntheta    n = 2      n = 3
-           16    +4.78 %   +16.57 %
-           24    +2.19 %    +6.86 %
-           32    +1.13 %    +3.69 %
-           48    +0.48 %    +1.56 %
-           64    +0.25 %    +0.83 %
-           96    +0.09 %    +0.31 %
-
-    measured with the default stabilisation of Quad4R, see
-    below, so the element converges to the three-dimensional solution: Table 2.6
+    The element converges to the three-dimensional solution: Table 2.6
     (concluded), p. 53, of the same reference puts the Flugge shell theory
     0.40 % above the elasticity value for ``n = 3`` at this geometry, and at
-    ``ntheta = 96`` the error is already below that. The same meshes of the
-    enriched Quad4 in tests/test_quad4_natural_freq_cylinder.py are somewhat
-    closer, +0.36 and +1.48 % at ``ntheta = 48``.
-
-    From ``ntheta = 48``, the default ``refinement=1``, the errors are within
-    grade A, 2 per cent, of [2]_, p. 14, which the test
-    checks. It also compares Omega with the values pre-determined by this
-    same test, with a tolerance for the round-off of other platforms only;
-    approximate wall times::
-
-        refinement  ntheta  elements   n = 2       n = 3       time
-            1         48      1440    0.12182617  0.13190618    2 s
-            2         96      5760    0.12135407  0.13027999   17 s
-
-    measured with the default stabilisation of Quad4R, the
-    physical stabilisation of the bending and of the transverse shear of
-    Belytschko and Leviathan (1994) [3]_, +0.48 and +1.56 % and +0.09 and
-    +0.31 % from the table.
+    ``ntheta = 96`` the error is already below that. The grade A of the
+    test is that of [2]_, the stabilisation of Quad4R that of [3]_.
 
     In the code, the geometry is that of Table 2.8 of [1]_, ``R/h = 20`` and
     ``l/mR = 4`` with ``m = 1``, the shear diaphragms those of Eq. (2.33),

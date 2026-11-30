@@ -163,13 +163,7 @@ def test_shear_flexible_column(name, num_elements, shear_ratio):
     load with shear deformation (Timoshenko and Gere, 1961, Eq. (2-57)),
     ``rtol = 1e-3``.
 
-    Notes
-    -----
-    ``P_e`` is the Euler load of Eq. (2-4), so that Eq. (2-57) of
-    Timoshenko and Gere (1961), Sec. 2.17, p. 133, ``P_cr = P_e/(1 +
-    n*P_e/(A*G))``, lowers the load by 16.7 % and 37.5 %. The square
-    section along the direction ``(1, 2, 3)`` buckles at this load in both
-    planes. Measured errors, which fall as the square of the element length:
+    Measured errors, which fall as the square of the element length:
 
     ======  ========  ===========  ===========
     beam    elements  ratio 0.2    ratio 0.6
@@ -183,7 +177,15 @@ def test_shear_flexible_column(name, num_elements, shear_ratio):
     BeamLR  160       +1.34e-5     +1.00e-5
     ======  ========  ===========  ===========
 
-    The tolerance, 1e-3, is above these errors and two orders of magnitude
+    Notes
+    -----
+    ``P_e`` is the Euler load of Eq. (2-4), so that Eq. (2-57) of
+    Timoshenko and Gere (1961), Sec. 2.17, p. 133, ``P_cr = P_e/(1 +
+    n*P_e/(A*G))``, lowers the load by 16.7 % and 37.5 %. The square
+    section along the direction ``(1, 2, 3)`` buckles at this load in both
+    planes.
+
+    The tolerance, 1e-3, is above the measured errors and two orders of magnitude
     below the reduction due to shear deformation that the test checks.
 
     References

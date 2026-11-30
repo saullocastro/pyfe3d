@@ -72,6 +72,12 @@ def test_nat_freq_cantilever(refinement=1, mtypes=range(2)):
     3.10), for the consistent (``mtype=0``) and the lumped (``mtype=1``)
     mass matrices, with ``50*refinement`` nodes.
 
+    With 49 elements the frequencies of the consistent mass matrix are at
+    most 0.0005 % above the Timoshenko reference, with 20 elements 0.0044 %,
+    with 10 elements 0.036 %; the frequencies of the lumped mass matrix are
+    0.019, 0.066 and 0.109 % below with 49 elements, 0.11 to 0.65 % below
+    with 20 elements.
+
     Notes
     -----
     The reference frequency coefficients ``omega*sqrt(rho*A*L**4/(E*I))``
@@ -89,12 +95,6 @@ def test_nat_freq_cantilever(refinement=1, mtypes=range(2)):
     Petyt's Table 10.2, p. 303. For this beam, ``L/r = 208``, shear
     deformation and rotary inertia lower the three frequencies by 0.022,
     0.154 and 0.366 % with respect to the Euler-Bernoulli ones.
-
-    With 49 elements the frequencies of the consistent mass matrix are at
-    most 0.0005 % above the Timoshenko reference, with 20 elements 0.0044 %,
-    with 10 elements 0.036 %; the frequencies of the lumped mass matrix are
-    0.019, 0.066 and 0.109 % below with 49 elements, 0.11 to 0.65 % below
-    with 20 elements.
 
     References
     ----------

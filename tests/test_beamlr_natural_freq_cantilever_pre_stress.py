@@ -89,6 +89,23 @@ def test_nat_freq_cantilever(refinement=1, mtypes=range(2)):
     Timoshenko beam under axial load, for the consistent (``mtype=0``) and
     the lumped (``mtype=1``) mass matrices, with ``50*refinement`` nodes.
 
+    The buckling load of BeamLR converges to the Euler load with shear
+    deformation, Eq. (2-57) of Timoshenko and Gere (1961), as the square of
+    the element length, 1.71e-4, 4.20e-5 and 1.04e-5 above it with 49, 99
+    and 199 elements (``refinement`` 1, 2 and 4), hence the tolerance 5e-4. The frequencies converge quadratically to
+    the Timoshenko reference. Measured errors of the three frequencies:
+
+    ==========  ========  ============================  ===========================
+    refinement  elements  consistent mass               lumped mass
+    ==========  ========  ============================  ===========================
+    1           49        +1.07e-4, +1.08e-3, +2.97e-3  -6.6e-5, -5.4e-5, +2.88e-4
+    2           99        +2.6e-5, +2.63e-4, +7.26e-4   -1.6e-5, -1.3e-5, +7.0e-5
+    4           199       +6.4e-6, +6.5e-5, +1.80e-4    -4.1e-6, -3.3e-6, +1.7e-5
+    ==========  ========  ============================  ===========================
+
+    hence the tolerances 5e-3 (consistent) and 5e-4 (lumped) with 49
+    elements.
+
     Notes
     -----
     The pre-stress comes from a linear static solution under the tip load
@@ -97,10 +114,7 @@ def test_nat_freq_cantilever(refinement=1, mtypes=range(2)):
     with
     shear deformation the buckling load is ``P_e/(1 + n*P_e/(A*G))``, Eq.
     (2-57), Sec. 2.17, p. 133, ``n = 1.2`` for a rectangular cross section
-    (p. 132), i.e. 0.018 % below ``P_e`` for this beam. The buckling load
-    of BeamLR converges to Eq. (2-57) as the square of the element length,
-    1.71e-4, 4.20e-5 and 1.04e-5 above it with 49, 99 and 199 elements
-    (``refinement`` 1, 2 and 4), hence the tolerance 5e-4.
+    (p. 132), i.e. 0.018 % below ``P_e`` for this beam.
 
     The frequencies under the axial load are compared with the exact ones of
     a Timoshenko beam, with shear deformation and rotary inertia, as BeamLR,
@@ -116,20 +130,6 @@ def test_nat_freq_cantilever(refinement=1, mtypes=range(2)):
     Omega**2)**0.5)**0.5``. For this beam, ``L/r = 208``, shear deformation
     and rotary inertia lower the three frequencies by 0.028, 0.160 and 0.371
     % with respect to these Euler-Bernoulli ones.
-
-    BeamLR converges quadratically to the Timoshenko reference. Measured
-    errors of the three frequencies:
-
-    ==========  ========  ============================  ===========================
-    refinement  elements  consistent mass               lumped mass
-    ==========  ========  ============================  ===========================
-    1           49        +1.07e-4, +1.08e-3, +2.97e-3  -6.6e-5, -5.4e-5, +2.88e-4
-    2           99        +2.6e-5, +2.63e-4, +7.26e-4   -1.6e-5, -1.3e-5, +7.0e-5
-    4           199       +6.4e-6, +6.5e-5, +1.80e-4    -4.1e-6, -3.3e-6, +1.7e-5
-    ==========  ========  ============================  ===========================
-
-    hence the tolerances 5e-3 (consistent) and 5e-4 (lumped) with 49
-    elements.
 
     References
     ----------

@@ -29,6 +29,33 @@ def test_linear_nat_freq_cylinder(mode=0, plot_pyvista=False, refinement=1):
     2, with values pre-determined by this test; ``plot_pyvista`` plots the
     mode ``mode``.
 
+    The frequencies converge from above. Relative errors of the ``n = 2`` and
+    ``n = 3`` pairs against Table 2.8 of Leissa (1973), for ``ntheta``
+    elements around the circumference and nearly square elements::
+
+        ntheta    n = 2      n = 3
+           16    +3.76 %   +16.15 %
+           24    +1.68 %    +6.64 %
+           32    +0.89 %    +3.59 %
+           48    +0.37 %    +1.52 %
+           64    +0.19 %    +0.81 %
+           96    +0.06 %    +0.30 %
+
+    From ``ntheta = 48``, the default ``refinement=1``, the errors are within
+    grade A, 2 per cent, of MacNeal and Harder (1985), p. 14, which the
+    test checks. It also compares Omega with the values pre-determined by this
+    same test, with a tolerance for the round-off of other platforms only;
+    approximate wall times::
+
+        refinement  ntheta  elements   n = 2       n = 3       time
+            1         48      1440    0.12169936  0.13185390    1 s
+            2         96      5760    0.12132261  0.13026712   11 s
+
+    with the default ``shear_model = 1`` of Quad4, the assumed
+    transverse shear strains of the MITC4 element;
+    the one-point transverse shear of ``shear_model = 0`` gave 0.12168186,
+    0.13180857, 0.12131378 and 0.13024089, up to 0.034 per cent less.
+
     Notes
     -----
     The reference is Leissa (1973), Sec. 2.3, Table 2.8, p. 55: lowest frequency parameters according to the
@@ -46,37 +73,10 @@ def test_linear_nat_freq_cylinder(mode=0, plot_pyvista=False, refinement=1):
     half-wave therefore has the ``n = 2`` pair as its two lowest frequencies
     and the ``n = 3`` pair as the next two.
 
-    The frequencies converge from above. Relative errors of the ``n = 2`` and
-    ``n = 3`` pairs against the table, for ``ntheta`` elements around the
-    circumference and nearly square elements::
-
-        ntheta    n = 2      n = 3
-           16    +3.76 %   +16.15 %
-           24    +1.68 %    +6.64 %
-           32    +0.89 %    +3.59 %
-           48    +0.37 %    +1.52 %
-           64    +0.19 %    +0.81 %
-           96    +0.06 %    +0.30 %
-
-    so the element converges to the three-dimensional solution: Table 2.6
+    The element converges to the three-dimensional solution: Table 2.6
     (concluded), p. 53, of the same reference puts the Flugge shell theory
     0.40 % above the elasticity value for ``n = 3`` at this geometry, and at
     ``ntheta = 96`` the error is already below that.
-
-    From ``ntheta = 48``, the default ``refinement=1``, the errors are within
-    grade A, 2 per cent, of MacNeal and Harder (1985), p. 14, which the
-    test checks. It also compares Omega with the values pre-determined by this
-    same test, with a tolerance for the round-off of other platforms only;
-    approximate wall times::
-
-        refinement  ntheta  elements   n = 2       n = 3       time
-            1         48      1440    0.12169936  0.13185390    1 s
-            2         96      5760    0.12132261  0.13026712   11 s
-
-    with the default ``shear_model = 1`` of Quad4, the assumed
-    transverse shear strains of the MITC4 element;
-    the one-point transverse shear of ``shear_model = 0`` gave 0.12168186,
-    0.13180857, 0.12131378 and 0.13024089, up to 0.034 per cent less.
 
     References
     ----------

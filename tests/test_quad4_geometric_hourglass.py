@@ -8,6 +8,35 @@ the geometric stiffness of the pre-buckling state, the slope rule of KG, the
 nonlinear terms of the hourglass pattern and the tangent stiffness against
 the Jacobian of the internal forces are checked as well.
 
+Measured errors of the lowest buckling load of a hard simply supported
+square plate, side 0.5, `b/h = 100`, uniaxial compression, `A_{44}` and
+`A_{55}` reduced to a fraction of the isotropic value, against Eq. (1) of
+Seide and Stowell (1950), with the one-point transverse shear of
+``shear_model = 0`` and the slopes at the two-by-two points (``2x2``, a
+combination that :class:`pyfe3d.Quad4` does not offer) and at the centroid
+(``shear_model = 0``), and with the MITC4 strains of ``shear_model = 1`` and
+the slopes at the centroid (``centroid_slopes = 1``) and at the two-by-two
+points (default)::
+
+    A44, A55   mesh   h/l    2x2       shear_model=0  centroid   default
+    1/100      8x8    0.08   +1.98 %     +3.33 %      +3.41 %    +2.06 %
+               16x16  0.16  -49.18 %     +0.81 %      +0.83 %    +0.51 %
+               32x32  0.32  -87.08 %     +0.20 %      +0.21 %    +0.13 %
+    1/1000     8x8    0.08  -71.39 %     +2.19 %      +2.70 %    +1.36 %
+               16x16  0.16  -92.37 %     +0.54 %      +0.66 %    +0.34 %
+               32x32  0.32  -98.06 %     +0.13 %      +0.17 %    +0.08 %
+
+The negative errors are a spurious mode: 0.70 to 0.79 of `w` in it is the
+pattern alternating in sign from node to node, and the rotations times the
+element size are below 4e-3 of the largest `w`. With the other three rules
+the error is positive and decreases with the square of the element size.
+The ratio of the errors of two successive meshes from 4x4 to 64x64 is, for
+1/100, 4.36, 4.08, 4.02 and 4.01 with ``shear_model = 0``, +0.051 % at
+64x64, 4.38, 4.09, 4.02 and 4.01 with ``centroid_slopes = 1``, +0.052 %,
+and 4.22, 4.05, 4.01 and 4.00 with the default, +0.032 %; for 1/1000,
+4.21, 4.05, 4.01 and 4.00, +0.034 %, 4.32, 4.08, 4.02 and 4.00, +0.041 %,
+and 4.13, 4.03, 4.01 and 4.00, +0.021 %.
+
 Notes
 -----
 With ``shear_model = 0`` the elements of :class:`pyfe3d.Quad4` with
@@ -34,9 +63,8 @@ element, which give the pattern its transverse shear stiffness, at the
 two-by-two points; ``centroid_slopes = 1`` takes them at the centroid with
 both.
 
-Hard simply supported square plate, side 0.5, `b/h = 100`, uniaxial
-compression, `A_{44}` and `A_{55}` reduced to a fraction of the isotropic
-value, lowest buckling load against Eq. (1) of Seide and Stowell (1950),
+The reference of the hard simply supported square plate is Eq. (1) of Seide
+and Stowell (1950),
 
 .. math::
 
@@ -45,34 +73,10 @@ value, lowest buckling load against Eq. (1) of Seide and Stowell (1950),
     r = \frac{\pi^2 D}{b^2 D_Q}
 
 with the transverse shear stiffness `D_Q = A_{55}`, `m = 1` for these
-plates: with the one-point transverse shear of ``shear_model = 0`` and the
-slopes at the two-by-two points (``2x2``, a combination that
-:class:`pyfe3d.Quad4` does not offer) and at the centroid
-(``shear_model = 0``), and with the MITC4 strains of ``shear_model = 1`` and
-the slopes at the centroid (``centroid_slopes = 1``) and at the two-by-two
-points (default)::
-
-    A44, A55   mesh   h/l    2x2       shear_model=0  centroid   default
-    1/100      8x8    0.08   +1.98 %     +3.33 %      +3.41 %    +2.06 %
-               16x16  0.16  -49.18 %     +0.81 %      +0.83 %    +0.51 %
-               32x32  0.32  -87.08 %     +0.20 %      +0.21 %    +0.13 %
-    1/1000     8x8    0.08  -71.39 %     +2.19 %      +2.70 %    +1.36 %
-               16x16  0.16  -92.37 %     +0.54 %      +0.66 %    +0.34 %
-               32x32  0.32  -98.06 %     +0.13 %      +0.17 %    +0.08 %
-
-The negative errors are the spurious mode: 0.70 to 0.79 of `w` in it is the
-pattern alternating in sign from node to node, and the rotations times the
-element size are below 4e-3 of the largest `w`. With the slopes at the
-centroid the pattern has no geometric stiffness, and with the MITC4 strains
-it has the transverse shear stiffness of the element at every refinement, so
-that the default has no spurious mode either: the error is positive and
-decreases with the square of the element size. The ratio of the errors of
-two successive meshes from 4x4 to 64x64 is, for 1/100, 4.36, 4.08, 4.02 and
-4.01 with ``shear_model = 0``, +0.051 % at 64x64, 4.38, 4.09, 4.02 and 4.01
-with ``centroid_slopes = 1``, +0.052 %, and 4.22, 4.05, 4.01 and 4.00 with
-the default, +0.032 %; for 1/1000, 4.21, 4.05, 4.01 and 4.00, +0.034 %,
-4.32, 4.08, 4.02 and 4.00, +0.041 %, and 4.13, 4.03, 4.01 and 4.00,
-+0.021 %.
+plates. With the slopes at the centroid the hourglass pattern has no
+geometric stiffness, and with the MITC4 strains it has the transverse shear
+stiffness of the element at every refinement, so that the default has no
+spurious mode either.
 :func:`test_low_transverse_shear_stiffness` asserts this convergence for the
 three rules: the error is positive on every mesh, the ratio of the errors of
 the 16x16 and 32x32 meshes lies between 3.8 and 4.2, the order 2 of the

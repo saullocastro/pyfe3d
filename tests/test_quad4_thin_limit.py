@@ -77,8 +77,6 @@ def test_quad4_thin_limit():
     the mesh, to ``rtol = 1e-4`` with ``shear_model = 0`` and ``3e-4`` with
     ``shear_model = 1``.
 
-    Notes
-    -----
     Relative change from `\ell/h = 1.25 \times 10^3`:
 
         ell/h         shear_model = 0    shear_model = 1
@@ -87,6 +85,8 @@ def test_quad4_thin_limit():
         1.25e6           3.4e-4            1.4e-3
         1.25e7          -0.32             -0.33
 
+    Notes
+    -----
     The changes beyond `1.25 \times 10^4` are round-off, of alternating
     sign with ``shear_model = 1`` (2.3e-5, -9.6e-5 and 3.0e-4 at `6
     \times 10^4`, `1.25 \times 10^5` and `2.5 \times 10^5`). The

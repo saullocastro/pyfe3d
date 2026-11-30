@@ -111,36 +111,31 @@ def test_linear_buckling_cylinder_Nxy(mode=0, plot_pyvista=False, refinement=1):
     the approximate wall time of the test, both laminates::
 
         refinement ntheta elements  Z11, Nxy < 0      Z33, Nxy < 0     time
-           0.5       40      480   26567.1 +58.1 %   17343.1 +88.5 %     1 s
+           0.5       40      480   26581.3 +58.2 %   17361.0 +88.7 %     1 s
            1         80     1920   18775.3 +11.8 %   10791.0 +17.3 %    11 s
-           1.5      120     4560   17548.8  +4.5 %    9880.7  +7.4 %    34 s
+           1.5      120     4560   17549.9  +4.5 %    9882.6  +7.4 %    34 s
            2        160     8000   17162.8  +2.2 %    9544.5  +3.7 %    70 s
-           3        240    18240   16891.2  +0.5 %    9310.1  +1.2 %   216 s
-        extrapolated               16684    -0.7 %    9136    -0.7 %
+           3        240    18240   16891.8  +0.5 %    9311.1  +1.2 %   216 s
+        extrapolated               16684    -0.7 %    9138    -0.7 %
 
     and with the sign of ``Nxy`` reversed in a copy of this test::
 
         refinement ntheta elements  Z11, Nxy > 0      Z33, Nxy > 0
-           0.5       40      480   25090.6 +58.8 %   17318.5 +82.3 %
-           1         80     1920   17656.8 +11.8 %   10987.5 +15.7 %
-           1.5      120     4560   16507.2  +4.5 %   10082.2  +6.1 %
-           2        160     8000   16144.8  +2.2 %    9799.2  +3.2 %
-           3        240    18240   15891.1  +0.6 %    9602.5  +1.1 %
+           0.5       40      480   25101.3 +58.9 %   17329.1 +82.4 %
+           1         80     1920   17657.5 +11.8 %   10988.2 +15.7 %
+           1.5      120     4560   16507.4  +4.5 %   10082.6  +6.1 %
+           2        160     8000   16144.9  +2.2 %    9799.5  +3.2 %
+           3        240    18240   15891.1  +0.6 %    9602.7  +1.1 %
         extrapolated               15697    -0.7 %    9454    -0.5 %
 
-    Rows 1 and 2 of the first table are those of the default ``shear_model
-    = 1`` of Quad4, the assumed transverse shear strains of the MITC4
-    element; the other rows, and the
-    second table, were measured with the one-point transverse shear,
-    ``shear_model = 0``, which gave 18773.5 and 10788.3 Nm with
-    ``refinement=1`` and 17162.0 and 9543.3 Nm with ``refinement=2``, 0.005
-    to 0.025 per cent less.
+    Both tables are those of the default ``shear_model = 1`` of Quad4, the
+    assumed transverse shear strains of the MITC4 element.
     The extrapolation fits ``a + c*ntheta**-p`` to the three finest meshes,
     giving p = 2.1 in every column. The element thus converges to within
     0.5 to 0.7 per cent of the semi-analytical prediction for both laminates
     and both senses of the torque, which is the precision with which the
-    figure can be read. Quad4R converges to the same values, 16684 and 9136
-    Nm, see tests/test_quad4r_linear_buckling_cylinder_Nxy.py. The rule
+    figure can be read. Quad4R converges to within 0.2 per cent of the
+    values 16684 and 9138 Nm, see tests/test_quad4r_linear_buckling_cylinder_Nxy.py. The rule
     of the slopes of `w` in the geometric stiffness, at the two-by-two
     points by default or at the centroid with ``shear_model = 0`` or
     ``centroid_slopes = 1``, changes none of these values: under a pure
@@ -421,19 +416,16 @@ def test_linear_buckling_cylinder_torsion_isotropic(refinement=1):
     reference, with the approximate wall time::
 
         refinement  ntheta  elements    Nxy_cr    ratio    time
-           0.5         32       640    727275.0   1.2311     1 s
-           0.75        48      1440    640334.5   1.0839     2 s
+           0.5         32       640    727432.6   1.2313     1 s
+           0.75        48      1440    640428.0   1.0841     2 s
            1           64      2560    613634.3   1.0387     6 s
-           1.5         96      5760    595441.7   1.0079    23 s
+           1.5         96      5760    595504.0   1.0080    23 s
            2          128     10240    589342.8   0.9976    54 s
-           3          192     23424    584942.2   0.9901   200 s
+           3          192     23424    584983.8   0.9902   200 s
         extrapolated                              0.984
 
-    Rows 1 and 2 are those of the default ``shear_model = 1`` of Quad4, the
-    assumed transverse shear strains of the MITC4 element;
-    the other rows were measured with the
-    one-point transverse shear, ``shear_model = 0``, which gave 613557.8 and
-    589288.8 N/m for rows 1 and 2, 0.012 and 0.009 per cent less. The
+    The rows are those of the default ``shear_model = 1`` of Quad4, the
+    assumed transverse shear strains of the MITC4 element. The
     extrapolation fits ``a + c*ntheta**-p`` to the three finest meshes
     (p = 2.0). The converged element is therefore 1.6 per cent below the
     formula, which is within the accuracy of the formula itself: it is a
@@ -451,8 +443,8 @@ def test_linear_buckling_cylinder_torsion_isotropic(refinement=1):
     formula the paper gives, and the interpolation adds an error of its
     own. A cylinder with the R and L of
     test_linear_buckling_cylinder_Nxy and ``t = 1 mm``, Z = 992, nine to ten
-    waves, converges to 0.995 of the formula (ratios 1.1257, 1.0542, 1.0282,
-    1.0152, 1.0084 for ntheta = 80, 120, 160, 200, 240), but needs about
+    waves, converges to 0.995 of the formula (ratios 1.1258, 1.0543, 1.0283,
+    1.0153, 1.0085 for ntheta = 80, 120, 160, 200, 240), but needs about
     twice the elements for the same accuracy, which is why the longer
     cylinder is used here.
 
