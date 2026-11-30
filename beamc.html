@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>BeamC - Consistent Timoshenko 3D beam element (pyfe3d.beamc) &#8212; pyfe3d 0.12.2 documentation</title>
+    <title>BeamC - Consistent Timoshenko 3D beam element (pyfe3d.beamc) &#8212; pyfe3d 0.12.3 documentation</title>
   
   
   
@@ -38,7 +38,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="_static/documentation_options.js?v=f24cbf82"></script>
+    <script src="_static/documentation_options.js?v=56343b9b"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
@@ -121,7 +121,7 @@
   
   
   
-    <p class="title logo__title">pyfe3d 0.12.2 documentation</p>
+    <p class="title logo__title">pyfe3d 0.12.3 documentation</p>
   
 </a></div>
     
@@ -1493,10 +1493,10 @@ coefficients of the shape functions are evaluated numerically for each
 element and call, from <code class="docutils literal notranslate"><span class="pre">C</span></code>, which must then be positive definite,
 otherwise a <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> is raised. This evaluation reproduces the
 arrays of the closed-form expressions to 1.3e-14 of their largest
-entries, see <code class="docutils literal notranslate"><span class="pre">tests/test_beam_sectional_stiffness.py</span></code>, and costs
-about 4 to 7 µs more per element and call than the 1.5 to 2 µs of
-<code class="docutils literal notranslate"><span class="pre">update_KC0</span></code>, <code class="docutils literal notranslate"><span class="pre">update_M</span></code>, <code class="docutils literal notranslate"><span class="pre">update_KG</span></code> and <code class="docutils literal notranslate"><span class="pre">update_fint</span></code> with
-the closed-form expressions, in calls from Python.</p>
+entries, see <code class="docutils literal notranslate"><span class="pre">tests/test_beam_sectional_stiffness.py</span></code>, and makes
+the calls of <code class="docutils literal notranslate"><span class="pre">update_KC0</span></code>, <code class="docutils literal notranslate"><span class="pre">update_M</span></code>, <code class="docutils literal notranslate"><span class="pre">update_KG</span></code> and
+<code class="docutils literal notranslate"><span class="pre">update_fint</span></code> from Python about 3 to 6 times as long as with the
+closed-form expressions.</p>
 <p>The element is therefore exact under nodal loads for any <span class="math notranslate nohighlight">\(\boldsymbol{C}\)</span>:
 one element gives the tip displacements of a cantilever under any tip
 load, measured in <code class="docutils literal notranslate"><span class="pre">tests/test_beam_sectional_stiffness.py</span></code> to 2.7e-15

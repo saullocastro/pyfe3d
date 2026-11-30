@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Tutorial: NAFEMS spherical cap restricted to axisymmetric deformations &#8212; pyfe3d 0.12.2 documentation</title>
+    <title>Tutorial: NAFEMS spherical cap restricted to axisymmetric deformations &#8212; pyfe3d 0.12.3 documentation</title>
   
   
   
@@ -39,7 +39,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=f24cbf82"></script>
+    <script src="../_static/documentation_options.js?v=56343b9b"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
@@ -122,7 +122,7 @@
   
   
   
-    <p class="title logo__title">pyfe3d 0.12.2 documentation</p>
+    <p class="title logo__title">pyfe3d 0.12.3 documentation</p>
   
 </a></div>
     
@@ -1086,7 +1086,6 @@ import os
 import sys
 import time
 from types import SimpleNamespace
-sys.path.insert(0, '..')
 sys.path.insert(0, os.path.join('..', 'tests'))
 
 import numpy as np
@@ -1266,7 +1265,7 @@ print('last load factor: unrestricted %.3f, restricted %.3f'
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-unrestricted quarter: 360 free dofs, 3.9 s; restricted sector: 45 free dofs, 1.3 s
+unrestricted quarter: 360 free dofs, 4.2 s; restricted sector: 45 free dofs, 1.4 s
 largest load difference 4.6e-07 of the largest load, F_n = 1.8289 at w/th = 20.0
 last load factor: unrestricted 1.000, restricted 1.000
 </pre></div></div>
@@ -1307,10 +1306,10 @@ for deg in [0.5, 4., 16.]:
 <div class="output_area docutils container">
 <div class="highlight"><pre>
     dphi  limit F_n     w/th aspect, ring 1-2     aspect, edge     time
-   0.5 deg     1.8348    23.21             76.4             1.99    3.4 s
-   1.0 deg     1.8350    23.21             38.2             0.99    3.3 s
-   4.0 deg     1.8371    23.21              9.6             0.25    3.4 s
-  16.0 deg     1.8543    23.16              2.4             0.06    3.4 s
+   0.5 deg     1.8348    23.21             76.4             1.99    3.7 s
+   1.0 deg     1.8350    23.21             38.2             0.99    3.6 s
+   4.0 deg     1.8371    23.21              9.6             0.25    3.7 s
+  16.0 deg     1.8543    23.16              2.4             0.06    3.7 s
 limit load with  0.5 deg relative to 1 deg: -1.4e-04
 limit load with  4.0 deg relative to 1 deg: +1.1e-03
 limit load with 16.0 deg relative to 1 deg: +1.1e-02
@@ -1362,14 +1361,14 @@ print('last load factor of all the runs:',
 <div class="output_area docutils container">
 <div class="highlight"><pre>
 R         rings  shear |  limit F_n, w/th |    minimum after | mono | F(23.06) F(25.51) | w(2.787) | t [s]
-a + th/2     32      1 |  1.8579 at 23.06 |  1.7342 at 25.73 | True |  1.8578  1.7379 |   28.518 |   4.0
-a + th/2     64      1 |  1.8350 at 23.21 |  1.7332 at 25.75 | True |  1.8348  1.7363 |   28.613 |   6.2
-a + th/2    128      1 |  1.8293 at 23.30 |  1.7329 at 25.83 | True |  1.8284  1.7366 |   28.687 |  11.0
-a + th/2    256      1 |  1.8278 at 23.33 |  1.7324 at 25.84 | True |  1.8265  1.7375 |   28.740 |  20.8
-a            64      1 |  1.8387 at 22.91 |  1.7403 at 25.46 | True |  1.8383  1.7410 |   28.318 |   6.4
-a           128      1 |  1.8331 at 23.00 |  1.7399 at 25.54 | True |  1.8329  1.7399 |   28.391 |  10.9
-a           256      1 |  1.8316 at 23.04 |  1.7395 at 25.55 | True |  1.8316  1.7396 |   28.444 |  20.8
-a + th/2    128   1000 |  1.8690 at 22.86 |  1.7098 at 25.73 | True |  1.8676  1.7136 |   28.397 |  10.7
+a + th/2     32      1 |  1.8579 at 23.06 |  1.7342 at 25.73 | True |  1.8578  1.7379 |   28.518 |   4.2
+a + th/2     64      1 |  1.8350 at 23.21 |  1.7332 at 25.75 | True |  1.8348  1.7363 |   28.613 |   6.8
+a + th/2    128      1 |  1.8293 at 23.30 |  1.7329 at 25.83 | True |  1.8284  1.7366 |   28.687 |  12.2
+a + th/2    256      1 |  1.8278 at 23.33 |  1.7324 at 25.84 | True |  1.8265  1.7375 |   28.740 |  21.8
+a            64      1 |  1.8387 at 22.91 |  1.7403 at 25.46 | True |  1.8383  1.7410 |   28.318 |   6.7
+a           128      1 |  1.8331 at 23.00 |  1.7399 at 25.54 | True |  1.8329  1.7399 |   28.391 |  11.7
+a           256      1 |  1.8316 at 23.04 |  1.7395 at 25.55 | True |  1.8316  1.7396 |   28.444 |  21.8
+a + th/2    128   1000 |  1.8690 at 22.86 |  1.7098 at 25.73 | True |  1.8676  1.7136 |   28.397 |  11.3
 COMSOL, 16 shell elements, Fig. 3: 1.806 at 23.06, 1.717 at 25.51, 2.787 at 28.45
 last load factor of all the runs: [1.0]
 </pre></div></div>
@@ -1680,7 +1679,7 @@ print('total run time of the notebook: %.0f s' % (time.time() - T_START))
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-unrestricted quarter, 8x8 cells per block: 222 increments, 44 s; limit load 1.9555 at w/th = 23.50; w/th decreases after 23.93 and increases again from 26.03
+unrestricted quarter, 8x8 cells per block: 222 increments, 48 s; limit load 1.9555 at w/th = 23.50; w/th decreases after 23.93 and increases again from 26.03
 </pre></div></div>
 </div>
 <div class="nboutput docutils container">
@@ -1702,7 +1701,7 @@ unrestricted quarter, 8x8 cells per block: 222 increments, 44 s; limit load 1.95
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-total run time of the notebook: 180 s
+total run time of the notebook: 193 s
 </pre></div></div>
 </div>
 <section id="Summary">

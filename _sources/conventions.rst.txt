@@ -93,8 +93,9 @@ and `y = z \times x` completes the right-handed system. The normal of a
 shell element, hence the side towards which its ``offset`` is positive,
 follows the node numbering: counterclockwise when
 seen from the tip of `z`, see the figures of :class:`.Quad4` and
-:class:`.Tria3R`. The meshes of the examples number the nodes such that the
-normals of all the elements point to the same side.
+:class:`.Tria3R`. Neighbouring elements numbered in the same sense have
+their normals on the same side of the surface, so that a common ``offset``
+or a quantity given along the element `z` axis refers to the same side.
 
 The laminate of a shell element is oriented by a material direction, the
 vector ``xmati, xmatj, xmatk`` of ``update_rotation_matrix``, projected onto

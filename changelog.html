@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Changelog &#8212; pyfe3d 0.12.2 documentation</title>
+    <title>Changelog &#8212; pyfe3d 0.12.3 documentation</title>
   
   
   
@@ -38,7 +38,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="_static/documentation_options.js?v=f24cbf82"></script>
+    <script src="_static/documentation_options.js?v=56343b9b"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
@@ -118,7 +118,7 @@
   
   
   
-    <p class="title logo__title">pyfe3d 0.12.2 documentation</p>
+    <p class="title logo__title">pyfe3d 0.12.3 documentation</p>
   
 </a></div>
     
@@ -1066,7 +1066,7 @@
 <a class="reference external" href="https://github.com/saullocastro/pyfe3d/blob/main/CHANGELOG.md">repository</a>:</p>
 <div class="highlight-markdown notranslate"><div class="highlight"><pre><span></span><span class="gh"># Changelog</span>
 
-<span class="gu">## 0.12.2 (2026-11-26)</span>
+<span class="gu">## 0.12.3 (2026-11-30)</span>
 
 <span class="gu">### New features</span>
 
@@ -1317,6 +1317,17 @@
   and <span class="sb">`D = D0 + 2 e B0 + e^2 A`</span> (Vasiliev and Morozov, 2001, Eq. (5.28),
   p. 235) and reproduce <span class="sb">`laminated_plate()`</span> to round-off; the created
   property stores the offset. Results with <span class="sb">`offset = 0`</span> are unchanged.
+
+<span class="gu">### Fix: rotation matrix of `Truss` along the direction `{1, 1, 1}`</span>
+
+<span class="k">-</span><span class="w"> </span><span class="sb">`Truss.update_rotation_matrix()`</span> takes as off-axis vector the cyclic
+  permutation of the components of the element axis, which is parallel to
+  the axis when the three components are equal, e.g. for an element from
+  <span class="sb">`(0, 0, 0)`</span> to <span class="sb">`(1, 1, 1)`</span>, giving <span class="sb">`nan`</span> entries in the rotation matrix
+  and in the mass matrix. When the cross product of the axis with that
+  vector is shorter than <span class="sb">`1e-6`</span>, the global <span class="sb">`X`</span> axis is the off-axis
+  vector. Every other element keeps its triad bit for bit. Tested in
+  <span class="sb">`tests/test_truss_rotation_matrix.py`</span>.
 
 <span class="gu">### Behaviour change: transverse shear of thick `Quad4` elements</span>
 
@@ -2063,8 +2074,7 @@
 <span class="k">-</span><span class="w"> </span>Docstrings of the library: the <span class="sb">`Notes`</span> of <span class="sb">`update_rotation_matrix`</span> of
   <span class="sb">`BeamC`</span>, <span class="sb">`BeamLR`</span>, <span class="sb">`Truss`</span> and <span class="sb">`Spring`</span> give the element triad as
   formulae and the cause of <span class="sb">`nan`</span> entries, and those of the probe updates
-  are completed; the summary of <span class="sb">`Truss.update_rotation_matrix`</span> states that
-  an axis with three equal global components gives <span class="sb">`nan`</span>. In
+  are completed. In
   <span class="sb">`pyfe3d.solver`</span>, the summaries of <span class="sb">`linear_buckling`</span>, <span class="sb">`natural_frequency`</span>,
   <span class="sb">`complex_frequency`</span> and <span class="sb">`capped_eigsh`</span> keep what the parameters and the
   result need, and the algorithms are described in their <span class="sb">`Notes`</span>. Comments
@@ -2082,12 +2092,24 @@
 <span class="k">-</span><span class="w"> </span>Tutorials <span class="sb">`tut-corotational-large-rotations`</span>,
   <span class="sb">`tut-nafems-cap-axisymmetric`</span> and
   <span class="sb">`tut-prescribed-displacement-dome-riks`</span>: the print of the version of
-  pyfe3d is removed.
-<span class="k">-</span><span class="w"> </span>Docstrings of the tests, in 73 files of <span class="sb">`tests/`</span>: the summary states what
-  is verified and against what, with the source named, and the theory and
-  the reasons are in <span class="sb">`Notes`</span>; new <span class="sb">`Notes`</span> in the eight <span class="sb">`*_mat_coord.py`</span>
-  tests, in <span class="sb">`test_quad4_probe_in_plane.py`</span> and in
-  <span class="sb">`test_solver_nonlinear_static.py`</span>. No test is added or removed.
+  pyfe3d is removed; the last two no longer insert the repository root in
+  <span class="sb">`sys.path`</span>, so that the installed pyfe3d is imported.
+  <span class="sb">`tut-opt-topology`</span> says that SLSQP stops at its iteration limit.
+<span class="k">-</span><span class="w"> </span>Docstrings of the tests: the summary states what is verified and against
+  what, with the source named, together with the tables and values of the
+  measured errors, and the theory and the reasons are in <span class="sb">`Notes`</span>; new
+  <span class="sb">`Notes`</span> in the eight <span class="sb">`*_mat_coord.py`</span> tests, in
+  <span class="sb">`test_quad4_probe_in_plane.py`</span>, in <span class="sb">`test_solver_nonlinear_static.py`</span> and
+  in <span class="sb">`test_gyroscopic_undamped`</span>. The tables of the torsion of cylinders
+  with Quad4 are those of the default <span class="sb">`shear_model = 1`</span>; the <span class="sb">`Notes`</span> of
+  <span class="sb">`test_drilling_rank.py`</span> give the zero eigenvalues of the full element
+  with each <span class="sb">`shear_model`</span>; the hard simple support of the tests after
+  Wang, Wang and Reddy (2005) is that of their Eq. (4.7.10b).
+<span class="k">-</span><span class="w"> </span><span class="sb">`pyfe3d.solver`</span>: the measurements in the <span class="sb">`Notes`</span> of the eigenvalue
+  solvers and of the convergence criteria are given by their conclusion;
+  the API pages of <span class="sb">`pyfe3d.solver`</span> link the pages of the theory.
+<span class="k">-</span><span class="w"> </span><span class="sb">`BeamC`</span>: the cost of the numerical evaluation of the shape functions is
+  given as a ratio of the calls with the closed-form expressions.
 
 <span class="gu">### Continuous integration</span>
 

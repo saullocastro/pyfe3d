@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Convergence criteria of the non-linear solvers (pyfe3d.solver.convergence) &#8212; pyfe3d 0.12.2 documentation</title>
+    <title>Convergence criteria of the non-linear solvers (pyfe3d.solver.convergence) &#8212; pyfe3d 0.12.3 documentation</title>
   
   
   
@@ -38,7 +38,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="_static/documentation_options.js?v=f24cbf82"></script>
+    <script src="_static/documentation_options.js?v=56343b9b"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
@@ -121,7 +121,7 @@
   
   
   
-    <p class="title logo__title">pyfe3d 0.12.2 documentation</p>
+    <p class="title logo__title">pyfe3d 0.12.3 documentation</p>
   
 </a></div>
     
@@ -1363,36 +1363,27 @@ round-off that depends on the nodal coordinates <span class="math notranslate no
 current positions computed as <span class="math notranslate nohighlight">\(\boldsymbol{X} + \boldsymbol{u}\)</span>: a
 translation of the origin changes <span class="math notranslate nohighlight">\(|\boldsymbol{X}|\)</span> but none of the
 quantities the criterion receives, <span class="math notranslate nohighlight">\(\boldsymbol{K}_{C0}\)</span>, <span class="math notranslate nohighlight">\(\boldsymbol{c}\)</span>,
-<span class="math notranslate nohighlight">\(\boldsymbol{F}_{int}\)</span> and <span class="math notranslate nohighlight">\(\boldsymbol{F}_{ext}\)</span>. On the cantilever of Sze et al. under an end shear force with 64
-co-rotational <a class="reference internal" href="beamc.html#pyfe3d.beamc.BeamC" title="pyfe3d.beamc.BeamC"><code class="xref py py-class docutils literal notranslate"><span class="pre">BeamC</span></code></a> elements, positions computed as
-<span class="math notranslate nohighlight">\(\boldsymbol{X} + \boldsymbol{u}\)</span>: with the root at <span class="math notranslate nohighlight">\(X = 0\)</span>, 100 and 1000,
-the iterations of the first increment stagnated at <span class="math notranslate nohighlight">\(\zeta\)</span> of about
-<span class="math notranslate nohighlight">\(10^{-8}\)</span>, <span class="math notranslate nohighlight">\(10^{-7}\)</span> and <span class="math notranslate nohighlight">\(10^{-6}\)</span>, at 0.12 to 0.19 times <span class="math notranslate nohighlight">\(\varepsilon \|
-|\boldsymbol{K}_{C0}| |\boldsymbol{X}| \|_{\boldsymbol{d}}\)</span>, whereas
-<span class="math notranslate nohighlight">\(\boldsymbol{K}_{C0}\)</span>, the iterates and the floor were the same, see
-<code class="docutils literal notranslate"><span class="pre">test_cantilever_end_shear_translated</span></code> in
-<code class="docutils literal notranslate"><span class="pre">tests/test_corotational_benchmarks.py</span></code>. Such a
-model should compute the positions relative to a nearby point, as
+<span class="math notranslate nohighlight">\(\boldsymbol{F}_{int}\)</span> and <span class="math notranslate nohighlight">\(\boldsymbol{F}_{ext}\)</span>. Were the positions of the
+co-rotational <a class="reference internal" href="beamc.html#pyfe3d.beamc.BeamC" title="pyfe3d.beamc.BeamC"><code class="xref py py-class docutils literal notranslate"><span class="pre">BeamC</span></code></a> elements of the cantilever of Sze et al.
+under an end shear force computed as <span class="math notranslate nohighlight">\(\boldsymbol{X} + \boldsymbol{u}\)</span>, the
+iterations of the first increment would stagnate at a <span class="math notranslate nohighlight">\(\zeta\)</span> that grows
+with the distance of the root from the origin, at a fraction of
+<span class="math notranslate nohighlight">\(\varepsilon \| |\boldsymbol{K}_{C0}| |\boldsymbol{X}| \|_{\boldsymbol{d}}\)</span>,
+although <span class="math notranslate nohighlight">\(\boldsymbol{K}_{C0}\)</span>, the iterates and the floor would not
+change, see <code class="docutils literal notranslate"><span class="pre">test_cantilever_end_shear_translated</span></code> in
+<code class="docutils literal notranslate"><span class="pre">tests/test_corotational_benchmarks.py</span></code>. A model should therefore
+compute the positions relative to a nearby point, as
 <a class="reference internal" href="corotational.html#module-pyfe3d.corotational" title="pyfe3d.corotational"><code class="xref py py-mod docutils literal notranslate"><span class="pre">pyfe3d.corotational</span></code></a> does with the base centroid of each element,
 or else set <code class="docutils literal notranslate"><span class="pre">absTOL</span></code>.</p>
-<p>Measured on the low sinusoidal arch of Fung and Kaplan <a class="reference internal" href="#r4134a01e5a1b-4" id="id7">[4]</a>, hinged at both
-ends under a sinusoidal load, <span class="math notranslate nohighlight">\(\lambda_1 = 2.2\)</span>, modelled with 40
-<a class="reference internal" href="beamc.html#pyfe3d.beamc.BeamC" title="pyfe3d.beamc.BeamC"><code class="xref py py-class docutils literal notranslate"><span class="pre">BeamC</span></code></a> elements, traced with both arc-length methods and both
-criteria, with arc-length increments of 0.05 and <span class="math notranslate nohighlight">\(\epsilon = 10^{-9}\)</span>, and
-a reference load of 1.25 times the upper limit load, reached at the load
-factor 0.80: without the floor, the four analyses stop at load factors of
-0.026 to 0.032, close to the null load between the limit points; after the
-last converged step, the residuals of the iterations that follow the first
-correction of each attempt remain between 0.29 and 0.47 times
-<span class="math notranslate nohighlight">\(\varepsilon \| |\boldsymbol{K}_{C0}| \, |\boldsymbol{c}| \|\)</span>, with <span class="math notranslate nohighlight">\(\zeta_i \ge 1.0 \times 10^{-9}\)</span>,
-and no residual of the analyses is below 0.21 times this level. With 80
-elements they stop at load factors of 0.20 to 0.21, between the limit
-points, and with 160 elements at 0.67 to 0.71, before the upper limit
-point. With the floor, all of them reach the load factor 1.0, the floor
-accepting 9 to 31 of the about 360 iterations with 40 elements, with
-<span class="math notranslate nohighlight">\(\zeta_i\)</span> up to <span class="math notranslate nohighlight">\(8.8 \times 10^{-9}\)</span> and residuals of 0.30 to 2.9 times
-<span class="math notranslate nohighlight">\(\varepsilon \| |\boldsymbol{K}_{C0}| \, |\boldsymbol{c}| \|\)</span>, and 83 to 86 iterations with 160
-elements.</p>
+<p>On the low sinusoidal arch of Fung and Kaplan <a class="reference internal" href="#r4134a01e5a1b-4" id="id7">[4]</a>, hinged at both ends
+under a sinusoidal load and modelled with <a class="reference internal" href="beamc.html#pyfe3d.beamc.BeamC" title="pyfe3d.beamc.BeamC"><code class="xref py py-class docutils literal notranslate"><span class="pre">BeamC</span></code></a> elements, traced
+with both arc-length methods and both criteria up to a load beyond the
+upper limit load: without the floor, the analyses stop before the end of
+the path, between the limit points or, with the finer meshes, before the
+upper one, the residuals of the iterations stagnating at a fraction of
+<span class="math notranslate nohighlight">\(\varepsilon \| |\boldsymbol{K}_{C0}| \, |\boldsymbol{c}| \|\)</span>; with the
+floor, all of them reach the end of the path, the floor accepting a small
+part of the iterations.</p>
 </section>
 <section id="references">
 <h2>References<a class="headerlink" href="#references" title="Link to this heading">#</a></h2>
@@ -1705,6 +1696,10 @@ term <span class="math notranslate nohighlight">\(|v_j|^2/|d_j|\)</span> has the
 degree-of-freedom <span class="math notranslate nohighlight">\(j\)</span> is a translation or a rotation.</p>
 </dd></dl>
 
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p>The theory of this module in context: <a class="reference internal" href="convergence_criteria.html"><span class="doc">Convergence criteria</span></a>.</p>
+</div>
 
 
                 </article>

@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Truss - Linear truss 3D element with analytical integration (pyfe3d.truss) &#8212; pyfe3d 0.12.2 documentation</title>
+    <title>Truss - Linear truss 3D element with analytical integration (pyfe3d.truss) &#8212; pyfe3d 0.12.3 documentation</title>
   
   
   
@@ -38,7 +38,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="_static/documentation_options.js?v=f24cbf82"></script>
+    <script src="_static/documentation_options.js?v=56343b9b"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
@@ -121,7 +121,7 @@
   
   
   
-    <p class="title logo__title">pyfe3d 0.12.2 documentation</p>
+    <p class="title logo__title">pyfe3d 0.12.3 documentation</p>
   
 </a></div>
     
@@ -1785,9 +1785,9 @@ read from <code class="docutils literal notranslate"><span class="pre">x</span><
 is normal to the <span class="math notranslate nohighlight">\(x\)</span> axis and to the vector obtained by a cyclic
 permutation of the components of the <span class="math notranslate nohighlight">\(x\)</span> axis, <code class="docutils literal notranslate"><span class="pre">(xj,</span> <span class="pre">xk,</span> <span class="pre">xi)</span></code>, the
 <span class="math notranslate nohighlight">\(y\)</span> axis completes the right-handed system, and the three axes are
-normalized. An element whose <span class="math notranslate nohighlight">\(x\)</span> axis has three equal global
-components gives a null <span class="math notranslate nohighlight">\(z\)</span> axis and a rotation matrix with <code class="docutils literal notranslate"><span class="pre">nan</span></code>
-entries.</p>
+normalized. For an element whose <span class="math notranslate nohighlight">\(x\)</span> axis is along the global
+direction <span class="math notranslate nohighlight">\(\{1, 1, 1\}^\top\)</span> or close to it, that vector is
+parallel to the <span class="math notranslate nohighlight">\(x\)</span> axis and the global <span class="math notranslate nohighlight">\(X\)</span> axis takes its place.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><dl class="simple">
@@ -1822,8 +1822,12 @@ permutation of the components leaves a vector unchanged only when the
 three are equal: <span class="math notranslate nohighlight">\(\boldsymbol{v}_{xy}\)</span> is parallel to
 <span class="math notranslate nohighlight">\(\boldsymbol{e}_x\)</span> for an element along the global direction
 <span class="math notranslate nohighlight">\(\{1, 1, 1\}^\top\)</span>, where <span class="math notranslate nohighlight">\(\|\boldsymbol{e}_x \times
-\boldsymbol{v}_{xy}\|\)</span> vanishes and the division gives the <code class="docutils literal notranslate"><span class="pre">nan</span></code>
-entries.</p>
+\boldsymbol{v}_{xy}\|\)</span> vanishes. When <span class="math notranslate nohighlight">\(\|\boldsymbol{e}_x \times
+\boldsymbol{v}_{xy}\| &lt; 10^{-6}\)</span> the off-axis vector is
+<span class="math notranslate nohighlight">\(\boldsymbol{v}_{xy} = \{1, 0, 0\}^\top\)</span> instead, which makes an
+angle of about 54.7 degrees with such an axis; the threshold keeps
+the cancellation in the cross product from degrading the
+orthogonality of the triad.</p>
 </dd></dl>
 
 </dd></dl>

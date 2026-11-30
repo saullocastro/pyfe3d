@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Tutorial: shells pressed down by a prescribed displacement, Riks’ method &#8212; pyfe3d 0.12.2 documentation</title>
+    <title>Tutorial: shells pressed down by a prescribed displacement, Riks’ method &#8212; pyfe3d 0.12.3 documentation</title>
   
   
   
@@ -39,7 +39,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=f24cbf82"></script>
+    <script src="../_static/documentation_options.js?v=56343b9b"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
@@ -122,7 +122,7 @@
   
   
   
-    <p class="title logo__title">pyfe3d 0.12.2 documentation</p>
+    <p class="title logo__title">pyfe3d 0.12.3 documentation</p>
   
 </a></div>
     
@@ -1086,7 +1086,6 @@ strains, <code class="docutils literal notranslate"><span class="pre">cap_path_c
 import os
 import sys
 import time
-sys.path.insert(0, '..')
 sys.path.insert(0, os.path.join('..', 'tests'))
 
 import numpy as np
@@ -1321,9 +1320,9 @@ for form in ['von Kármán']:
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-von Kármán, R = a        : 127 increments, last load factor 1.000, w/th = 30.00, linear slope 0.3740, 76 s
+von Kármán, R = a        : 127 increments, last load factor 1.000, w/th = 30.00, linear slope 0.3740, 86 s
     w/th increases monotonically: True
-von Kármán, R = a + th/2 : 127 increments, last load factor 1.000, w/th = 30.00, linear slope 0.3706, 77 s
+von Kármán, R = a + th/2 : 127 increments, last load factor 1.000, w/th = 30.00, linear slope 0.3706, 86 s
     w/th increases monotonically: True
 </pre></div></div>
 </div>
@@ -1525,8 +1524,8 @@ for n in [8, 12, 16, 24]:
 <div class="highlight"><pre>
  8x8  cells: F_n 0.3571 (+7.5 %), 0.6300 (+8.6 %), 3 s
 12x12 cells: F_n 0.3404 (+2.5 %), 0.5922 (+2.1 %), 9 s
-16x16 cells: F_n 0.3346 (+0.8 %), 0.5787 (-0.2 %), 19 s
-24x24 cells: F_n 0.3302 (-0.6 %), 0.5688 (-1.9 %), 58 s
+16x16 cells: F_n 0.3346 (+0.8 %), 0.5787 (-0.2 %), 21 s
+24x24 cells: F_n 0.3302 (-0.6 %), 0.5688 (-1.9 %), 67 s
 </pre></div></div>
 </div>
 <p>The loads decrease with the mesh, at <span class="math notranslate nohighlight">\(w/t_h = 6.72\)</span> by 6.0, 2.3 and 1.7 % at each refinement, and are within 5 % of the reference from 12x12 cells; with 8x8 cells they are 7.5 and 8.6 % too high. Measured separately from this notebook, 32x32 cells give <span class="math notranslate nohighlight">\(F_n = 0.3284\)</span> and <span class="math notranslate nohighlight">\(0.5650\)</span>, -1.1 and -2.6 %, with <span class="math notranslate nohighlight">\(R = a\)</span>, and <span class="math notranslate nohighlight">\(0.3253\)</span> and <span class="math notranslate nohighlight">\(0.5596\)</span>, -2.0 and -3.5 %, with <span class="math notranslate nohighlight">\(R = a + t_h/2\)</span>. The decrease slows down without stopping, as the linear crown stiffness above,
@@ -1611,8 +1610,8 @@ plt.show()
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-co-rotational, 12x12 Quad4R, R = a: 164 increments, last load factor 1.000, 76 s
-von Kármán, 12x12 Quad4R, R = a: 126 increments, 38 s
+co-rotational, 12x12 Quad4R, R = a: 164 increments, last load factor 1.000, 91 s
+von Kármán, 12x12 Quad4R, R = a: 126 increments, 49 s
 co-rotational: w/th decreases between 24.61 and 22.75
     w/th  F_n ref |           co-rotational, Quad4R |     von Kármán, Quad4R |     von Kármán, Tria3R
    2.326    0.332 |   0.3344    +0.7 %     14 deg |    +1.2 %            |    +0.8 %
@@ -1792,10 +1791,10 @@ print('Kirchhoff limit at the rising-branch points of Leicester:',
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-von Kármán, Kirchhoff limit, shear_factor = 1000: 65 increments, last load factor 1.000, 30 s
+von Kármán, Kirchhoff limit, shear_factor = 1000: 65 increments, last load factor 1.000, 33 s
     linear stiffness 0.8574 kN/mm; upper limit 49.70 kN at 141.6 mm (+0.9 %), lower limit 37.61 kN at 248.0 mm (+4.5 %); largest rotation 27.2 deg
     w increases monotonically: True
-von Kármán, shear_factor = 1: 74 increments, last load factor 1.000, 51 s
+von Kármán, shear_factor = 1: 74 increments, last load factor 1.000, 56 s
     linear stiffness 0.6886 kN/mm; upper limit 47.47 kN at 156.9 mm (-3.6 %), lower limit 34.65 kN at 257.7 mm (-3.8 %); largest rotation 26.7 deg
     w increases monotonically: True
 Kirchhoff limit, 32x32 cells               pyfe3d  Leicester rel. diff.
@@ -1939,7 +1938,7 @@ Leicester: upper limit 49.25 kN at 138 mm, lower limit 36.00 kN at 237 mm
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-total run time of the notebook: 487 s
+total run time of the notebook: 557 s
 </pre></div></div>
 </div>
 <p>The rotations of this shell stay below 27 degrees, and the co-rotational path is close to the von Kármán one with the same element and mesh: the upper limit load 0.9 % higher, 50.38 against 49.95 kN, and the lower one 0.9 % lower, 37.73 against 38.09 kN, both within the tolerances of Leicester’s solution, +2.3 % and +4.8 %. On this shallow shell the von Kármán strains are adequate, as concluded above; the 16x16 <code class="docutils literal notranslate"><span class="pre">Quad4R</span></code> mesh is coarser than the 32x32 <code class="docutils literal notranslate"><span class="pre">Tria3R</span></code> pairs, whose von Kármán limit

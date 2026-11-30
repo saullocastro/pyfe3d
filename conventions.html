@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Conventions &#8212; pyfe3d 0.12.2 documentation</title>
+    <title>Conventions &#8212; pyfe3d 0.12.3 documentation</title>
   
   
   
@@ -38,7 +38,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="_static/documentation_options.js?v=f24cbf82"></script>
+    <script src="_static/documentation_options.js?v=56343b9b"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
@@ -121,7 +121,7 @@
   
   
   
-    <p class="title logo__title">pyfe3d 0.12.2 documentation</p>
+    <p class="title logo__title">pyfe3d 0.12.3 documentation</p>
   
 </a></div>
     
@@ -1152,8 +1152,9 @@ node <span class="math notranslate nohighlight">\(i\)</span></p></td>
 shell element, hence the side towards which its <code class="docutils literal notranslate"><span class="pre">offset</span></code> is positive,
 follows the node numbering: counterclockwise when
 seen from the tip of <span class="math notranslate nohighlight">\(z\)</span>, see the figures of <a class="reference internal" href="quad4.html#pyfe3d.quad4.Quad4" title="pyfe3d.quad4.Quad4"><code class="xref py py-class docutils literal notranslate"><span class="pre">Quad4</span></code></a> and
-<a class="reference internal" href="tria3r.html#pyfe3d.tria3r.Tria3R" title="pyfe3d.tria3r.Tria3R"><code class="xref py py-class docutils literal notranslate"><span class="pre">Tria3R</span></code></a>. The meshes of the examples number the nodes such that the
-normals of all the elements point to the same side.</p>
+<a class="reference internal" href="tria3r.html#pyfe3d.tria3r.Tria3R" title="pyfe3d.tria3r.Tria3R"><code class="xref py py-class docutils literal notranslate"><span class="pre">Tria3R</span></code></a>. Neighbouring elements numbered in the same sense have
+their normals on the same side of the surface, so that a common <code class="docutils literal notranslate"><span class="pre">offset</span></code>
+or a quantity given along the element <span class="math notranslate nohighlight">\(z\)</span> axis refers to the same side.</p>
 <p>The laminate of a shell element is oriented by a material direction, the
 vector <code class="docutils literal notranslate"><span class="pre">xmati,</span> <span class="pre">xmatj,</span> <span class="pre">xmatk</span></code> of <code class="docutils literal notranslate"><span class="pre">update_rotation_matrix</span></code>, projected onto
 the element plane; the angles of the plies are measured from it. The
