@@ -8,7 +8,7 @@ nearest a shift. The iterative solvers of ARPACK, through
 :func:`scipy.sparse.linalg.eigsh` and :func:`scipy.sparse.linalg.eigs`,
 find them from one factorization, but they return the eigenvalues nearest
 a shift, not necessarily the lowest ones, may miss copies of repeated
-eigenvalues, and do not raise when they do. :mod:`pyfe3d.solver.eigen`
+eigenvalues, and do not raise when they do. :mod:`structfea.solver.eigen`
 therefore transforms each problem into one that the sparse solvers solve
 reliably, verifies every result, and uses a dense solver only as a last
 resort. This page describes the transformations, the verifications and the
@@ -61,7 +61,7 @@ of all the eigenvalues, `(\mu + \sigma)/(\mu - \sigma)` increases in modulus
 with `\mu` in `(-\sigma, \sigma)`, and the most negative `\mu`, i.e. the
 lowest positive load multipliers, come first; otherwise the eigenvalues
 closest to `-\sigma` come back instead, without warning, see
-:func:`pyfe3d.solver.eigen._eigsh_cayley`. The shift is therefore estimated
+:func:`structfea.solver.eigen._eigsh_cayley`. The shift is therefore estimated
 from the matrices by :func:`.estimate_cayley_sigma`: power iterations on
 `\boldsymbol{K}_{C0}^{-1} \boldsymbol{K}_G`, self-adjoint in the inner product of
 `\boldsymbol{K}_{C0}`, whose ratio of `\boldsymbol{K}_{C0}`-norms grows towards the
@@ -74,7 +74,7 @@ exist, the remaining ones are computed with `-\boldsymbol{K}_G`; the number
 requested of each sign is limited by the count of the multipliers of that
 sign, from the inertia below, since ARPACK may not converge when it is
 asked for more eigenvalues of one sign than exist, see
-:func:`pyfe3d.solver.eigen._eigsh_both_signs`.
+:func:`structfea.solver.eigen._eigsh_both_signs`.
 
 
 Verification: residuals and the inertia count
@@ -95,7 +95,7 @@ Every eigenpair returned by a sparse solver is verified, see
   and `10^{-6}` for the frequencies; for a rigid-body mode, whose residual
   and denominator are both round-off errors, the residual is taken
   relative to the matrix norms, see
-  :func:`pyfe3d.solver.eigen._relative_residuals`;
+  :func:`structfea.solver.eigen._relative_residuals`;
 - for symmetric matrices, the absence of an eigenvalue missed below the
   highest one returned, from the inertia of a shifted matrix. With a
   positive definite `\boldsymbol{K}_{C0}`, `\boldsymbol{K}_{C0} + s \boldsymbol{K}_G` is
@@ -134,8 +134,8 @@ is not larger than the machine precision: the eigenpair is then exact for
 matrices that differ from the given ones by perturbations of the order of
 the round-off of their entries (Tisseur 2000, Theorem 1, Eq. (2.3)), e.g. an
 eigenvalue close to zero of a model pre-stressed close to buckling, see
-:func:`pyfe3d.solver.eigen._backward_errors` and
-:func:`pyfe3d.solver.eigen._quadratic_backward_errors`. The buckling
+:func:`structfea.solver.eigen._backward_errors` and
+:func:`structfea.solver.eigen._quadratic_backward_errors`. The buckling
 analysis keeps the relative residual only: a finite load multiplier is never
 null, and a backward error at the round-off does not tell that an
 eigenpair is accurate when the matrix norms are set by stiff penalty
@@ -152,7 +152,7 @@ a single vector, finds in exact arithmetic one eigenvector of each
 eigenspace only, and the other copies only through the rounding errors.
 When the inertia count finds eigenvalues missing below the highest one
 returned, they are computed by deflated passes before the next solver, see
-:func:`pyfe3d.solver.eigen._complete_repeated`: each pass calls
+:func:`structfea.solver.eigen._complete_repeated`: each pass calls
 :func:`.deflated_eigsh`, the shift-invert mode with the eigenvectors already
 found deflated from the operator and another starting vector, which returns
 the eigenvalues nearest the shift not found yet, and the eigenvectors are
@@ -175,7 +175,7 @@ rigid-body modes that have mass. An indefinite `\boldsymbol{K}`, e.g. pre-stress
 beyond buckling, is accepted, its negative `\omega_n^2` giving null
 frequencies. The eigenpairs are verified with the residuals, the backward
 error and, for symmetric matrices, the inertia count of
-:eq:`es-sturm`, see :func:`pyfe3d.solver.eigen._check_freq`.
+:eq:`es-sturm`, see :func:`structfea.solver.eigen._check_freq`.
 
 
 Unsymmetric problems
@@ -188,7 +188,7 @@ searches along the positive real axis: :func:`scipy.sparse.linalg.eigs`
 finds the multipliers nearest a shift `s_j` within a radius `r_j`; the next
 shift is placed beyond the interval of the real axis already covered, until
 the lowest positive real multiplier found is not beyond the covered
-interval, see :func:`pyfe3d.solver.eigen._eigs_shift_search`. A parity
+interval, see :func:`structfea.solver.eigen._eigs_shift_search`. A parity
 check completes the verification of the residuals:
 
 .. math::
@@ -223,7 +223,7 @@ non-singular `\boldsymbol{K}` nor a non-singular `\boldsymbol{M}`, whose singula
 only gives infinite eigenvalues, discarded. Its shift-invert operator needs
 the factorization of the `n \times n` matrix `\boldsymbol{K}_{dyn}(\sigma) =
 \sigma^2 \boldsymbol{M} + \sigma \boldsymbol{C} + \boldsymbol{K}` only (Sec. 6.1, Eq. (6.3)), see
-:func:`pyfe3d.solver.eigen._eigs_qep`. The default shift `\sigma = 1` rad/s
+:func:`structfea.solver.eigen._eigs_qep`. The default shift `\sigma = 1` rad/s
 is the counterpart of the shift `-1` of :func:`.natural_frequency`: with
 `\boldsymbol{C} = \boldsymbol{0}` the factorized matrix is the same, `\boldsymbol{K} +
 \boldsymbol{M}`, and, for `\lambda = \omega_n(-\zeta \pm i \sqrt{1 -
@@ -249,9 +249,9 @@ problem has at most ``max_dense_size`` dofs, 2000 by default, with a
 :class:`.DenseFallbackWarning` giving the reasons of the failures; its
 result is verified as well. Otherwise a ``RuntimeError`` lists every
 attempted solver, such that no unverified result is returned silently, see
-:func:`pyfe3d.solver.eigen._sparse_first`. The dense fallback of the
+:func:`structfea.solver.eigen._sparse_first`. The dense fallback of the
 buckling problem condenses out the dofs where ``KG`` has null rows, see
-:func:`pyfe3d.solver.eigen._condense`. ``sparse_solver=False`` solves the
+:func:`structfea.solver.eigen._condense`. ``sparse_solver=False`` solves the
 full problem with a dense solver and returns all the eigenvalues, without
 verification, as a reference for validations, and ``check=False`` returns
 the first sparse result without verification. The fallback can be turned
@@ -289,8 +289,8 @@ are detected, see :func:`.dsteqr_is_faulty` and :func:`.arpack_max_ncv`,
 and ``ncv`` is then capped at 32: :func:`.capped_eigsh` computes more than
 15 eigenpairs in passes with the eigenvectors already found deflated,
 combined with a Rayleigh-Ritz projection, see
-:mod:`pyfe3d.solver.arpackutils`, which also describes the override with
-the environment variable ``PYFE3D_ARPACK_MAX_NCV``. The verification above
+:mod:`structfea.solver.arpackutils`, which also describes the override with
+the environment variable ``STRUCTFEA_ARPACK_MAX_NCV``. The verification above
 catches such a failure too, which is another reason to keep it on.
 
 

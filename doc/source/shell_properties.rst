@@ -2,9 +2,9 @@ Shell properties
 ================
 
 The shell elements read their constitutive matrices and mass integrals
-from a :class:`.ShellProp`, module :mod:`pyfe3d.shellprop`, passed to every
+from a :class:`.ShellProp`, module :mod:`structfea.shellprop`, passed to every
 ``update_*`` method that needs it; the functions of
-:mod:`pyfe3d.shellprop_utils` create it from the ply data. This chapter
+:mod:`structfea.shellprop_utils` create it from the ply data. This chapter
 gives the equivalent single-layer theory behind these classes: the
 stiffnesses of a ply, their integration through the thickness, the offset
 of the reference surface, the transverse shear stiffness with its
@@ -79,7 +79,7 @@ with `u_5 = (u_1 - u_4)/2`, and the transverse shear invariants `u_6 =
 to ``u7`` of :class:`.MatLamina`, which give the stiffnesses of the
 lamination parameters below. ``MatLamina.rebuild(plane_stress=False)``
 gives the three-dimensional stiffnesses and invariants instead, e.g. for
-continuum shell elements of other codes; the shell elements of ``pyfe3d``
+continuum shell elements of other codes; the shell elements of ``structfea``
 do not use them. Thermal expansion is not modelled. A zero modulus is
 admitted as the limit of a positive-definite material, e.g. the antiplane
 core ``laminaprop = (0, 0, nu12, 0, G13, G23)``, which adds only

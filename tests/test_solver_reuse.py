@@ -3,7 +3,7 @@ r"""Reuse of evaluations and factorizations by the solvers
 - With a ``calc_fext`` that declares ``lbd``, `-\partial \boldsymbol{R}/\partial \lambda`
   is evaluated only together with the tangent stiffness matrix, right after
   ``calc_kC`` and ``calc_kG`` at the same configuration, see
-  :mod:`pyfe3d.solver.callbacks`; the solutions are those of the tests of
+  :mod:`structfea.solver.callbacks`; the solutions are those of the tests of
   ``test_solver_load_factor_dependent_load.py``.
 - Newton-Raphson factorizes the tangent stiffness matrix once per update.
 - The linear static analysis with a configuration-dependent load factorizes
@@ -14,8 +14,8 @@ import numpy as np
 import pytest
 from scipy.sparse import csr_matrix
 
-from pyfe3d.solver import Analysis
-from pyfe3d.solver import newton_raphson, analysis
+from structfea.solver import Analysis
+from structfea.solver import newton_raphson, analysis
 from test_solver_load_factor_dependent_load import SpringsProblem
 
 

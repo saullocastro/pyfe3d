@@ -13,9 +13,9 @@ sys.path.append('..')
 import numpy as np
 from scipy.sparse import coo_matrix
 
-from pyfe3d.beamprop import BeamProp
-from pyfe3d import Truss, TrussData, TrussProbe, DOF, INT, DOUBLE
-from pyfe3d.solver import natural_frequency
+from structfea.beamprop import BeamProp
+from structfea import Truss, TrussData, TrussProbe, DOF, INT, DOUBLE
+from structfea.solver import natural_frequency
 
 def test_truss_natural_freq(refinement=1, mtypes=range(2)):
     r"""First five axial frequencies of a clamped-free rod
@@ -134,7 +134,7 @@ def test_truss_natural_freq(refinement=1, mtypes=range(2)):
         Muu = M[bu, :][:, bu]
 
         num_eigenvalues = 5
-        # NOTE pyfe3d.solver.natural_frequency equilibrates the diagonal
+        # NOTE structfea.solver.natural_frequency equilibrates the diagonal
         #      before calling the eigensolver and returns the circular
         #      frequencies already sorted
         omegan, eigvecsu = natural_frequency(Kuu, Muu, num_eigvalues=num_eigenvalues, tol=1e-3)

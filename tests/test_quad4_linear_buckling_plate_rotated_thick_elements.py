@@ -13,9 +13,9 @@ import pytest
 from numpy import isclose
 from scipy.sparse import coo_matrix
 
-from pyfe3d.shellprop_utils import isotropic_plate
-from pyfe3d import Quad4, Quad4Data, Quad4Probe, INT, DOUBLE, DOF
-from pyfe3d.solver import linear_buckling
+from structfea.shellprop_utils import isotropic_plate
+from structfea import Quad4, Quad4Data, Quad4Probe, INT, DOUBLE, DOF
+from structfea.solver import linear_buckling
 
 
 @pytest.mark.slow
@@ -33,7 +33,7 @@ def test_linear_buckling_plate(plot=False, mode=0):
     slopes at the centroid, ``shear_model = 0`` or ``centroid_slopes = 1``,
     see ``tests/test_quad4_geometric_hourglass.py``. The modified one-point
     shear rule of Hughes, Taylor and Kanoknukulchai (1977) for the thick
-    elements, which :class:`pyfe3d.Quad4` does not use, gives +11.2 %, and
+    elements, which :class:`structfea.Quad4` does not use, gives +11.2 %, and
     with a soft simple support the result is within 3 % of the Kirchhoff
     value.
 
@@ -56,7 +56,7 @@ def test_linear_buckling_plate(plot=False, mode=0):
     With ``K6ROT = 1e4`` the thick plate (``h = 0.05`` m) has a worse
     drilling-to-bending stiffness ratio, causing an ill-conditioned
     ``KC0uu`` (condition number about 1e14);
-    :func:`pyfe3d.solver.linear_buckling` equilibrates the diagonal,
+    :func:`structfea.solver.linear_buckling` equilibrates the diagonal,
     estimates the Cayley shift and verifies that no lower load multiplier
     was missed.
 

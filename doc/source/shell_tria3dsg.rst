@@ -1,7 +1,7 @@
 Tria3DSG: the discrete shear gap triangle
 =========================================
 
-:class:`.Tria3DSG`, module :mod:`pyfe3d.tria3dsg`, is a flat three-node
+:class:`.Tria3DSG`, module :mod:`structfea.tria3dsg`, is a flat three-node
 triangle with the FSDT kinematics of :doc:`shell_formulation`, linear
 interpolation of the six degrees of freedom and transverse shear strains
 obtained with the discrete shear gap (DSG) method of Bletzinger, Bischoff
@@ -80,7 +80,7 @@ shear correction keeps its meaning.
 the operator depend on which node that is, a dependence inherent to the
 method, whose influence decreases with refinement (Bletzinger et al.,
 2000, Sec. 4.1.1): on an irregular triangle the element matrix changes by
-14 and 17 % under the two cyclic relabellings of its nodes. ``pyfe3d``
+14 and 17 % under the two cyclic relabellings of its nodes. ``structfea``
 uses the mean of the three operators,
 
 .. math::
@@ -92,7 +92,7 @@ uses the mean of the three operators,
 
 which inherits the four properties, since each operator has them and they
 are linear in the operator, and which does not depend on the numbering
-of the nodes, see the Notes of :mod:`pyfe3d.tria3dsg`.
+of the nodes, see the Notes of :mod:`structfea.tria3dsg`.
 
 The transverse shear strains have no von Kármán terms, such that the
 DSG operator appears only in ``KC0``. Every operator of the element is
@@ -167,7 +167,7 @@ curvatures and two transverse shear strains, so at least four of their
 modes have no energy, three being rigid-body motions. As the twisting mode
 of the one-point quadrilateral, Eq. (13) of Brockman (1987), the mode exists
 for a single element only: in an assembled mesh the neighbouring elements
-restrain it, see the Notes of :mod:`pyfe3d.tria3dsg`.
+restrain it, see the Notes of :mod:`structfea.tria3dsg`.
 
 
 What the element computes

@@ -19,8 +19,8 @@ sys.path.append('..')
 import numpy as np
 from scipy.sparse import coo_matrix
 
-from pyfe3d.beamprop import BeamProp
-from pyfe3d import BeamC, BeamCData, BeamCProbe, DOF, INT, DOUBLE
+from structfea.beamprop import BeamProp
+from structfea import BeamC, BeamCData, BeamCProbe, DOF, INT, DOUBLE
 
 E = 1.
 NU = 0.3

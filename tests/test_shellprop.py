@@ -1,24 +1,24 @@
 r"""Verify the laminate stiffnesses, materials and lamination parameters.
 
 The `A`, `B`, `D` and constant-strain transverse shear stiffnesses of
-:func:`pyfe3d.shellprop_utils.laminated_plate`,
-:func:`pyfe3d.shellprop_utils.isotropic_plate` and of the lamination-parameter
-route, :func:`pyfe3d.shellprop.shellprop_from_LaminationParameters`, are
+:func:`structfea.shellprop_utils.laminated_plate`,
+:func:`structfea.shellprop_utils.isotropic_plate` and of the lamination-parameter
+route, :func:`structfea.shellprop.shellprop_from_LaminationParameters`, are
 compared against the classical lamination theory evaluated independently in
 this module (``qbar``, ``clt_abd``, ``abar_ts``), for isotropic, orthotropic
 and antiplane-core materials, with and without offset. The materials are
 checked against the plane-stress reduced stiffnesses of Jones (1999), the
 trace normalization against the materials of Melo et al. (2017), Table 1,
-and the gradients of :class:`pyfe3d.shellprop.GradABD` against central
+and the gradients of :class:`structfea.shellprop.GradABD` against central
 finite differences. The remaining tests check the conditioning checks, the
-error messages, the transformation matrices of :class:`pyfe3d.shellprop.Lamina`
+error messages, the transformation matrices of :class:`structfea.shellprop.Lamina`
 and the methods that make a laminate symmetric, balanced, orthotropic or
 smeared.
 
 Notes
 -----
 The reference stiffnesses of the classical lamination theory are computed in
-the tests, independently of pyfe3d, with Reddy et al. [2]_, Part 1, Eq. (12),
+the tests, independently of structfea, with Reddy et al. [2]_, Part 1, Eq. (12),
 p. 8:
 
 .. math::
@@ -81,11 +81,11 @@ import pickle
 import numpy as np
 import pytest
 
-from pyfe3d.shellprop import (Lamina, shellprop_from_LaminationParameters,
+from structfea.shellprop import (Lamina, shellprop_from_LaminationParameters,
         shellprop_from_lamination_parameters, make_balanced_LP,
         make_orthotropic_LP, make_symmetric_LP, LaminationParameters,
         GradABD, ShellProp)
-from pyfe3d.shellprop_utils import (read_laminaprop, laminated_plate,
+from structfea.shellprop_utils import (read_laminaprop, laminated_plate,
         isotropic_plate)
 
 # reference materials for the trace normalization: Ex, Ey, nux, Es and the
@@ -100,7 +100,7 @@ data = {
 # Classical lamination theory
 # ---------------------------
 #
-# Reference stiffnesses computed in the tests, independently of pyfe3d, see
+# Reference stiffnesses computed in the tests, independently of structfea, see
 # the module Notes
 
 def qbar(E1, E2, nu12, G12, thetadeg):

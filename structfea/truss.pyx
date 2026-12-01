@@ -7,11 +7,11 @@
 #cython: embedsignature=True
 #cython: infer_types=False
 """
-=================================================================================
-Truss - Linear truss 3D element with analytical integration (:mod:`pyfe3d.truss`)
-=================================================================================
+====================================================================================
+Truss - Linear truss 3D element with analytical integration (:mod:`structfea.truss`)
+====================================================================================
 
-.. currentmodule:: pyfe3d.truss
+.. currentmodule:: structfea.truss
 
 .. note:: The :class:`.Truss` element does not support linear buckling
           analysis.
@@ -165,8 +165,8 @@ cdef class Truss:
 
     >>> import numpy as np
     >>> from scipy.sparse import coo_matrix
-    >>> from pyfe3d import Truss, TrussData, TrussProbe, DOF, INT, DOUBLE
-    >>> from pyfe3d.beamprop import BeamProp
+    >>> from structfea import Truss, TrussData, TrussProbe, DOF, INT, DOUBLE
+    >>> from structfea.beamprop import BeamProp
     >>> prop = BeamProp()
     >>> prop.A, prop.E = 0.0025, 203e9
     >>> x = np.array([0., 0., 0., 2., 0., 0.])

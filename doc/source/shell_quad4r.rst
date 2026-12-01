@@ -1,7 +1,7 @@
 Quad4R: one-point integration and hourglass control
 ===================================================
 
-:class:`.Quad4R`, module :mod:`pyfe3d.quad4r`, has the kinematics,
+:class:`.Quad4R`, module :mod:`structfea.quad4r`, has the kinematics,
 interpolation and constitutive relation of :class:`.Quad4`, see
 :doc:`shell_formulation`, but integrates the membrane, coupling, bending
 and transverse shear terms with a single point at the centroid, `\xi =
@@ -158,7 +158,7 @@ for each of `u` and `v`, with the derivatives at the centroid, the
 correction terms in `h_x`, `h_y` vanishing for a parallelogram. The
 generalised stiffnesses of Brockman, `0.10 E t/(1 + 1/A)`, are not
 dimensionally homogeneous, and tend to the area `A` only for `A \ll 1` in
-the unit of length of the model; ``pyfe3d`` uses the area itself and,
+the unit of length of the model; ``structfea`` uses the area itself and,
 for a laminate, the membrane moduli of the extensional compliance
 `\boldsymbol{A}^{-1} = [a_{ij}]` in the element axes,
 
@@ -197,7 +197,7 @@ elements, against 20.75, 22.83, 23.54 and 23.81 for the enriched
 :class:`.Quad4`. An enrichment sampled at one point would leave the
 spurious mode `u \propto x`, `v \propto -y`, `r_z \propto \boldsymbol{h}`,
 whose membrane strain at the centroid is cancelled by the enrichment, see
-the Notes of :mod:`pyfe3d.quad4r`.
+the Notes of :mod:`structfea.quad4r`.
 
 
 Geometric stiffness

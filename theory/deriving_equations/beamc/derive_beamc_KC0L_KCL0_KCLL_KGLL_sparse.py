@@ -22,7 +22,7 @@ quantity of the previous formulation is replaced by its element mean
 - BNLm = d(eNLm)/d(ue) = (Hm*ue).T = (1/L)*int_0^L BNL dx
 - EBLm = (1/L)*int_0^L C[0, :]*{BLexx, BLgy, BLgz, BLkx, BLky, BLkz} dx,
   the row of the mean linear axial force Nm = EBLm*ue, with the first row
-  of the sectional stiffness matrix C of pyfe3d.beamprop.BeamProp, i.e.
+  of the sectional stiffness matrix C of structfea.beamprop.BeamProp, i.e.
   (1/L)*int_0^L E*(A*BLexx + Ay*BLky + Az*BLkz) dx without its attribute C
 - NNLm = C00*eNLm
 
@@ -126,10 +126,10 @@ D11 = Matrix([
     [   0,     0,     0,       0,  G13*A,  G13*Ay],
     [   0,     0,     0, -G12*Az, G13*Ay,      GJ]])
 
-# NOTE sectional stiffness matrix C of pyfe3d.beamprop.BeamProp, symmetric,
+# NOTE sectional stiffness matrix C of structfea.beamprop.BeamProp, symmetric,
 #      with the 21 independent entries Cij, i <= j, in the order of the
-#      strains {eps, gammay, gammaz, kx, ky, kz} of pyfe3d, see
-#      pyfe3d.vabs.yu_to_pyfe3d. D is C in the order {exx, ky, kz, gammay,
+#      strains {eps, gammay, gammaz, kx, ky, kz} of structfea, see
+#      structfea.vabs.yu_to_structfea. D is C in the order {exx, ky, kz, gammay,
 #      gammaz, kx} of the rows of BL below
 C = Matrix(6, 6, lambda i, j: var('C%d%d' % (min(i, j), max(i, j)), real=True))
 PERM = [0, 4, 5, 1, 2, 3]

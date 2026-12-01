@@ -87,7 +87,7 @@ The two corrections that a real section needs enter here:
 Applying a correction factor to ``G`` instead of ``G12`` and ``G13`` also
 scales ``GJ`` when ``GJ`` is not set. For an arbitrary section, the shear
 stiffnesses, the torsional stiffness and the couplings follow from the
-cross-sectional analysis of :mod:`pyfe3d.vabs` without assumed factors, see
+cross-sectional analysis of :mod:`structfea.vabs` without assumed factors, see
 :doc:`cross_sectional_analysis`.
 
 
@@ -158,14 +158,14 @@ positive definite, see :doc:`beam_theory`. :class:`.Truss` reads only
 From the cross-sectional analysis to the property
 -------------------------------------------------
 
-:mod:`pyfe3d.vabs` orders the strains as `\{\gamma_{11}, 2\gamma_{12},
+:mod:`structfea.vabs` orders the strains as `\{\gamma_{11}, 2\gamma_{12},
 2\gamma_{13}, \kappa_1, \kappa_2, \kappa_3\}`, with `x_2 = y` and `x_3 = z`,
 and its curvatures are the components of the curvature vector, `\kappa_2 =
 \kappa_z` and `\kappa_3 = -\kappa_y`. Hence the VABS indices ``0, 1, 2, 3, 4,
 5`` become ``0, 1, 2, 3, 5, 4`` and the entries that couple `\kappa_3` with
-another strain change sign, which :func:`.yu_to_pyfe3d` does.
+another strain change sign, which :func:`.yu_to_structfea` does.
 :func:`.beamprop_from_vabs` creates a :class:`.BeamProp` whose ``C`` is a
-matrix in the order of pyfe3d, e.g. ``yu_to_pyfe3d(sec.Kt)``, fills its 11
+matrix in the order of structfea, e.g. ``yu_to_structfea(sec.Kt)``, fills its 11
 attributes from the entries of ``C`` for information, modulus-weighted with
 a reference Young modulus, and, given the :class:`.CrossSection`, copies the
 mass integrals of :meth:`.CrossSection.calc_mass`.

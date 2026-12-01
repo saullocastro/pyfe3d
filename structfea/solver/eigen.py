@@ -1,9 +1,9 @@
 r"""
-================================================
-Eigenvalue analyses (:mod:`pyfe3d.solver.eigen`)
-================================================
+===================================================
+Eigenvalue analyses (:mod:`structfea.solver.eigen`)
+===================================================
 
-.. currentmodule:: pyfe3d.solver.eigen
+.. currentmodule:: structfea.solver.eigen
 
 Linear buckling, with the constitutive and geometric stiffness matrices, and
 natural frequency, with the constitutive stiffness and mass matrices, the
@@ -35,7 +35,7 @@ stiffness, damping and mass matrices, a quadratic eigenvalue problem.
     linked against Intel MKL 2024.2.0 to 2025.0.0, which includes some
     Anaconda builds of SciPy, whenever its parameter ``ncv`` exceeds 32.
     MKL 2025.0.1 or newer is not affected. The faulty versions are detected
-    and ``ncv`` is then capped at 32, see :mod:`pyfe3d.solver.arpackutils`.
+    and ``ncv`` is then capped at 32, see :mod:`structfea.solver.arpackutils`.
     The verification of :func:`check_eigenpairs` catches such a failure,
     which is another reason to keep it on.
 
@@ -121,7 +121,7 @@ The shift estimate, the verification, the dense fallback, the solvers of
 unsymmetric matrices, the order of the load multipliers and the cap of
 ``ncv`` depend only on NumPy and SciPy. The ``dsteqr`` routine of the Intel
 MKL versions in the note above returns wrong eigenvectors for matrices
-larger than 32 by 32, see :mod:`pyfe3d.solver.arpackutils`.
+larger than 32 by 32, see :mod:`structfea.solver.arpackutils`.
 
 """
 import sys
@@ -262,7 +262,7 @@ def diagonal_preconditioner(K, floor=1.e-30):
     `\boldsymbol{A} \boldsymbol{u} = w \boldsymbol{B} \boldsymbol{u}` with `\boldsymbol{u} = \boldsymbol{P} \boldsymbol{y}`, `\boldsymbol{P}` being
     non-singular. The equilibration removes the spread of the diagonal
     entries, which usually reduces the condition number, see the notes of
-    :mod:`pyfe3d.solver.eigen`.
+    :mod:`structfea.solver.eigen`.
 
     """
     d = np.abs(np.asarray(K.diagonal(), dtype=float))
@@ -1029,7 +1029,7 @@ def _eigsh_cayley(K, KG, k, tol, sigma):
         by the Cayley mode and their eigenvectors, sorted by
         :func:`_sort_eigenpairs`. :func:`.capped_eigsh` keeps ARPACK's
         ``ncv`` within the cap of the faulty Intel MKL versions, see
-        :mod:`pyfe3d.solver.arpackutils`, and its fixed starting vector
+        :mod:`structfea.solver.arpackutils`, and its fixed starting vector
         makes the results reproducible.
 
     Notes
@@ -2175,7 +2175,7 @@ def linear_buckling(K, KG, num_eigvalues=6, tol=0, sigma=None,
     eigenvectors.
 
     The sparse solvers run first and the dense solver is a last resort, see
-    the solver policy of :mod:`pyfe3d.solver.eigen`.
+    the solver policy of :mod:`structfea.solver.eigen`.
 
     Parameters
     ----------
@@ -2273,7 +2273,7 @@ def linear_buckling(K, KG, num_eigvalues=6, tol=0, sigma=None,
     as `\boldsymbol{K}_G \boldsymbol{u} = \mu \boldsymbol{K}_{C0} \boldsymbol{u}` with `\lambda = -1/\mu`, whose lowest
     positive load multipliers are the most negative `\mu`, returned by the
     Cayley mode while the shift is large enough, see the notes of
-    :mod:`pyfe3d.solver.eigen`. With ``precondition=True`` the problem
+    :mod:`structfea.solver.eigen`. With ``precondition=True`` the problem
     solved is the one of `\boldsymbol{P} \boldsymbol{K}_{C0} \boldsymbol{P}` and `\boldsymbol{P} \boldsymbol{K}_G \boldsymbol{P}`, with the same
     eigenvalues, see :func:`diagonal_preconditioner`; the verification
     always uses the original matrices.
@@ -2326,7 +2326,7 @@ def linear_buckling(K, KG, num_eigvalues=6, tol=0, sigma=None,
 
     >>> import numpy as np
     >>> from scipy.sparse import diags
-    >>> from pyfe3d.solver import linear_buckling
+    >>> from structfea.solver import linear_buckling
     >>> K = diags(np.arange(1., 11.)).tocsr()
     >>> KG = diags(-np.ones(10)).tocsr()
     >>> eigvals, eigvecs = linear_buckling(K, KG, num_eigvalues=4)
@@ -2650,7 +2650,7 @@ def natural_frequency(K, M, num_eigvalues=6, tol=0, precondition=True,
     missing. When the verification fails or the sparse
     solver raises an error, the dense solver of :func:`_dense_freq` is used
     as a last resort, with a :class:`DenseFallbackWarning`, see the solver
-    policy of :mod:`pyfe3d.solver.eigen`.
+    policy of :mod:`structfea.solver.eigen`.
 
     The eigenpairs are sorted together by increasing frequency, the
     eigenvectors are transformed back to the original degrees-of-freedom,
@@ -2782,7 +2782,7 @@ def natural_frequency(K, M, num_eigvalues=6, tol=0, precondition=True,
 
     >>> import numpy as np
     >>> from scipy.sparse import diags
-    >>> from pyfe3d.solver import natural_frequency
+    >>> from structfea.solver import natural_frequency
     >>> k, m = 1000., 2.
     >>> K = diags([[2*k, 2*k, 2*k, k], -k*np.ones(3), -k*np.ones(3)],
     ...           [0, 1, -1]).tocsr()
@@ -3384,7 +3384,7 @@ def complex_frequency(K, C, M, num_eigvalues=6, tol=0, sigma=None,
     the sparse solver raises an error, the dense solver of
     :func:`_dense_qep`, :func:`scipy.linalg.eig` on the linearization, is
     used as a last resort, with a :class:`DenseFallbackWarning`, see the
-    solver policy of :mod:`pyfe3d.solver.eigen`. Whether an eigenvalue
+    solver policy of :mod:`structfea.solver.eigen`. Whether an eigenvalue
     nearer the shift than the returned ones was missed is not verified.
 
     With ``C`` null, the eigenvalues are ``1j*omegan``, with the natural
@@ -3433,7 +3433,7 @@ def complex_frequency(K, C, M, num_eigvalues=6, tol=0, sigma=None,
     silent : bool, optional
         With ``False``, the solver used and the eigenvalues, damped circular
         frequencies and damping ratios are printed, see
-        :mod:`pyfe3d.solver.logger`. Default ``True``.
+        :mod:`structfea.solver.logger`. Default ``True``.
 
     Returns
     -------
@@ -3570,7 +3570,7 @@ def complex_frequency(K, C, M, num_eigvalues=6, tol=0, sigma=None,
 
     >>> import numpy as np
     >>> from scipy.sparse import diags
-    >>> from pyfe3d.solver import complex_frequency
+    >>> from structfea.solver import complex_frequency
     >>> k, m = 1000., 2.
     >>> K = diags([[2*k, 2*k, 2*k, k], -k*np.ones(3), -k*np.ones(3)],
     ...           [0, 1, -1]).tocsr()

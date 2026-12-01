@@ -23,7 +23,7 @@ import numpy as np
 import pytest
 from scipy.sparse import coo_matrix
 
-from pyfe3d import (Quad4, Quad4Data, Quad4Probe, Quad4R, Quad4RData,
+from structfea import (Quad4, Quad4Data, Quad4Probe, Quad4R, Quad4RData,
                     Quad4RProbe, DOF, INT, DOUBLE)
 
 ELEMENTS = {

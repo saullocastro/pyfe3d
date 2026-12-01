@@ -40,7 +40,7 @@ and the terms that cancel it at the centroid only, storing `A_{55}
 \ell^4 \kappa^2/12` in a square element of side `\ell`, i.e. `(5/12)(\ell/h)^2`
 times its twist energy for an isotropic plate, 42 % at the gate, such that
 a mesh refined across the gate would become abruptly stiffer in torsion.
-:class:`pyfe3d.Quad4` uses instead, for `h/\ell \ge 1`, the assumed
+:class:`structfea.Quad4` uses instead, for `h/\ell \ge 1`, the assumed
 transverse shear strains of the MITC4 element of Dvorkin and Bathe (1984)
 and Bathe and Dvorkin (1985); with ``shear_model = 0`` its thin elements,
 `h/\ell < 1`, keep the one-point rule. With the default ``shear_model =
@@ -78,8 +78,8 @@ import pytest
 from scipy.sparse import coo_matrix
 from scipy.sparse.linalg import spsolve
 
-from pyfe3d.shellprop_utils import isotropic_plate
-from pyfe3d import Quad4, Quad4Data, Quad4Probe, INT, DOUBLE, DOF
+from structfea.shellprop_utils import isotropic_plate
+from structfea import Quad4, Quad4Data, Quad4Probe, INT, DOUBLE, DOF
 
 DISTORTED = np.array([[0., 0.], [2., 0.], [2.3, 1.4], [0.2, 1.1]])
 

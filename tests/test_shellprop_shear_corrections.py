@@ -1,7 +1,7 @@
 r"""Verify the shear correction factors against published values and closed forms.
 
 The shear correction factors ``'chow'``, ``'whitney'``, ``'birman_bert'`` and
-``'thickness_shear'`` of :func:`pyfe3d.shellprop_utils.laminated_plate` are
+``'thickness_shear'`` of :func:`structfea.shellprop_utils.laminated_plate` are
 compared against the values published by Chow (1971), Table 1, Whitney
 (1973), p. 303, Birman and Bert (2002), Table 1, and Noor (1975), Table 1,
 against their homogeneous-plate limits and the closed form of Birman and
@@ -89,8 +89,8 @@ from decimal import Decimal
 import numpy as np
 import pytest
 
-from pyfe3d.shellprop import ShellProp, Lamina, _thickness_shear_frequency
-from pyfe3d.shellprop_utils import (laminated_plate, isotropic_plate,
+from structfea.shellprop import ShellProp, Lamina, _thickness_shear_frequency
+from structfea.shellprop_utils import (laminated_plate, isotropic_plate,
         read_laminaprop)
 
 

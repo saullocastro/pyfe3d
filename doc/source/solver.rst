@@ -1,4 +1,4 @@
-.. automodule:: pyfe3d.solver
+.. automodule:: structfea.solver
 
 .. toctree::
     :maxdepth: 1

@@ -13,7 +13,7 @@ import numpy as np
 from scipy.sparse.linalg import spsolve
 from scipy.sparse import coo_matrix
 
-from pyfe3d import Spring, SpringData, SpringProbe, INT, DOUBLE, DOF
+from structfea import Spring, SpringData, SpringProbe, INT, DOUBLE, DOF
 
 
 def test_spring():

@@ -1,10 +1,10 @@
-r"""Build of the Cython extensions of pyfe3d
+r"""Build of the Cython extensions of structfea
 
 The package metadata, including the version, is in ``pyproject.toml``.
 This file keeps only what ``pyproject.toml`` cannot express: the Cython
 extensions with their compiler flags per platform and the file
-``pyfe3d/version.py``, written from the version of ``pyproject.toml``
-and read by ``pyfe3d.version`` and by the configuration of the documentation.
+``structfea/version.py``, written from the version of ``pyproject.toml``
+and read by ``structfea.version`` and by the configuration of the documentation.
 """
 import platform
 import os
@@ -32,7 +32,7 @@ year = '2026'
 
 
 def write_version_py(version):
-    version_file = os.path.join(setupdir, 'pyfe3d', 'version.py')
+    version_file = os.path.join(setupdir, 'structfea', 'version.py')
     with open(version_file, 'wb') as f:
         f.write(b'__version__ = "%s"\n' % version.encode())
         f.write(b'__year__ = "%s"\n' % year.encode())
@@ -88,64 +88,64 @@ extension_kwargs = dict(
     )
 
 extensions = [
-    Extension('pyfe3d.beamprop',
+    Extension('structfea.beamprop',
         sources=[
-            './pyfe3d/beamprop.pyx',
+            './structfea/beamprop.pyx',
             ],
         **extension_kwargs),
-    Extension('pyfe3d.shellprop',
+    Extension('structfea.shellprop',
         sources=[
-            './pyfe3d/shellprop.pyx',
+            './structfea/shellprop.pyx',
             ],
         **extension_kwargs),
-    Extension('pyfe3d.spring',
+    Extension('structfea.spring',
         sources=[
-            './pyfe3d/spring.pyx',
+            './structfea/spring.pyx',
             ],
         **extension_kwargs),
-    Extension('pyfe3d.truss',
+    Extension('structfea.truss',
         sources=[
-            './pyfe3d/truss.pyx',
+            './structfea/truss.pyx',
             ],
         **extension_kwargs),
-    Extension('pyfe3d.beamlr',
+    Extension('structfea.beamlr',
         sources=[
-            './pyfe3d/beamlr.pyx',
+            './structfea/beamlr.pyx',
             ],
         **extension_kwargs),
-    Extension('pyfe3d.beamc',
+    Extension('structfea.beamc',
         sources=[
-            './pyfe3d/beamc.pyx',
+            './structfea/beamc.pyx',
             ],
         **extension_kwargs),
-    Extension('pyfe3d.tria3r',
+    Extension('structfea.tria3r',
         sources=[
-            './pyfe3d/tria3r.pyx',
+            './structfea/tria3r.pyx',
             ],
         **extension_kwargs),
-    Extension('pyfe3d.tria3dsg',
+    Extension('structfea.tria3dsg',
         sources=[
-            './pyfe3d/tria3dsg.pyx',
+            './structfea/tria3dsg.pyx',
             ],
         **extension_kwargs),
-    Extension('pyfe3d.quad4',
+    Extension('structfea.quad4',
         sources=[
-            './pyfe3d/quad4.pyx',
+            './structfea/quad4.pyx',
             ],
         **extension_kwargs),
-    Extension('pyfe3d.quad4r',
+    Extension('structfea.quad4r',
         sources=[
-            './pyfe3d/quad4r.pyx',
+            './structfea/quad4r.pyx',
             ],
         **extension_kwargs),
-    Extension('pyfe3d.vabs',
+    Extension('structfea.vabs',
         sources=[
-            './pyfe3d/vabs.pyx',
+            './structfea/vabs.pyx',
             ],
         **extension_kwargs),
-    Extension('pyfe3d.corotational',
+    Extension('structfea.corotational',
         sources=[
-            './pyfe3d/corotational.pyx',
+            './structfea/corotational.pyx',
             ],
         **extension_kwargs),
 

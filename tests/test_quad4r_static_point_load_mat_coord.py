@@ -28,8 +28,8 @@ from scipy.sparse.linalg import cg
 
 from scipy.sparse import coo_matrix
 
-from pyfe3d.shellprop_utils import laminated_plate
-from pyfe3d import Quad4R, Quad4RData, Quad4RProbe, INT, DOUBLE, DOF
+from structfea.shellprop_utils import laminated_plate
+from structfea import Quad4R, Quad4RData, Quad4RProbe, INT, DOUBLE, DOF
 
 
 def test_static_plate_quad_point_load(plot=False):

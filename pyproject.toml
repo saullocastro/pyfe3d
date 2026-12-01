@@ -1,5 +1,5 @@
 # NOTE only Cython is needed to build: no Cython module cimports numpy or
-#      scipy, only libc and the .pxd files of pyfe3d
+#      scipy, only libc and the .pxd files of structfea
 [build-system]
 requires = [
     "setuptools>=77",
@@ -9,8 +9,8 @@ requires = [
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "pyfe3d"
-version = "0.12.3"
+name = "structfea"
+version = "0.12.4"
 description = "General-purpose finite element solver for structural analysis and optimization based on Python and Cython"
 readme = "README.md"
 license = "BSD-3-Clause"
@@ -51,15 +51,15 @@ dependencies = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/saullocastro/pyfe3d"
-Documentation = "https://saullocastro.github.io/pyfe3d/"
-Repository = "https://github.com/saullocastro/pyfe3d"
+Homepage = "https://github.com/saullocastro/structfea"
+Documentation = "https://saullocastro.github.io/structfea/"
+Repository = "https://github.com/saullocastro/structfea"
 
 [tool.setuptools.packages.find]
-include = ["pyfe3d*"]
+include = ["structfea*"]
 
 [tool.setuptools.package-data]
-pyfe3d = ["*.pxd", "*.pyx"]
+structfea = ["*.pxd", "*.pyx"]
 
 [tool.pytest.ini_options]
 markers = [

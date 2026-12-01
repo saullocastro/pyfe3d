@@ -15,8 +15,8 @@ import numpy as np
 from scipy.sparse.linalg import spsolve
 from scipy.sparse import coo_matrix
 
-from pyfe3d.shellprop_utils import isotropic_plate
-from pyfe3d import Tria3R, Tria3RData, Tria3RProbe, INT, DOUBLE, DOF
+from structfea.shellprop_utils import isotropic_plate
+from structfea import Tria3R, Tria3RData, Tria3RProbe, INT, DOUBLE, DOF
 
 
 def test_tria3r_static_point_load(plot=False, refinement=1):
@@ -44,7 +44,7 @@ def test_tria3r_static_point_load(plot=False, refinement=1):
     With the centroid-sampled shear of ``shear_model = 0`` and
     ``alpha_shear_locking = 0.7``, the deflection is 26.2 % above the
     reference with 6x10 elements and settles 9.6 % below it with 112x176,
-    see :mod:`pyfe3d.tria3r`.
+    see :mod:`structfea.tria3r`.
 
     Notes
     -----

@@ -28,9 +28,9 @@ import pytest
 from scipy.sparse import coo_matrix
 from scipy.sparse.linalg import spsolve
 
-from pyfe3d.beamprop import BeamProp
-from pyfe3d.shellprop_utils import isotropic_plate
-from pyfe3d import (Quad4, Quad4Data, Quad4Probe, Quad4R, Quad4RData,
+from structfea.beamprop import BeamProp
+from structfea.shellprop_utils import isotropic_plate
+from structfea import (Quad4, Quad4Data, Quad4Probe, Quad4R, Quad4RData,
                     Quad4RProbe, Tria3R, Tria3RData, Tria3RProbe,
                     Tria3DSG, Tria3DSGData, Tria3DSGProbe, BeamC,
                     BeamCData, BeamCProbe, BeamLR, BeamLRData, BeamLRProbe,

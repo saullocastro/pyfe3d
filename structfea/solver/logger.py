@@ -1,9 +1,9 @@
 r"""
-=========================================================
-Log messages of the solvers (:mod:`pyfe3d.solver.logger`)
-=========================================================
+============================================================
+Log messages of the solvers (:mod:`structfea.solver.logger`)
+============================================================
 
-.. currentmodule:: pyfe3d.solver.logger
+.. currentmodule:: structfea.solver.logger
 
 The messages of the non-linear static analyses are printed to the standard
 output, indented with one tab per level, and returned, such that the callers

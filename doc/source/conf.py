@@ -21,10 +21,10 @@
 import os
 import runpy
 
-from pyfe3d.version import __version__, __year__
+from structfea.version import __version__, __year__
 release = __version__
 
-project = 'pyfe3d'
+project = 'structfea'
 author = 'Saullo G. P. Castro'
 copyright = '2021-%s, %s' % (__year__, author)
 

@@ -1,6 +1,6 @@
 r"""Static analysis with inertia relief of unsupported structures
 
-The function :func:`pyfe3d.solver.apply_inertia_relief` is checked with the
+The function :func:`structfea.solver.apply_inertia_relief` is checked with the
 formulation of Barnett et al. (1995), Eqs. (19) to (24). The first tests
 check the function itself: the errors of its inputs, the rigid-body modes,
 zero accelerations for balanced loads and the invariance of the strains
@@ -53,21 +53,21 @@ import pytest
 from numpy.linalg import LinAlgError
 from scipy.sparse import coo_matrix, csc_matrix
 
-from pyfe3d.beamprop import BeamProp
-from pyfe3d.solver import apply_inertia_relief
-from pyfe3d import (Spring, SpringData, SpringProbe, BeamC, BeamCData,
+from structfea.beamprop import BeamProp
+from structfea.solver import apply_inertia_relief
+from structfea import (Spring, SpringData, SpringProbe, BeamC, BeamCData,
                     BeamCProbe, DOF, INT, DOUBLE)
 
 
 def run_inertia_relief(KC0, M, fext, bref, bfix=None):
-    r"""Results of :func:`pyfe3d.solver.apply_inertia_relief` collected in a
+    r"""Results of :func:`structfea.solver.apply_inertia_relief` collected in a
     dict, with the d'Alembert forces
 
     Returns
     -------
     out : dict
         ``u``, ``acc``, ``Phi`` and ``R`` of
-        :func:`pyfe3d.solver.apply_inertia_relief` with
+        :func:`structfea.solver.apply_inertia_relief` with
         ``return_reactions=True``; ``finertia``, the d'Alembert forces
         `-\boldsymbol{M} \boldsymbol{\Phi} \ddot{\boldsymbol{\alpha}}`;
         ``ftot = fext + finertia``; and ``bu``, the free dofs.
@@ -87,7 +87,7 @@ def _free_beam(nel=6, **kwargs):
 
 
 def test_function_input_errors():
-    r"""Errors of :func:`pyfe3d.solver.apply_inertia_relief` for invalid inputs
+    r"""Errors of :func:`structfea.solver.apply_inertia_relief` for invalid inputs
 
     Shapes, Boolean arrays, an empty ``bref``, ``bref`` overlapping ``bfix``
     and an unsymmetric ``KC0`` raise ``ValueError``; a reference support

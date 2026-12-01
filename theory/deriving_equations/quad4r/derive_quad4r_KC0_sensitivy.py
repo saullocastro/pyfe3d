@@ -1090,7 +1090,7 @@ Me_y4[:, :] = wij*(
 #      must be divided by the number of points, 4/wij for a rule whose
 #      equal weights sum to 4, i.e. multiplied by wij/4 and not divided by
 #      wij; the two agree only for wij = 2. Neither is used: this script
-#      generates no code of pyfe3d, K = Ke and M = Me printed below are
+#      generates no code of structfea, K = Ke and M = Me printed below are
 #      never filled, its drilling stiffness, the penalty 2*alphat*A12/h, is
 #      not the one of Quad4R.update_KC0, and Quad4R.update_M has no inertia
 #      for r_z

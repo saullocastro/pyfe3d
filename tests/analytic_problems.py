@@ -1,13 +1,13 @@
 r"""Analytic problems with an exact tangent stiffness matrix
 
-The problems wrap the callables required by :class:`pyfe3d.solver.Analysis`,
+The problems wrap the callables required by :class:`structfea.solver.Analysis`,
 where ``kT = kC + kG`` is the exact Jacobian of ``fint``.
 
 """
 import numpy as np
 from scipy.sparse import csc_matrix
 
-from pyfe3d.solver import Analysis
+from structfea.solver import Analysis
 
 
 class Problem(object):

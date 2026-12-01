@@ -1,4 +1,4 @@
-r"""Tests for :func:`pyfe3d.solver.linear_buckling`: order of the load
+r"""Tests for :func:`structfea.solver.linear_buckling`: order of the load
 multipliers, verification, dense fallback and unsymmetric matrices
 
 With analytic matrices and the Quad4 plate of ``test_solver.py`` under a
@@ -27,10 +27,10 @@ from scipy.sparse import (csc_matrix, csr_matrix, diags, identity, bmat, tril,
 from scipy.sparse.linalg import splu
 from scipy.special import roots_legendre
 
-from pyfe3d.solver import (linear_buckling, check_eigenpairs,
+from structfea.solver import (linear_buckling, check_eigenpairs,
                            estimate_cayley_sigma, DenseFallbackWarning,
                            is_symmetric)
-from pyfe3d.solver import eigen
+from structfea.solver import eigen
 
 from ritz import isotropic_plate, vecf, vecf_xi
 from test_solver import plate_matrices
@@ -503,7 +503,7 @@ def test_raises_when_verification_fails(monkeypatch):
 
 def spy(monkeypatch, names):
     r"""Record the calls of the functions ``names`` of
-    :mod:`pyfe3d.solver.eigen`"""
+    :mod:`structfea.solver.eigen`"""
     calls = []
     for name in names:
         func = getattr(eigen, name)
@@ -954,7 +954,7 @@ def test_eigs_shift_search_ziegler_any_start(monkeypatch, seed):
     vector and, with SciPy 1.17 or newer, the restart vectors of ARPACK,
     which give round-off nu of 0, about 1e-33 or 1e-17 with SciPy 1.17.1,
     the shift search finds no finite load multiplier"""
-    from pyfe3d.solver import arpackutils
+    from structfea.solver import arpackutils
 
     def start_kwargs(n):
         kwargs = {'v0': np.random.RandomState(seed).uniform(-1., 1., n)}
@@ -976,7 +976,7 @@ def test_norm_estimate():
     r"""_norm_estimate is between ||O v||/||v|| and ||O||_2, O = A^-1 KG,
     and exact for the rank-one O of Ziegler's double pendulum, whatever the
     number of degrees-of-freedom where KG is null"""
-    from pyfe3d.solver.arpackutils import start_vector
+    from structfea.solver.arpackutils import start_vector
 
     rng = np.random.default_rng(0)
     for trial in range(10):
@@ -1003,14 +1003,14 @@ def test_eig_complex_mkl_crash_regression(tmp_path):
     2025.0.0, :func:`scipy.linalg.eig` on these real 48 x 48 matrices,
     i.e. the LAPACK driver ``dggev``, corrupts the heap and the process
     exits with the code ``0xc0000374``, whereas the complex driver
-    ``zggev`` of :func:`pyfe3d.solver.eigen._eig_complex` returns. The
+    ``zggev`` of :func:`structfea.solver.eigen._eig_complex` returns. The
     dense solvers of :func:`linear_buckling` for unsymmetric matrices use
     the latter. Run in a subprocess, which a crash does not take down with
     the test session"""
     code = textwrap.dedent("""
         import numpy as np
         from scipy.sparse import csr_matrix
-        from pyfe3d.solver import linear_buckling
+        from structfea.solver import linear_buckling
         rng = np.random.RandomState(4)
         KG = rng.randn(48, 48)
         K = rng.randn(48, 48) + 48*np.eye(48)
@@ -1026,11 +1026,11 @@ def test_eig_complex_mkl_crash_regression(tmp_path):
         assert np.all(res < 1e-8), res
         print('ok')
         """)
-    # NOTE the subprocess imports the pyfe3d of this test session, compiled,
+    # NOTE the subprocess imports the structfea of this test session, compiled,
     #      and runs outside the repository, whose source tree would shadow
-    #      an installed pyfe3d
-    import pyfe3d
-    root = os.path.dirname(os.path.dirname(os.path.abspath(pyfe3d.__file__)))
+    #      an installed structfea
+    import structfea
+    root = os.path.dirname(os.path.dirname(os.path.abspath(structfea.__file__)))
     env = dict(os.environ)
     env['PYTHONPATH'] = os.pathsep.join(
         [root] + [p for p in [env.get('PYTHONPATH')] if p])
@@ -1226,7 +1226,7 @@ def laplacian_3d(n):
 def one_copy_each(eigsh_cayley, rtol=1e-8):
     r"""``_eigsh_cayley`` returning one copy of each repeated eigenvalue,
     the lowest ``k`` of them, as the Lanczos process does in exact
-    arithmetic, see :func:`pyfe3d.solver.arpackutils.deflated_eigsh`"""
+    arithmetic, see :func:`structfea.solver.arpackutils.deflated_eigsh`"""
     def wrapper(K, KG, k, tol, sigma):
         mu, v = eigsh_cayley(K, KG, min(3*k, K.shape[0] - 2), tol, sigma)
         keep = np.ones(mu.size, dtype=bool)
@@ -1241,7 +1241,7 @@ def test_repeated_load_multipliers_completed(monkeypatch, k):
     :func:`laplacian_3d`, of multiplicity 3, are returned without the dense
     fallback when the first call of ``eigsh()`` returns one copy of each,
     the missing copies being found by the deflated passes of
-    :func:`pyfe3d.solver.eigen._complete_repeated`; without them,
+    :func:`structfea.solver.eigen._complete_repeated`; without them,
     ``MAX_COMPLETION_PASSES = 0``, the verification reports the missing
     copies and the dense solver is used"""
     K, lam = laplacian_3d(6)
@@ -1360,7 +1360,7 @@ def test_completion_not_applicable(monkeypatch):
 
 def test_completion_capped_ncv(monkeypatch):
     r"""With ``ncv`` of ARPACK capped, see
-    :func:`pyfe3d.solver.arpackutils.arpack_max_ncv`, each deflated pass
+    :func:`structfea.solver.arpackutils.arpack_max_ncv`, each deflated pass
     asks for at most ``(max_ncv - 1)//2`` eigenpairs, and the missing
     copies of :func:`test_repeated_load_multipliers_completed` are still
     found within ``MAX_COMPLETION_PASSES`` passes"""
@@ -1419,8 +1419,8 @@ def torsion_cylinder_Z33(ntheta):
 
     """
     from scipy.sparse import coo_matrix
-    from pyfe3d.shellprop_utils import laminated_plate
-    from pyfe3d import Quad4, Quad4Data, Quad4Probe, INT, DOUBLE, DOF
+    from structfea.shellprop_utils import laminated_plate
+    from structfea import Quad4, Quad4Data, Quad4Probe, INT, DOUBLE, DOF
     from test_quad4_linear_buckling_cylinder_Nxy import \
         _cylindrical_transformation
     L, R = 0.510, 0.250
@@ -1497,7 +1497,7 @@ def test_repeated_load_multipliers_cylinder():
     mode with ``num_eigvalues=2`` returns 96.4816 and 100.4531, one copy of
     each of the two lowest pairs, the verification reports 1 load multiplier
     missing below 100.443, and the deflated pass of
-    :func:`pyfe3d.solver.eigen._complete_repeated` finds the second copy of
+    :func:`structfea.solver.eigen._complete_repeated` finds the second copy of
     96.4816, here with ``max_dense_size=0``. With 80 elements around the
     circumference ``KG`` has 3680 non-null rows, more than the default
     ``max_dense_size=2000``. Whether the
@@ -1530,9 +1530,9 @@ def test_repeated_load_multipliers_cylinder():
 
 
 def test_complete_repeated_stops():
-    r"""The count of :func:`pyfe3d.solver.eigen._missing_counter` is null
+    r"""The count of :func:`structfea.solver.eigen._missing_counter` is null
     without eigenvalues or at a null shift, and the passes of
-    :func:`pyfe3d.solver.eigen._complete_repeated` stop when no
+    :func:`structfea.solver.eigen._complete_repeated` stop when no
     eigenpair can be added, the subspace being full, or when a pass keeps
     nothing; ``K = diag(1, ..., 6)``, ``M = I``"""
     n = 6

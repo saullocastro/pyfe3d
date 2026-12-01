@@ -16,9 +16,9 @@ from numpy import isclose
 from scipy.sparse.linalg import cg
 from scipy.sparse import coo_matrix, diags as sp_diags
 
-from pyfe3d.shellprop_utils import isotropic_plate
-from pyfe3d import Quad4R, Quad4RData, Quad4RProbe, INT, DOUBLE, DOF
-from pyfe3d.solver import natural_frequency
+from structfea.shellprop_utils import isotropic_plate
+from structfea import Quad4R, Quad4RData, Quad4RProbe, INT, DOUBLE, DOF
+from structfea.solver import natural_frequency
 
 
 def test_nat_freq_pre_stress(plot=False, mode=0, mtypes=range(3), refinement=2):
@@ -39,7 +39,7 @@ def test_nat_freq_pre_stress(plot=False, mode=0, mtypes=range(3), refinement=2):
     0.29 % above the reference, with 20x12 elements 0.21 to 1.39 %,
     with the physical stabilisation of the bending and of the
     transverse shear of Belytschko and Leviathan (1994) [2]_ that Quad4R
-    uses, see :mod:`pyfe3d.quad4r`.
+    uses, see :mod:`structfea.quad4r`.
 
     References
     ----------
@@ -237,7 +237,7 @@ def test_nat_freq_pre_stress(plot=False, mode=0, mtypes=range(3), refinement=2):
         KTuu = KC0uu + KGuu
         kt_diag = KTuu.diagonal()
         kt_diag_inv_sqrt = 1.0/np.sqrt(np.maximum(kt_diag, 1e-30))
-        # NOTE pyfe3d.solver.natural_frequency equilibrates the diagonal
+        # NOTE structfea.solver.natural_frequency equilibrates the diagonal
         #      before calling the eigensolver and returns the circular
         #      frequencies already sorted
         omegan, eigvecsu = natural_frequency(KTuu, Muu, num_eigvalues=num_eigenvalues, tol=1e-6)

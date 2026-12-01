@@ -45,8 +45,8 @@ sys.path.append('..')
 import numpy as np
 from scipy.sparse import coo_matrix
 
-from pyfe3d.shellprop_utils import isotropic_plate
-from pyfe3d import Quad4, Quad4Data, Quad4Probe, INT, DOUBLE, DOF
+from structfea.shellprop_utils import isotropic_plate
+from structfea import Quad4, Quad4Data, Quad4Probe, INT, DOUBLE, DOF
 
 # NOTE MacNeal and Harder's patch, Fig. 2: a rectangle of 0.24 by 0.12 split
 #      into five quadrilaterals by four arbitrarily placed interior nodes
@@ -141,7 +141,7 @@ def bending_field(ncoords, c):
     u[2::DOF] = c*(x**2 + x*y + y**2)/2.
     u[3::DOF] = c*(y + x/2.)
     # NOTE Table 2(b) of MacNeal and Harder: theta_y = -w_x = c*(-x - y/2),
-    #      which with gamma_xz = w_x + r_y, see :mod:`pyfe3d.quad4`, is the
+    #      which with gamma_xz = w_x + r_y, see :mod:`structfea.quad4`, is the
     #      r_y of zero transverse shear
     u[4::DOF] = c*(-x - y/2.)
     return u

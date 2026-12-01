@@ -7,16 +7,16 @@ title: >-
   Cython
 type: software
 abstract: >-
-  The `pyfe3d` module is a general-purpose finite element
+  The `structfea` module is a general-purpose finite element
   solver for structural analysis and optimization based on
   Python and Cython. The main principles guiding the
-  development of `pyfe3d` are: simplicity, efficiency and
+  development of `structfea` are: simplicity, efficiency and
   compatibility. The aimed level of compatibility allows one
   to run this solver in any platform, including the Google
   Colab environment.
 message: >-
   Please, cite this software using:
-  Saullo G. P. Castro. (2026). General-purpose finite element solver based on Python and Cython (Version 0.12.3). Zenodo. DOI: https://doi.org/10.5281/zenodo.6573489.
+  Saullo G. P. Castro. (2026). General-purpose finite element solver based on Python and Cython (Version 0.12.4). Zenodo. DOI: https://doi.org/10.5281/zenodo.6573489.
 authors:
   - given-names: Saullo G. P.
     family-names: Castro
@@ -27,8 +27,8 @@ identifiers:
   - description: This DOI represents all versions, and will always resolve to the latest one
     type: doi
     value: 10.5281/zenodo.6573489
-repository-code: 'https://github.com/saullocastro/pyfe3d'
-url: 'https://saullocastro.github.io/pyfe3d/'
+repository-code: 'https://github.com/saullocastro/structfea'
+url: 'https://saullocastro.github.io/structfea/'
 license: BSD-3-Clause
-version: 0.12.3
-date-released: '2026-11-30'
+version: 0.12.4
+date-released: '2026-12-01'

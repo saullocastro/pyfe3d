@@ -1,6 +1,6 @@
 r"""Cross-sectional analysis of homogeneous isotropic sections
 
-Verification of :class:`pyfe3d.vabs.CrossSection` against elasticity
+Verification of :class:`structfea.vabs.CrossSection` against elasticity
 solutions and published values:
 
 - rectangle: `EA`, `EI_2`, `EI_3` and the Saint-Venant torsion constant
@@ -13,7 +13,7 @@ solutions and published values:
   Saint-Venant flexure solution, :func:`circle_k`; tube: `EA`, `EI`, `GJ`;
 - T-section of Fig. 3 and Table 1 of Yu and Hodges (2005), p. 51;
 - reference axis offset from the centroid: sign of the extension-bending
-  couplings, conversion to the convention of pyfe3d and :class:`BeamProp`.
+  couplings, conversion to the convention of structfea and :class:`BeamProp`.
 
 Notes
 -----
@@ -46,7 +46,7 @@ import os
 import numpy as np
 import pytest
 
-from pyfe3d.vabs import (CrossSection, isotropic, yu_to_pyfe3d,
+from structfea.vabs import (CrossSection, isotropic, yu_to_structfea,
                          beamprop_from_vabs, classical_from_timoshenko)
 
 sys.path.append(os.path.dirname(__file__))
@@ -344,20 +344,20 @@ def test_T_section_Yu2005_Table1(nu, c2, c3):
 @pytest.mark.parametrize('d2, d3', [(0.3, 0.), (0., 0.4), (0.3, -0.2)])
 def test_offset_reference_axis(d2, d3):
     r"""Rectangle with its centroid at `(d_2, d_3)`: extension-bending and
-    shear-twist couplings, centres, conversion to the convention of pyfe3d
+    shear-twist couplings, centres, conversion to the convention of structfea
     and :class:`BeamProp` against the centroidal properties transported to
     the reference axis
 
     Notes
     -----
-    In the convention of :mod:`pyfe3d.vabs`, the axial strain is
+    In the convention of :mod:`structfea.vabs`, the axial strain is
     `\gamma_{11} + x_3 \kappa_2 - x_2 \kappa_3`, Eq. (36) of [1]_, such
     that the extension-bending couplings of a homogeneous
     isotropic section are `\langle E (-x_2) \rangle = -E A d_2` with
     `\kappa_3` and `\langle E x_3 \rangle = E A d_3` with `\kappa_2`. In the
-    convention of pyfe3d they become `E A d_2 = E Q_z` with `\kappa_y` and
+    convention of structfea they become `E A d_2 = E Q_z` with `\kappa_y` and
     `E A d_3 = E Q_y` with `\kappa_z`, as in the rigid cross section of
-    :class:`pyfe3d.BeamC`. The shear centre and the tension centre are at
+    :class:`structfea.BeamC`. The shear centre and the tension centre are at
     the centroid, and the shear-twist couplings are those of the transport
     of the centroidal matrix to the reference axis.
 
@@ -389,11 +389,11 @@ def test_offset_reference_axis(d2, d3):
     assert np.allclose(sec.tension_centre, [d2, d3], atol=1e-10)
     assert np.allclose(sec.shear_centre, [d2, d3], atol=1e-10)
     assert np.allclose(sec.mass_centre, [d2, d3], atol=1e-10)
-    # NOTE convention of pyfe3d, {N, Vy, Vz, Mx, Mz, My}
-    Cs = yu_to_pyfe3d(Kt)
+    # NOTE convention of structfea, {N, Vy, Vz, Mx, Mz, My}
+    Cs = yu_to_structfea(Kt)
     assert np.isclose(Cs[0, 4], E*A*d2, atol=atol)
     assert np.isclose(Cs[0, 5], E*A*d3, atol=atol)
-    Ccl = yu_to_pyfe3d(Kc)
+    Ccl = yu_to_structfea(Kc)
     assert np.isclose(Ccl[0, 2], E*A*d2, atol=atol)
     assert np.isclose(Ccl[0, 3], E*A*d3, atol=atol)
     prop = beamprop_from_vabs(Cs, E, sec=sec)

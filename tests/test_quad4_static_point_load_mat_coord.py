@@ -25,8 +25,8 @@ import numpy as np
 from scipy.sparse.linalg import cg
 from scipy.sparse import coo_matrix
 
-from pyfe3d.shellprop_utils import laminated_plate
-from pyfe3d import Quad4, Quad4Data, Quad4Probe, INT, DOUBLE, DOF
+from structfea.shellprop_utils import laminated_plate
+from structfea import Quad4, Quad4Data, Quad4Probe, INT, DOUBLE, DOF
 
 
 def test_static_plate_quad_point_load(plot=False):

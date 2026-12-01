@@ -1,6 +1,6 @@
-r"""Tests for :mod:`pyfe3d.solver`, against the analytical solutions of a simply supported plate
+r"""Tests for :mod:`structfea.solver`, against the analytical solutions of a simply supported plate
 
-The helpers of :mod:`pyfe3d.solver` (diagonal preconditioner, estimate of the
+The helpers of :mod:`structfea.solver` (diagonal preconditioner, estimate of the
 Cayley shift, positive-definiteness test, verification of the eigenpairs) are
 checked on small diagonal matrices with known eigenvalues and on the plate
 assembled by ``plate_matrices``. The plate is the one of
@@ -42,9 +42,9 @@ from scipy.sparse import coo_matrix, diags, csr_matrix
 from scipy.sparse.linalg import eigsh
 from scipy.linalg import eigh, hilbert
 
-from pyfe3d.shellprop_utils import isotropic_plate
-from pyfe3d import Quad4, Quad4Data, Quad4Probe, INT, DOUBLE, DOF
-from pyfe3d.solver import (diagonal_preconditioner, estimate_cayley_sigma,
+from structfea.shellprop_utils import isotropic_plate
+from structfea import Quad4, Quad4Data, Quad4Probe, INT, DOUBLE, DOF
+from structfea.solver import (diagonal_preconditioner, estimate_cayley_sigma,
                            is_positive_definite, check_eigenpairs,
                            linear_buckling, natural_frequency)
 

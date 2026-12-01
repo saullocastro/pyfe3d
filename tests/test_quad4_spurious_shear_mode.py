@@ -1,7 +1,7 @@
 r"""The two zero-energy modes of the selectively underintegrated element
 
 These tests record a known and documented property of the element of
-``shear_model = 0`` of :class:`pyfe3d.Quad4`, the one-point transverse shear
+``shear_model = 0`` of :class:`structfea.Quad4`, the one-point transverse shear
 of Hughes et al. (1977) for `h/\ell < 1`; they do not report an
 implementation error. The default ``shear_model = 1`` takes the assumed
 transverse shear strains of the MITC4 element for every thickness, which
@@ -28,7 +28,7 @@ of ``drilling_model``, which changes only the in-plane part of the element.
 
 Their Figure 10 uses the rotations `\theta_1` and `\theta_2` of the normal,
 which pair with `\partial w/\partial x_1` and `\partial w/\partial x_2` in the
-shear energy of their Eq. 7. Against the convention of pyfe3d, where
+shear energy of their Eq. 7. Against the convention of structfea, where
 `\gamma_{xz} = w_{,x} + r_y` and `\gamma_{yz} = w_{,y} - r_x`, that makes
 `\theta_1 = -r_y` and `\theta_2 = r_x`, so the two modes read:
 
@@ -51,7 +51,7 @@ element, which moves the `(\partial w/\partial x_\alpha)^2` contributions to a
 two-by-two rule and leaves the rest at one point, and recommends it "when the
 t/h ratio exceeds unity". The modified rule stores spurious shear energy in
 a state of pure twist, see ``tests/test_quad4_thick_twist.py``, and
-:class:`pyfe3d.Quad4` does not use it: the elements with `h/\ell \ge 1` use
+:class:`structfea.Quad4` does not use it: the elements with `h/\ell \ge 1` use
 the assumed transverse shear strains of Dvorkin and Bathe given at the end of
 this docstring, which remove both modes. The gate is measured below: Modes 1 and 2 cost nothing at `h/\ell
 < 1`, and at `h/\ell \ge 1` exactly the energies of their transverse shear
@@ -93,7 +93,7 @@ written to avoid, and which its Tables I and II report for the beam.
 Ungating the paper's own modified scheme is worse still, locking the plate to
 the same degree while also making the strip 33 times too stiff. The remedy
 that removes the modes without locking is an assumed transverse shear field,
-which :class:`pyfe3d.Quad4` uses for `h/\ell \ge 1`, and for
+which :class:`structfea.Quad4` uses for `h/\ell \ge 1`, and for
 every thickness with the default ``shear_model = 1``, whereas with
 ``shear_model = 0`` the thin elements keep the one-point rule and the two
 modes, see Dvorkin and Bathe (1984) and Bathe and Dvorkin (1985).
@@ -131,8 +131,8 @@ import numpy as np
 from scipy.sparse import coo_matrix
 from scipy.sparse.linalg import spsolve
 
-from pyfe3d.shellprop_utils import isotropic_plate
-from pyfe3d import (Quad4, Quad4Data, Quad4Probe, Quad4R, Quad4RData,
+from structfea.shellprop_utils import isotropic_plate
+from structfea import (Quad4, Quad4Data, Quad4Probe, Quad4R, Quad4RData,
                     Quad4RProbe, Tria3R, Tria3RData, Tria3RProbe, INT, DOUBLE,
                     DOF)
 
@@ -189,7 +189,7 @@ def element_K(cls, Data, Probe, ncoords, h, drilling_model=0, legacy=True):
 
 
 def htk_modes(xe, num_nodes):
-    r"""Modes 1 and 2 of Figure 10, in the convention of pyfe3d"""
+    r"""Modes 1 and 2 of Figure 10, in the convention of structfea"""
     xc = xe[:, 0].mean()
     yc = xe[:, 1].mean()
     mode1 = np.zeros(DOF*num_nodes)
@@ -668,7 +668,7 @@ def test_torsion_of_a_one_element_wide_strip():
     still grade F, and is not asserted at ny > 1. The default Tria3R, the
     discrete shear gap field of ``shear_model = 1``, is 33 per
     cent too stiff on every one of the three meshes, grade D, the same as
-    :class:`pyfe3d.Tria3DSG`, with six pairs of triangles along the length;
+    :class:`structfea.Tria3DSG`, with six pairs of triangles along the length;
     it is asserted at ny=1 only.
 
     Quad4 and Quad4R converge to the same twist, about 1.067 times 0.03208,

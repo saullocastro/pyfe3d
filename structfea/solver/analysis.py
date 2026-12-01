@@ -1,9 +1,9 @@
 r"""
-=============================================================================
-Static analyses of a model given by callables (:mod:`pyfe3d.solver.analysis`)
-=============================================================================
+================================================================================
+Static analyses of a model given by callables (:mod:`structfea.solver.analysis`)
+================================================================================
 
-.. currentmodule:: pyfe3d.solver.analysis
+.. currentmodule:: structfea.solver.analysis
 
 The class :class:`Analysis` receives the callables that compute the force
 vectors and the stiffness matrices of a model and runs a linear static
@@ -107,7 +107,7 @@ class FreeDofs(object):
 
     >>> import numpy as np
     >>> from scipy.sparse import csr_matrix
-    >>> from pyfe3d.solver import FreeDofs
+    >>> from structfea.solver import FreeDofs
     >>> k = 1000.
     >>> KC0 = csr_matrix([[k, -k, 0.], [-k, 2*k, -k], [0., -k, k]])
     >>> def calc_fext(inc=1., silent=False):
@@ -684,7 +684,7 @@ class Analysis(object):
 
     >>> import numpy as np
     >>> from scipy.sparse import csr_matrix
-    >>> from pyfe3d.solver import Analysis
+    >>> from structfea.solver import Analysis
     >>> k, k3 = 1000., 1.e6
     >>> def calc_fext(inc=1., silent=False):
     ...     return inc*np.array([10.])

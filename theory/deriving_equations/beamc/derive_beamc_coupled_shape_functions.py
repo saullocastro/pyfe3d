@@ -10,7 +10,7 @@ Shape functions of BeamC from the coupled sectional equations (derived here)
 
 Strain energy per unit length (eps^T C eps)/2, with the generalized strains
 eps = {u_x, v_x - rz, w_x + ry, rx_x, -rz_x, ry_x} and any symmetric
-positive definite 6x6 C, see the notes of pyfe3d.beamc.BeamC.
+positive definite 6x6 C, see the notes of structfea.beamc.BeamC.
 
 1. Equilibrium of a prismatic element loaded only at its nodes: with the
    virtual work, the sectional forces F = C eps = {N, Vy, Vz, Mx, M4, M5}
@@ -29,8 +29,8 @@ positive definite 6x6 C, see the notes of pyfe3d.beamc.BeamC.
 4. KC0 = int (B^T C B) dx = Hf^T (int M^T S M dx) Hf = G^T Fc^-1 G,
    G = [-R(L), I], since T^T (int M^T S M dx) T = Fc.
 
-pyfe3d.beamc.BeamC evaluates steps 1-4 numerically, at run time, from S
-(``_coupled_fields`` in pyfe3d/beamc.pyx) when C has couplings other than
+structfea.beamc.BeamC evaluates steps 1-4 numerically, at run time, from S
+(``_coupled_fields`` in structfea/beamc.pyx) when C has couplings other than
 C[0, 3]; otherwise it uses the closed-form expressions of the shape
 functions of Luo (2008), printed by the other scripts of this folder.
 

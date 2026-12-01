@@ -10,7 +10,7 @@ on: [push]
 #      The job therefore runs the tests twice, in 4 processes of
 #      pytest-xdist:
 #      1. every test, with the optimized build, which measures the Python
-#         code, pyfe3d/solver among it, at little cost;
+#         code, structfea/solver among it, at little cost;
 #      2. with the line-traced build, every test except those marked slow,
 #         -m "not slow", the slowest ones under line tracing, none of which
 #         covers a line of the .pyx files that the other tests do not cover,

@@ -5,7 +5,7 @@ height `z_a` above its node. The degrees-of-freedom of the flat element are
 `J u_e`, `u_f = u - z_a r_y`, `v_f = v + z_a r_x`, the others unchanged
 (derived here, from `\delta u^f_a = \delta u_a + \mathrm{Spin}(r_a) \delta
 \psi_a` with `r_a = z_a e_3`, the first order of the offsets of
-``pyfe3d.corotational.CorotationalShell``).
+``structfea.corotational.CorotationalShell``).
 
 Checked symbolically here, for the post-steps written in ``quad4.pyx`` and
 ``quad4r.pyx``, reimplemented line by line in Python:
@@ -20,7 +20,7 @@ Checked symbolically here, for the post-steps written in ``quad4.pyx`` and
 4. ``_warp_KE`` is the second derivative of the work of the nodal forces
    `n_a` of the flat element on the second-order displacement of the flat
    node, `-(R_a - I) r_a`, at `\psi_a = 0`, and is equal to
-   ``dLambdaT_m(0, n x r) - Spin(n) Spin(r)`` of ``pyfe3d.corotational``
+   ``dLambdaT_m(0, n x r) - Spin(n) Spin(r)`` of ``structfea.corotational``
    (numerically);
 5. `J` is ``CorotationalShell._offset_jacobian`` at `\psi = 0`, in element
    coordinates (numerically);
@@ -195,8 +195,8 @@ def main():
     print('4. _warp_KE = Hessian of the work of n on the second-order '
           'offset: OK')
 
-    from pyfe3d.corotational import dLambdaT_m
-    from pyfe3d.corotational import spin as spin_np
+    from structfea.corotational import dLambdaT_m
+    from structfea.corotational import spin as spin_np
     rng = np.random.default_rng(1)
     for _ in range(5):
         nn = rng.standard_normal(3)
@@ -209,9 +209,9 @@ def main():
 
     # 5. J against CorotationalShell._offset_jacobian at psi = 0
     import warnings
-    from pyfe3d import Quad4R, Quad4RProbe
-    from pyfe3d.shellprop_utils import isotropic_plate
-    from pyfe3d.corotational import CorotationalShell, Lambda
+    from structfea import Quad4R, Quad4RProbe
+    from structfea.shellprop_utils import isotropic_plate
+    from structfea.corotational import CorotationalShell, Lambda
     X0 = np.array([[0., 0, 0], [1.0, 0.05, 0.03], [1.1, 0.9, -0.02],
                    [-0.05, 1.0, 0.04]])
     q = Quad4R(Quad4RProbe())

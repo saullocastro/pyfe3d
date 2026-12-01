@@ -13,7 +13,7 @@ square plate, side 0.5, `b/h = 100`, uniaxial compression, `A_{44}` and
 `A_{55}` reduced to a fraction of the isotropic value, against Eq. (1) of
 Seide and Stowell (1950), with the one-point transverse shear of
 ``shear_model = 0`` and the slopes at the two-by-two points (``2x2``, a
-combination that :class:`pyfe3d.Quad4` does not offer) and at the centroid
+combination that :class:`structfea.Quad4` does not offer) and at the centroid
 (``shear_model = 0``), and with the MITC4 strains of ``shear_model = 1`` and
 the slopes at the centroid (``centroid_slopes = 1``) and at the two-by-two
 points (default)::
@@ -39,7 +39,7 @@ and 4.13, 4.03, 4.01 and 4.00, +0.021 %.
 
 Notes
 -----
-With ``shear_model = 0`` the elements of :class:`pyfe3d.Quad4` with
+With ``shear_model = 0`` the elements of :class:`structfea.Quad4` with
 `h/\ell < 1` integrate the transverse shear with one point at the centroid,
 after Hughes et al. (1977), such that the hourglass pattern of `w`, `w =
 \xi \eta` with zero rotations, has no stiffness in KC0, see
@@ -56,7 +56,7 @@ the physical buckling load, once the transverse shear stiffness is low
 compared with the bending stiffness, as in a sandwich plate.
 
 The slopes therefore depend on ``shear_model``, see the Notes of
-:meth:`pyfe3d.Quad4.update_KG`: with ``shear_model = 0`` they are taken at
+:meth:`structfea.Quad4.update_KG`: with ``shear_model = 0`` they are taken at
 the centroid, where the pattern has no slope, and with the default
 ``shear_model = 1``, the assumed transverse shear strains of the MITC4
 element, which give the pattern its transverse shear stiffness, at the
@@ -104,9 +104,9 @@ import pytest
 from numpy import isclose
 from scipy.sparse import coo_matrix
 
-from pyfe3d.shellprop_utils import isotropic_plate
-from pyfe3d import Quad4, Quad4Data, Quad4Probe, INT, DOUBLE, DOF
-from pyfe3d.solver import linear_buckling
+from structfea.shellprop_utils import isotropic_plate
+from structfea import Quad4, Quad4Data, Quad4Probe, INT, DOUBLE, DOF
+from structfea.solver import linear_buckling
 
 E = 203.e9
 NU = 0.33

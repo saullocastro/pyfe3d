@@ -31,11 +31,11 @@ var('L, E, Iyy, Izz, Iyz, G12, G13, GJ, A, Ay, Az', real=True, positive=True)
 Iy = Izz
 Iz = Iyy
 # NOTE two transverse shear moduli, as the attributes of
-#      pyfe3d.beamprop.BeamProp: G12 for the shear strain exy of the plane
+#      structfea.beamprop.BeamProp: G12 for the shear strain exy of the plane
 #      xy (v, rz) and G13 for exz of the plane xz (w, ry), and the torsional
 #      stiffness GJ given directly; see the shear block of D, checked in
 #      derive_beamc_KC0_sparse.py
-# alphay = -12*C44/(C11*L**2), negative: see the Notes of pyfe3d.beamc.BeamC
+# alphay = -12*C44/(C11*L**2), negative: see the Notes of structfea.beamc.BeamC
 #     (Luo 2008 Eq. (17); Eq. (21) prints the sign wrongly), from the
 #     diagonal of the sectional stiffness matrix C defined below, which is
 #     -12*E*Iy/(G12*A*L**2) without the attribute C of BeamProp

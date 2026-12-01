@@ -1,4 +1,4 @@
-r"""Tests for :mod:`pyfe3d.solver.arpackutils`: ``ncv <= 32`` against the
+r"""Tests for :mod:`structfea.solver.arpackutils`: ``ncv <= 32`` against the
 ``dsteqr`` bug of Intel MKL 2024.2.0 to 2025.0.0
 
 The detection of the LAPACK library, of the MKL version and of a faulty
@@ -16,9 +16,9 @@ from scipy.linalg import block_diag, eigh
 from scipy.sparse import csc_matrix, csr_matrix, diags
 from scipy.sparse.linalg import ArpackError, eigs, eigsh
 
-from pyfe3d.solver import arpackutils
-from pyfe3d.solver import linear_buckling, natural_frequency
-from pyfe3d.solver.eigen import (check_eigenpairs, _eigh_condensed,
+from structfea.solver import arpackutils
+from structfea.solver import linear_buckling, natural_frequency
+from structfea.solver.eigen import (check_eigenpairs, _eigh_condensed,
                                  estimate_cayley_sigma, _sort_eigenpairs,
                                  diagonal_preconditioner)
 
@@ -40,7 +40,7 @@ def detection(monkeypatch):
         monkeypatch.setattr(arpackutils, 'lapack_is_mkl', lambda: is_mkl)
         monkeypatch.setattr(arpackutils, 'mkl_version', lambda: version)
         monkeypatch.setattr(arpackutils, 'ARPACK_MAX_NCV', None)
-        monkeypatch.delenv('PYFE3D_ARPACK_MAX_NCV', raising=False)
+        monkeypatch.delenv('STRUCTFEA_ARPACK_MAX_NCV', raising=False)
         arpackutils._auto_max_ncv.cache_clear()
     yield set_detection
     arpackutils._auto_max_ncv.cache_clear()
@@ -84,9 +84,9 @@ def test_arpack_max_ncv_override(detection, monkeypatch):
     assert arpackutils.arpack_max_ncv() == 32
     for value, expected in [('0', None), ('none', None), ('48', 48),
                             ('auto', 32), ('', 32)]:
-        monkeypatch.setenv('PYFE3D_ARPACK_MAX_NCV', value)
+        monkeypatch.setenv('STRUCTFEA_ARPACK_MAX_NCV', value)
         assert arpackutils.arpack_max_ncv() == expected
-    monkeypatch.setenv('PYFE3D_ARPACK_MAX_NCV', '0')
+    monkeypatch.setenv('STRUCTFEA_ARPACK_MAX_NCV', '0')
     for value, expected in [(0, None), (40, 40), ('auto', 32), (None, None)]:
         monkeypatch.setattr(arpackutils, 'ARPACK_MAX_NCV', value)
         assert arpackutils.arpack_max_ncv() == expected
@@ -165,7 +165,7 @@ def test_dsteqr_probe_agrees_with_mkl_version():
 def test_capped_eigsh_single_call_without_cap(monkeypatch):
     """Without the cap, SciPy's default ncv in a single call, whose result is
     only correct when dsteqr is not faulty"""
-    from pyfe3d.solver import arpackutils as au
+    from structfea.solver import arpackutils as au
 
     monkeypatch.setattr(au, 'ARPACK_MAX_NCV', 0)
     calls = []
@@ -309,11 +309,11 @@ def test_eigs_restart_reproducible():
     that ``(K^-1 KG)**2 v0`` is null: the Krylov subspace of ``v0`` is
     invariant after two vectors, and ARPACK needs new starting vectors. The
     ten calls give identical results since
-    :func:`pyfe3d.solver.arpackutils.start_kwargs` passes, at each call,
+    :func:`structfea.solver.arpackutils.start_kwargs` passes, at each call,
     ``v0`` and a :class:`numpy.random.Generator` with the seed ``42`` as
     ``rng``, from which the new starting vectors are drawn.
     """
-    from pyfe3d.solver.eigen import _eigs_shifted, _splu
+    from structfea.solver.eigen import _eigs_shifted, _splu
 
     k, l = 3., 0.5
     K = csc_matrix(block_diag(np.array([[2*k, -k], [-k, k]]),

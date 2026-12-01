@@ -24,7 +24,7 @@ the two must be used together.
 The counts below are taken over the in-plane subspace `\{u, v, r_z\}`, which
 is where the drilling formulation is responsible for the rank. The number of
 zero eigenvalues of the full element matrix of a single free element depends
-on the transverse shear rule of Quad4, see :mod:`pyfe3d.quad4`, identically
+on the transverse shear rule of Quad4, see :mod:`structfea.quad4`, identically
 for both drilling models. With the default ``shear_model = 1`` the assumed
 transverse shear strains of MITC4 leave only the six rigid-body modes, for
 any `h/\ell`, `\ell` the square root of the element area. With
@@ -71,8 +71,8 @@ sys.path.append('..')
 import numpy as np
 from scipy.sparse import coo_matrix
 
-from pyfe3d.shellprop_utils import isotropic_plate, laminated_plate
-from pyfe3d import Quad4, Quad4Data, Quad4Probe, INT, DOUBLE, DOF
+from structfea.shellprop_utils import isotropic_plate, laminated_plate
+from structfea import Quad4, Quad4Data, Quad4Probe, INT, DOUBLE, DOF
 
 SQUARE = np.array([[0., 0., 0.], [1., 0., 0.], [1., 1., 0.], [0., 1., 0.]])
 DISTORTED = np.array([[0., 0., 0.], [2., 0., 0.], [2.3, 1.4, 0.],
@@ -329,7 +329,7 @@ def test_B5_symmetry():
 
 
 def quad4r_KC0(ncoords, prop, drilling_model=0, K6ROT=100., gamma_rz=-1.):
-    from pyfe3d import Quad4R, Quad4RData, Quad4RProbe
+    from structfea import Quad4R, Quad4RData, Quad4RProbe
     data = Quad4RData()
     probe = Quad4RProbe()
     el = Quad4R(probe)
@@ -353,7 +353,7 @@ def quad4r_KC0(ncoords, prop, drilling_model=0, K6ROT=100., gamma_rz=-1.):
 
 
 def test_B6_quad4r_drilling_rank_and_energy():
-    r"""The drilling stiffness of :class:`pyfe3d.Quad4R`
+    r"""The drilling stiffness of :class:`structfea.Quad4R`
 
     With either the physics-based coefficient `\gamma_{r_z} = A_{66}` or
     the fictitious `K6ROT \cdot 10^{-6} A_{66}`, the in-plane block must
@@ -366,7 +366,7 @@ def test_B6_quad4r_drilling_rank_and_energy():
     -----
     That element applies the regularised operator of Hughes and Brezzi
     (1989) without the enrichment of Allman (1984), see the module
-    documentation of :mod:`pyfe3d.quad4r`, with either the physics-based
+    documentation of :mod:`structfea.quad4r`, with either the physics-based
     coefficient `\gamma_{r_z} = A_{66}` or the fictitious `K6ROT \cdot
     10^{-6} A_{66}`. The operator and its quadrature, two points per
     direction, are the same in both cases, so both must give the in-plane

@@ -7,11 +7,11 @@
 #cython: embedsignature=True
 #cython: infer_types=False
 r"""
-===============================================================
-Variational asymptotic sectional analysis (:mod:`pyfe3d.vabs`)
-===============================================================
+=================================================================
+Variational asymptotic sectional analysis (:mod:`structfea.vabs`)
+=================================================================
 
-.. currentmodule:: pyfe3d.vabs
+.. currentmodule:: structfea.vabs
 
 Cross-sectional analysis of prismatic beams with arbitrary geometry and
 anisotropic, non-homogeneous materials, discretized with two-dimensional
@@ -23,9 +23,9 @@ centre, the shear centre and the mass properties, and the `5 \times 5`
 stiffness of the generalized Vlasov model, for thin-walled open sections.
 The functions
 :func:`.isotropic` and :func:`.orthotropic` create the material matrices,
-:func:`.rotate_material` rotates them, :func:`.yu_to_pyfe3d` and
-:func:`.pyfe3d_to_yu` convert the stiffness matrices between the ordering
-and signs of this module and those of the beam elements of pyfe3d, and
+:func:`.rotate_material` rotates them, :func:`.yu_to_structfea` and
+:func:`.structfea_to_yu` convert the stiffness matrices between the ordering
+and signs of this module and those of the beam elements of structfea, and
 :func:`.beamprop_from_vabs` creates a :class:`.BeamProp` with the full
 matrix. The methods :meth:`.CrossSection.warping` and
 :meth:`.CrossSection.triangles` give the warping displacements of the nodes
@@ -41,7 +41,7 @@ the two bending curvatures, `\{\gamma_{11}, 2\gamma_{12}, 2\gamma_{13},
 \kappa_1, \kappa_2, \kappa_3\}`; the classical matrices omit the two shear
 strains. The axial strain at the point `(x_2, x_3)` of a cross section
 without warping is `\gamma_{11} + x_3 \kappa_2 - x_2 \kappa_3`, such that
-the curvatures are related to those of pyfe3d by `\kappa_1 = \kappa_x`,
+the curvatures are related to those of structfea by `\kappa_1 = \kappa_x`,
 `\kappa_2 = \kappa_z` and `\kappa_3 = -\kappa_y`.
 
 Notes
@@ -58,7 +58,7 @@ whose first row, `\{1, 0, x_3, -x_2\}` for `\{\gamma_{11}, \kappa_1,
 \kappa_2, \kappa_3\}`, gives the axial strain above. The moments
 work-conjugate to `\kappa_2` and `\kappa_3` are then `M_2 = \int
 \sigma_{11} x_3 \, dA = M_y` and `M_3 = -\int \sigma_{11} x_2 \, dA = -M_z`,
-with `M_y` and `M_z` those of pyfe3d, see :func:`.yu_to_pyfe3d`.
+with `M_y` and `M_z` those of structfea, see :func:`.yu_to_structfea`.
 
 The generalized Vlasov model is that of Yu et al. [5]_, see
 :meth:`.CrossSection.calc_vlasov`.
@@ -994,7 +994,7 @@ cdef class CrossSection:
     A square of side ``1`` meshed with four bilinear quadrilaterals:
 
     >>> import numpy as np
-    >>> from pyfe3d.vabs import CrossSection, isotropic
+    >>> from structfea.vabs import CrossSection, isotropic
     >>> x2, x3 = np.meshgrid([-0.5, 0., 0.5], [-0.5, 0., 0.5])
     >>> elements = [[0, 1, 4, 3], [1, 2, 5, 4], [3, 4, 7, 6], [4, 5, 8, 7]]
     >>> sec = CrossSection(x2.ravel(), x3.ravel(), elements,
@@ -1456,10 +1456,10 @@ cdef class CrossSection:
         `M_\omega` its work-conjugate. The model is intended for thin-walled
         open sections, whose restrained warping is not represented by the
         classical and Timoshenko models. The other attributes are not
-        changed. No beam element of pyfe3d uses
+        changed. No beam element of structfea uses
         ``Kv``: :class:`.BeamC` and :class:`.BeamLR` have no warping
         degree-of-freedom, and ``Kv`` is meant for one-dimensional Vlasov
-        beam analyses outside pyfe3d.
+        beam analyses outside structfea.
 
         Parameters
         ----------
@@ -1664,7 +1664,7 @@ cdef class CrossSection:
             Classical strains, size ``4``: `\{\gamma_{11}, \kappa_1,
             \kappa_2, \kappa_3\}` for ``convention='yu'``, or
             `\{\bar{\varepsilon}, \kappa_x, \kappa_y, \kappa_z\}` for
-            ``convention='pyfe3d'``, see :func:`.yu_to_pyfe3d`; dimension
+            ``convention='structfea'``, see :func:`.yu_to_structfea`; dimension
             inverse of length for the curvatures.
         deps : array-like, optional
             Derivatives of the classical strains along the beam axis `x_1`,
@@ -1672,7 +1672,7 @@ cdef class CrossSection:
             meaning zero, i.e. without the warping of the transverse shear
             of the generalized Timoshenko model.
         convention : str, optional
-            ``'yu'``, the default, or ``'pyfe3d'``.
+            ``'yu'``, the default, or ``'structfea'``.
 
         Returns
         -------
@@ -1687,7 +1687,7 @@ cdef class CrossSection:
             If :meth:`calc_stiffness` has not been called.
         ValueError
             If ``eps`` or ``deps`` does not have size ``4``, or if
-            ``convention`` is not ``'yu'`` or ``'pyfe3d'``.
+            ``convention`` is not ``'yu'`` or ``'structfea'``.
 
         Notes
         -----
@@ -1695,19 +1695,19 @@ cdef class CrossSection:
         + \boldsymbol{V}_{1S} \boldsymbol{\epsilon}'`, with the zeroth- and
         first-order warping solutions ``V0`` and ``V1S`` of
         :meth:`calc_stiffness` and `\boldsymbol{\epsilon}` the classical
-        strains of this module; with ``convention='pyfe3d'`` the strains are
+        strains of this module; with ``convention='structfea'`` the strains are
         first converted with the matrix `\boldsymbol{T}_s` of
-        :func:`.yu_to_pyfe3d`.
+        :func:`.yu_to_structfea`.
 
         """
         if self.V0 is None:
             raise RuntimeError('calc_stiffness must be called first')
         if convention == 'yu':
             T = np.eye(4)
-        elif convention == 'pyfe3d':
+        elif convention == 'structfea':
             T, _ = _Ts(4, 1.)
         else:
-            raise ValueError("convention must be 'yu' or 'pyfe3d'")
+            raise ValueError("convention must be 'yu' or 'structfea'")
         eps = np.asarray(eps, dtype=DOUBLE).ravel()
         if eps.shape[0] != 4:
             raise ValueError('eps must have size 4')
@@ -1748,7 +1748,7 @@ cdef class CrossSection:
 
 def _Ts(int n, double h):
     r"""Matrices `\boldsymbol{T}_s` and `\boldsymbol{H}` of
-    :func:`.yu_to_pyfe3d`, of size ``n``, ``4`` or ``6``; ``ValueError``
+    :func:`.yu_to_structfea`, of size ``n``, ``4`` or ``6``; ``ValueError``
     for another ``n``
 
     Notes
@@ -1756,7 +1756,7 @@ def _Ts(int n, double h):
     `\boldsymbol{T}_s` is the identity except for the block of `\kappa_2`
     and `\kappa_3`, `[[0, 1], [-1, 0]]`, and `\boldsymbol{H}` is the
     diagonal matrix with ``1`` for the extensional and shear strains and
-    ``h`` for the curvatures, see the Notes of :func:`.yu_to_pyfe3d`.
+    ``h`` for the curvatures, see the Notes of :func:`.yu_to_structfea`.
 
     """
     if n == 6:
@@ -1776,13 +1776,13 @@ def _Ts(int n, double h):
     return Ts, H
 
 
-def yu_to_pyfe3d(C, double h=1.):
+def yu_to_structfea(C, double h=1.):
     r"""Convert a sectional matrix from the convention of this module to
-    that of pyfe3d
+    that of structfea
 
     The stiffness matrices of :class:`.CrossSection` refer to the strains
     `\{\gamma_{11}, 2\gamma_{12}, 2\gamma_{13}, \kappa_1, \kappa_2,
-    \kappa_3\}`; those of the beam elements of pyfe3d to
+    \kappa_3\}`; those of the beam elements of structfea to
     `\{\bar{\varepsilon}, \bar{\gamma}_y, \bar{\gamma}_z, \kappa_x,
     \kappa_y, \kappa_z\}`, work-conjugate to `\{N, V_y, V_z, M_x, M_z,
     M_y\}`. The fifth and sixth rows and columns are exchanged and the sign
@@ -1805,7 +1805,7 @@ def yu_to_pyfe3d(C, double h=1.):
     Returns
     -------
     Cs : np.ndarray
-        Stiffness matrix in the convention of pyfe3d, same shape as ``C``.
+        Stiffness matrix in the convention of structfea, same shape as ``C``.
 
     Raises
     ------
@@ -1814,7 +1814,7 @@ def yu_to_pyfe3d(C, double h=1.):
 
     See Also
     --------
-    pyfe3d_to_yu : the inverse conversion.
+    structfea_to_yu : the inverse conversion.
 
     Notes
     -----
@@ -1847,19 +1847,19 @@ def yu_to_pyfe3d(C, double h=1.):
     return Ts.T @ H @ C @ H @ Ts
 
 
-def pyfe3d_to_yu(Cs, double h=1.):
-    r"""Convert a sectional matrix from the convention of pyfe3d to that of
+def structfea_to_yu(Cs, double h=1.):
+    r"""Convert a sectional matrix from the convention of structfea to that of
     this module
 
-    Inverse of :func:`.yu_to_pyfe3d`.
+    Inverse of :func:`.yu_to_structfea`.
 
     Parameters
     ----------
     Cs : array-like
-        Stiffness matrix in the convention of pyfe3d, shape ``(6, 6)`` or
+        Stiffness matrix in the convention of structfea, shape ``(6, 6)`` or
         ``(4, 4)``.
     h : float, optional
-        As in :func:`.yu_to_pyfe3d`, dimension length. Default ``1.``.
+        As in :func:`.yu_to_structfea`, dimension length. Default ``1.``.
 
     Returns
     -------
@@ -1874,13 +1874,13 @@ def pyfe3d_to_yu(Cs, double h=1.):
 
     See Also
     --------
-    yu_to_pyfe3d : the direct conversion.
+    yu_to_structfea : the direct conversion.
 
     Notes
     -----
     `\boldsymbol{C}_{sec}^{VABS} = \boldsymbol{H}^{-1} \boldsymbol{T}_s
     \boldsymbol{C}_{sec} \boldsymbol{T}_s^\top \boldsymbol{H}^{-1}`, with
-    `\boldsymbol{T}_s` orthogonal, see :func:`.yu_to_pyfe3d`.
+    `\boldsymbol{T}_s` orthogonal, see :func:`.yu_to_structfea`.
 
     """
     Cs = np.asarray(Cs, dtype=DOUBLE)
@@ -1942,7 +1942,7 @@ def beamprop_from_vabs(Cs, double E, CrossSection sec=None):
     r"""Create a :class:`.BeamProp` from a sectional stiffness matrix
 
     The sectional stiffness matrix ``C`` of the property, read by the beam
-    elements of pyfe3d, is set to ``Cs``, with all its 21 independent
+    elements of structfea, is set to ``Cs``, with all its 21 independent
     entries, couplings included. The 11 stiffness attributes of the
     property, which the elements do not read once ``C`` is set, are also
     filled from the entries of ``Cs`` of the pattern given in the notes of
@@ -1954,8 +1954,8 @@ def beamprop_from_vabs(Cs, double E, CrossSection sec=None):
     Parameters
     ----------
     Cs : array-like
-        Generalized Timoshenko stiffness matrix in the convention of pyfe3d,
-        e.g. ``yu_to_pyfe3d(sec.Kt)``, shape ``(6, 6)``, symmetric, see
+        Generalized Timoshenko stiffness matrix in the convention of structfea,
+        e.g. ``yu_to_structfea(sec.Kt)``, shape ``(6, 6)``, symmetric, see
         :class:`.BeamProp` for the order of the strains.
     E : float
         Reference Young modulus stored in ``E`` of the property and used for
@@ -1982,7 +1982,7 @@ def beamprop_from_vabs(Cs, double E, CrossSection sec=None):
     Examples
     --------
     >>> import numpy as np
-    >>> from pyfe3d.vabs import beamprop_from_vabs
+    >>> from structfea.vabs import beamprop_from_vabs
     >>> Cs = np.diag([7e9, 2e9, 2e9, 1e6, 6e6, 6e6])
     >>> Cs[0, 3] = Cs[3, 0] = 1e6
     >>> prop = beamprop_from_vabs(Cs, E=70e9)

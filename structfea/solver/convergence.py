@@ -1,9 +1,9 @@
 r"""
-=================================================================================
-Convergence criteria of the non-linear solvers (:mod:`pyfe3d.solver.convergence`)
-=================================================================================
+====================================================================================
+Convergence criteria of the non-linear solvers (:mod:`structfea.solver.convergence`)
+====================================================================================
 
-.. currentmodule:: pyfe3d.solver.convergence
+.. currentmodule:: structfea.solver.convergence
 
 The equilibrium iterations of :class:`.Analysis` stop when the residual
 force vector is small, measured by one of two criteria selected with
@@ -164,7 +164,7 @@ although `\boldsymbol{K}_{C0}`, the iterates and the floor would not
 change, see ``test_cantilever_end_shear_translated`` in
 ``tests/test_corotational_benchmarks.py``. A model should therefore
 compute the positions relative to a nearby point, as
-:mod:`pyfe3d.corotational` does with the base centroid of each element,
+:mod:`structfea.corotational` does with the base centroid of each element,
 or else set ``absTOL``.
 
 On the low sinusoidal arch of Fung and Kaplan [4]_, hinged at both ends

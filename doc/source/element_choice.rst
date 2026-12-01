@@ -147,7 +147,7 @@ Notes of :class:`.Quad4`, :meth:`.Quad4.update_KG` and
 :meth:`.Quad4.update_KCNL`. Flat elements
 give the same results, bit for bit, with ``warp_offsets`` ``0`` and ``1``,
 and ``0`` uses the facet alone. The correction is derived in
-pyfe3d; MacNeal (1978), p. 180, and Cook (1994), p. 552, correct warped
+structfea; MacNeal (1978), p. 180, and Cook (1994), p. 552, correct warped
 quadrilaterals differently, balancing the moment of the offset membrane
 forces with normal nodal forces, and Belytschko, Wong and Chiang (1992),
 Section 3.3, with warping terms in the curvatures.

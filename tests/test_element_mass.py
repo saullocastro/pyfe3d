@@ -57,9 +57,9 @@ import numpy as np
 import pytest
 from scipy.sparse import coo_matrix
 
-from pyfe3d.shellprop_utils import isotropic_plate
-from pyfe3d.beamprop import BeamProp
-from pyfe3d import (Tria3R, Tria3RData, Tria3RProbe, Tria3DSG, Tria3DSGData,
+from structfea.shellprop_utils import isotropic_plate
+from structfea.beamprop import BeamProp
+from structfea import (Tria3R, Tria3RData, Tria3RProbe, Tria3DSG, Tria3DSGData,
                     Tria3DSGProbe, Quad4R, Quad4RData, Quad4RProbe, Quad4,
                     Quad4Data, Quad4Probe, BeamC, BeamCData, BeamCProbe,
                     BeamLR, BeamLRData, BeamLRProbe, Truss, TrussData,

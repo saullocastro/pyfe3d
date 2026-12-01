@@ -55,8 +55,8 @@ import pytest
 from scipy.linalg import eigh
 from scipy.sparse import coo_matrix
 
-from pyfe3d.beamprop import BeamProp
-from pyfe3d import (BeamC, BeamCData, BeamCProbe, BeamLR, BeamLRData,
+from structfea.beamprop import BeamProp
+from structfea import (BeamC, BeamCData, BeamCProbe, BeamLR, BeamLRData,
                     BeamLRProbe, DOF, INT, DOUBLE)
 
 BEAMS = {

@@ -1,9 +1,9 @@
 r"""
-=========================================================================
-Static analysis with inertia relief (:mod:`pyfe3d.solver.inertia_relief`)
-=========================================================================
+============================================================================
+Static analysis with inertia relief (:mod:`structfea.solver.inertia_relief`)
+============================================================================
 
-.. currentmodule:: pyfe3d.solver.inertia_relief
+.. currentmodule:: structfea.solver.inertia_relief
 
 :func:`apply_inertia_relief` is the linear static analysis of a structure
 without supports, e.g. an aircraft or a spacecraft in flight, whose loads
@@ -124,7 +124,7 @@ def apply_inertia_relief(KC0, M, fext, bref, bfix=None,
 
     See Also
     --------
-    pyfe3d.solver.static.linear_static : the linear static analysis of a
+    structfea.solver.static.linear_static : the linear static analysis of a
         supported structure.
 
     Notes
@@ -225,7 +225,7 @@ def apply_inertia_relief(KC0, M, fext, bref, bfix=None,
 
     >>> import numpy as np
     >>> from scipy.sparse import csc_matrix
-    >>> from pyfe3d.solver import apply_inertia_relief
+    >>> from structfea.solver import apply_inertia_relief
     >>> k1, k2, F = 2000., 500., 12.
     >>> KC0 = csc_matrix([[k1, -k1, 0.], [-k1, k1 + k2, -k2], [0., -k2, k2]])
     >>> M = csc_matrix(np.diag([1., 2., 3.]))

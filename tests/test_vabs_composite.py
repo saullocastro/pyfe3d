@@ -1,6 +1,6 @@
 r"""Cross-sectional analysis of composite sections
 
-Verification of :class:`pyfe3d.vabs.CrossSection` against published VABS
+Verification of :class:`structfea.vabs.CrossSection` against published VABS
 results:
 
 - thin-walled box beam CUS, Table 1 and Table 2 (VABS 3.2 column) of Yu et
@@ -10,12 +10,12 @@ results:
 - thin-walled box beam CAS1, Tables 1-2 of Yu et al. (2002), p. 5112, the
   classical stiffness of the column VABS_R.
 
-The plies are oriented with :func:`pyfe3d.vabs.rotate_material`: the local
+The plies are oriented with :func:`structfea.vabs.rotate_material`: the local
 axis `y_2` of each wall is tangent to the wall, counter-clockwise around
 the section, `y_3` points inwards, and the ply angle is measured from the
-beam axis towards `y_2`, see the figure of :class:`pyfe3d.vabs.CrossSection`.
+beam axis towards `y_2`, see the figure of :class:`structfea.vabs.CrossSection`.
 
-This convention of pyfe3d reproduces all signs of the CUS box. With it, the
+This convention of structfea reproduces all signs of the CUS box. With it, the
 pipe and CAS1 give three couplings each with the published magnitude and
 the opposite sign: ``S14``, ``S25``, ``S36`` of the pipe and ``S12``,
 ``S45``, ``S46`` of CAS1. The two tests check the magnitudes and assert the
@@ -53,8 +53,8 @@ import os
 import numpy as np
 import pytest
 
-from pyfe3d.vabs import (CrossSection, orthotropic, classical_from_timoshenko,
-                         yu_to_pyfe3d, pyfe3d_to_yu)
+from structfea.vabs import (CrossSection, orthotropic, classical_from_timoshenko,
+                         yu_to_structfea, structfea_to_yu)
 
 sys.path.append(os.path.dirname(__file__))
 import vabs_meshes as vm
@@ -136,7 +136,7 @@ def test_CUS_Yu2012_Table2():
     # NOTE the classical stiffness is the condensed Timoshenko stiffness
     assert np.allclose(classical_from_timoshenko(Kt), sec.Kc, rtol=1e-9,
                        atol=1e-9*np.abs(sec.Kc).max())
-    assert np.allclose(pyfe3d_to_yu(yu_to_pyfe3d(Kt)), Kt)
+    assert np.allclose(structfea_to_yu(yu_to_structfea(Kt)), Kt)
     # NOTE same classical stiffness with the constraints 'yu2002'
     Kc = sec.Kc.copy()
     sec.calc_stiffness('yu2002')
@@ -169,11 +169,11 @@ def test_pipe_Yu2005_Table3():
     Table 3, pp. 51-52. With the ply angles read from Fig. 4 the signs of
     ``S14``, ``S25`` and ``S36`` are opposite to those of Table 3. [1]_ do
     not state the convention of the ply angles of Fig. 4. With the
-    convention of pyfe3d, :func:`pyfe3d.vabs.rotate_material`, which
+    convention of structfea, :func:`structfea.vabs.rotate_material`, which
     reproduces all signs of the CUS box of Yu et al. (2012), see
     :func:`test_CUS_Yu2012_Table2`, the outer -45 degree layer dominates
     and gives a negative ``S14``; the difference is attributed to the
-    labelling of the ply angles of Fig. 4, and the convention of pyfe3d is
+    labelling of the ply angles of Fig. 4, and the convention of structfea is
     kept.
 
     References
@@ -257,7 +257,7 @@ def test_CAS1_Yu2002_Table2():
     are obtained if the walls named upper and right are those at negative
     `x_3` and `x_2`, i.e. for the section rotated by 180 degrees. [1]_ show
     no sketch of the axes of CAS1; the difference is attributed to the
-    labelling of the walls, and the convention of pyfe3d, which reproduces
+    labelling of the walls, and the convention of structfea, which reproduces
     all signs of the CUS box, see :func:`test_CUS_Yu2012_Table2`, is kept.
 
     References

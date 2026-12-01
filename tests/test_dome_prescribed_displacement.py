@@ -17,7 +17,7 @@ literature results:
    figures; one quarter modelled with :class:`.Tria3R`.
 
 Both cases are also traced with the co-rotational kinematics of
-:class:`pyfe3d.corotational.CorotationalModel`, ``kinematics='corotational'``,
+:class:`structfea.corotational.CorotationalModel`, ``kinematics='corotational'``,
 with :class:`.Quad4R`: :func:`run_cap_corotational` and
 :func:`run_leicester_corotational`. The cap is also traced restricted to
 the axisymmetric deformations, a sector of a polar mesh with the nodal dofs
@@ -74,12 +74,12 @@ import numpy as np
 import pytest
 from scipy.sparse import coo_matrix
 
-from pyfe3d import (Quad4, Quad4Data, Quad4Probe, Quad4R, Quad4RData,
+from structfea import (Quad4, Quad4Data, Quad4Probe, Quad4R, Quad4RData,
                     Quad4RProbe, Tria3R, Tria3RData, Tria3RProbe, DOF)
-from pyfe3d.shellprop_utils import isotropic_plate
+from structfea.shellprop_utils import isotropic_plate
 
-from pyfe3d.solver import Analysis
-from pyfe3d.corotational import CorotationalModel
+from structfea.solver import Analysis
+from structfea.corotational import CorotationalModel
 
 from test_solver_nonlinear_static import Model
 
@@ -306,7 +306,7 @@ def axisymmetric_T(ring, azimuth, nr):
     -----
     The rotational dofs of :class:`.CorotationalModel` are total rotation
     vectors, `\boldsymbol{R} = \exp(\mathrm{Spin}(\boldsymbol{\psi}))`, see
-    :mod:`pyfe3d.corotational`. The rotation of the director of a
+    :mod:`structfea.corotational`. The rotation of the director of a
     torsionless axisymmetric deformation is a rotation by `\theta` about
     the fixed axis `\boldsymbol{e}_\varphi`, whose rotation vector is
     exactly `\theta \boldsymbol{e}_\varphi`, without a drilling part since

@@ -1,10 +1,10 @@
 r"""Tria3R with the discrete shear gap field, ``shear_model = 1``, the default
 
 ``shear_model = 1``, the default, replaces the centroid-sampled transverse
-shear field of ``shear_model = 0`` of :class:`pyfe3d.tria3r.Tria3R` by the
+shear field of ``shear_model = 0`` of :class:`structfea.tria3r.Tria3R` by the
 discrete shear
 gap (DSG) field of Bletzinger, Bischoff and Ramm (2000), the one of
-:class:`pyfe3d.tria3dsg.Tria3DSG`, and keeps the Allman membrane of Tria3R.
+:class:`structfea.tria3dsg.Tria3DSG`, and keeps the Allman membrane of Tria3R.
 The tests check that the shear stiffness is the one of Tria3DSG to round-off,
 that the internal forces stay consistent with the stiffness matrix, and that
 the element converges to the closed-form solution of a thin plate.
@@ -43,8 +43,8 @@ import numpy as np
 from scipy.sparse import coo_matrix
 from scipy.sparse.linalg import spsolve
 
-from pyfe3d.shellprop_utils import isotropic_plate
-from pyfe3d import (Tria3R, Tria3RData, Tria3RProbe, Tria3DSG, Tria3DSGData,
+from structfea.shellprop_utils import isotropic_plate
+from structfea import (Tria3R, Tria3RData, Tria3RProbe, Tria3DSG, Tria3DSGData,
                     Tria3DSGProbe, INT, DOUBLE, DOF)
 
 E = 200.e9

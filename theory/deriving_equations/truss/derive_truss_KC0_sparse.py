@@ -38,7 +38,7 @@ Nrx =  Matrix([[0, 0, 0, S1, 0, 0,
 # u v w  rx  ry  rz  (rows are node 1, node2, node3, node4)
 
 #From Eqs. 12 in Luo, Y. 2008
-# NOTE GJ is the torsional stiffness of pyfe3d.beamprop.BeamProp
+# NOTE GJ is the torsional stiffness of structfea.beamprop.BeamProp
 D = Matrix([
     [ E*A,  0],
     [   0, GJ]])

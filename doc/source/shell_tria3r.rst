@@ -1,8 +1,8 @@
 Tria3R: discrete shear gap with the Allman membrane
 ===================================================
 
-:class:`.Tria3R`, module :mod:`pyfe3d.tria3r`, is the recommended triangle
-of ``pyfe3d``. It has the kinematics and the constant strains of the linear
+:class:`.Tria3R`, module :mod:`structfea.tria3r`, is the recommended triangle
+of ``structfea``. It has the kinematics and the constant strains of the linear
 triangle, see :doc:`shell_formulation`, and, with the default
 ``shear_model = 1``, the transverse shear field of :class:`.Tria3DSG`, the
 discrete shear gap averaged over the three starting nodes, see
@@ -19,7 +19,7 @@ The membrane, bending and extension-bending coupling terms, constant over
 the triangle, are integrated with one point at the centroid, `S_1 = S_2 =
 S_3 = 1/3`, with the weight `1/2` times `\det \boldsymbol{J} = 2 A_e`. The
 transverse shear of the DSG field is added through the same
-`18 \times 18` block as the drilling terms, see the Notes of :mod:`pyfe3d.tria3r`.
+`18 \times 18` block as the drilling terms, see the Notes of :mod:`structfea.tria3r`.
 With the default ``drilling_model = 0``, the terms of the Allman
 enrichment, whose strains are linear over the element, are integrated with
 the three-point rule of Cowper (1973), with the area coordinates `(2/3,
@@ -104,7 +104,7 @@ needs a reduction operator of the MITC type with it; the centroid sample
 is neither. A larger `\alpha` moves the stall at the price of a too
 flexible coarse mesh, and on a thin cylinder in buckling it can make a
 mode at two elements per wavelength the critical one. The measurements are
-in the Notes of :mod:`pyfe3d.tria3r`.
+in the Notes of :mod:`structfea.tria3r`.
 
 The factor also leaves the element unable to reproduce a state of constant
 transverse shear: on an 8 by 8 patch, the stiffness against a transverse
@@ -124,7 +124,7 @@ zero-energy modes of :class:`.Tria3DSG`, see :doc:`shell_tria3dsg`: the six
 rigid-body motions and the mode of the rotations `r_x = c \, (x - x_c)`,
 `r_y = c \, (y - y_c)` about the centroid, without curvature and without
 transverse shear strain, which the neighbouring elements restrain in an
-assembled mesh, see the Notes of :mod:`pyfe3d.tria3r`.
+assembled mesh, see the Notes of :mod:`structfea.tria3r`.
 
 
 What the element computes

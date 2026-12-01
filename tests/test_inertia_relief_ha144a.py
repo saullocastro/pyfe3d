@@ -7,7 +7,7 @@ of the airplane with symmetry constraints, the weights (CONM2) of the wing
 attached to the elastic axis by rigid bars (RBAR), represented exactly by a
 transformation of the degrees of freedom, and the reference support (SUPORT)
 at GRID 90, vertical translation and pitch. The inertia relief is computed
-with :func:`pyfe3d.solver.apply_inertia_relief` (Barnett et al. 1995).
+with :func:`structfea.solver.apply_inertia_relief` (Barnett et al. 1995).
 
 The tests check, against the output of Listing 7-3 (pp. 198-205):
 
@@ -72,9 +72,9 @@ import numpy as np
 from scipy.sparse import coo_matrix, csc_matrix
 from scipy.spatial import cKDTree
 
-from pyfe3d.beamprop import BeamProp
-from pyfe3d import BeamC, BeamCData, BeamCProbe, DOF, INT, DOUBLE
-from pyfe3d.solver import apply_inertia_relief
+from structfea.beamprop import BeamProp
+from structfea import BeamC, BeamCData, BeamCProbe, DOF, INT, DOUBLE
+from structfea.solver import apply_inertia_relief
 
 WTMASS = 0.031081 # PARAM WTMASS, s^2/ft
 G_ACC = 1/WTMASS  # ft/s^2
@@ -98,7 +98,7 @@ CONM2 = {97: 1500., 98: 1500., 99: 1500., 100: 1500., 111: 600.,
          112: 400., 121: 600., 122: 400.}
 # RBAR (cards 65-68): dependent GB: independent GA (CNA = 123456)
 RBARS = {111: 110, 112: 110, 121: 120, 122: 120}
-# SPC1 1 (cards 71-72): 0-based dof components, see pyfe3d.DOF
+# SPC1 1 (cards 71-72): 0-based dof components, see structfea.DOF
 SPCS = {90: (0, 1, 3, 5), 97: (1, 3, 5), 98: (1, 3, 5), 99: (1, 3, 5),
         100: (1, 3, 5)}
 # SUPORT (card 77): GRID 90, components 3 and 5
@@ -563,7 +563,7 @@ def solve_inertia_relief(model, f):
     displacements of all grids recovered through the RBAR transformation
 
     Returns a dict with ``u``, ``acc``, ``Phi`` and ``R`` of
-    :func:`pyfe3d.solver.apply_inertia_relief`, of the reduced model, ``ftot``,
+    :func:`structfea.solver.apply_inertia_relief`, of the reduced model, ``ftot``,
     the reduced loads plus the d'Alembert forces, ``ufull``, the
     displacements of all the grids, and ``Rref``, the reactions of the
     reference support."""

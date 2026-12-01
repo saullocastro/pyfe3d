@@ -8,10 +8,10 @@
 #cython: infer_types=False
 r"""
 ================================================================
-Co-rotational kinematics, EICR (:mod:`pyfe3d.corotational`)
+Co-rotational kinematics, EICR (:mod:`structfea.corotational`)
 ================================================================
 
-.. currentmodule:: pyfe3d.corotational
+.. currentmodule:: structfea.corotational
 
 The element-independent co-rotational (EICR) formulation turns the linear
 elements :class:`.Tria3R`, :class:`.Tria3DSG`, :class:`.Quad4`,
@@ -31,7 +31,7 @@ vanish in their co-rotational frame.
   ``kinematics='corotational'``, ``'corotational_von_karman'``,
   ``'von_karman'`` or ``'linear'``, and provides the callables
   ``calc_fext``, ``calc_fint``, ``calc_kC`` and ``calc_kG`` of
-  :class:`pyfe3d.solver.Analysis`, which is used unchanged.
+  :class:`structfea.solver.Analysis`, which is used unchanged.
 - :class:`CorotationalShell`, :class:`CorotationalBeam`,
   :class:`CorotationalTruss` and :class:`CorotationalSpring` wrap one
   element each.
@@ -136,7 +136,7 @@ from .beamlr import BeamLR, BeamLRData
 from .spring import Spring, SpringData
 from .truss import Truss, TrussData
 
-# NOTE the same definitions as in pyfe3d/__init__.py, repeated here such that
+# NOTE the same definitions as in structfea/__init__.py, repeated here such that
 #      this module does not depend on the import order of the package
 DOF = 6
 INT = np.int64 if ctypes.sizeof(ctypes.c_long) == 8 else np.int32
@@ -2587,7 +2587,7 @@ class CorotationalShell(_CorotationalElement):
     from `\boldsymbol{X}_a + \boldsymbol{u}_a` it is of the order of
     `\varepsilon |\boldsymbol{X}_a|`, with `\varepsilon` the machine
     precision, and the Newton-Raphson iterations stagnate above the
-    round-off floor of :mod:`pyfe3d.solver.convergence` on fine meshes far
+    round-off floor of :mod:`structfea.solver.convergence` on fine meshes far
     from the origin (derived here, measured with
     ``test_cantilever_end_shear_translated`` of
     ``tests/test_corotational_benchmarks.py``). The CR frame follows the frame
@@ -2981,7 +2981,7 @@ class CorotationalBeam(_CorotationalElement):
     round-off. BeamC interpolates them with the nodal rotations, and its
     von Kármán axial strain `\epsilon_{xx} = u_{,x} + \bar{\epsilon}_{NL}`,
     with `\bar{\epsilon}_{NL}` the element mean of `(v_{,x}^2 +
-    w_{,x}^2)/2` (see :meth:`pyfe3d.beamc.BeamC.update_KCNL`), gives the
+    w_{,x}^2)/2` (see :meth:`structfea.beamc.BeamC.update_KCNL`), gives the
     local "higher-order terms" of [1]_, Section 17.1.5: with an infinite
     transverse shear stiffness, it is the strain of [1]_, Eqs.
     (17.56a)-(17.56b), for the initially straight element, cubic `v` and
@@ -3427,15 +3427,15 @@ _MOMENT_KINDS = ('rotation_vector', 'fixed_axes', 'follower')
 
 class CorotationalModel(object):
     r"""Model with co-rotational, von Kármán and linear elements, with the
-    callables of :class:`pyfe3d.solver.Analysis`
+    callables of :class:`structfea.solver.Analysis`
 
     The elements are added with :meth:`add`, each with its kinematics. The
     vectors and matrices returned by :meth:`calc_fext`, :meth:`calc_fint`,
     :meth:`calc_kC` and :meth:`calc_kG` are those of all the ``N``
     degrees-of-freedom, to be used with the ``bu`` and ``uk`` of
-    :class:`pyfe3d.solver.Analysis`. The rotational degrees-of-freedom are
+    :class:`structfea.solver.Analysis`. The rotational degrees-of-freedom are
     total rotation vectors at the nodes of the co-rotational elements, see
-    :mod:`pyfe3d.corotational`.
+    :mod:`structfea.corotational`.
 
     Parameters
     ----------
@@ -3468,7 +3468,7 @@ class CorotationalModel(object):
 
     See Also
     --------
-    pyfe3d.solver.analysis.Analysis : the non-linear static solvers, which
+    structfea.solver.analysis.Analysis : the non-linear static solvers, which
         take the callables of the model.
 
     Examples
@@ -3477,8 +3477,8 @@ class CorotationalModel(object):
     gives no internal forces:
 
     >>> import numpy as np
-    >>> from pyfe3d import BeamLR, BeamLRProbe, CorotationalModel, DOF
-    >>> from pyfe3d.beamprop import BeamProp
+    >>> from structfea import BeamLR, BeamLRProbe, CorotationalModel, DOF
+    >>> from structfea.beamprop import BeamProp
     >>> prop = BeamProp()
     >>> prop.A, prop.E, prop.G = 0.0025, 203e9, 78e9
     >>> prop.Iyy = prop.Izz = 0.05**4/12
@@ -3511,7 +3511,7 @@ class CorotationalModel(object):
 
     with `\boldsymbol{F}_0` the attribute ``fext`` and
     `\boldsymbol{F}_k(\boldsymbol{c})` the configuration-dependent moments
-    of :meth:`add_moment`. As described in :mod:`pyfe3d.solver.callbacks`,
+    of :meth:`add_moment`. As described in :mod:`structfea.solver.callbacks`,
     :meth:`calc_fint` returns `\boldsymbol{F}_{int} - \lambda \sum_k
     (\boldsymbol{F}_k(\boldsymbol{c}) - \boldsymbol{F}_k(\boldsymbol{0}))`,
     :meth:`calc_kG` contains the load stiffness `-\lambda \sum_k \partial
@@ -3538,7 +3538,7 @@ class CorotationalModel(object):
     the two co-rotational kinematics allow large displacements and
     rotations with small strains, each nodal rotation vector staying below
     one full revolution, `|\boldsymbol{\psi}_a| < 2 \pi`, see
-    :mod:`pyfe3d.corotational`. In the CR frame, the von Kármán terms of
+    :mod:`structfea.corotational`. In the CR frame, the von Kármán terms of
     the shells and of BeamLR vanish, and ``'corotational_von_karman'``
     gives the results of ``'corotational'`` for them, to round-off; it
     changes the results of BeamC only, see :class:`CorotationalBeam`.
@@ -3774,7 +3774,7 @@ class CorotationalModel(object):
         The configuration-dependent moments enter :meth:`calc_fint`,
         :meth:`calc_kG` and :meth:`calc_fext` as described in
         :class:`CorotationalModel`; use :meth:`calc_fext` as the
-        ``calc_fext`` of :class:`pyfe3d.solver.Analysis`.
+        ``calc_fext`` of :class:`structfea.solver.Analysis`.
 
         References
         ----------
@@ -3959,33 +3959,33 @@ class CorotationalModel(object):
                        np.concatenate(vs))
         return F, None
 
-    # NOTE callables of pyfe3d.solver.Analysis
+    # NOTE callables of structfea.solver.Analysis
     @property
     def calc_fext(self):
         r"""External load vector, the ``calc_fext`` of
-        :class:`pyfe3d.solver.Analysis`
+        :class:`structfea.solver.Analysis`
 
         A callable ``calc_fext(inc=1., silent=True, c=None)`` that returns
         ``inc*(fext + sum_k F_k(c))``, size ``N``, with ``F_k`` the
         configuration-dependent moments of :meth:`add_moment`, see
         :class:`CorotationalModel`.
 
-        :class:`pyfe3d.solver.Analysis` treats the load as
+        :class:`structfea.solver.Analysis` treats the load as
         configuration-dependent when ``calc_fext`` declares ``c`` in its
-        signature, see :func:`pyfe3d.solver.callbacks.accepts_kwarg`, and a
+        signature, see :func:`structfea.solver.callbacks.accepts_kwarg`, and a
         linear static analysis then iterates on the load. The returned
         callable declares ``c`` only when configuration-dependent moments
         (``kind='fixed_axes'`` or ``'follower'`` of :meth:`add_moment`) are
         present; otherwise ``c`` is accepted as a keyword argument and
         ignored. The attribute is read when it is passed to
-        :class:`pyfe3d.solver.Analysis`, so add the moments before.
+        :class:`structfea.solver.Analysis`, so add the moments before.
 
         Returns
         -------
         calc_fext : callable
             With the arguments ``inc``, the load factor that multiplies the
             returned vector, dimensionless, default ``1.``; ``silent``,
-            unused, for the signature of :class:`pyfe3d.solver.Analysis`;
+            unused, for the signature of :class:`structfea.solver.Analysis`;
             and ``c``, the configuration of all the ``N``
             degrees-of-freedom for the configuration-dependent moments,
             ``None`` (default) giving the reference vector, with these
@@ -4028,7 +4028,7 @@ class CorotationalModel(object):
             configuration-dependent part of the moments of
             :meth:`add_moment`. Default ``1.``.
         silent : bool, optional
-            Unused, for the signature of :class:`pyfe3d.solver.Analysis`.
+            Unused, for the signature of :class:`structfea.solver.Analysis`.
 
         Returns
         -------
@@ -4071,7 +4071,7 @@ class CorotationalModel(object):
             ``False`` or ``c=None`` give the linear stiffness matrix
             :attr:`KC0`. Default ``False``.
         silent : bool, optional
-            Unused, for the signature of :class:`pyfe3d.solver.Analysis`.
+            Unused, for the signature of :class:`structfea.solver.Analysis`.
 
         Returns
         -------
@@ -4111,7 +4111,7 @@ class CorotationalModel(object):
             Load factor, dimensionless, which scales the load stiffness of
             the configuration-dependent moments. Default ``1.``.
         silent : bool, optional
-            Unused, for the signature of :class:`pyfe3d.solver.Analysis`.
+            Unused, for the signature of :class:`structfea.solver.Analysis`.
 
         Returns
         -------

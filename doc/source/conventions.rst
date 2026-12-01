@@ -21,8 +21,8 @@ array of size ``3*M``, `X_1, Y_1, Z_1, X_2, ...`, where the elements read
 the coordinates of a node at the position ``c1//2``, i.e. ``3*pos``.
 
 The integer arrays of the sparse row and column indices must have the
-type ``pyfe3d.INT``, the NumPy type of the C ``long`` of the platform, and
-the arrays of values the type ``pyfe3d.DOUBLE``, see :mod:`pyfe3d`.
+type ``structfea.INT``, the NumPy type of the C ``long`` of the platform, and
+the arrays of values the type ``structfea.DOUBLE``, see :mod:`structfea`.
 
 
 Coordinate systems
@@ -164,7 +164,7 @@ Shell elements
 Units
 -----
 
-``pyfe3d`` has no units. The coordinates, the properties and the loads
+``structfea`` has no units. The coordinates, the properties and the loads
 must use a consistent system of units, e.g. N, m, kg and s, or N, mm, t and
 s. The natural frequencies of :func:`.natural_frequency` are then circular
 frequencies, in rad/s, and the rotations are in radians. The dimension of

@@ -1,9 +1,9 @@
 r"""
-=================================================================================
-Calls to the callables of the non-linear solvers (:mod:`pyfe3d.solver.callbacks`)
-=================================================================================
+====================================================================================
+Calls to the callables of the non-linear solvers (:mod:`structfea.solver.callbacks`)
+====================================================================================
 
-.. currentmodule:: pyfe3d.solver.callbacks
+.. currentmodule:: structfea.solver.callbacks
 
 The callables of :class:`.Analysis`, ``calc_fext``, ``calc_fint``,
 ``calc_kC`` and ``calc_kG``, may depend on the load factor and on the

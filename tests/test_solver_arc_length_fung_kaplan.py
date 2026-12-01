@@ -17,7 +17,7 @@ null loads.
 
 At the default ``relTOL = 1e-9`` the arc-length solvers pass the null load
 between the limit points only with the round-off floor of the convergence
-criteria, see :mod:`pyfe3d.solver.convergence`: without it, they stop near
+criteria, see :mod:`structfea.solver.convergence`: without it, they stop near
 the load factor 0.03.
 
 Notes
@@ -61,9 +61,9 @@ sys.path.append('..')
 import numpy as np
 import pytest
 
-from pyfe3d import BeamC, BeamCData, BeamCProbe, DOF
-from pyfe3d.beamprop import BeamProp
-from pyfe3d.solver import arc_length, convergence, newton_raphson
+from structfea import BeamC, BeamCData, BeamCProbe, DOF
+from structfea.beamprop import BeamProp
+from structfea.solver import arc_length, convergence, newton_raphson
 
 from test_solver_nonlinear_static import Model
 

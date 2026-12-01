@@ -15,9 +15,9 @@ import numpy as np
 from numpy import isclose
 from scipy.sparse import coo_matrix
 
-from pyfe3d.shellprop_utils import isotropic_plate
-from pyfe3d import Tria3R, Tria3RData, Tria3RProbe, INT, DOUBLE, DOF
-from pyfe3d.solver import natural_frequency
+from structfea.shellprop_utils import isotropic_plate
+from structfea import Tria3R, Tria3RData, Tria3RProbe, INT, DOUBLE, DOF
+from structfea.solver import natural_frequency
 
 
 def test_tria3r_nat_freq(plot=False, mode=0, mtypes=range(3), refinement=1):
@@ -49,7 +49,7 @@ def test_tria3r_nat_freq(plot=False, mode=0, mtypes=range(3), refinement=1):
     With the centroid-sampled shear of ``shear_model = 0`` and
     ``alpha_shear_locking = 0.7``, the errors are -1.47 to +1.31 % with
     8x10 elements and rise to +2.65 to +3.29 % with 17x21 before falling,
-    see :mod:`pyfe3d.tria3r`.
+    see :mod:`structfea.tria3r`.
 
     Notes
     -----
@@ -202,7 +202,7 @@ def test_tria3r_nat_freq(plot=False, mode=0, mtypes=range(3), refinement=1):
         print('eig solver begin')
         # solves Ax = lambda M x
         # we have Ax - lambda M x = 0, with lambda = omegan**2
-        # NOTE pyfe3d.solver.natural_frequency equilibrates the diagonal
+        # NOTE structfea.solver.natural_frequency equilibrates the diagonal
         #      before calling the eigensolver and returns the circular
         #      frequencies already sorted
         omegan, eigvecsu = natural_frequency(Kuu, Muu, num_eigvalues=num_eigenvalues, tol=1e-9)
