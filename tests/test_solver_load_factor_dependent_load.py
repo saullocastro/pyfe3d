@@ -6,8 +6,8 @@ wall and the nodes 1, 2 and 3, with the displacement of node 3 prescribed,
 constraint is imposed exactly, by a null-space reduction, such that the
 reduced problem has two degrees of freedom and a derivative of the residual
 with respect to the load factor that depends on the configuration and on the
-load factor, passed to :class:`pyfe3d.solver.Analysis`
-with ``calc_fext(inc=1., c=c_r, lbd=lbd)``, see :mod:`pyfe3d.solver.callbacks`.
+load factor, passed to :class:`structfea.solver.Analysis`
+with ``calc_fext(inc=1., c=c_r, lbd=lbd)``, see :mod:`structfea.solver.callbacks`.
 Under the prescribed displacement alone, `F = 0`, the reference vector
 ``calc_fext(inc=1.)`` is null. The converged increments are checked against
 the exact solution of ``SpringsProblem.exact`` without the load on node 1,
@@ -48,8 +48,8 @@ import pytest
 from scipy.optimize import brentq
 from scipy.sparse import csr_matrix
 
-from pyfe3d.solver import Analysis
-from pyfe3d.solver import callbacks
+from structfea.solver import Analysis
+from structfea.solver import callbacks
 
 
 Z = np.array([[1., 0.], [0., 1.], [0., 0.]])
@@ -102,7 +102,7 @@ class SpringsProblem(object):
         r = self.fint_full(c) - lbd*self.Fext
         return self.cp1 @ r/self.cp1[2]
 
-    # callables of pyfe3d.solver.Analysis
+    # callables of structfea.solver.Analysis
     def calc_fext(self, inc=1., silent=True, c=None, lbd=None):
         if c is None:
             return inc*(Z.T @ self.Fext)
@@ -255,7 +255,7 @@ def test_displacement_control_without_lbd_does_not_converge(monkeypatch):
     criterion cannot be satisfied; only the round-off floor of the
     convergence criteria, disabled here, would accept the residual.
     """
-    from pyfe3d.solver import convergence
+    from structfea.solver import convergence
     monkeypatch.setattr(convergence, 'ROUNDOFF_FACTOR', 0.)
     pb = SpringsProblem(d1=0.8, with_lbd=False)
     an = pb.analysis(initialInc=0.2, relTOL=1e-10, absTOL=None,
@@ -358,7 +358,7 @@ def test_null_load_vector_at_the_origin(method):
                                     'arc_length_crisfield'])
 def test_free_dofs_and_prescribed_displacement(method):
     r"""The same springs with the callables of the full model and ``bu``,
-    ``uk``: the reduction of :class:`pyfe3d.solver.FreeDofs` gives the exact
+    ``uk``: the reduction of :class:`structfea.solver.FreeDofs` gives the exact
     solution, the full configuration with the prescribed displacement, and
     the reaction from the internal force vector of the full model
 

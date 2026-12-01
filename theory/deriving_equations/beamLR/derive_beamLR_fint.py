@@ -72,7 +72,7 @@ Nrz = Matrix([[0, 0, 0, 0, 0, S1,
 #      whose Eq. 12 lists My before Mz
 # p = [e ky kz gammay gammaz kx]
 # NOTE two transverse shear moduli, as the attributes of
-#      pyfe3d.beamprop.BeamProp: G12 for gammay of the plane xy (v, rz) and
+#      structfea.beamprop.BeamProp: G12 for gammay of the plane xy (v, rz) and
 #      G13 for gammaz of the plane xz (w, ry), and the torsional stiffness
 #      GJ given directly; the shear block of D is checked in
 #      derive_beamLR_KC0_sparse.py
@@ -84,10 +84,10 @@ D11 = Matrix([
     [   0,     0,     0,       0,  G13*A,  G13*Ay],
     [   0,     0,     0, -G12*Az, G13*Ay,      GJ]])
 
-# NOTE sectional stiffness matrix C of pyfe3d.beamprop.BeamProp, symmetric,
+# NOTE sectional stiffness matrix C of structfea.beamprop.BeamProp, symmetric,
 #      with the 21 independent entries Cij, i <= j, in the order of the
-#      strains {eps, gammay, gammaz, kx, ky, kz} of pyfe3d, see
-#      pyfe3d.vabs.yu_to_pyfe3d. D is C in the order {exx, ky, kz, gammay,
+#      strains {eps, gammay, gammaz, kx, ky, kz} of structfea, see
+#      structfea.vabs.yu_to_structfea. D is C in the order {exx, ky, kz, gammay,
 #      gammaz, kx} of the rows of BL below
 C = Matrix(6, 6, lambda i, j: var('C%d%d' % (min(i, j), max(i, j)), real=True))
 PERM = [0, 4, 5, 1, 2, 3]

@@ -18,7 +18,7 @@ where BNL = d(epsNL)/d(ue), such that epsNL = BNL*ue/2 and not BNL*ue, and
 G = {w,x, w,y} is the gradient of w.
 
 KGLL is the geometric stiffness carried by the stress of the nonlinear membrane
-strain, called KGNL in pyfe3d/quad4r.pyx. update_KG builds the geometric
+strain, called KGNL in structfea/quad4r.pyx. update_KG builds the geometric
 stiffness from the stress of the linear strains, A*Bm*ue + B*Bb*ue, alone, which
 keeps KG homogeneous of degree one in ue, as a linear buckling analysis needs.
 The missing piece is collected in KCNL instead, such that

@@ -15,9 +15,9 @@ from numpy import isclose
 from scipy.sparse.linalg import spsolve
 from scipy.sparse import coo_matrix, diags as sp_diags
 
-from pyfe3d.shellprop_utils import laminated_plate
-from pyfe3d import Quad4, Quad4Data, Quad4Probe, INT, DOUBLE, DOF
-from pyfe3d.solver import linear_buckling
+from structfea.shellprop_utils import laminated_plate
+from structfea import Quad4, Quad4Data, Quad4Probe, INT, DOUBLE, DOF
+from structfea.solver import linear_buckling
 
 
 def test_linear_buckling_cylinder(mode=0, plot_pyvista=False, refinement=1):
@@ -89,7 +89,7 @@ def test_linear_buckling_cylinder(mode=0, plot_pyvista=False, refinement=1):
     with FSDT-BC2 and CC2, the tests giving 228.0 kN (Z11) and 221.7 kN
     (Z23, the same laminate). Its CLPT-BC2 value with SS2, 288.73 kN, is
     that of Fig. 4(a), p. 308, for which the laminate is assumed
-    orthotropic; with the full constitutive matrix, as in pyfe3d, Fig. 4(b)
+    orthotropic; with the full constitutive matrix, as in structfea, Fig. 4(b)
     gives 280.08 kN, and Fig. 5(b), p. 308, gives 281.12 kN for CLPT-BC2
     with SS1 at one edge and CC1 at the other. Under the uniform prestress
     of the paper, SS1 at both edges constrains more than SS2 and less than
@@ -130,10 +130,10 @@ def test_linear_buckling_cylinder(mode=0, plot_pyvista=False, refinement=1):
         Castro et al. gives 36.35 kN for CLPT-BC2 SS2, 36.29 kN for
         FSDT-BC2 SS2 and 34.4 kN for the test; 36.29 kN is the FSDT-BC2
         load of an orthotropic laminate, Fig. 6(b), p. 308, while with the
-        full constitutive matrix, as in pyfe3d, Fig. 6(c) gives 35.27 kN,
+        full constitutive matrix, as in structfea, Fig. 6(c) gives 35.27 kN,
         0.984 of the reference.
 
-        Every case is solved with pyfe3d.solver.linear_buckling, which
+        Every case is solved with structfea.solver.linear_buckling, which
         estimates the Cayley shift and verifies that no lower load
         multiplier is missed; where it reports missed multipliers of the
         close clusters with 4 requested, 8 are requested. n
@@ -516,7 +516,7 @@ def test_linear_buckling_cylinder(mode=0, plot_pyvista=False, refinement=1):
         KG = coo_matrix((KGv, (KGr, KGc)), shape=(N, N)).tocsc()
         KC0uu = KC0[bu, :][:, bu]
         KGuu = KG[bu, :][:, bu]
-        # NOTE pyfe3d.solver.linear_buckling equilibrates the diagonal,
+        # NOTE structfea.solver.linear_buckling equilibrates the diagonal,
         #      estimates the Cayley shift and verifies that no lower load
         #      multiplier was missed
         return linear_buckling(KC0uu, KGuu, num_eigvalues=num_eigvalues, tol=1e-9)

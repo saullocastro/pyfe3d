@@ -1,9 +1,9 @@
 r"""
-================================================================================================
-Utilities for ARPACK, against the Intel MKL bug of ``dsteqr`` (:mod:`pyfe3d.solver.arpackutils`)
-================================================================================================
+===================================================================================================
+Utilities for ARPACK, against the Intel MKL bug of ``dsteqr`` (:mod:`structfea.solver.arpackutils`)
+===================================================================================================
 
-.. currentmodule:: pyfe3d.solver.arpackutils
+.. currentmodule:: structfea.solver.arpackutils
 
 With Intel MKL 2024.2.0 to 2025.0.0, :func:`scipy.sparse.linalg.eigsh`
 returns wrong eigenpairs, without any error, or raises ``ArpackError -8``,
@@ -23,11 +23,11 @@ these two analyses.
 
 The cap is decided by :func:`arpack_max_ncv` and can be overridden with
 the module attribute :data:`ARPACK_MAX_NCV` or the environment variable
-``PYFE3D_ARPACK_MAX_NCV``, e.g. to lift it with a fixed MKL that cannot be
+``STRUCTFEA_ARPACK_MAX_NCV``, e.g. to lift it with a fixed MKL that cannot be
 identified as such::
 
-    import pyfe3d.solver.arpackutils
-    pyfe3d.solver.arpackutils.ARPACK_MAX_NCV = 0  # no cap
+    import structfea.solver.arpackutils
+    structfea.solver.arpackutils.ARPACK_MAX_NCV = 0  # no cap
 
 Notes
 -----
@@ -55,7 +55,7 @@ from scipy.sparse.linalg import LinearOperator, splu
 from scipy.sparse.linalg import eigsh as _scipy_eigsh
 
 #: Maximum ``ncv`` of :func:`capped_eigsh`. ``None``, the default, reads the
-#: environment variable ``PYFE3D_ARPACK_MAX_NCV`` and, when it is not
+#: environment variable ``STRUCTFEA_ARPACK_MAX_NCV`` and, when it is not
 #: defined, uses ``'auto'``: the cap :data:`DSTEQR_MAX_SIZE` is applied when
 #: the LAPACK of SciPy is detected as faulty, see :func:`arpack_max_ncv`.
 #: ``0`` (or ``'none'``) disables the cap, an integer of at least ``3`` sets
@@ -231,7 +231,7 @@ def arpack_max_ncv():
     r"""Maximum ``ncv`` of :func:`capped_eigsh`, ``None`` when not capped
 
     The value of :data:`ARPACK_MAX_NCV` is used, or, when it is ``None``,
-    the environment variable ``PYFE3D_ARPACK_MAX_NCV``. Both accept
+    the environment variable ``STRUCTFEA_ARPACK_MAX_NCV``. Both accept
     ``'auto'``, ``0`` or ``'none'`` (no cap), or an integer of at least
     ``3``. In the ``'auto'`` mode, the default, ``ncv`` is capped at
     :data:`DSTEQR_MAX_SIZE` when:
@@ -256,7 +256,7 @@ def arpack_max_ncv():
     """
     value = ARPACK_MAX_NCV
     if value is None:
-        value = os.environ.get('PYFE3D_ARPACK_MAX_NCV', 'auto')
+        value = os.environ.get('STRUCTFEA_ARPACK_MAX_NCV', 'auto')
     if isinstance(value, str):
         value = value.strip().lower()
         if value in ('', 'auto'):

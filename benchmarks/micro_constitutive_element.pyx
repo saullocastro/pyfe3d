@@ -7,7 +7,7 @@ Compiled and run by ``bench_constitutive_element.py``.
 from libc.math cimport cos, sin
 import time
 
-from pyfe3d.shellprop cimport ShellProp
+from structfea.shellprop cimport ShellProp
 
 
 def bench(ShellProp prop, long n, double thetadeg, int full):

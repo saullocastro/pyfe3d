@@ -21,8 +21,8 @@ sys.path.append('..')
 import numpy as np
 from scipy.sparse import coo_matrix
 
-from pyfe3d.beamprop import BeamProp
-from pyfe3d import Truss, TrussData, TrussProbe, DOF, INT, DOUBLE
+from structfea.beamprop import BeamProp
+from structfea import Truss, TrussData, TrussProbe, DOF, INT, DOUBLE
 
 
 def test_truss_consistent_mass_kinetic_energy():

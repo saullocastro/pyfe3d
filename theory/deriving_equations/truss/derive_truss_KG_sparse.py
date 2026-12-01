@@ -53,7 +53,7 @@ Sw_x =  Matrix([[0, 0, S1_x, 0, 0, 0,
 
 #From Eqs. 12 in Luo, Y. 2008
 #NOTE assuming Ay=Az=0 to have Nmembrane constant
-# NOTE GJ is the torsional stiffness of pyfe3d.beamprop.BeamProp
+# NOTE GJ is the torsional stiffness of structfea.beamprop.BeamProp
 D = Matrix([
     [ E*A,  0],
     [   0, GJ]])

@@ -15,9 +15,9 @@ import numpy as np
 from numpy import isclose
 from scipy.sparse import coo_matrix
 
-from pyfe3d.shellprop_utils import isotropic_plate
-from pyfe3d import Tria3R, Tria3RData, Tria3RProbe, INT, DOUBLE, DOF
-from pyfe3d.solver import natural_frequency
+from structfea.shellprop_utils import isotropic_plate
+from structfea import Tria3R, Tria3RData, Tria3RProbe, INT, DOUBLE, DOF
+from structfea.solver import natural_frequency
 
 
 def test_tria3r_nat_freq_distorted(plot=False, mode=0, refinement=1):
@@ -217,7 +217,7 @@ def test_tria3r_nat_freq_distorted(plot=False, mode=0, refinement=1):
         print('eig solver begin')
         # solves Ax = lambda M x
         # we have Ax - lambda M x = 0, with lambda = omegan**2
-        # NOTE pyfe3d.solver.natural_frequency equilibrates the diagonal
+        # NOTE structfea.solver.natural_frequency equilibrates the diagonal
         #      before calling the eigensolver and returns the circular
         #      frequencies already sorted
         omegan, eigvecsu = natural_frequency(Kuu, Muu, num_eigvalues=num_eigenvalues, tol=1e-9)

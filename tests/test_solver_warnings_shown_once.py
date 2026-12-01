@@ -1,4 +1,4 @@
-r"""The solvers of :mod:`pyfe3d.solver` leave the warnings of the caller alone
+r"""The solvers of :mod:`structfea.solver` leave the warnings of the caller alone
 
 A warning shown once per location, the ``'default'`` action of
 :mod:`warnings`, must not be shown again after each call of a solver. The
@@ -18,11 +18,11 @@ import numpy as np
 import pytest
 from scipy.sparse import csr_matrix, diags
 
-from pyfe3d.solver import (Analysis, check_eigenpairs, complex_frequency,
+from structfea.solver import (Analysis, check_eigenpairs, complex_frequency,
                            estimate_cayley_sigma, is_positive_definite,
                            linear_buckling, linear_static, natural_frequency,
                            solve)
-from pyfe3d.solver import arpackutils, eigen
+from structfea.solver import arpackutils, eigen
 
 N = 40
 

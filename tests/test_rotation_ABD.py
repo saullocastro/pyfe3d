@@ -1,7 +1,7 @@
 r"""Verify the in-plane rotation of the ABD matrices and the equivalent moduli.
 
 A single orthotropic ply is built with
-:func:`pyfe3d.shellprop_utils.laminated_plate` at 0 and at 30 degrees. The
+:func:`structfea.shellprop_utils.laminated_plate` at 0 and at 30 degrees. The
 `A`, `B` and `D` matrices of the rotated ply are compared against those of the
 0-degree ply rotated by an explicit, independently written transformation, and
 the equivalent moduli ``e1`` and ``e2`` of the rotated ply are compared against
@@ -28,7 +28,7 @@ sys.path.append('..')
 from numpy import sin, cos
 import numpy as np
 
-from pyfe3d.shellprop_utils import laminated_plate
+from structfea.shellprop_utils import laminated_plate
 
 def test_rotation_ABD():
         # material

@@ -77,8 +77,8 @@ import pytest
 from scipy.sparse import coo_matrix
 from scipy.sparse.linalg import spsolve
 
-from pyfe3d.shellprop_utils import isotropic_plate
-from pyfe3d import Quad4, Quad4Data, Quad4Probe, INT, DOUBLE, DOF
+from structfea.shellprop_utils import isotropic_plate
+from structfea import Quad4, Quad4Data, Quad4Probe, INT, DOUBLE, DOF
 
 
 def assemble(ncoords, conn, prop, drilling_model, K6ROT=100.,
@@ -202,7 +202,7 @@ def test_C1_cook_skew_membrane():
 
     The enriched element earns the grade of the displacement-type element of
     Ibrahimbegovic et al. on every mesh, and one or two grades more than the
-    penalty. Both models of pyfe3d approach 23.956, the extrapolated value
+    penalty. Both models of structfea approach 23.956, the extrapolated value
     of Felippa (2003), p. 2157, monotonically, errors -1.73, -0.60, -0.20
     and -0.05 % enriched and -7.83, -2.19, -0.58 and -0.13 % penalty from
     8x8 to 64x64, and at 64x64 they lie between the two published values.
@@ -214,7 +214,7 @@ def test_C1_cook_skew_membrane():
     -----
     The remaining gap to the values of Ibrahimbegovic et al. comes from the
     interior bubble that they condense out of their element, their Eq. 24,
-    which pyfe3d does not have.
+    which structfea does not have.
 
     The reference is not exact. Ibrahimbegovic et al. obtained 23.91 with a
     refined model, Felippa (2003), p. 2157, 23.956 by extrapolation.

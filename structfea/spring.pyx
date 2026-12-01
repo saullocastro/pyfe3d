@@ -7,11 +7,11 @@
 #cython: embedsignature=True
 #cython: infer_types=False
 r"""
-===========================================================================
-Spring - 3D spring element with constant stiffnesses (:mod:`pyfe3d.spring`)
-===========================================================================
+==============================================================================
+Spring - 3D spring element with constant stiffnesses (:mod:`structfea.spring`)
+==============================================================================
 
-.. currentmodule:: pyfe3d.spring
+.. currentmodule:: structfea.spring
 
 Defines the two-node element :class:`.Spring`, with six degrees-of-freedom
 per node and a constant stiffness for each of them, its probe
@@ -162,7 +162,7 @@ cdef class Spring:
 
     >>> import numpy as np
     >>> from scipy.sparse import coo_matrix
-    >>> from pyfe3d import Spring, SpringData, SpringProbe, DOF, INT, DOUBLE
+    >>> from structfea import Spring, SpringData, SpringProbe, DOF, INT, DOUBLE
     >>> data, probe = SpringData(), SpringProbe()
     >>> spring = Spring(probe)
     >>> spring.c1, spring.c2 = 0, DOF

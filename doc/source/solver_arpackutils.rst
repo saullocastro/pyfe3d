@@ -1,4 +1,4 @@
-.. automodule:: pyfe3d.solver.arpackutils
+.. automodule:: structfea.solver.arpackutils
     :members:
     :private-members:
 

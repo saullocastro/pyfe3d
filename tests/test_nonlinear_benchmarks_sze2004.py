@@ -1,6 +1,6 @@
 r"""Geometrically non-linear benchmarks of Sze, Liu and Lo (2004)
 
-The von Kármán elements of pyfe3d are compared with two benchmarks of Sze,
+The von Kármán elements of structfea are compared with two benchmarks of Sze,
 Liu and Lo (2004), with the closed-form von Kármán solutions, with values
 pre-determined by these tests and, for the roof, with Tria3DSG and a Ritz
 solution:
@@ -21,7 +21,7 @@ solution:
 Notes
 -----
 The exact tip deflections of Table 3a are ``U/L = M_o/M*sin(M/M_o) - 1`` and
-``W/L = M_o/M*(1 - cos(M/M_o))``. The elements of pyfe3d use the von Kármán strains, valid for moderate
+``W/L = M_o/M*(1 - cos(M/M_o))``. The elements of structfea use the von Kármán strains, valid for moderate
 rotations. In the first problem the von Kármán cantilever has no axial force,
 its deflection is that of the linear theory, ``W = M*L**2/(2*E*I)``, and its
 axial strain ``u_x + w_x**2/2 = 0`` gives ``U = -(M/(E*I))**2*L**3/6``: it
@@ -30,7 +30,7 @@ small and never rolls up into a circle. In the second problem the rotations
 stay small and the snap-through is traced with the arc-length method.
 
 The roof is modelled with Quad4R and its default stabilisation, see
-:mod:`pyfe3d.quad4r`: the bending and the transverse shear have the
+:mod:`structfea.quad4r`: the bending and the transverse shear have the
 physical stabilisation of Belytschko and Leviathan (1994), which passes
 the constant-twist patch test, see ``test_constant_twist_patch_test`` in
 ``tests/test_quad4r_hourglass_control.py``. The sensitivity of the roof to the
@@ -69,9 +69,9 @@ import numpy as np
 import pytest
 from scipy.sparse.linalg import spsolve
 
-from pyfe3d.beamprop import BeamProp
-from pyfe3d.shellprop_utils import isotropic_plate
-from pyfe3d import (BeamC, BeamCData, BeamCProbe, BeamLR, BeamLRData,
+from structfea.beamprop import BeamProp
+from structfea.shellprop_utils import isotropic_plate
+from structfea import (BeamC, BeamCData, BeamCProbe, BeamLR, BeamLRData,
                     BeamLRProbe, Quad4R, Quad4RData, Quad4RProbe, Tria3DSG,
                     Tria3DSGData, Tria3DSGProbe, DOF)
 
@@ -450,7 +450,7 @@ def ritz_roof_WC(m=20, h=12.7):
     :func:`ritz.vecf` in each direction
 
     The solution has no transverse shear deformation and is independent of
-    the finite elements of pyfe3d.
+    the finite elements of structfea.
 
     Notes
     -----
@@ -606,7 +606,7 @@ def test_hinged_roof_thick():
     P, W = run_hinged_roof(n=8)
     P_calc = compare_with_table_9a(P, W)
     for (Pr, Wr), Pc in zip(TABLE_9A, P_calc):
-        print('-W_C %7.3f  P/Pmax Sze et al. %.4f  pyfe3d %.4f'
+        print('-W_C %7.3f  P/Pmax Sze et al. %.4f  structfea %.4f'
               % (Wr, Pr, Pc))
     (Pmax, Wmax), (Pmin, Wmin) = limit_points(P, W, 15.)
     print('limit points: P/Pmax %.4f at -W_C %.3f, %.4f at %.3f'

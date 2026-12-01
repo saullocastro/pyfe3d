@@ -43,7 +43,7 @@ nonlinear axial strain over the element, builds its geometric stiffness
 matrix with the element mean of the axial force, and derives its shape
 functions from the coupled sectional equations when ``C`` has couplings
 other than ``C[0, 3]``, here those of ``Ay``, ``Az`` and ``Iyz``, see the
-notes of :class:`pyfe3d.beamc.BeamC`; they agree with an independent NumPy
+notes of :class:`structfea.beamc.BeamC`; they agree with an independent NumPy
 prototype of that formulation to 2.2e-14 of their largest entries.
 
 The tip deflection of item 2 is ``P*L**3/(3*E*I) + P*L/(G*A)``, Eq. (1.2)
@@ -69,8 +69,8 @@ import pytest
 from scipy.linalg import eigh
 from scipy.sparse import coo_matrix
 
-from pyfe3d.beamprop import BeamProp
-from pyfe3d import (BeamC, BeamCData, BeamCProbe, BeamLR, BeamLRData,
+from structfea.beamprop import BeamProp
+from structfea import (BeamC, BeamCData, BeamCProbe, BeamLR, BeamLRData,
                     BeamLRProbe, Truss, TrussData, TrussProbe, DOF, INT,
                     DOUBLE)
 

@@ -1,6 +1,6 @@
-r"""Verification of the hourglass control of :class:`pyfe3d.Quad4R`.
+r"""Verification of the hourglass control of :class:`structfea.Quad4R`.
 
-The hourglass control of :class:`pyfe3d.Quad4R` is that of Brockman (1987),
+The hourglass control of :class:`structfea.Quad4R` is that of Brockman (1987),
 whose Eq. (14) is quoted from, and is attributed here to, Belytschko and
 Tsay (1983), for the in-plane displacements, and the physical
 stabilisation of Belytschko and Leviathan (1994) for the transverse
@@ -23,11 +23,11 @@ The tests check the implementation term by term against these references:
   the twisting mode of his Eq. (13) and his remark attributing it to Hughes
   (1980);
 * the mass formulations of Brockman's Eqs. (21), (22) and (31) and of his
-  p. 2349, offered by :meth:`pyfe3d.Quad4R.update_M` through ``mtype``.
+  p. 2349, offered by :meth:`structfea.Quad4R.update_M` through ``mtype``.
 
 Notes
 -----
-The reduced integration of :class:`pyfe3d.Quad4R` samples the strains at the
+The reduced integration of :class:`structfea.Quad4R` samples the strains at the
 element centroid only, which leaves the element rank-deficient, and the
 missing rank is restored with the hourglass control verified here.
 
@@ -57,7 +57,7 @@ the quantities being verified are
       E^{(h)}_w = E^{(h)}_{\theta_x} = E^{(h)}_{\theta_y}
                 = \frac{0.10 E t^3}{1 + 1/A}
 
-  which :class:`pyfe3d.Quad4R` generalises to laminates by replacing `E` with
+  which :class:`structfea.Quad4R` generalises to laminates by replacing `E` with
   the equivalent membrane moduli `E_1^{eq} = 1/(h a_{11})` and `E_2^{eq} =
   1/(h a_{22})`, from the inverse `[a]` of the extensional stiffness matrix,
   for `u` and `v`, and with the equivalent bending moduli `E_1^{b} = 12/(h^3
@@ -67,7 +67,7 @@ the quantities being verified are
   see :func:`test_laminate_hourglass_stiffnesses_use_membrane_and_bending_moduli`;
 
 * the transverse displacement `w` is not stabilised with Eq. (16b): the
-  transverse shear of :class:`pyfe3d.Quad4R` is that of
+  transverse shear of :class:`structfea.Quad4R` is that of
   Belytschko and Leviathan [4]_, the constant part of the assumed strains
   of Dvorkin and Bathe (1984) and the physical stabilisation of their
   nonconstant part, which controls the hourglass mode of `w` and passes the
@@ -101,7 +101,7 @@ the quantities being verified are
   the one Brockman cites;
 
 * the mass formulations of Brockman's Eqs. (21), (22) and (31) and of his
-  p. 2349, offered by :meth:`pyfe3d.Quad4R.update_M` through ``mtype``.
+  p. 2349, offered by :meth:`structfea.Quad4R.update_M` through ``mtype``.
 
 Two further points concern the choice of hourglass operator and the
 calibration of Eq. (16):
@@ -125,7 +125,7 @@ calibration of Eq. (16):
    element gives a rigid-body rotation and a uniform strain state a spurious
    energy and fails the constant-strain patch test.
 
-   :class:`pyfe3d.Quad4R` therefore applies the two correction
+   :class:`structfea.Quad4R` therefore applies the two correction
    terms of Eq. (14), scaled by the normalisation of Eq. (15) so that the
    generalized stiffnesses of Eq. (16) keep their calibration. The
    correction changes nothing on a parallelogram, where `\boldsymbol{h}^\top
@@ -150,7 +150,7 @@ calibration of Eq. (16):
    depends on that unit, and a response that legitimately contains hourglass
    components, which Brockman lists on p. 2348 as "torsional or inplane
    bending modes", moves with it. The dimensionally homogeneous
-   stiffnesses used by pyfe3d remove that dependence, see
+   stiffnesses used by structfea remove that dependence, see
    :func:`test_hourglass_stiffness_is_independent_of_the_length_unit`.
 
 The constant-strain patch and the twisted strip are those of MacNeal and
@@ -193,8 +193,8 @@ import numpy as np
 from scipy.sparse import coo_matrix
 from scipy.sparse.linalg import spsolve
 
-from pyfe3d.shellprop_utils import isotropic_plate, laminated_plate
-from pyfe3d import (Quad4, Quad4Data, Quad4Probe, Quad4R, Quad4RData,
+from structfea.shellprop_utils import isotropic_plate, laminated_plate
+from structfea import (Quad4, Quad4Data, Quad4Probe, Quad4R, Quad4RData,
                     Quad4RProbe, INT, DOUBLE, DOF)
 
 # NOTE Brockman's Example 1 properties, p. 2353
@@ -220,7 +220,7 @@ def make_element(ncoords, K6ROT=0., xmat=(0., 0., 1.)):
     r"""A single Quad4R with its rotation matrix and probe already updated
 
     The fictitious drilling penalty is switched off by default. ``xmat`` is
-    the material direction of :meth:`pyfe3d.Quad4R.update_rotation_matrix`.
+    the material direction of :meth:`structfea.Quad4R.update_rotation_matrix`.
 
     Notes
     -----
@@ -338,7 +338,7 @@ def brockman_stiffnesses(area, E=E_BROCKMAN, t=T_BROCKMAN):
 
     Kept for the comparison of
     :func:`test_homogeneous_stiffnesses_agree_with_brockman_for_small_areas`.
-    pyfe3d does not use this form, see :func:`homogeneous_stiffnesses`.
+    structfea does not use this form, see :func:`homogeneous_stiffnesses`.
 
     """
     factor = 1./(1. + 1./area)
@@ -348,7 +348,7 @@ def brockman_stiffnesses(area, E=E_BROCKMAN, t=T_BROCKMAN):
 
 
 def homogeneous_stiffnesses(area, E=E_BROCKMAN, t=T_BROCKMAN):
-    r"""The dimensionally homogeneous stiffnesses pyfe3d uses
+    r"""The dimensionally homogeneous stiffnesses structfea uses
 
     The stiffnesses of the hourglass modes of the in-plane displacements
     `u` and `v`: Eq. (16a) of Brockman (1987) with his factor `1/(1 +
@@ -363,7 +363,7 @@ def homogeneous_stiffnesses(area, E=E_BROCKMAN, t=T_BROCKMAN):
     -----
     Replacing the factor `1/(1 + 1/A)` by the area itself is what the
     dimensions require, see the rubric "Hourglass control of the membrane"
-    of the :mod:`pyfe3d.quad4r` documentation.
+    of the :mod:`structfea.quad4r` documentation.
 
     """
     return {0: 0.1*E*t*area, 1: 0.1*E*t*area}
@@ -461,7 +461,7 @@ def test_generalized_stiffnesses_are_dimensionally_homogeneous():
     -----
     Replacing `1/(1 + 1/A)` by the area itself is what the dimensions of
     `K_{ij} = A E^{(h)} \gamma_i \gamma_j` require, see the rubric
-    "Hourglass control of the membrane" of the :mod:`pyfe3d.quad4r`
+    "Hourglass control of the membrane" of the :mod:`structfea.quad4r`
     documentation. The energy of each hourglass pattern is linear in the
     corresponding ``hgfactor``, which is what makes the stiffnesses
     separable, and the slope must be the implemented value.
@@ -565,7 +565,7 @@ def test_twisting_mode_is_stabilised():
         \quad , \quad \theta_x = x \quad , \quad \theta_y = y
 
     The transverse
-    shear of :class:`pyfe3d.Quad4R` is that of Belytschko and Leviathan
+    shear of :class:`structfea.Quad4R` is that of Belytschko and Leviathan
     (1994), whose stabilisation of the nonconstant part of the assumed
     shear strains gives the mode energy: `r_x = x` and `r_y = y` vary the
     covariant shear strains along the element, Eqs. (3.38)-(3.39), so a
@@ -573,7 +573,7 @@ def test_twisting_mode_is_stabilised():
     ``hgfactor = 0``, it is a zero-energy mode, as in Brockman's element.
 
     Brockman measures the transverse shear as `\boldsymbol{\nabla} w -
-    \boldsymbol{\theta}`, whereas :class:`pyfe3d.Quad4R` uses `\gamma_{xz} = w_{,x}
+    \boldsymbol{\theta}`, whereas :class:`structfea.Quad4R` uses `\gamma_{xz} = w_{,x}
     + r_y` and `\gamma_{yz} = w_{,y} - r_x`, so `r_x = \theta_x`, `r_y =
     -\theta_y` and the sign of the first term of `w` changes,
 
@@ -971,7 +971,7 @@ def test_hourglass_stiffness_is_independent_of_the_length_unit():
     is used.
 
     Replacing the factor by the area itself, as the dimensional argument in
-    the :mod:`pyfe3d.quad4r` documentation requires, removes the dependence
+    the :mod:`structfea.quad4r` documentation requires, removes the dependence
     exactly rather than approximately. This test measures both halves of
     that claim:
 
@@ -1154,7 +1154,7 @@ def test_one_element_wide_strip_in_torsion():
     192x32  1.0700     1.0783       1.0655
     ======  =========  ===========  ===========
 
-    the meshes from 24x8 on giving the values of :class:`pyfe3d.Quad4` with
+    the meshes from 24x8 on giving the values of :class:`structfea.Quad4` with
     the corner forces to four digits. With the distributed torque the
     twist converges to about 1.067 times 0.03208, 0.0342, the value to which
     Quad4 and Tria3DSG converge too, 0.3 % above the Saint-Venant twist of
@@ -1432,7 +1432,7 @@ def test_transverse_shear_matches_belytschko_leviathan():
     nonconstant part, Eqs. (3.35)-(3.42), pp. 328-329; the one-point
     stiffness of the constant part, Eq. (4.12), p. 330, and the
     stabilisation of the nonconstant part, Eq. (4.13), p. 331, with no
-    parameter, ``hgfactor_physical = 1`` in pyfe3d. The energy of the
+    parameter, ``hgfactor_physical = 1`` in structfea. The energy of the
     stabilisation, the difference between ``hgfactor_physical = 1`` and
     ``0``, which also contains that of the bending, see
     :func:`test_bending_stabilisation_matches_belytschko_leviathan`, and its
@@ -1545,7 +1545,7 @@ def test_bending_patch_test_belytschko_leviathan():
     first are those of their Table 2. The quadratic field of their Eq. (6.1), `w = 0.001 x^2 + 0.002 xy +
     0.0015 y^2 + 0.025 x + 0.03 y + 0.09`, with the Kirchhoff rotations of
     Eqs. (6.2) and (6.3), `\theta_x = w_{,y}` and `\theta_y = -w_{,x}`,
-    which are `r_x` and `r_y` of pyfe3d, prescribed at the boundary nodes 1
+    which are `r_x` and `r_y` of structfea, prescribed at the boundary nodes 1
     to 4 of the irregular mesh of Fig. 3; the interior nodes 5 to 8 must
     take the exact values, those of Table 2. The paper gives no material:
     this constant-curvature state has no transverse shear, so any thickness
@@ -1646,7 +1646,7 @@ def laminates():
 
 def equivalent_moduli(prop, thetadeg):
     r"""`E_{1eq}`, `E_{2eq}`, `E_{1b}`, `E_{2b}` in the element coordinate
-    system, see the Notes of :meth:`pyfe3d.Quad4R.update_KC0`
+    system, see the Notes of :meth:`structfea.Quad4R.update_KC0`
 
     """
     A, B, D, _ = prop.calc_constitutive_element(thetadeg)
@@ -1666,7 +1666,7 @@ def test_laminate_hourglass_stiffnesses_use_membrane_and_bending_moduli():
     The generalized stiffness of each hourglass pattern is recovered from
     its energy, `E^{(h)} = 2 U/(\tilde\gamma^2 A)`, see
     :func:`test_hourglass_operator_matches_brockman_eq15`, and compared with
-    the expressions of the Notes of :meth:`pyfe3d.Quad4R.update_KC0`, for
+    the expressions of the Notes of :meth:`structfea.Quad4R.update_KC0`, for
     the material direction along the element `x` axis and at 30 degrees
     from it. The isotropic plate with an offset reference surface gives
     Brockman's Eq. (16) with `E`, as without offset.
@@ -1776,7 +1776,7 @@ def navier_ss1_center_deflection(prop, a, nterms=199):
     with `s_x = \sin(\alpha x)`, `c_x = \cos(\alpha x)`, `\alpha = m
     \pi/a`, and analogously in `y` with `\beta = n \pi/a`, satisfy `v = w =
     r_x = 0` on `x = 0, a` and `u = w = r_y = 0` on `y = 0, a`. Each strain
-    of the Notes of :mod:`pyfe3d.quad4r` is then a single product of sines
+    of the Notes of :mod:`structfea.quad4r` is then a single product of sines
     and cosines, so the strain energy of a term `(m, n)` is `a^2/8` times a
     quadratic form `Q` of `(U, V, W, X, Y)` with constant coefficients, and
     the stationarity of `a^2/8 \, Q - q_{mn} W a^2/4` gives one 5 by 5 linear
@@ -1926,7 +1926,7 @@ def test_laminated_plates_against_navier():
     ``100*w*E_2*h**3/(a**4*q_0)`` = 1.0250, 0.7694 and 0.6833 for `a/h` =
     10, 20 and 100, within half a unit of the last printed digit. The plates
     below keep the transverse shear stiffnesses of
-    :func:`pyfe3d.shellprop_utils.laminated_plate`, so their reference
+    :func:`structfea.shellprop_utils.laminated_plate`, so their reference
     differs from Reddy's, by 0.21 % for the [0/90]s plate with `a/h = 100`.
 
     References

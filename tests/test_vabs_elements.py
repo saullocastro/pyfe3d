@@ -1,17 +1,17 @@
-r"""Elements, materials and conventions of :mod:`pyfe3d.vabs`
+r"""Elements, materials and conventions of :mod:`structfea.vabs`
 
 Checks that do not depend on published results: the degree of the
 integration rules, the shape functions, the rotation of the material
-matrices, the conversion to the convention of pyfe3d, the creation of a
-:class:`pyfe3d.beamprop.BeamProp` and the input errors.
+matrices, the conversion to the convention of structfea, the creation of a
+:class:`structfea.beamprop.BeamProp` and the input errors.
 """
 from math import factorial
 
 import numpy as np
 import pytest
 
-from pyfe3d.vabs import (CrossSection, isotropic, orthotropic,
-                         rotate_material, yu_to_pyfe3d, pyfe3d_to_yu,
+from structfea.vabs import (CrossSection, isotropic, orthotropic,
+                         rotate_material, yu_to_structfea, structfea_to_yu,
                          classical_from_timoshenko, beamprop_from_vabs,
                          _quadrature, _shape_functions)
 
@@ -125,7 +125,7 @@ def test_materials():
 def test_rotate_material(theta1, theta3):
     r"""The strain energy of any strain given in the material axes is
     the same as that of the same strain written in the beam axes, with the
-    material axes of :func:`pyfe3d.vabs.rotate_material`"""
+    material axes of :func:`structfea.vabs.rotate_material`"""
     D = orthotropic(20.59e6, 1.42e6, 1.42e6, 8.7e5, 8.7e5, 6.96e5, 0.42,
                     0.42, 0.42)
     Dr = rotate_material(D, theta1, theta3)
@@ -151,12 +151,12 @@ def test_rotate_material(theta1, theta3):
 
 
 def test_conventions():
-    r"""The conversion `\boldsymbol{T}_s` to pyfe3d, `\kappa_1 = \kappa_x`, `\kappa_2 =
+    r"""The conversion `\boldsymbol{T}_s` to structfea, `\kappa_1 = \kappa_x`, `\kappa_2 =
     \kappa_z`, `\kappa_3 = -\kappa_y`, and the scaling `\boldsymbol{H}`"""
     rng = np.random.default_rng(0)
     M = rng.normal(size=(6, 6))
     C = M @ M.T
-    Cs = yu_to_pyfe3d(C)
+    Cs = yu_to_structfea(C)
     assert np.isclose(Cs[0, 4], -C[0, 5]) and np.isclose(Cs[0, 5], C[0, 4])
     assert np.isclose(Cs[4, 4], C[5, 5]) and np.isclose(Cs[5, 5], C[4, 4])
     assert np.isclose(Cs[4, 5], -C[4, 5]) and np.isclose(Cs[0, 3], C[0, 3])
@@ -165,14 +165,14 @@ def test_conventions():
                     -eps_s[4]])
     assert np.isclose(eps @ C @ eps, eps_s @ Cs @ eps_s)
     h = 0.7
-    assert np.allclose(pyfe3d_to_yu(yu_to_pyfe3d(C, h), h), C)
-    Ch = yu_to_pyfe3d(C, h)
+    assert np.allclose(structfea_to_yu(yu_to_structfea(C, h), h), C)
+    Ch = yu_to_structfea(C, h)
     assert np.isclose(Ch[4, 4], h**2*C[5, 5]) and np.isclose(Ch[0, 4],
                                                             -h*C[0, 5])
     C4 = C[np.ix_([0, 3, 4, 5], [0, 3, 4, 5])]
-    C4s = yu_to_pyfe3d(C4)
+    C4s = yu_to_structfea(C4)
     assert np.allclose(C4s, Cs[np.ix_([0, 3, 4, 5], [0, 3, 4, 5])])
-    assert np.allclose(pyfe3d_to_yu(C4s), C4)
+    assert np.allclose(structfea_to_yu(C4s), C4)
     # NOTE condensation: Schur complement of the shear block
     cl = [0, 3, 4, 5]
     sh = [1, 2]
@@ -180,8 +180,8 @@ def test_conventions():
         C[np.ix_(sh, sh)], C[np.ix_(sh, cl)])
     assert np.allclose(classical_from_timoshenko(C), Kc)
     with pytest.raises(ValueError):
-        yu_to_pyfe3d(np.eye(5))
-    for convert in (yu_to_pyfe3d, pyfe3d_to_yu):
+        yu_to_structfea(np.eye(5))
+    for convert in (yu_to_structfea, structfea_to_yu):
         with pytest.raises(ValueError, match='shape'):
             convert(np.ones((4, 6)))
     with pytest.raises(ValueError):

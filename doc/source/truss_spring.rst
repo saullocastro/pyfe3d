@@ -1,7 +1,7 @@
 Truss and spring elements
 =========================
 
-Besides the beams of :doc:`beam_theory`, pyfe3d has two simpler two-node
+Besides the beams of :doc:`beam_theory`, structfea has two simpler two-node
 elements with the six degrees of freedom per node of every element:
 :class:`.Truss`, a bar with axial and torsional stiffness, and
 :class:`.Spring`, six uncoupled springs between two nodes. Both share the
@@ -58,7 +58,7 @@ the two-point Gauss-Lobatto quadrature, diagonal, without the couplings of
 buckling analysis, and its internal forces are linear; for large
 displacements it is wrapped by :class:`.CorotationalTruss`, which gives the
 co-rotational truss of Crisfield (1991), see
-:doc:`corotational_formulation`. The module :mod:`pyfe3d.truss` recommends
+:doc:`corotational_formulation`. The module :mod:`structfea.truss` recommends
 :class:`.BeamC` for its better physical representation; the beam also has
 geometric stiffness and non-linear internal forces.
 

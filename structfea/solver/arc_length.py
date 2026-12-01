@@ -1,9 +1,9 @@
 r"""
-====================================================
-Arc-length solvers (:mod:`pyfe3d.solver.arc_length`)
-====================================================
+=======================================================
+Arc-length solvers (:mod:`structfea.solver.arc_length`)
+=======================================================
 
-.. currentmodule:: pyfe3d.solver.arc_length
+.. currentmodule:: structfea.solver.arc_length
 
 The arc-length methods of Riks and of Crisfield share the implementation of
 :func:`_solver_arc_length`, and are selected with ``Analysis.NL_method =

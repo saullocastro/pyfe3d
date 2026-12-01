@@ -1,7 +1,7 @@
 r"""Quad4R: slopes of `w` at the centroid in the geometric stiffness
 
 The lowest buckling load of a hard simply supported square plate under
-uniaxial compression, with :class:`pyfe3d.Quad4R`, is compared with the
+uniaxial compression, with :class:`structfea.Quad4R`, is compared with the
 Mindlin solution, Seide and Stowell (1950), Eq. (1), for a thick plate,
 ``b/h = 10``, and for a thin plate with a low transverse shear stiffness,
 ``b/h = 100`` with ``A44 = A55`` reduced to 1/1000, together with the
@@ -29,7 +29,7 @@ stabilisation of Belytschko and Leviathan (1994) used by Quad4R.
 
 Notes
 -----
-KG of :class:`pyfe3d.Quad4R`, and the geometrically nonlinear terms that
+KG of :class:`structfea.Quad4R`, and the geometrically nonlinear terms that
 share its quadrature, take the slopes `w_{,x}` and `w_{,y}` at the
 centroid; slopes taken at the two-by-two points instead give large negative
 errors.
@@ -84,9 +84,9 @@ import numpy as np
 from numpy import isclose
 from scipy.sparse import coo_matrix
 
-from pyfe3d.shellprop_utils import isotropic_plate
-from pyfe3d import Quad4R, Quad4RData, Quad4RProbe, INT, DOUBLE, DOF
-from pyfe3d.solver import linear_buckling
+from structfea.shellprop_utils import isotropic_plate
+from structfea import Quad4R, Quad4RData, Quad4RProbe, INT, DOUBLE, DOF
+from structfea.solver import linear_buckling
 
 E = 203.e9
 NU = 0.33
@@ -185,7 +185,7 @@ def test_thick_elements():
     (at most 10 %), as a bound, see the module documentation for the
     reference. The errors are those of the physical stabilisation of the
     bending and of the transverse shear of Belytschko and Leviathan (1994),
-    see :mod:`pyfe3d.quad4r`; one buckling analysis of the 64x64 mesh
+    see :mod:`structfea.quad4r`; one buckling analysis of the 64x64 mesh
     takes about 5 s with ``OMP_NUM_THREADS=1``."""
     predetermined = {13: 0.014893691920608187, 17: 0.008331130410677456}
     for n in (13, 17):

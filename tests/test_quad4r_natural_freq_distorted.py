@@ -9,9 +9,9 @@ import numpy as np
 from numpy import isclose
 from scipy.sparse import coo_matrix
 
-from pyfe3d.shellprop_utils import isotropic_plate
-from pyfe3d import Quad4R, Quad4RData, Quad4RProbe, INT, DOUBLE, DOF
-from pyfe3d.solver import natural_frequency
+from structfea.shellprop_utils import isotropic_plate
+from structfea import Quad4R, Quad4RData, Quad4RProbe, INT, DOUBLE, DOF
+from structfea.solver import natural_frequency
 
 
 def test_nat_freq_plate(plot=False, mode=0):
@@ -44,7 +44,7 @@ def test_nat_freq_plate(plot=False, mode=0):
     With 32x40 elements the frequency is 0.10 % below the reference,
     with the physical stabilisation of the bending and of the
     transverse shear of Belytschko and Leviathan (1994) [3]_ that Quad4R
-    uses, see :mod:`pyfe3d.quad4r`.
+    uses, see :mod:`structfea.quad4r`.
 
     References
     ----------
@@ -182,7 +182,7 @@ def test_nat_freq_plate(plot=False, mode=0):
     # solves Ax = lambda M x
     # we have Ax - lambda M x = 0, with lambda = omegan**2
 
-    # NOTE pyfe3d.solver.natural_frequency equilibrates the diagonal
+    # NOTE structfea.solver.natural_frequency equilibrates the diagonal
     #      before calling the eigensolver and returns the circular
     #      frequencies already sorted
     omegan, eigvecsu = natural_frequency(KC0uu, Muu, num_eigvalues=num_eigenvalues, tol=1e-6)

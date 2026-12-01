@@ -5,7 +5,7 @@ r"""Linear static analysis with a prescribed displacement: a cantilever of
 The tip reaction, the clamp reactions and the deflected shape are compared
 with the closed form of the Timoshenko beam of :func:`timoshenko_cantilever`,
 checked with SymPy in :func:`test_closed_form_timoshenko_cantilever`, by a
-partition of the system by hand and by :class:`pyfe3d.solver.Analysis`.
+partition of the system by hand and by :class:`structfea.solver.Analysis`.
 
 Notes
 -----
@@ -16,9 +16,9 @@ import numpy as np
 import pytest
 from scipy.sparse import coo_matrix, csr_matrix
 
-from pyfe3d import BeamC, BeamCData, BeamCProbe, DOF, INT, DOUBLE
-from pyfe3d.beamprop import BeamProp
-from pyfe3d.solver import solve, Analysis
+from structfea import BeamC, BeamCData, BeamCProbe, DOF, INT, DOUBLE
+from structfea.beamprop import BeamProp
+from structfea.solver import solve, Analysis
 
 
 def cantilever_prop():
@@ -101,7 +101,7 @@ def timoshenko_cantilever(x, P, prop, L):
     \frac{x^3}{6}\right) + \frac{P x}{k G A}` and the rotation of the cross
     section `\theta(x) = \frac{P}{EI}\left(L x - \frac{x^2}{2}\right)`, with
     `w_{,x} = \theta + \gamma`, `\gamma = P/(k G A)`, `EI` = ``E*Iyy`` and
-    `kG` = ``G13``. In pyfe3d, `r_y = -\theta` (right-hand rule about
+    `kG` = ``G13``. In structfea, `r_y = -\theta` (right-hand rule about
     `y` with `w` along `z`).
     """
     EI = prop.E*prop.Iyy

@@ -1,9 +1,9 @@
 """
-===========================================================
-Shell property utils module (:mod:`pyfe3d.shellprop_utils`)
-===========================================================
+==============================================================
+Shell property utils module (:mod:`structfea.shellprop_utils`)
+==============================================================
 
-.. currentmodule:: pyfe3d.shellprop_utils
+.. currentmodule:: structfea.shellprop_utils
 
 Functions that create a :class:`.ShellProp` from the stacking sequence and
 the ply data (:func:`.laminated_plate`) or for an isotropic plate
@@ -294,7 +294,7 @@ def laminated_plate(stack, plyt=None, laminaprop=None, rho=0., plyts=None,
     --------
     A symmetric quasi-isotropic laminate of eight carbon-epoxy plies:
 
-    >>> from pyfe3d.shellprop_utils import laminated_plate
+    >>> from structfea.shellprop_utils import laminated_plate
     >>> laminaprop = (142.5e9, 8.7e9, 0.28, 5.1e9, 5.1e9, 3.4e9)
     >>> lam = laminated_plate(stack=[0, 45, -45, 90, 90, -45, 45, 0],
     ...                       plyt=0.125e-3, laminaprop=laminaprop, rho=1600.)
@@ -402,7 +402,7 @@ def isotropic_plate(thickness, E, nu, offset=0., rho=0.,
     --------
     An aluminium plate:
 
-    >>> from pyfe3d.shellprop_utils import isotropic_plate
+    >>> from structfea.shellprop_utils import isotropic_plate
     >>> prop = isotropic_plate(thickness=0.002, E=70e9, nu=0.33, rho=2700.)
     >>> print(round(prop.A11/1e6, 3), round(prop.D11, 3), round(prop.A44/1e6, 3))
     157.109 52.37 43.86

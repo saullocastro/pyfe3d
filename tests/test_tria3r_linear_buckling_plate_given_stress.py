@@ -15,9 +15,9 @@ import numpy as np
 from numpy import isclose
 from scipy.sparse import coo_matrix
 
-from pyfe3d.shellprop_utils import isotropic_plate
-from pyfe3d import Tria3R, Tria3RData, Tria3RProbe, INT, DOUBLE, DOF
-from pyfe3d.solver import linear_buckling
+from structfea.shellprop_utils import isotropic_plate
+from structfea import Tria3R, Tria3RData, Tria3RProbe, INT, DOUBLE, DOF
+from structfea.solver import linear_buckling
 
 
 def test_tria3r_linear_buckling_plate_given_stress(mode=0, refinement=1):
@@ -215,7 +215,7 @@ def test_tria3r_linear_buckling_plate_given_stress(mode=0, refinement=1):
 
     num_eig_lb = max(mode+1, 1)
 
-    # NOTE pyfe3d.solver.linear_buckling equilibrates the diagonal,
+    # NOTE structfea.solver.linear_buckling equilibrates the diagonal,
     #      estimates the Cayley shift and verifies that no lower load
     #      multiplier was missed
     eigvals, eigvecsu = linear_buckling(KC0uu, KGuu, num_eigvalues=num_eig_lb, tol=1e-9)

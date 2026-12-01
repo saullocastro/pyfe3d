@@ -12,9 +12,9 @@ sys.path.append('..')
 import numpy as np
 from scipy.sparse import coo_matrix
 
-from pyfe3d.shellprop_utils import isotropic_plate
-from pyfe3d import Quad4R, Quad4RData, Quad4RProbe, INT, DOUBLE, DOF
-from pyfe3d.solver import natural_frequency
+from structfea.shellprop_utils import isotropic_plate
+from structfea import Quad4R, Quad4RData, Quad4RProbe, INT, DOUBLE, DOF
+from structfea.solver import natural_frequency
 
 
 def test_nat_freq_plate(plot=False, mode=0, mtypes=range(3), refinement=3):
@@ -33,7 +33,7 @@ def test_nat_freq_plate(plot=False, mode=0, mtypes=range(3), refinement=3):
     below it, converging to the value of the Mindlin plate, 0.28 % below the
     reference, with the physical stabilisation of the bending and of the
     transverse shear of Belytschko and Leviathan (1994) that Quad4R uses,
-    see :mod:`pyfe3d.quad4r`.
+    see :mod:`structfea.quad4r`.
 
     Notes
     -----
@@ -174,7 +174,7 @@ def test_nat_freq_plate(plot=False, mode=0, mtypes=range(3), refinement=3):
         # solves Ax = lambda M x
         # we have Ax - lambda M x = 0, with lambda = omegan**2
 
-        # NOTE pyfe3d.solver.natural_frequency equilibrates the diagonal
+        # NOTE structfea.solver.natural_frequency equilibrates the diagonal
         #      before calling the eigensolver, which is what makes the
         #      iterative solver converge, and returns the circular
         #      frequencies already sorted

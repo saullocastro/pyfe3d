@@ -5,7 +5,7 @@ A linear static analysis assumes small displacements and rotations, a
 linear elastic material and loads that do not change with the
 deformation. The equilibrium is then a single linear system, solved in one
 step, which is also the first iteration of every non-linear analysis. This
-page derives the system, describes how pyfe3d solves it and checks its
+page derives the system, describes how structfea solves it and checks its
 matrix, and treats the case of a load that depends on the configuration of
 a structure that otherwise remains linear.
 
@@ -91,7 +91,7 @@ whose number of negative pivots in `\boldsymbol{D}` is the number of negative
 eigenvalues of `\boldsymbol{K}` by Sylvester's law of inertia, see
 :func:`.is_positive_definite`. When all the pivots are positive, the same
 factorization, then that of Cholesky up to the scaling of the rows, gives
-the solution, see :func:`pyfe3d.solver.static._solve_linear_static`. A
+the solution, see :func:`structfea.solver.static._solve_linear_static`. A
 negative or a zero pivot raises a :class:`numpy.linalg.LinAlgError` naming
 the likely causes: insufficient boundary conditions, a mechanism, distorted
 elements, e.g. re-entrant quadrilaterals, or a preload beyond the buckling

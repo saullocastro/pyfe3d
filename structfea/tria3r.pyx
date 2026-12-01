@@ -7,11 +7,11 @@
 #cython: embedsignature=True
 #cython: infer_types=False
 r"""
-===========================================================================
-Tria3R - Triangular element with reduced integration (:mod:`pyfe3d.tria3r`)
-===========================================================================
+==============================================================================
+Tria3R - Triangular element with reduced integration (:mod:`structfea.tria3r`)
+==============================================================================
 
-.. currentmodule:: pyfe3d.tria3r
+.. currentmodule:: structfea.tria3r
 
 The module has three classes: :class:`.Tria3RData`, with the sizes of the
 sparse arrays that one element fills; :class:`.Tria3RProbe`, with the
@@ -25,11 +25,11 @@ Three-node triangular shell element with 6 degrees-of-freedom per node, `u`,
 `v`, `w`, `r_x`, `r_y`, `r_z`, first-order shear deformation theory.
 
 The transverse shear strains are, by default, those of the discrete shear
-gap (DSG) field of :class:`pyfe3d.tria3dsg.Tria3DSG`,
+gap (DSG) field of :class:`structfea.tria3dsg.Tria3DSG`,
 selected by the ``shear_model`` attribute of :class:`.Tria3R`, ``1`` by
 default, with the ``alpha_shear_locking`` attribute ``0.`` by default. The
 membrane field is enriched with the drilling rotations of Allman, which is
-what distinguishes this element from :class:`pyfe3d.tria3dsg.Tria3DSG`. With
+what distinguishes this element from :class:`structfea.tria3dsg.Tria3DSG`. With
 ``shear_model = 0`` the transverse shear is sampled at the centroid and its
 stiffness divided by `1 + \alpha \ell^2/h^2`, e.g. with
 ``alpha_shear_locking = 0.7``; that field does not converge on thin plates
@@ -58,7 +58,7 @@ a single point at the centroid, see the drilling stiffness below.
 
 The transverse shear strains are the gradient of the interpolated shear gap
 of Bletzinger, Bischoff and Ramm [8]_, averaged over the three choices of the
-starting node, the operator of :class:`pyfe3d.tria3dsg.Tria3DSG`, whose Notes
+starting node, the operator of :class:`structfea.tria3dsg.Tria3DSG`, whose Notes
 give its derivation and properties: the rigid-body modes, a state of constant
 transverse shear and every state of constant curvature are reproduced
 exactly, the last being the locking-free property. The operator is added to
@@ -144,10 +144,10 @@ centroid sample locks, and here the factor has to do the unlocking.
     field gives a closer answer, but it does not converge to it.
 
 The transverse shear stiffnesses `A_{44}`, `A_{45}` and `A_{55}` are read
-from the :class:`pyfe3d.shellprop.ShellProp` object with the shear correction
-already applied, see :meth:`pyfe3d.shellprop.ShellProp.calc_transverse_shear_stiffness`,
+from the :class:`structfea.shellprop.ShellProp` object with the shear correction
+already applied, see :meth:`structfea.shellprop.ShellProp.calc_transverse_shear_stiffness`,
 and brought to the element coordinate system with
-:meth:`pyfe3d.shellprop.ShellProp.calc_Ats_element`, before any factor of
+:meth:`structfea.shellprop.ShellProp.calc_Ats_element`, before any factor of
 ``alpha_shear_locking`` is applied. With ``shear_correction='rohwer'`` and
 the plies available, that method re-evaluates the equilibrium-based stiffness
 of Rohwer (1988) [9]_ with the plies rotated to the element coordinate
@@ -159,7 +159,7 @@ The FSDT kinematics contains no strain measure associated with `r_z`, so the
 rows and columns of the drilling degree-of-freedom would be empty and a mesh
 of coplanar elements would give a singular global stiffness matrix. Two
 models are available, selected with the ``drilling_model`` attribute, and the
-formulation of each is the one documented for :mod:`pyfe3d.quad4`, to which
+formulation of each is the one documented for :mod:`structfea.quad4`, to which
 the reader is referred for the derivation.
 
 **Physics-based, the default** (``drilling_model = 0``). The in-plane
@@ -346,7 +346,7 @@ cdef void allman_enrichment(double *S_x, double *S_y, double *xe,
     Fills ``d`` with the contribution of the hierarchical quadratic edge
     modes of the Allman enrichment to the Cartesian derivatives of the
     enriched in-plane displacement rows, evaluated at the drilling column of
-    each node, exactly as :func:`pyfe3d.quad4.allman_enrichment` does for
+    each node, exactly as :func:`structfea.quad4.allman_enrichment` does for
     the quadrilateral. The edges are numbered 1-2, 2-3 and 3-1, consistently
     with the nodal connectivity of :class:`.Tria3R`. Called by
     :func:`.allman_delta_Ke` and by the methods of :class:`.Tria3R` that
@@ -380,7 +380,7 @@ cdef void allman_enrichment(double *S_x, double *S_y, double *xe,
                            (\boldsymbol{e}_i - \boldsymbol{e}_j)
 
     where `\boldsymbol{e}_i` selects `{r_z}_i`, as for
-    :func:`pyfe3d.quad4.allman_enrichment`. For the triangle the
+    :func:`structfea.quad4.allman_enrichment`. For the triangle the
     hierarchical bubble of the edge joining nodes `i` and `j` is `\hat{S}_k
     = 4 S_i S_j`, with `S_i` the area coordinates, so that
 
@@ -490,7 +490,7 @@ cdef void allman_delta_Ke(double *S_x, double *S_y, double *xe, double area,
     linearly over the element, so that the term quadratic in it would
     otherwise be unsampled and would leave a zero-energy mode. The
     Hughes-Brezzi term is integrated with a single point at the centroid, as
-    in :mod:`pyfe3d.quad4`.
+    in :mod:`structfea.quad4`.
 
     The three-point rule has the area coordinates `(2/3, 1/6, 1/6)` and their
     permutations, each with the weight ``area/3``, with `\boldsymbol{\Delta}_m`
@@ -636,7 +636,7 @@ cdef void dsg_shear_Ke(double *S_x, double *S_y, double *xe, double area,
     shear stiffness of the discrete shear gap (DSG) field of Bletzinger,
     Bischoff and Ramm (2000), averaged over the three choices of the
     starting node, identical to the operator of
-    :class:`pyfe3d.tria3dsg.Tria3DSG`. Used by :class:`.Tria3R` when
+    :class:`structfea.tria3dsg.Tria3DSG`. Used by :class:`.Tria3R` when
     ``shear_model = 1``, the default, see the attribute.
 
     Parameters
@@ -673,7 +673,7 @@ cdef void dsg_shear_Ke(double *S_x, double *S_y, double *xe, double area,
     coordinates `S_q`, `\gamma_{xz} = \sum_q \Delta w_q S_{q,x}` and
     `\gamma_{yz} = \sum_q \Delta w_q S_{q,y}`, and the rows are averaged
     over the three choices of `p`, the operator of
-    :meth:`pyfe3d.tria3dsg.Tria3DSG._update_probe_BL_G`.
+    :meth:`structfea.tria3dsg.Tria3DSG._update_probe_BL_G`.
 
     References
     ----------
@@ -1010,8 +1010,8 @@ cdef class Tria3R:
 
     >>> import numpy as np
     >>> from scipy.sparse import coo_matrix
-    >>> from pyfe3d import Tria3R, Tria3RData, Tria3RProbe, DOF, INT, DOUBLE
-    >>> from pyfe3d.shellprop_utils import isotropic_plate
+    >>> from structfea import Tria3R, Tria3RData, Tria3RProbe, DOF, INT, DOUBLE
+    >>> from structfea.shellprop_utils import isotropic_plate
     >>> x = np.array([0., 0., 0., 1., 0., 0., 1., 1., 0.])
     >>> prop = isotropic_plate(thickness=0.01, E=70e9, nu=0.3)
     >>> data = Tria3RData()

@@ -1,9 +1,9 @@
-r"""Non-linear static analyses of pyfe3d models with :class:`pyfe3d.solver.Analysis`
+r"""Non-linear static analyses of structfea models with :class:`structfea.solver.Analysis`
 
 The models of ``test_nonlinear_static_newton_raphson.py``, a simply
 supported plate with immovable edges under uniform pressure and a beam
 clamped at both ends under a central load, are solved with the solvers of
-:mod:`pyfe3d.solver` instead of the hand-written Newton-Raphson loop of that
+:mod:`structfea.solver` instead of the hand-written Newton-Raphson loop of that
 test, through callables of all the degrees-of-freedom and the mask ``bu`` of
 the free ones:
 
@@ -65,15 +65,15 @@ import pytest
 from numpy.linalg import LinAlgError
 from scipy.sparse import coo_matrix, csr_matrix
 
-from pyfe3d import DOF, INT, DOUBLE
-from pyfe3d.solver import Analysis, crisfield_weights, crisfield_zeta, solve
+from structfea import DOF, INT, DOUBLE
+from structfea.solver import Analysis, crisfield_weights, crisfield_zeta, solve
 
 from test_nonlinear_static_newton_raphson import plate, beam
 from test_nonlinear_static_newton_raphson import solve as solve_by_hand
 
 
 class Model(object):
-    r"""Callables of :class:`pyfe3d.solver.Analysis` for a list of pyfe3d
+    r"""Callables of :class:`structfea.solver.Analysis` for a list of structfea
     elements, with the vectors and matrices of all the degrees-of-freedom
 
     ``calc_kC`` gives ``KC0`` when ``NLgeom=False`` and ``KC0 + KCNL(u)``
@@ -143,7 +143,7 @@ class Model(object):
             elem.update_KG(self.KGr, self.KGc, v, self.prop)
         return self.sparse(self.KGr, self.KGc, v)
 
-    # NOTE callables of pyfe3d.solver.Analysis
+    # NOTE callables of structfea.solver.Analysis
     def calc_fext(self, inc=1., silent=True):
         return inc*self.fext/self.S
 
@@ -464,7 +464,7 @@ def test_piston_theory_load_unsymmetric_tangent():
     assertion.
     """
     model, bu, BKA, deflection = piston_theory_plate()
-    from pyfe3d.solver import is_symmetric
+    from structfea.solver import is_symmetric
     assert not is_symmetric((model.KC0 - BKA)[bu, :][:, bu])
 
     zetas = []

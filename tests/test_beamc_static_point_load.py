@@ -12,8 +12,8 @@ import numpy as np
 from scipy.sparse.linalg import spsolve
 from scipy.sparse import coo_matrix
 
-from pyfe3d.beamprop import BeamProp
-from pyfe3d import BeamC, BeamCData, BeamCProbe, DOF, INT, DOUBLE
+from structfea.beamprop import BeamProp
+from structfea import BeamC, BeamCData, BeamCProbe, DOF, INT, DOUBLE
 
 
 def test_static_point_load():

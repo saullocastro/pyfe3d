@@ -1,8 +1,8 @@
 Quad4: assumed transverse shear strains (MITC4)
 ===============================================
 
-:class:`.Quad4`, module :mod:`pyfe3d.quad4`, is the recommended
-quadrilateral of ``pyfe3d``: a flat four-node element with the FSDT
+:class:`.Quad4`, module :mod:`structfea.quad4`, is the recommended
+quadrilateral of ``structfea``: a flat four-node element with the FSDT
 kinematics of :doc:`shell_formulation`, bilinear interpolation of the six
 degrees of freedom, the assumed transverse shear strains of the MITC4
 element of Dvorkin and Bathe (1984) and, by default, the drilling
@@ -110,7 +110,7 @@ one energy stores the spurious shear energy `A_{55} \ell^4 \kappa^2/12` in
 the pure twist `w = \kappa x y`, `r_x = \kappa x`, `r_y = -\kappa y` of a
 square element, `(5/12)(\ell/h)^2` times its twist energy for an
 isotropic plate, which is why the assumed strains are used there with
-both values of ``shear_model``. The Notes of :mod:`pyfe3d.quad4` give the
+both values of ``shear_model``. The Notes of :mod:`structfea.quad4` give the
 results of both rules on the problems of MacNeal and Harder (1985).
 
 

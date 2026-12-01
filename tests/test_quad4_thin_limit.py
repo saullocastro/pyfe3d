@@ -11,8 +11,8 @@ import numpy as np
 from scipy.sparse import coo_matrix
 from scipy.sparse.linalg import spsolve
 
-from pyfe3d.shellprop_utils import isotropic_plate
-from pyfe3d import Quad4, Quad4Data, Quad4Probe, INT, DOUBLE, DOF
+from structfea.shellprop_utils import isotropic_plate
+from structfea import Quad4, Quad4Data, Quad4Probe, INT, DOUBLE, DOF
 
 
 def central_deflection(h, n=9, a=1., E=1.e7, nu=0.3, shear_model=1):

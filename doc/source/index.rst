@@ -1,13 +1,13 @@
-General-purpose finite element solver - pyfe3d
-==============================================
+General-purpose finite element solver - structfea
+=================================================
 
-The ``pyfe3d`` module is a general-purpose finite element solver for structural
+The ``structfea`` module is a general-purpose finite element solver for structural
 analysis and optimization based on Python and Cython. The main principles
-guiding the development of ``pyfe3d`` are: simplicity, efficiency and
+guiding the development of ``structfea`` are: simplicity, efficiency and
 compatibility. The aimed level of compatibility allows one to run this solver
 in any platform, including the Google Colab environment.
 
-With ``pyfe3d`` you can build models of:
+With ``structfea`` you can build models of:
 
 * Shells, with the quadrilaterals :class:`.Quad4` and :class:`.Quad4R` and
   the triangles :class:`.Tria3DSG` and :class:`.Tria3R`, and laminated or
@@ -16,14 +16,14 @@ With ``pyfe3d`` you can build models of:
 * Beams, with the Timoshenko elements :class:`.BeamC` and :class:`.BeamLR`,
   trusses, :class:`.Truss`, and springs, :class:`.Spring`, with the
   sectional stiffness matrices of composite beams computed by the
-  cross-sectional analysis of :mod:`pyfe3d.vabs`, see
+  cross-sectional analysis of :mod:`structfea.vabs`, see
   :doc:`cross_sectional_analysis`
 
 all with six degrees of freedom per node, whose element matrices are written
 into sparse arrays: the linear constitutive stiffness matrix, the
 non-linear constitutive and geometric stiffness matrices, the mass matrix
 and, for the quadrilaterals, the aerodynamic matrices of the piston theory.
-With the solvers of :mod:`pyfe3d.solver` you can run:
+With the solvers of :mod:`structfea.solver` you can run:
 
 * Linear static analyses, `\boldsymbol{K}_{C0} \boldsymbol{u} = \boldsymbol{f}`, with :func:`.solve` or
   :class:`.Analysis`
@@ -45,7 +45,7 @@ With the solvers of :mod:`pyfe3d.solver` you can run:
   Crisfield, with Crisfield's convergence criterion, configuration-dependent
   loads and prescribed displacements, and with large rotations through the
   element-independent co-rotational formulation of
-  :mod:`pyfe3d.corotational`
+  :mod:`structfea.corotational`
 
 The eigenvalue solvers verify their results and use a dense solver only as
 a last resort, see :doc:`eigenvalue_solvers`.
@@ -54,7 +54,7 @@ a last resort, see :doc:`eigenvalue_solvers`.
 Code repository
 ---------------
 
-https://github.com/saullocastro/pyfe3d
+https://github.com/saullocastro/structfea
 
 
 User guide
@@ -133,8 +133,8 @@ Analyses and solvers
     notebooks/tut-inertia-relief-aircraft-ha144a.nblink
 
 
-pyfe3d API
-----------
+structfea API
+-------------
 
 .. toctree::
     :maxdepth: 2
@@ -142,12 +142,12 @@ pyfe3d API
     api.rst
 
 
-Installing pyfe3d
------------------
+Installing structfea
+--------------------
 
 Install the distributed binaries by simply doing::
 
-    python -m pip install pyfe3d
+    python -m pip install structfea
 
 or, from the source code, with a C++ compiler::
 

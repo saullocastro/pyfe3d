@@ -7,18 +7,18 @@
 #cython: embedsignature=True
 #cython: infer_types=False
 r"""
-===============================================
-Shell property module (:mod:`pyfe3d.shellprop`)
-===============================================
+==================================================
+Shell property module (:mod:`structfea.shellprop`)
+==================================================
 
-.. currentmodule:: pyfe3d.shellprop
+.. currentmodule:: structfea.shellprop
 
 Classes of the material (:class:`.MatLamina`), of the ply (:class:`.Lamina`)
 and of the shell property (:class:`.ShellProp`), of the lamination parameters
 (:class:`.LaminationParameters`) and of their gradients (:class:`.GradABD`),
 and functions that create a :class:`.ShellProp` from lamination parameters.
-The shell elements of pyfe3d take their constitutive matrices from a
-:class:`.ShellProp`. The functions of :mod:`pyfe3d.shellprop_utils` create
+The shell elements of structfea take their constitutive matrices from a
+:class:`.ShellProp`. The functions of :mod:`structfea.shellprop_utils` create
 these objects from the ply data.
 
 """
@@ -464,7 +464,7 @@ cdef class MatLamina:
         material, and are meant
         for three-dimensional properties, e.g. for continuum shell elements
         integrated with a user material (UMAT), not for the shell elements
-        of pyfe3d.
+        of structfea.
 
         References
         ----------
@@ -1658,8 +1658,8 @@ cdef class ShellProp:
     A cross-ply laminate built ply by ply; :func:`.laminated_plate` does the
     same from the stacking sequence:
 
-    >>> from pyfe3d.shellprop import ShellProp, Lamina
-    >>> from pyfe3d.shellprop_utils import read_laminaprop
+    >>> from structfea.shellprop import ShellProp, Lamina
+    >>> from structfea.shellprop_utils import read_laminaprop
     >>> mat = read_laminaprop((142.5e9, 8.7e9, 0.28, 5.1e9, 5.1e9, 3.4e9))
     >>> prop = ShellProp()
     >>> for thetadeg in [0, 90, 90, 0]:
@@ -3663,7 +3663,7 @@ cpdef ShellProp shellprop_from_LaminationParameters(double thickness, MatLamina
     ``offset``, also when ``e3``, ``nu13`` and ``nu23`` are given; after
     ``mat.rebuild(plane_stress=False)`` they integrate the rotated
     three-dimensional stiffnesses instead, see :meth:`.MatLamina.rebuild`,
-    which the shell elements of pyfe3d do not use. Since the through-thickness
+    which the shell elements of structfea do not use. Since the through-thickness
     distribution of the plies is not known from the lamination parameters,
     no shear correction can be computed, hence the uncorrected transverse
     shear stiffnesses. Without plies, the elements rotate them as a tensor,

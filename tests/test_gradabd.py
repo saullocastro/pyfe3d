@@ -17,9 +17,9 @@ sys.path.append('..')
 
 import numpy as np
 
-from pyfe3d.shellprop import (shellprop_from_lamination_parameters,
+from structfea.shellprop import (shellprop_from_lamination_parameters,
                               LaminationParameters, GradABD)
-from pyfe3d.shellprop_utils import read_laminaprop
+from structfea.shellprop_utils import read_laminaprop
 
 ROWS = ['11', '12', '16', '22', '26', '66']
 

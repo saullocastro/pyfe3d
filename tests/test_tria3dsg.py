@@ -1,9 +1,9 @@
 r"""Verification of Tria3DSG, the discrete shear gap triangle
 
-The element is described in :mod:`pyfe3d.tria3dsg` and follows Bletzinger,
+The element is described in :mod:`structfea.tria3dsg` and follows Bletzinger,
 Bischoff and Ramm (2000). The tests below check the properties the DSG
 field gives and contrast them throughout with the centroid-sampled shear
-field of :class:`pyfe3d.tria3r.Tria3R` with ``shear_model = 0``. The
+field of :class:`structfea.tria3r.Tria3R` with ``shear_model = 0``. The
 default of Tria3R is this element's DSG field, ``shear_model =
 1``, see ``tests/test_tria3r_shear_model_dsg.py``; every Tria3R built in
 this module is given the centroid-sampled field and ``alpha_shear_locking =
@@ -55,9 +55,9 @@ import pytest
 from scipy.sparse import coo_matrix
 from scipy.sparse.linalg import spsolve
 
-from pyfe3d.shellprop_utils import isotropic_plate, laminated_plate
-from pyfe3d.solver import linear_buckling, natural_frequency
-from pyfe3d import (Tria3DSG, Tria3DSGData, Tria3DSGProbe,
+from structfea.shellprop_utils import isotropic_plate, laminated_plate
+from structfea.solver import linear_buckling, natural_frequency
+from structfea import (Tria3DSG, Tria3DSGData, Tria3DSGProbe,
                     Tria3R, Tria3RData, Tria3RProbe,
                     Quad4, Quad4Data, Quad4Probe,
                     Quad4R, Quad4RData, Quad4RProbe,
@@ -839,7 +839,7 @@ def material_rotation(cls, Probe, ncoords, xmat):
 def test_material_direction_matches_tria3r():
     r"""The in-plane material rotation, against the reference elements
 
-    :class:`pyfe3d.quad4.Quad4` and :class:`pyfe3d.tria3r.Tria3R` build
+    :class:`structfea.quad4.Quad4` and :class:`structfea.tria3r.Tria3R` build
     ``m11, m12, m21, m22`` identically, line for line, and this element must
     agree with them: the same laminate and the same material direction have
     to give the same element-frame stiffness whichever element is used.
@@ -853,7 +853,7 @@ def test_material_direction_matches_tria3r():
     Notes
     -----
     Three parts of the construction of
-    :meth:`pyfe3d.tria3dsg.Tria3DSG.update_rotation_matrix` are easy to get
+    :meth:`structfea.tria3dsg.Tria3DSG.update_rotation_matrix` are easy to get
     wrong:
 
     * the material direction must be projected onto the element plane and
@@ -995,7 +995,7 @@ def test_unsymmetric_laminate_couples_membrane_and_bending_exactly():
     membrane-bending coupling term. With the material direction along the
     element `x` axis it is checked against the closed form written straight
     from the laminate. At other material directions the element is
-    checked against :class:`pyfe3d.quad4.Quad4`, which reproduces the same
+    checked against :class:`structfea.quad4.Quad4`, which reproduces the same
     state exactly.
 
     Notes
@@ -1185,7 +1185,7 @@ def test_buckling_load_does_not_depend_on_triangle_node_numbering():
 
     Notes
     -----
-    :meth:`pyfe3d.tria3dsg.Tria3DSG.update_KG_given_stress` takes the
+    :meth:`structfea.tria3dsg.Tria3DSG.update_KG_given_stress` takes the
     membrane stress resultants **in the element coordinate system**, as its
     docstring says. That is easy to overlook with triangles, because the
     element `x` axis runs from node 1 to node 2, so the second triangle of a

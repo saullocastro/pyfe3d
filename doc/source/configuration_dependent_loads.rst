@@ -11,7 +11,7 @@ methods must follow the load vector of the current configuration. A load
 vector may also depend on the load factor, which is how prescribed
 displacements are imposed exactly. This page gives the theory and how such
 loads are passed to :class:`.Analysis`, through the optional keyword
-arguments of :mod:`pyfe3d.solver.callbacks`.
+arguments of :mod:`structfea.solver.callbacks`.
 
 
 The load stiffness matrix
@@ -54,7 +54,7 @@ prescribed at the edge; the edge is restrained normal to a continuous
 surface, e.g. the undeformed surface, `w = 0` for a plate on the `XY`
 plane; or the boundary terms add up to zero.
 
-pyfe3d does not symmetrise `\boldsymbol{K}_F`. The solvers factorize the tangent
+structfea does not symmetrise `\boldsymbol{K}_F`. The solvers factorize the tangent
 stiffness matrix with a sparse LU factorization, which accepts unsymmetric
 matrices, such that a consistent `\boldsymbol{K}_F` keeps the quadratic
 convergence of the Newton-Raphson method, verified by
@@ -70,13 +70,13 @@ Passing the load to the solvers
 The callables of :class:`.Analysis` may declare three optional keyword
 arguments, which the solvers pass only to the callables that declare them
 explicitly in their signature, see
-:func:`pyfe3d.solver.callbacks.accepts_kwarg`; a ``**kwargs`` does not
+:func:`structfea.solver.callbacks.accepts_kwarg`; a ``**kwargs`` does not
 count, and the simplest callables are called with the minimum set of
 arguments:
 
 - ``inc``, the current load factor, passed to ``calc_fint``, ``calc_kC``
-  and ``calc_kG``, see :func:`pyfe3d.solver.callbacks.calc_fint` and
-  :func:`pyfe3d.solver.callbacks.calc_kT`. ``calc_fint(c, inc=lbd)``
+  and ``calc_kG``, see :func:`structfea.solver.callbacks.calc_fint` and
+  :func:`structfea.solver.callbacks.calc_kT`. ``calc_fint(c, inc=lbd)``
   then contains the configuration-dependent part of the load, `-\lambda
   (\boldsymbol{F}(\boldsymbol{c}) - \boldsymbol{F}_{ext})`, with `\boldsymbol{F}_{ext}` the vector
   of ``calc_fext(inc=1.)``, and ``calc_kC + calc_kG`` its derivative, the
@@ -86,15 +86,15 @@ arguments:
 - ``c``, the current configuration, passed to ``calc_fext``, which then
   returns the load vector of that configuration for a unit load factor,
   `\boldsymbol{F}(\boldsymbol{c}) = -\partial \boldsymbol{R}/\partial \lambda`, see
-  :func:`pyfe3d.solver.callbacks.calc_load_vector` and
-  :func:`pyfe3d.solver.callbacks.is_load_configuration_dependent`. The
+  :func:`structfea.solver.callbacks.calc_load_vector` and
+  :func:`structfea.solver.callbacks.is_load_configuration_dependent`. The
   arc-length methods use it in the predictor and in the bordered system of
   each iteration, see :doc:`arc_length_methods`, and the linear analysis
   uses it in its load correction iterations, see :doc:`linear_analyses`.
 - ``lbd``, the current load factor, passed to ``calc_fext`` together with
   ``c``, for a vector `-\partial \boldsymbol{R}/\partial \lambda` that also
   depends on the load factor, see
-  :func:`pyfe3d.solver.callbacks.is_load_factor_dependent`. ``inc`` keeps
+  :func:`structfea.solver.callbacks.is_load_factor_dependent`. ``inc`` keeps
   its meaning, the factor that multiplies the returned vector. The vector
   is then evaluated together with the tangent stiffness matrix, at the same
   configuration and load factor, right after ``calc_kC`` and ``calc_kG``,
@@ -137,8 +137,8 @@ checks a general constraint on hardening springs in series against their
 exact solution.
 
 
-Follower loads of pyfe3d
-------------------------
+Follower loads of structfea
+---------------------------
 
 - The aerodynamic load of the piston theory, `\lambda \beta
   \boldsymbol{K}_{A_\beta} \boldsymbol{u}`, assembled with ``update_KA_beta`` of

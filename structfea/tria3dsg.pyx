@@ -7,11 +7,11 @@
 #cython: embedsignature=True
 #cython: infer_types=False
 r"""
-==============================================================================
-Tria3DSG - Triangular element with discrete shear gap (:mod:`pyfe3d.tria3dsg`)
-==============================================================================
+=================================================================================
+Tria3DSG - Triangular element with discrete shear gap (:mod:`structfea.tria3dsg`)
+=================================================================================
 
-.. currentmodule:: pyfe3d.tria3dsg
+.. currentmodule:: structfea.tria3dsg
 
 The module has three classes: :class:`.Tria3DSGData`, with the sizes of the
 sparse arrays that one element fills; :class:`.Tria3DSGProbe`, with the
@@ -27,17 +27,17 @@ transverse shear field obtained with the discrete shear gap (DSG) method.
 
 The membrane, bending and transverse shear operators of the element are
 formed once per element, without a quadrature loop. The transverse shear
-stiffnesses of the :class:`pyfe3d.shellprop.ShellProp` are used as given,
+stiffnesses of the :class:`structfea.shellprop.ShellProp` are used as given,
 unless the ``alpha_shear_locking`` attribute of :class:`.Tria3DSG`, ``0.`` by
 default, is set. The drilling rotation `r_z` is tied to the in-plane rotation
 of the membrane field with a coefficient selected by the ``drilling_model``
 attribute: by default the in-plane shear stiffness ``A66`` of the laminate,
 otherwise a small fictitious penalty scaled by ``K6ROT``. The in-plane
 displacement field has no drilling enrichment; for problems dominated by
-in-plane bending, :class:`pyfe3d.tria3r.Tria3R` and :class:`pyfe3d.quad4.Quad4`
-carry one. :class:`pyfe3d.tria3r.Tria3R` takes, by
+in-plane bending, :class:`structfea.tria3r.Tria3R` and :class:`structfea.quad4.Quad4`
+carry one. :class:`structfea.tria3r.Tria3R` takes, by
 default, the transverse shear field of this element, so the two triangles
-differ only in the membrane and drilling terms, see :mod:`pyfe3d.tria3r`.
+differ only in the membrane and drilling terms, see :mod:`structfea.tria3r`.
 Geometrically nonlinear analyses with the von Kármán membrane
 strains are supported by :meth:`.Tria3DSG.update_fint` with ``nonlinear=1``,
 :meth:`.Tria3DSG.update_KCNL` and :meth:`.Tria3DSG.update_KG`.
@@ -67,7 +67,7 @@ the answer: `\alpha = 0.07`, the lower bound of the range recommended by
 Castro et al., takes the first natural frequency of a `5 \times 7` mesh from
 `12.06` to `7.93` per cent above the analytical value and the buckling load
 of a thin plate from `+1.71` to `+0.11` per cent. That is the opposite of
-its role in :class:`pyfe3d.tria3r.Tria3R` with ``shear_model = 0``, where the
+its role in :class:`structfea.tria3r.Tria3R` with ``shear_model = 0``, where the
 same factor is applied to a centroid-sampled shear field and has to do the
 unlocking itself, with values such as `\alpha = 0.7`. Its default is this
 element's field with `\alpha = 0`, and the same remarks then apply to it.
@@ -80,11 +80,11 @@ Notes of :class:`.Tria3DSG` carry the measurements and the recommended value
 of ``alpha_shear_locking``.
 
 The transverse shear stiffnesses `A_{44}`, `A_{45}` and `A_{55}` are read
-from the :class:`pyfe3d.shellprop.ShellProp` object with the shear correction
+from the :class:`structfea.shellprop.ShellProp` object with the shear correction
 already applied, see
-:meth:`pyfe3d.shellprop.ShellProp.calc_transverse_shear_stiffness`, and
+:meth:`structfea.shellprop.ShellProp.calc_transverse_shear_stiffness`, and
 brought to the element coordinate system with
-:meth:`pyfe3d.shellprop.ShellProp.calc_Ats_element`, which, with
+:meth:`structfea.shellprop.ShellProp.calc_Ats_element`, which, with
 ``shear_correction='rohwer'`` and the plies available, re-evaluates the
 equilibrium-based stiffness of Rohwer (1988) [7]_ with the plies rotated to
 the element coordinate system. No shear correction factor is applied by the
@@ -144,7 +144,7 @@ depend on which node that is, a dependence inherent to the method whose
 influence on the solution diminishes with mesh refinement ([1]_,
 Sec. 4.1.1): measured on an irregular triangle, the element
 matrix moves by 14 and 17 per cent under the two cyclic relabellings, against
-`3 \times 10^{-16}` for :class:`pyfe3d.tria3r.Tria3R` with
+`3 \times 10^{-16}` for :class:`structfea.tria3r.Tria3R` with
 ``shear_model = 0``, whose shear comes from a symmetric centroid evaluation. A mesh generator orders the nodes of a
 triangle as it pleases, so this element averages the three operators, one per
 starting node. The averaging costs nothing: each of the three is separately
@@ -159,8 +159,8 @@ The in-plane and curvature fields are the constant-strain ones of the linear
 triangle, so no locking arises there and one point integrates them exactly.
 The drilling rotation `r_z` is given stiffness with the regularisation of
 Hughes and Brezzi (1989) [5]_, tying `r_z` to the in-plane rotation
-`\theta_z = (v_{,x} - u_{,y})/2`, exactly as in :class:`pyfe3d.quad4.Quad4`
-and :class:`pyfe3d.tria3r.Tria3R`.
+`\theta_z = (v_{,x} - u_{,y})/2`, exactly as in :class:`structfea.quad4.Quad4`
+and :class:`structfea.tria3r.Tria3R`.
 
 ``drilling_model = 0``, the default, uses the physics-based coefficient
 `\gamma_{r_z} = A_{66}`, a stiffness per unit length taken from the
@@ -169,12 +169,12 @@ fictitious penalty
 `\gamma_{r_z} = K6ROT \cdot 10^{-6} A_{66}`. With either coefficient the
 term `\gamma_{r_z} \int_A (r_z - \theta_z)^2 dA` is integrated with the
 three-point rule, see :meth:`.Tria3DSG._update_probe_KC0ve`, whereas the
-physics-based model of :class:`pyfe3d.tria3r.Tria3R`, which adds the Allman
+physics-based model of :class:`structfea.tria3r.Tria3R`, which adds the Allman
 enrichment, integrates it with a single point at the centroid.
 
 .. note:: This element does **not** carry the hierarchical edge-mode
-    enrichment of Allman (1984) [6]_ that :class:`pyfe3d.tria3r.Tria3R` and
-    :class:`pyfe3d.quad4.Quad4` apply to the in-plane displacement field, so
+    enrichment of Allman (1984) [6]_ that :class:`structfea.tria3r.Tria3R` and
+    :class:`structfea.quad4.Quad4` apply to the in-plane displacement field, so
     its membrane response in in-plane bending is the stiff one of the
     constant-strain triangle.
 
@@ -189,7 +189,7 @@ The element carries the von Kármán membrane strains,
     \gamma_{xy} = u_{,y} + v_{,x} + w_{,x} w_{,y}
 
 with the same split of the tangent stiffness as
-:class:`pyfe3d.quad4.Quad4` and :class:`pyfe3d.tria3r.Tria3R`,
+:class:`structfea.quad4.Quad4` and :class:`structfea.tria3r.Tria3R`,
 
 .. math::
 
@@ -526,7 +526,7 @@ cdef class Tria3DSG:
     and Bletzinger (2004) [2]_ (Sec. 3.1) call the stabilisation of Lyly,
     Stenberg and Vihinen, on top of a discrete shear gap field, as Castro
     et al. (2019) [3]_ (Eq. (26)) do, which is not how
-    :class:`pyfe3d.tria3r.Tria3R` with ``shear_model = 0`` uses the same
+    :class:`structfea.tria3r.Tria3R` with ``shear_model = 0`` uses the same
     symbol. There the factor is applied to a centroid-sampled shear field
     and has to do the unlocking itself, with values such as 0.7, seven
     times the literature value, which is why it is load bearing there and
@@ -611,8 +611,8 @@ cdef class Tria3DSG:
 
     >>> import numpy as np
     >>> from scipy.sparse import coo_matrix
-    >>> from pyfe3d import Tria3DSG, Tria3DSGData, Tria3DSGProbe, DOF, INT, DOUBLE
-    >>> from pyfe3d.shellprop_utils import isotropic_plate
+    >>> from structfea import Tria3DSG, Tria3DSGData, Tria3DSGProbe, DOF, INT, DOUBLE
+    >>> from structfea.shellprop_utils import isotropic_plate
     >>> x = np.array([0., 0., 0., 1., 0., 0., 1., 1., 0.])
     >>> prop = isotropic_plate(thickness=0.01, E=70e9, nu=0.3)
     >>> data = Tria3DSGData()
@@ -677,7 +677,7 @@ cdef class Tria3DSG:
 
         The element `x` axis runs from node 1 to node 2 and the element `z`
         axis is the triangle normal, which is the same construction used by
-        :class:`pyfe3d.tria3r.Tria3R`.
+        :class:`structfea.tria3r.Tria3R`.
 
         The attributes ``r11, ..., r33`` are updated. ``m11, m12, m21, m22``
         are first reset to the identity and, when the material direction is
@@ -728,7 +728,7 @@ cdef class Tria3DSG:
         \boldsymbol{v}_{13}\|`.
 
         Three details of this construction, shared with
-        :class:`pyfe3d.quad4.Quad4` and :class:`pyfe3d.tria3r.Tria3R`,
+        :class:`structfea.quad4.Quad4` and :class:`structfea.tria3r.Tria3R`,
         matter; getting them wrong shows up as a mesh-independent error in
         the strain energy of a laminate with `B \ne 0`, invisible for an
         isotropic plate:
@@ -1031,8 +1031,8 @@ cdef class Tria3DSG:
             \kappa_{yy} = -{r_x}_{,y}, \quad
             \kappa_{xy} = -{r_x}_{,x} + {r_y}_{,y}
 
-        the same convention as :class:`pyfe3d.quad4.Quad4` and
-        :class:`pyfe3d.tria3r.Tria3R`.
+        the same convention as :class:`structfea.quad4.Quad4` and
+        :class:`structfea.tria3r.Tria3R`.
 
         The transverse shear rows are the discrete shear gap of [1]_, see the
         module documentation, averaged over the three choices of starting
@@ -1059,7 +1059,7 @@ cdef class Tria3DSG:
         integrating the rotations along the edges away from one node, which
         makes a single operator depend on which node that is: measured on an
         irregular triangle, the element matrix moves by 14 and 17 per cent
-        for the two cyclic relabellings, while :class:`pyfe3d.tria3r.Tria3R`
+        for the two cyclic relabellings, while :class:`structfea.tria3r.Tria3R`
         with ``shear_model = 0``, whose shear comes from a symmetric centroid
         evaluation, moves by `3 \times 10^{-16}`. A mesh generator is free to
         order the nodes of a triangle in any way, hence the average.
@@ -1480,7 +1480,7 @@ cdef class Tria3DSG:
             added to the existing ones, with dimension of force per unit
             length between translations, of force between a translation and a
             rotation, and of force times length between rotations.
-        prop : :class:`pyfe3d.shellprop.ShellProp`
+        prop : :class:`structfea.shellprop.ShellProp`
             Shell property.
         update_KC0v_only : int, optional
             ``0``, the default, also fills ``KC0r`` and ``KC0c``.
@@ -1670,7 +1670,7 @@ cdef class Tria3DSG:
 
         Parameters
         ----------
-        prop : :class:`pyfe3d.shellprop.ShellProp`
+        prop : :class:`structfea.shellprop.ShellProp`
             Shell property.
         nonlinear : int, optional
             The default ``0`` gives the linear internal forces, ``KC0*u``.
@@ -1717,7 +1717,7 @@ cdef class Tria3DSG:
             ``.probe.finte``.
             1-D array of size ``DOF*M``, with forces for the translations and
             moments (force times length) for the rotations.
-        prop : :class:`pyfe3d.shellprop.ShellProp`
+        prop : :class:`structfea.shellprop.ShellProp`
             Shell property.
         nonlinear : int, optional
             The default ``0`` gives the linear internal forces, ``KC0*u``.
@@ -1896,7 +1896,7 @@ cdef class Tria3DSG:
             added to the existing ones, with dimension of force per unit
             length between translations, of force between a translation and a
             rotation, and of force times length between rotations.
-        prop : :class:`pyfe3d.shellprop.ShellProp`
+        prop : :class:`structfea.shellprop.ShellProp`
             Shell property.
         update_KCNLv_only : int, optional
             ``0``, the default, also fills ``KCNLr`` and ``KCNLc``.
@@ -1956,7 +1956,7 @@ cdef class Tria3DSG:
             needs nothing here. The membrane rows have no `r_z` entries,
             this element having no Allman enrichment, so the drilling
             regularisation is likewise untouched. Both are unlike
-            :class:`pyfe3d.quad4.Quad4`, whose enriched membrane rows have
+            :class:`structfea.quad4.Quad4`, whose enriched membrane rows have
             to be carried into its nonlinear tangent.
 
         Every operator is constant over the triangle, so each term is
@@ -2193,7 +2193,7 @@ cdef class Tria3DSG:
             1-D array of ``DOUBLE``, same size as ``KGr``. The values are
             added to the existing ones, with dimension of force per unit
             length.
-        prop : :class:`pyfe3d.shellprop.ShellProp`
+        prop : :class:`structfea.shellprop.ShellProp`
             Shell property.
         update_KGv_only : int, optional
             ``0``, the default, also fills ``KGr`` and ``KGc``.
@@ -2289,7 +2289,7 @@ cdef class Tria3DSG:
             to the existing ones, with dimension of mass between translations,
             of mass times length between a translation and a rotation, and of
             mass times length squared between rotations.
-        prop : :class:`pyfe3d.shellprop.ShellProp`
+        prop : :class:`structfea.shellprop.ShellProp`
             Shell property.
             ``intrho``, ``intrhoz`` and ``intrhoz2`` are read from it.
         mtype : int, optional

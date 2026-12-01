@@ -1,4 +1,4 @@
-.. automodule:: pyfe3d.corotational
+.. automodule:: structfea.corotational
     :members:
     :inherited-members:
 

@@ -1,8 +1,8 @@
-r"""Generalized Vlasov model of :mod:`pyfe3d.vabs` against published
+r"""Generalized Vlasov model of :mod:`structfea.vabs` against published
 sectional constants and thin-walled solutions
 
-Checks of :meth:`pyfe3d.vabs.CrossSection.calc_vlasov` and
-:meth:`pyfe3d.vabs.CrossSection.translated`:
+Checks of :meth:`structfea.vabs.CrossSection.calc_vlasov` and
+:meth:`structfea.vabs.CrossSection.translated`:
 
 - the isotropic, orthotropic and anisotropic strips of Tables 1, 3 and 4
   and the isotropic I-beam of Table 5 of Yu, Hodges, Volovoi and Fuchs
@@ -123,7 +123,7 @@ import os
 import numpy as np
 import pytest
 
-from pyfe3d.vabs import CrossSection, isotropic, orthotropic
+from structfea.vabs import CrossSection, isotropic, orthotropic
 
 sys.path.append(os.path.dirname(__file__))
 import vabs_meshes as vm

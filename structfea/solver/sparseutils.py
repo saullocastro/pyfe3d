@@ -1,9 +1,9 @@
 r"""
-================================================================
-Utilities for sparse matrices (:mod:`pyfe3d.solver.sparseutils`)
-================================================================
+===================================================================
+Utilities for sparse matrices (:mod:`structfea.solver.sparseutils`)
+===================================================================
 
-.. currentmodule:: pyfe3d.solver.sparseutils
+.. currentmodule:: structfea.solver.sparseutils
 
 The check that a matrix given to the solvers has no null row or column,
 i.e. no degree-of-freedom without stiffness, done by the solvers before
@@ -23,7 +23,7 @@ NUM_LISTED_DOFS = 10
 def check_null_rows_cols(A, name='A'):
     r"""Raise an error when a square matrix has a null row or column
 
-    Called by the solvers of :mod:`pyfe3d.solver` before factorizing the
+    Called by the solvers of :mod:`structfea.solver` before factorizing the
     matrix, since a null row or column makes it singular.
 
     Parameters

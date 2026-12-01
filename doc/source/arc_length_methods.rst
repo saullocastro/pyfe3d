@@ -11,7 +11,7 @@ length of the increment along the equilibrium path. They trace limit
 points, snap-through and snap-back. ``Analysis.NL_method =
 'arc_length_riks'`` and ``'arc_length_crisfield'`` select the methods of
 Riks (1979) and Crisfield (1981), which share the implementation of
-:func:`pyfe3d.solver.arc_length._solver_arc_length` and differ only in how
+:func:`structfea.solver.arc_length._solver_arc_length` and differ only in how
 the correction of the load factor is computed.
 
 

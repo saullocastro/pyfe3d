@@ -1,4 +1,4 @@
-r"""Tests for :func:`pyfe3d.solver.complex_frequency`: damped free vibrations,
+r"""Tests for :func:`structfea.solver.complex_frequency`: damped free vibrations,
 `(\lambda^2 \boldsymbol{M} + \lambda \boldsymbol{C} + \boldsymbol{K}) \boldsymbol{u} = \boldsymbol{0}`
 
 Decoupled single degrees-of-freedom and a chain of masses with proportional
@@ -7,7 +7,7 @@ non-proportional, gyroscopic and complex-shift cases against
 :func:`scipy.linalg.eig` on the second companion linearization of Tisseur and
 Meerbergen (2001), Section 3.4, Eq. (3.7), independent of the first companion
 form used by the solver; the undamped plate of ``test_solver.py`` against
-:func:`pyfe3d.solver.natural_frequency`. Rigid-body modes, singular mass
+:func:`structfea.solver.natural_frequency`. Rigid-body modes, singular mass
 matrices, singular shifts, the dense fallback and the options are also
 covered.
 
@@ -48,9 +48,9 @@ from numpy.linalg import LinAlgError
 from scipy.linalg import eig
 from scipy.sparse import csr_matrix, diags, random as sprandom
 
-from pyfe3d.solver import (complex_frequency, natural_frequency,
+from structfea.solver import (complex_frequency, natural_frequency,
                            DenseFallbackWarning)
-from pyfe3d.solver import eigen
+from structfea.solver import eigen
 
 from test_solver import plate_matrices
 
@@ -81,7 +81,7 @@ def reference(K, C, M):
 
 def nearest(ref, sigma, k):
     r"""The ``k`` eigenvalues of ``ref`` nearest ``sigma``, sorted as
-    :func:`pyfe3d.solver.complex_frequency` sorts them"""
+    :func:`structfea.solver.complex_frequency` sorts them"""
     ref = ref[np.argsort(np.abs(ref - sigma), kind='stable')[:k]]
     return ref[np.lexsort((np.abs(ref), np.round(ref.imag, 8)))]
 
@@ -250,7 +250,7 @@ def test_gyroscopic_undamped():
 
 def test_null_damping_natural_frequency():
     r"""With `\boldsymbol{C} = \boldsymbol{0}`, `\lambda = i \omega_n` and the modes of
-    :func:`pyfe3d.solver.natural_frequency`, for the Quad4 plate of
+    :func:`structfea.solver.natural_frequency`, for the Quad4 plate of
     ``test_solver.py``"""
     K, _, M = plate_matrices(Nxx=-1., with_mass=True)
     C = csr_matrix(K.shape)
@@ -492,12 +492,12 @@ def test_near_buckling(damping):
     `\boldsymbol{C} = c \boldsymbol{K}_{C0}`: the lowest eigenpairs, `|\lambda| = 0.30`, have
     relative residuals larger than the default ``check_rtol=1e-6`` but
     backward errors at the round-off, see
-    :func:`pyfe3d.solver.eigen._quadratic_backward_errors`, and pass the
+    :func:`structfea.solver.eigen._quadratic_backward_errors`, and pass the
     verification of the sparse solver without the dense fallback; with
     `\boldsymbol{C}` null, `\lambda = i \omega_n` of
-    :func:`pyfe3d.solver.natural_frequency`"""
+    :func:`structfea.solver.natural_frequency`"""
     from test_solver_natural_frequency import beam_cantilever
-    from pyfe3d.solver import linear_buckling
+    from structfea.solver import linear_buckling
 
     K0, KG, M = beam_cantilever()
     lambda_cr = linear_buckling(K0, KG, num_eigvalues=1)[0][0]

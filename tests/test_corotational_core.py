@@ -1,4 +1,4 @@
-r"""Core of the co-rotational (EICR) layer, :mod:`pyfe3d.corotational`
+r"""Core of the co-rotational (EICR) layer, :mod:`structfea.corotational`
 
 Verified:
 
@@ -40,7 +40,7 @@ Verified:
   treated as ``'corotational'``;
 - the cantilever of Sze, Liu and Lo (2004), Section 3.2, under an end
   moment that bends it into a half circle, solved with
-  :class:`pyfe3d.solver.Analysis` and Newton-Raphson, against the closed
+  :class:`structfea.solver.Analysis` and Newton-Raphson, against the closed
   form of the circular arc and against the exact solution of the
   discretised problem.
 
@@ -76,15 +76,15 @@ import pytest
 from scipy.sparse.linalg import spsolve
 from scipy.spatial.transform import Rotation
 
-from pyfe3d import (Tria3R, Tria3RProbe, Quad4R, Quad4RProbe, Quad4,
+from structfea import (Tria3R, Tria3RProbe, Quad4R, Quad4RProbe, Quad4,
                     Quad4Probe, BeamC, BeamCProbe, Tria3DSG, Tria3DSGProbe,
                     BeamLR, BeamLRProbe, Truss, TrussProbe, Spring,
                     SpringProbe, DOF)
-from pyfe3d.shellprop_utils import isotropic_plate
-from pyfe3d.beamprop import BeamProp
-from pyfe3d.solver import Analysis, callbacks
-from pyfe3d import corotational as cr
-from pyfe3d.corotational import (CorotationalModel, CorotationalShell,
+from structfea.shellprop_utils import isotropic_plate
+from structfea.beamprop import BeamProp
+from structfea.solver import Analysis, callbacks
+from structfea import corotational as cr
+from structfea.corotational import (CorotationalModel, CorotationalShell,
                                  CorotationalBeam, CorotationalTruss,
                                  CorotationalSpring, spin, axial, expso3,
                                  logso3, Lambda, dLambdaT_m, Hmat, Lmat)
@@ -611,7 +611,7 @@ def test_sze_cantilever_half_circle():
     ``b = 1``, ``h = 0.1``, ``E = 1.2e6``, ``nu = 0``), 16 co-rotational
     BeamC, under the end moment ``M = M_max/2 = pi E I/L`` that bends it
     into a half circle, the tip rotation reaching ``pi``. Newton-Raphson
-    with :class:`pyfe3d.solver.Analysis` in 10 increments.
+    with :class:`structfea.solver.Analysis` in 10 increments.
 
     Notes
     -----
@@ -1178,7 +1178,7 @@ def cantilever_model(ne=4):
 def test_calc_fext_declares_c_only_with_moments():
     r"""``calc_fext`` declares ``c`` only with configuration-dependent
     moments: without them the linear static analysis of
-    :class:`pyfe3d.solver.Analysis` is a single solution, with them it
+    :class:`structfea.solver.Analysis` is a single solution, with them it
     iterates on the load; ``c`` is accepted and ignored without them"""
     for dependent in (False, True):
         model, bu = cantilever_model()

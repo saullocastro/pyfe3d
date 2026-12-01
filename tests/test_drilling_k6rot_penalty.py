@@ -47,8 +47,8 @@ sys.path.append('..')
 import numpy as np
 from scipy.sparse import coo_matrix
 
-from pyfe3d.shellprop_utils import isotropic_plate
-from pyfe3d import (Quad4, Quad4Data, Quad4Probe, Quad4R, Quad4RData,
+from structfea.shellprop_utils import isotropic_plate
+from structfea import (Quad4, Quad4Data, Quad4Probe, Quad4R, Quad4RData,
                     Quad4RProbe, Tria3R, Tria3RData, Tria3RProbe, INT, DOUBLE,
                     DOF)
 
@@ -192,7 +192,7 @@ def test_k6rot_penalty_is_not_the_default():
     different route from Quad4 and Tria3R: it applies the coefficient
     `\gamma_{r_z} = A_{66}` of Hughes and Brezzi (1989) to the same operator
     that carries the penalty, without the in-plane enrichment of Allman
-    (1984), see the module documentation of :mod:`pyfe3d.quad4r`.
+    (1984), see the module documentation of :mod:`structfea.quad4r`.
 
     """
     prop = isotropic_plate(thickness=0.01, E=200e9, nu=0.3)

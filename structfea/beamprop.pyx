@@ -7,11 +7,11 @@
 #cython: embedsignature=True
 #cython: infer_types=False
 """
-=============================================
-Beam property module (:mod:`pyfe3d.beamprop`)
-=============================================
+================================================
+Beam property module (:mod:`structfea.beamprop`)
+================================================
 
-.. currentmodule:: pyfe3d.beamprop
+.. currentmodule:: structfea.beamprop
 
 Defines :class:`.BeamProp`, the cross-section and material properties read
 by the elements :class:`.BeamC`, :class:`.BeamLR` and :class:`.Truss`.
@@ -211,7 +211,7 @@ cdef class BeamProp:
         length squared for ``C[4, 4]``. Reading it returns a copy, which is
         the matrix of the 11 stiffness attributes when ``C`` is not set. It
         can be set with any array-like of shape ``(6, 6)``, e.g.
-        ``yu_to_pyfe3d(sec.Kt)`` of :mod:`pyfe3d.vabs`, whose asymmetry, if
+        ``yu_to_structfea(sec.Kt)`` of :mod:`structfea.vabs`, whose asymmetry, if
         any, must not exceed ``1e-10`` times its largest entry; the
         symmetric part is stored. It must be positive semi-definite, see
         above.
@@ -220,7 +220,7 @@ cdef class BeamProp:
     --------
     A steel square section of side ``0.05``, in SI units:
 
-    >>> from pyfe3d.beamprop import BeamProp
+    >>> from structfea.beamprop import BeamProp
     >>> prop = BeamProp()
     >>> prop.A = 0.05*0.05
     >>> prop.E = 203e9
@@ -297,11 +297,11 @@ cdef class BeamProp:
     of the rigid cross section. The work-conjugate sectional forces
     `\boldsymbol{C} \boldsymbol{\epsilon}` are `\{N, V_y, V_z, M_x, M_z,
     M_y\}`, with `M_z = \int \sigma_{xx} y \, dA` and `M_y = \int
-    \sigma_{xx} z \, dA`. This is the order of :func:`.yu_to_pyfe3d`,
+    \sigma_{xx} z \, dA`. This is the order of :func:`.yu_to_structfea`,
     which converts the generalized Timoshenko stiffness matrix of the
     strains `\{\gamma_{11}, 2\gamma_{12}, 2\gamma_{13}, \kappa_1,
     \kappa_2, \kappa_3\}` of VABS [2]_, e.g. ``CrossSection.Kt`` of
-    :mod:`pyfe3d.vabs`: with `x_2 = y` and `x_3 = z`, `\kappa_1 =
+    :mod:`structfea.vabs`: with `x_2 = y` and `x_3 = z`, `\kappa_1 =
     \kappa_x`, `\kappa_2 = \kappa_z` and `\kappa_3 = -\kappa_y`, so
     the VABS indices ``0, 1, 2, 3, 4, 5`` become ``0, 1, 2, 3, 5, 4``, and
     the entries that couple `\kappa_3` with another strain change sign.

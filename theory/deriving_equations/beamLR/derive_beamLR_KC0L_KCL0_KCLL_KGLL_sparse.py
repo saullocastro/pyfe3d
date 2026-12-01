@@ -6,7 +6,7 @@ KCNL = KC0L + KCL0 + KCLL + KGLL, built from the von Kármán axial strain
     exx = u,x + eNL,    eNL = (v,x**2 + w,x**2)/2
 
 with the slopes v,x and w,x of the linear interpolations of v and w, as in
-derive_beamLR_KG_sparse.py; up to pyfe3d 0.11 they were taken from the
+derive_beamLR_KG_sparse.py; up to structfea 0.11 they were taken from the
 rotations, v,x = rz and w,x = -ry, which neglects the shear deformation
 
 - KC0L = BL.T*D*BNL
@@ -18,7 +18,7 @@ where BNL = d(eNL)/d(ue) = v,x*Sv_x + w,x*Sw_x acts on the axial strain only,
 such that eNL = BNL*ue/2 and not BNL*ue.
 
 KGLL is the geometric stiffness carried by the axial force of the nonlinear
-axial strain, called KGNL in pyfe3d/beamlr.pyx. update_KG builds the geometric
+axial strain, called KGNL in structfea/beamlr.pyx. update_KG builds the geometric
 stiffness from the linear axial force N = E*(A*u,x + Ay*ky + Az*kz) alone, which
 keeps KG homogeneous of degree one in ue, as a linear buckling analysis needs.
 The missing piece is collected in KCNL instead, such that
@@ -69,7 +69,7 @@ Nrz = Matrix([[0, 0, 0, 0, 0, S1,
 
 # From Eqs. 12 in Luo, Y. 2008
 # NOTE two transverse shear moduli, as the attributes of
-#      pyfe3d.beamprop.BeamProp: G12 for gammay of the plane xy (v, rz) and
+#      structfea.beamprop.BeamProp: G12 for gammay of the plane xy (v, rz) and
 #      G13 for gammaz of the plane xz (w, ry), and the torsional stiffness
 #      GJ given directly; the shear block of D is checked in
 #      derive_beamLR_KC0_sparse.py
@@ -81,10 +81,10 @@ D11 = Matrix([
     [   0,     0,     0,       0,  G13*A,  G13*Ay],
     [   0,     0,     0, -G12*Az, G13*Ay,      GJ]])
 
-# NOTE sectional stiffness matrix C of pyfe3d.beamprop.BeamProp, symmetric,
+# NOTE sectional stiffness matrix C of structfea.beamprop.BeamProp, symmetric,
 #      with the 21 independent entries Cij, i <= j, in the order of the
-#      strains {eps, gammay, gammaz, kx, ky, kz} of pyfe3d, see
-#      pyfe3d.vabs.yu_to_pyfe3d. D is C in the order {exx, ky, kz, gammay,
+#      strains {eps, gammay, gammaz, kx, ky, kz} of structfea, see
+#      structfea.vabs.yu_to_structfea. D is C in the order {exx, ky, kz, gammay,
 #      gammaz, kx} of the rows of BL below
 C = Matrix(6, 6, lambda i, j: var('C%d%d' % (min(i, j), max(i, j)), real=True))
 PERM = [0, 4, 5, 1, 2, 3]

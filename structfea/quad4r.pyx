@@ -7,11 +7,11 @@
 #cython: embedsignature=True
 #cython: infer_types=False
 r"""
-==============================================================================
-Quad4R - Quadrilateral element with reduced integration (:mod:`pyfe3d.quad4r`)
-==============================================================================
+=================================================================================
+Quad4R - Quadrilateral element with reduced integration (:mod:`structfea.quad4r`)
+=================================================================================
 
-.. currentmodule:: pyfe3d.quad4r
+.. currentmodule:: structfea.quad4r
 
 The module has three classes: :class:`.Quad4RData`, with the sizes of the
 sparse arrays that one element fills; :class:`.Quad4RProbe`, with the
@@ -43,11 +43,11 @@ Unlike :class:`.Quad4` and :class:`.Tria3R`, this element does
 **not** enrich the in-plane displacement field with the drilling rotations.
 
 The transverse shear stiffnesses `A_{44}`, `A_{45}` and `A_{55}` are read
-from the :class:`pyfe3d.shellprop.ShellProp` object with the shear correction
-already applied, see :meth:`pyfe3d.shellprop.ShellProp.calc_transverse_shear_stiffness`,
+from the :class:`structfea.shellprop.ShellProp` object with the shear correction
+already applied, see :meth:`structfea.shellprop.ShellProp.calc_transverse_shear_stiffness`,
 and no shear correction factor is applied by the element. When a material
 direction is defined, they are brought to the element coordinate system with
-:meth:`pyfe3d.shellprop.ShellProp.calc_Ats_element`.
+:meth:`structfea.shellprop.ShellProp.calc_Ats_element`.
 
 Notes
 -----
@@ -238,7 +238,7 @@ The operators and the coefficients, as computed, are given in the Notes of
 .. rubric:: Transverse shear stiffness
 
 When a material direction is defined,
-:meth:`pyfe3d.shellprop.ShellProp.calc_Ats_element` re-evaluates the
+:meth:`structfea.shellprop.ShellProp.calc_Ats_element` re-evaluates the
 equilibrium-based stiffness of Rohwer (1988) [6]_ with the plies rotated to
 the element coordinate system, such that the assumed cylindrical bending
 states are posed along the element axes.
@@ -1287,7 +1287,7 @@ cdef class Quad4R:
     operator with the same quadrature, so switching between them changes
     only the magnitude of the drilling stiffness, by four orders of
     magnitude for the recommended ``K6ROT = 100.``. Both models are
-    described in the Notes of :mod:`pyfe3d.quad4r`.
+    described in the Notes of :mod:`structfea.quad4r`.
 
     This element does not implement the in-plane enrichment of Allman (1984)
     [2]_ that :class:`.Quad4` and :class:`.Tria3R` apply together
@@ -1312,7 +1312,7 @@ cdef class Quad4R:
     rotations of the warped nodes and is too stiff in warped meshes. With
     ``warp_offsets = 1`` the flat element is linked to each node by the rigid
     offset `\boldsymbol{r}_a = \tilde{z}_a \boldsymbol{e}_3`, the first order
-    of the offsets of :class:`pyfe3d.corotational.CorotationalShell` with
+    of the offsets of :class:`structfea.corotational.CorotationalShell` with
     ``warping='offsets'`` (derived here), which gives, in element coordinates,
 
     .. math::
@@ -1376,8 +1376,8 @@ cdef class Quad4R:
 
     >>> import numpy as np
     >>> from scipy.sparse import coo_matrix
-    >>> from pyfe3d import Quad4R, Quad4RData, Quad4RProbe, DOF, INT, DOUBLE
-    >>> from pyfe3d.shellprop_utils import isotropic_plate
+    >>> from structfea import Quad4R, Quad4RData, Quad4RProbe, DOF, INT, DOUBLE
+    >>> from structfea.shellprop_utils import isotropic_plate
     >>> x = np.array([0., 0., 0., 1., 0., 0., 1., 1., 0., 0., 1., 0.])
     >>> prop = isotropic_plate(thickness=0.01, E=70e9, nu=0.3)
     >>> data = Quad4RData()
@@ -1838,7 +1838,7 @@ cdef class Quad4R:
             (1994), which controls the hourglass modes of ``w``, ``r_x`` and
             ``r_y``; the default ``1.`` is the formulation of the paper,
             which has no parameter, and other values serve verification and
-            sensitivity studies. See the Notes of :mod:`pyfe3d.quad4r`.
+            sensitivity studies. See the Notes of :mod:`structfea.quad4r`.
         nonlinear : int, optional
             The default ``0`` gives the linear internal forces, ``KC0*u``. Any other
             value adds the geometrically nonlinear terms of the von Kármán strains,
@@ -1848,7 +1848,7 @@ cdef class Quad4R:
         Notes
         -----
         The internal forces are the gradient of the strain energy of the Notes
-        of :mod:`pyfe3d.quad4r` with respect to the element displacements,
+        of :mod:`structfea.quad4r` with respect to the element displacements,
         ``finte = KC0e @ ue`` in the linear case, with the element matrix
         ``KC0e`` of :meth:`.update_KC0`, including its hourglass and drilling
         terms. With ``nonlinear`` the terms of
@@ -2564,15 +2564,15 @@ cdef class Quad4R:
             (1994), which controls the hourglass modes of ``w``, ``r_x`` and
             ``r_y``; the default ``1.`` is the formulation of the paper,
             which has no parameter, and other values serve verification and
-            sensitivity studies. See the Notes of :mod:`pyfe3d.quad4r`.
+            sensitivity studies. See the Notes of :mod:`structfea.quad4r`.
 
         Notes
         -----
         The element matrix in element coordinates is the Hessian of the strain
-        energy of the Notes of :mod:`pyfe3d.quad4r`. The membrane, coupling,
+        energy of the Notes of :mod:`structfea.quad4r`. The membrane, coupling,
         bending and transverse shear terms, `\boldsymbol{B}^\top \boldsymbol{C} \boldsymbol{B}` with the
         constitutive matrices `\boldsymbol{C}` of
-        :meth:`pyfe3d.shellprop.ShellProp.get_constitutive_element` rotated
+        :meth:`structfea.shellprop.ShellProp.get_constitutive_element` rotated
         with ``m11, m12, m21, m22``, are evaluated at the centroid,
         `\xi = \eta = 0`, with weight `w_{ij} = 4`, `4 \det J` being the
         element area `A`. The transverse shear strains are those of
@@ -2650,7 +2650,7 @@ cdef class Quad4R:
             E^{(h)}_v = 0.1 \, f_m E_{2eq} t A
 
         where `f_m` is ``hgfactor_membrane``. The reason for the area factor
-        is given in the Notes of :mod:`pyfe3d.quad4r`. The equivalent moduli,
+        is given in the Notes of :mod:`structfea.quad4r`. The equivalent moduli,
         in the element coordinate system, are
 
         .. math::
@@ -6683,7 +6683,7 @@ cdef class Quad4R:
             (1994), which controls the hourglass modes of ``w``, ``r_x`` and
             ``r_y``; the default ``1.`` is the formulation of the paper,
             which has no parameter, and other values serve verification and
-            sensitivity studies. See the Notes of :mod:`pyfe3d.quad4r`.
+            sensitivity studies. See the Notes of :mod:`structfea.quad4r`.
         nonlinear : int, optional
             The default ``0`` gives the linear internal forces, ``KC0*u``. Any other
             value adds the geometrically nonlinear terms of the von Kármán strains,
@@ -6761,7 +6761,7 @@ cdef class Quad4R:
         -----
         With the bilinear shape functions `S_i` and their Cartesian
         derivatives `S_{i,x}`, `S_{i,y}`, the products of the rows with
-        ``ue`` are the strains of the Notes of :mod:`pyfe3d.quad4r`:
+        ``ue`` are the strains of the Notes of :mod:`structfea.quad4r`:
         ``BLexx``, ``BLeyy`` and ``BLgxy`` give `\epsilon_{xx} = u_{,x}`,
         `\epsilon_{yy} = v_{,y}` and `\gamma_{xy} = u_{,y} + v_{,x}`;
         ``BLkxx``, ``BLkyy`` and ``BLkxy`` give `\kappa_{xx} = {r_y}_{,x}`,
@@ -7515,7 +7515,7 @@ cdef class Quad4R:
         element normal, i.e. the combination of the global translations with
         ``r13, r23, r33``, and `\{N_{xx}, N_{yy}, N_{xy}\}^\top = \boldsymbol{A} \boldsymbol{\epsilon}
         + \boldsymbol{B} \boldsymbol{\kappa}` the stress resultants of the linear strains of the
-        Notes of :mod:`pyfe3d.quad4r`. KG is linear in the displacements
+        Notes of :mod:`structfea.quad4r`. KG is linear in the displacements
         ``ue``, such that ``KC0 + lambda*KG`` gives the linear buckling problem
         for the load multiplier ``lambda`` of the pre-buckling state.
 
@@ -7551,7 +7551,7 @@ cdef class Quad4R:
         rigid offsets add on the rotations of each node the eccentricity
         geometric stiffness, which Felippa and Haugen (2005), Section 5.1,
         p. 2304, name without giving it (see the references of
-        :class:`pyfe3d.corotational.CorotationalShell`),
+        :class:`structfea.corotational.CorotationalShell`),
 
         .. math::
 
@@ -7565,7 +7565,7 @@ cdef class Quad4R:
         `-(\boldsymbol{R}_a - \boldsymbol{I}) \boldsymbol{r}_a` of its node,
         `\boldsymbol{R}_a` the rotation matrix of the node (derived here),
         equal to ``dLambdaT_m(0, n x r) - Spin(n) Spin(r)`` of
-        :mod:`pyfe3d.corotational` and linear in the pre-buckling state. The
+        :mod:`structfea.corotational` and linear in the pre-buckling state. The
         forces `\boldsymbol{n}_a` are the translations of the linear internal
         forces of :meth:`.update_probe_finte` with ``hgfactor_membrane`` and
         ``hgfactor_physical``, which are those of the flat element;
@@ -8532,7 +8532,7 @@ cdef class Quad4R:
         rigid offsets add on the rotations of each node the eccentricity
         geometric stiffness, which Felippa and Haugen (2005), Section 5.1,
         p. 2304, name without giving it (see the references of
-        :class:`pyfe3d.corotational.CorotationalShell`),
+        :class:`structfea.corotational.CorotationalShell`),
 
         .. math::
 
@@ -8546,7 +8546,7 @@ cdef class Quad4R:
         `-(\boldsymbol{R}_a - \boldsymbol{I}) \boldsymbol{r}_a` of its node,
         `\boldsymbol{R}_a` the rotation matrix of the node (derived here),
         equal to ``dLambdaT_m(0, n x r) - Spin(n) Spin(r)`` of
-        :mod:`pyfe3d.corotational` and linear in the pre-buckling state. The
+        :mod:`structfea.corotational` and linear in the pre-buckling state. The
         forces `\boldsymbol{n}_a` are those of the given stress resultants, the
         area times `N_{xx} S_{a,x} + N_{xy} S_{a,y}` and `N_{xy} S_{a,x} +
         N_{yy} S_{a,y}` with the slopes of the shape functions at the centroid,
@@ -9465,7 +9465,7 @@ cdef class Quad4R:
         The three mass matrices follow from the kinetic energy of Brockman
         1987 [1]_, Eq. (20), and have the form of its Eq. (21). With the
         displacements `u + z r_y`, `v - z r_x` and `w` of the Notes of
-        :mod:`pyfe3d.quad4r`, the kinetic energy integrated through the
+        :mod:`structfea.quad4r`, the kinetic energy integrated through the
         thickness,
 
         .. math::

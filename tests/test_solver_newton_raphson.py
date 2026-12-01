@@ -1,4 +1,4 @@
-r"""Tests for :mod:`pyfe3d.solver.newton_raphson`, against analytic problems and dense reference solutions
+r"""Tests for :mod:`structfea.solver.newton_raphson`, against analytic problems and dense reference solutions
 
 All problems have an exact tangent stiffness matrix ``kT = kC + kG``, the
 Jacobian of ``fint``. The problems of ``analytic_problems.py``,
@@ -272,7 +272,7 @@ def test_nr_unreachable_tolerance_stops_without_increments(monkeypatch):
     floor of the convergence criteria, disabled here: every step is cut
     until the increment is smaller than minInc, and no increment is
     stored"""
-    from pyfe3d.solver import convergence
+    from structfea.solver import convergence
     monkeypatch.setattr(convergence, 'ROUNDOFF_FACTOR', 0.)
     p = hardening_springs()
     p.analysis(relTOL=1e-20)
@@ -397,7 +397,7 @@ def test_nr_modified_kT_initial_state_false():
 def test_norm_without_weights():
     """The Euclidean norm when the weights of Crisfield's criterion are not
     given, the scaled norm otherwise"""
-    from pyfe3d.solver.newton_raphson import _norm
+    from structfea.solver.newton_raphson import _norm
 
     v = np.array([3., -4.])
     assert _norm(v, None) == 5.
@@ -407,7 +407,7 @@ def test_norm_without_weights():
 def test_logger_prints_unless_silent(capsys):
     """The messages are printed after ``level`` tabs, the warnings with the
     prefix ``WARNING:``, and returned; nothing is printed when silent"""
-    from pyfe3d.solver.logger import msg, warn
+    from structfea.solver.logger import msg, warn
 
     assert msg('text', level=2) == 'text'
     assert warn('careful', level=1) == 'WARNING: careful'

@@ -55,9 +55,9 @@ import numpy as np
 import pytest
 from scipy.sparse import coo_matrix
 
-from pyfe3d.beamprop import BeamProp
-from pyfe3d.solver import solve
-from pyfe3d import BeamC, BeamCData, BeamCProbe, DOF, INT, DOUBLE
+from structfea.beamprop import BeamProp
+from structfea.solver import solve
+from structfea import BeamC, BeamCData, BeamCProbe, DOF, INT, DOUBLE
 
 
 def frame(num_elements, H=3., L=2.):

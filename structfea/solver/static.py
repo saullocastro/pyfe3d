@@ -1,9 +1,9 @@
 r"""
-====================================================
-Linear static solution (:mod:`pyfe3d.solver.static`)
-====================================================
+=======================================================
+Linear static solution (:mod:`structfea.solver.static`)
+=======================================================
 
-.. currentmodule:: pyfe3d.solver.static
+.. currentmodule:: structfea.solver.static
 
 :func:`solve` solves a sparse linear system, raising an error for a singular
 matrix, and :func:`linear_static` is the linear static analysis based on it,
@@ -237,7 +237,7 @@ def linear_static(K, fext):
 
     >>> import numpy as np
     >>> from scipy.sparse import csr_matrix
-    >>> from pyfe3d.solver import linear_static
+    >>> from structfea.solver import linear_static
     >>> k = 1000.
     >>> KC0 = csr_matrix([[k, -k, 0.], [-k, 2*k, -k], [0., -k, k]])
     >>> fext = np.array([0., 0., 10.])

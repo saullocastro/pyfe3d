@@ -5,9 +5,9 @@ Times ``update_KC0``, ``update_M``, ``update_KG``, ``update_fint`` with
 mesh, called from a Python loop as in normal use. It is used to assess the
 Cython directives and the compiler flags of ``setup.py``.
 
-Run it against the build of pyfe3d to be assessed, e.g.::
+Run it against the build of structfea to be assessed, e.g.::
 
-    PYTHONPATH=<path to pyfe3d repository> python bench_build_flags.py
+    PYTHONPATH=<path to structfea repository> python bench_build_flags.py
 
 """
 import json
@@ -15,11 +15,11 @@ import sys
 
 import numpy as np
 
-import pyfe3d
-from pyfe3d import (Quad4, Quad4Data, Quad4Probe, Quad4R, Quad4RData,
+import structfea
+from structfea import (Quad4, Quad4Data, Quad4Probe, Quad4R, Quad4RData,
         Quad4RProbe, Tria3R, Tria3RData, Tria3RProbe, Tria3DSG, Tria3DSGData,
         Tria3DSGProbe, INT, DOUBLE, DOF)
-from pyfe3d.shellprop_utils import laminated_plate
+from structfea.shellprop_utils import laminated_plate
 
 from bench_transverse_shear_cost import pin_process, timeit, CFRP
 
@@ -84,7 +84,7 @@ def build(element):
 
 def main():
     pin_process()
-    results = {'pyfe3d': pyfe3d.__file__, 'version': pyfe3d.__version__,
+    results = {'structfea': structfea.__file__, 'version': structfea.__version__,
                'num_quads': (NX - 1)*(NY - 1), 'cases': []}
     prop = laminated_plate(stack=[0, 45, -45, 90, 90, -45, 45, 0],
                            plyt=0.125e-3, laminaprop=CFRP, rho=1600.)

@@ -7,11 +7,11 @@
 #cython: embedsignature=True
 #cython: infer_types=False
 r"""
-===================================================================
-BeamC - Consistent Timoshenko 3D beam element (:mod:`pyfe3d.beamc`)
-===================================================================
+======================================================================
+BeamC - Consistent Timoshenko 3D beam element (:mod:`structfea.beamc`)
+======================================================================
 
-.. currentmodule:: pyfe3d.beamc
+.. currentmodule:: structfea.beamc
 
 Defines the two-node beam element :class:`.BeamC`, with six
 degrees-of-freedom per node, its probe :class:`.BeamCProbe` and
@@ -483,8 +483,8 @@ cdef class BeamC:
 
     >>> import numpy as np
     >>> from scipy.sparse import coo_matrix
-    >>> from pyfe3d import BeamC, BeamCData, BeamCProbe, DOF, INT, DOUBLE
-    >>> from pyfe3d.beamprop import BeamProp
+    >>> from structfea import BeamC, BeamCData, BeamCProbe, DOF, INT, DOUBLE
+    >>> from structfea.beamprop import BeamProp
     >>> prop = BeamProp()
     >>> prop.A, prop.E, prop.G = 0.0025, 203e9, 78e9
     >>> prop.Iyy = prop.Izz = 0.05**4/12
@@ -539,7 +539,7 @@ cdef class BeamC:
     matrix ``C`` of :class:`.BeamProp`, of entries `C_{ij}`, `i, j = 0,
     \ldots, 5`, in the order of `\boldsymbol{\epsilon}`, symmetric, with 21
     independent entries; see :class:`.BeamProp` for its relation to the
-    stiffness matrices of :mod:`pyfe3d.vabs`. When ``C`` is not set, it is
+    stiffness matrices of :mod:`structfea.vabs`. When ``C`` is not set, it is
     built from the cross-section integrals of :class:`.BeamProp`, and
 
     .. math::

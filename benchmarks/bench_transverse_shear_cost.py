@@ -6,9 +6,9 @@ system, for laminates with a different number of plies. It is used to assess
 the cost of evaluating the transverse shear stiffness in the element coordinate
 system.
 
-Run it against the version of pyfe3d to be assessed, e.g.::
+Run it against the version of structfea to be assessed, e.g.::
 
-    PYTHONPATH=<path to pyfe3d repository> python bench_transverse_shear_cost.py
+    PYTHONPATH=<path to structfea repository> python bench_transverse_shear_cost.py
 
 """
 import json
@@ -17,10 +17,10 @@ import time
 
 import numpy as np
 
-import pyfe3d
-from pyfe3d import (Quad4, Quad4Data, Quad4Probe, Quad4R, Quad4RData,
+import structfea
+from structfea import (Quad4, Quad4Data, Quad4Probe, Quad4R, Quad4RData,
         Quad4RProbe, Tria3R, Tria3RData, Tria3RProbe, INT, DOUBLE, DOF)
-from pyfe3d.shellprop_utils import laminated_plate
+from structfea.shellprop_utils import laminated_plate
 
 CFRP = (138e9, 9.3e9, 0.3, 4.6e9, 4.6e9, 2.3e9)
 STACKS = {
@@ -111,7 +111,7 @@ def pin_process():
 
 def main():
     pin_process()
-    results = {'pyfe3d': pyfe3d.__file__, 'version': pyfe3d.__version__,
+    results = {'structfea': structfea.__file__, 'version': structfea.__version__,
                'num_quads': (NX - 1)*(NY - 1), 'cases': []}
     for element in ELEMENTS:
         for matdir_name, matdir in [('no material direction', ()),

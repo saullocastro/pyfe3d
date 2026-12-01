@@ -4,10 +4,10 @@ r"""General 6x6 sectional stiffness matrix ``BeamProp.C`` of the beam elements
 `\{\bar{\varepsilon}, \bar{\gamma}_y, \bar{\gamma}_z, \kappa_x, \kappa_y,
 \kappa_z\}`, with its 21 independent entries; when it is not set, it is
 built from the 11 stiffness attributes, see the notes of
-:class:`pyfe3d.beamprop.BeamProp`.
+:class:`structfea.beamprop.BeamProp`.
 
 1. The default ``C`` is the matrix of the 11 attributes given in the notes
-   of :class:`pyfe3d.beamprop.BeamProp`, and setting ``C`` to it gives the
+   of :class:`structfea.beamprop.BeamProp`, and setting ``C`` to it gives the
    matrices and internal forces of the default bit by bit.
 2. Cantilever clamped at `x = 0` with the loads ``f`` at the tip `x = L`,
    against the closed form of :func:`tip_closed_form`: with the
@@ -15,8 +15,8 @@ built from the 11 stiffness attributes, see the notes of
    with any mesh; BeamC reproduces the six load cases with one element for
    any coupling, and BeamLR converges as the square of the element length.
 3. Thin-walled box beam CUS of Yu et al. (2012), Tables 1-2 (VABS 3.2
-   column), converted with :func:`pyfe3d.vabs.yu_to_pyfe3d` and
-   :func:`pyfe3d.vabs.beamprop_from_vabs`: extension-twist and
+   column), converted with :func:`structfea.vabs.yu_to_structfea` and
+   :func:`structfea.vabs.beamprop_from_vabs`: extension-twist and
    bending-shear couplings in a cantilever, against the same closed form.
 4. ``KC0 + KCNL + KG`` is the Jacobian of the nonlinear internal forces for
    a section with all 21 entries of ``C`` non-zero.
@@ -37,7 +37,7 @@ extension-twist coupling ``C[0, 3]`` alone, the strains of an axial load or
 of a torque are constant and the tip twist under an axial load ``P`` is
 ``S[3, 0]*P*L``, ``S = inv(C)``. BeamC is exact for any coupling because its
 shape functions are derived from the same equations for any ``C``, see the
-notes of :class:`pyfe3d.beamc.BeamC`.
+notes of :class:`structfea.beamc.BeamC`.
 
 References
 ----------
@@ -58,9 +58,9 @@ import pytest
 from scipy.sparse import coo_matrix
 from scipy.sparse.linalg import spsolve
 
-from pyfe3d.beamprop import BeamProp
-from pyfe3d.vabs import yu_to_pyfe3d, beamprop_from_vabs
-from pyfe3d import (BeamC, BeamCData, BeamCProbe, BeamLR, BeamLRData,
+from structfea.beamprop import BeamProp
+from structfea.vabs import yu_to_structfea, beamprop_from_vabs
+from structfea import (BeamC, BeamCData, BeamCProbe, BeamLR, BeamLRData,
                     BeamLRProbe, Truss, TrussData, TrussProbe, DOF, INT,
                     DOUBLE)
 
@@ -115,11 +115,11 @@ def coupled(C0, i, j, ratio=0.3):
 
 
 def CUS_C():
-    r"""Sectional stiffness of the CUS box, convention of pyfe3d
+    r"""Sectional stiffness of the CUS box, convention of structfea
 
     Table 2 of Yu et al. (2012), VABS 3.2 column, in lb, in., in the
     convention `\{\gamma_{11}, 2\gamma_{12}, 2\gamma_{13}, \kappa_1,
-    \kappa_2, \kappa_3\}` of :mod:`pyfe3d.vabs`; "the other components are
+    \kappa_2, \kappa_3\}` of :mod:`structfea.vabs`; "the other components are
     negligible", p. 56. The same entries are computed in
     ``tests/test_vabs_composite.py``.
     """
@@ -129,7 +129,7 @@ def CUS_C():
            (3, 3): 1.679e4, (4, 4): 6.621e4, (5, 5): 1.725e5}
     for (i, j), v in ref.items():
         Kt[i, j] = Kt[j, i] = v
-    return yu_to_pyfe3d(Kt)
+    return yu_to_structfea(Kt)
 
 
 def tip_closed_form(C, L, f):
@@ -406,7 +406,7 @@ def test_CUS_box_cantilever(name):
     and converge to the closed form with BeamLR: measured error 2.3e-4
     with 32 elements of BeamLR"""
     Cs = CUS_C()
-    # NOTE extension-twist and bending-shear couplings, convention of pyfe3d
+    # NOTE extension-twist and bending-shear couplings, convention of structfea
     assert Cs[0, 3] > 0 and Cs[1, 5] < 0 and Cs[2, 4] > 0
     prop = beamprop_from_vabs(Cs, E=20.59e6)
     assert np.array_equal(prop.C, Cs)
@@ -509,7 +509,7 @@ def test_general_shape_functions_uncoupled(base):
     """Without couplings other than ``C[0, 3]``, BeamC uses the closed-form
     shape functions of Luo (2008); a coupling ``C[1, 5]`` of 1e-30 times
     the square root of ``C[1, 1]*C[5, 5]`` switches to their general
-    evaluation from ``inv(C)``, see the notes of :class:`pyfe3d.beamc.BeamC`,
+    evaluation from ``inv(C)``, see the notes of :class:`structfea.beamc.BeamC`,
     which gives the same matrices and internal forces to round-off;
     the differences are up to 1.3e-14 of the largest entry, for the
     nonlinear stiffness matrix KCNL"""
@@ -553,7 +553,7 @@ def update_calls(name, elem, data, prop):
 @pytest.mark.parametrize('name', ['BeamC', 'BeamLR'])
 def test_C_not_positive_semidefinite(name):
     """``C`` must be positive semi-definite, see
-    :class:`pyfe3d.beamprop.BeamProp`: an indefinite ``C``, a negative
+    :class:`structfea.beamprop.BeamProp`: an indefinite ``C``, a negative
     diagonal entry and a zero diagonal entry with a coupling raise in every
     method that reads ``C``, whether ``C`` is set or built from the 11
     attributes; a planar property with ``GJ = 0`` and ``Iyy = 0`` does not
@@ -622,7 +622,7 @@ def test_coupled_mass_rigid_body(name):
     the quadratic integrand, where ``D`` gives the rigid-body displacements
     `\{u, v, w, r_x, r_y, r_z\}` at `x` and ``Mrho`` holds the mass
     integrals of the kinetic energy in the notes of
-    :meth:`pyfe3d.beamc.BeamC.update_M`"""
+    :meth:`structfea.beamc.BeamC.update_M`"""
     elem, data, prop, x = make_coupled_element(name)
     coupled_mass(prop)
     size = data.M_SPARSE_SIZE

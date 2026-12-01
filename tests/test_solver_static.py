@@ -1,9 +1,9 @@
-r"""Tests for :mod:`pyfe3d.solver.static` and :mod:`pyfe3d.solver.sparseutils`
+r"""Tests for :mod:`structfea.solver.static` and :mod:`structfea.solver.sparseutils`
 
-:func:`pyfe3d.solver.solve` raises an error for a singular matrix, naming
+:func:`structfea.solver.solve` raises an error for a singular matrix, naming
 the degrees-of-freedom of its null rows and columns, see
-:func:`pyfe3d.solver.check_null_rows_cols`, and
-:func:`pyfe3d.solver.linear_static` is based on it, tested with a Ritz plate
+:func:`structfea.solver.check_null_rows_cols`, and
+:func:`structfea.solver.linear_static` is based on it, tested with a Ritz plate
 whose deflection is compared with the Navier solution of Timoshenko and
 Woinowsky-Krieger (1959), Art. 29, Eq. (c). The small systems are checked
 against their exact or dense solutions.
@@ -18,9 +18,9 @@ from scipy.sparse import csc_matrix, csr_matrix, coo_matrix
 from scipy.sparse import random as sprandom
 from scipy.special import roots_legendre
 
-from pyfe3d.solver import (solve, linear_static, check_null_rows_cols,
+from structfea.solver import (solve, linear_static, check_null_rows_cols,
                            is_symmetric)
-from pyfe3d.solver.static import _factorize
+from structfea.solver.static import _factorize
 
 from ritz import isotropic_plate, vecf, vecf_xi, vecf_xixi
 
@@ -265,11 +265,11 @@ def test_linear_static_not_positive_definite():
     definite: the chain of unit springs without support, singular with the
     rigid translation, whose last pivot is exactly zero, and an indefinite
     ``K`` raise a ``LinAlgError`` naming the analysis and the likely causes,
-    with :func:`linear_static` and :meth:`pyfe3d.solver.Analysis.static`;
+    with :func:`linear_static` and :meth:`structfea.solver.Analysis.static`;
     :func:`solve` itself solves symmetric indefinite systems, and a positive
     definite one is solved with the factorization of the check, also with a
     complex right-hand side"""
-    from pyfe3d.solver import Analysis
+    from structfea.solver import Analysis
     n = 6
     chain = csr_matrix(np.diag(np.r_[1., 2*np.ones(n - 2), 1.])
                        - np.eye(n, k=1) - np.eye(n, k=-1))

@@ -1,20 +1,20 @@
-General-purpose finite element solver - pyfe3d
-==============================================
+General-purpose finite element solver - structfea
+=================================================
 
 Github Actions status:
 
-[![Actions Status](https://github.com/saullocastro/pyfe3d/workflows/pytest/badge.svg)](https://github.com/saullocastro/pyfe3d/actions)
+[![Actions Status](https://github.com/saullocastro/structfea/workflows/pytest/badge.svg)](https://github.com/saullocastro/structfea/actions)
 
 Coverage status:
 
-[![Codecov Status](https://codecov.io/gh/saullocastro/pyfe3d/branch/main/graph/badge.svg?token=KVZCRIACL7)](https://codecov.io/gh/saullocastro/pyfe3d)
+[![Codecov Status](https://codecov.io/gh/saullocastro/structfea/branch/main/graph/badge.svg?token=KVZCRIACL7)](https://codecov.io/gh/saullocastro/structfea)
 
-About pyfe3d
-------------
+About structfea
+---------------
 
-The ``pyfe3d`` module is a general-purpose finite element solver for structural
+The ``structfea`` module is a general-purpose finite element solver for structural
 analysis and optimization based on Python and Cython. The main principles
-guiding the development of ``pyfe3d`` are: simplicity, efficiency and
+guiding the development of ``structfea`` are: simplicity, efficiency and
 compatibility. The aimed level of compatibility allows one to run this solver
 in any platform, including the Google Colab environment.
 
@@ -28,7 +28,7 @@ Saullo G. P. Castro. (2026). General-purpose finite element solver based on Pyth
 Documentation
 -------------
 
-The documentation is available on: https://saullocastro.github.io/pyfe3d.
+The documentation is available on: https://saullocastro.github.io/structfea.
 
 
 Important features of this library
@@ -38,15 +38,15 @@ Important features of this library
 - 6 degrees-of-freedom per node
 - linear static analyses, also of unsupported structures with inertia
   relief, balancing the loads with the inertia forces of the rigid-body
-  accelerations (`pyfe3d.solver.apply_inertia_relief`)
+  accelerations (`structfea.solver.apply_inertia_relief`)
 - linear buckling, natural frequency and damped (complex) frequency
   analyses, with verified eigenvalues
 - geometrically non-linear static analyses with the Newton-Raphson method
   and the arc-length methods of Riks and Crisfield, configuration-dependent
   loads and prescribed displacements
 - large rotations with the element-independent co-rotational formulation
-  of `pyfe3d.corotational`, for every element
-- cross-sectional analysis of composite beams with `pyfe3d.vabs`, whose
+  of `structfea.corotational`, for every element
+- cross-sectional analysis of composite beams with `structfea.vabs`, whose
   6x6 sectional stiffness matrix, with all its couplings, is taken by the
   beam elements
 
@@ -98,9 +98,9 @@ See [CHANGELOG.md](CHANGELOG.md) for the details of each version.
 
 | Main versions | Changes |
 | - | - |
-| 0.12.3 | New module `pyfe3d.vabs`: variational asymptotic cross-sectional analysis (VABS) of prismatic beams with arbitrary cross sections and anisotropic materials, giving the classical 4x4 and the generalized Timoshenko 6x6 stiffness matrices, the tension and shear centres and the mass properties, with the conversion to the convention of pyfe3d and to a `BeamProp`; general 6x6 sectional stiffness matrix `BeamProp.C` of the beams, with BeamC exact under nodal loads for any coupling; new module `pyfe3d.corotational`, an element-independent co-rotational formulation for large rotations; inertia relief with `apply_inertia_relief()`; MITC4 transverse shear of Quad4 by default; physical hourglass stabilisation of Quad4R; discrete shear gap transverse shear of Tria3R by default; rigid offsets of warped quadrilaterals; eigenvalue solvers that complete missing eigenvalues; rotation matrix of Truss for an axis along {1, 1, 1}. |
-| 0.11.0 | Non-linear static solvers in `pyfe3d.solver` (Newton-Raphson, arc-length methods of Riks and Crisfield, Crisfield's convergence criterion as the default, with a round-off floor of the residual); damped (quadratic) eigenvalue solver `complex_frequency()`; fixed sign of the shear parameters of BeamC; fixed piston-theory slope of Quad4 and Quad4R; fixed `MatLamina` `c11` and `q31` and the 66 row of `GradABD.calc_LP_grad`; `pyfe3d.shellprop` mirrors `composites.Laminate` (breaking: `force_*` renamed `make_*`, `get_transf_matrix_displ_to_lamina`; new shear corrections, `make_smeared`, a posteriori transverse shear); derivation scripts in `theory/`. |
-| 0.10.0 | New Tria3DSG element with discrete shear gap transverse shear, the recommended triangle; physics-based drilling stiffness (Allman, Hughes-Brezzi) as the default, with the K6ROT penalty kept through `drilling_model`; fixed lost K6ROT coefficient; new `pyfe3d.solver` module for linear buckling and natural frequencies; speedup with Cython and compiler flags. |
+| 0.12.3 | New module `structfea.vabs`: variational asymptotic cross-sectional analysis (VABS) of prismatic beams with arbitrary cross sections and anisotropic materials, giving the classical 4x4 and the generalized Timoshenko 6x6 stiffness matrices, the tension and shear centres and the mass properties, with the conversion to the convention of structfea and to a `BeamProp`; general 6x6 sectional stiffness matrix `BeamProp.C` of the beams, with BeamC exact under nodal loads for any coupling; new module `structfea.corotational`, an element-independent co-rotational formulation for large rotations; inertia relief with `apply_inertia_relief()`; MITC4 transverse shear of Quad4 by default; physical hourglass stabilisation of Quad4R; discrete shear gap transverse shear of Tria3R by default; rigid offsets of warped quadrilaterals; eigenvalue solvers that complete missing eigenvalues; rotation matrix of Truss for an axis along {1, 1, 1}. |
+| 0.11.0 | Non-linear static solvers in `structfea.solver` (Newton-Raphson, arc-length methods of Riks and Crisfield, Crisfield's convergence criterion as the default, with a round-off floor of the residual); damped (quadratic) eigenvalue solver `complex_frequency()`; fixed sign of the shear parameters of BeamC; fixed piston-theory slope of Quad4 and Quad4R; fixed `MatLamina` `c11` and `q31` and the 66 row of `GradABD.calc_LP_grad`; `structfea.shellprop` mirrors `composites.Laminate` (breaking: `force_*` renamed `make_*`, `get_transf_matrix_displ_to_lamina`; new shear corrections, `make_smeared`, a posteriori transverse shear); derivation scripts in `theory/`. |
+| 0.10.0 | New Tria3DSG element with discrete shear gap transverse shear, the recommended triangle; physics-based drilling stiffness (Allman, Hughes-Brezzi) as the default, with the K6ROT penalty kept through `drilling_model`; fixed lost K6ROT coefficient; new `structfea.solver` module for linear buckling and natural frequencies; speedup with Cython and compiler flags. |
 | 0.9.0 | Shear correction factors as per Rohwer and Vlachoutsis. |
 | 0.8.0 | KCNL matrix for all elements, with more accurate nonlinear analyses; fixed KC0 and KG for beams; fixed KC0 for Tria3R. |
 | 0.7.0 | Drilling stiffness re-coupled with in-plane rotation using K6ROT; fixed drilling stiffness integration; restored missing `pid` attribute. |
@@ -114,13 +114,13 @@ See [CHANGELOG.md](CHANGELOG.md) for the details of each version.
 
 
 
-Installing pyfe3d
------------------
+Installing structfea
+--------------------
 
 First, you should try to install from the distributed binaries by simply doing:
 
 ```
-python -m pip install pyfe3d
+python -m pip install structfea
 ```
 
 If a distribution could not be found, you can try to install from the source
@@ -146,7 +146,7 @@ https://cython2.readthedocs.io/en/latest/src/quickstart/install.html
 License
 -------
 Distrubuted under the 3-Clause BSD license
-(https://raw.github.com/saullocastro/pyfe3d/main/LICENSE):
+(https://raw.github.com/saullocastro/structfea/main/LICENSE):
 
     Copyright (c) 2021-2026, Saullo G. P. Castro (S.G.P.Castro@tudelft.nl)
     All rights reserved.

@@ -15,9 +15,9 @@ from numpy import isclose
 from scipy.sparse.linalg import cg
 from scipy.sparse import coo_matrix, diags as sp_diags
 
-from pyfe3d.shellprop_utils import isotropic_plate
-from pyfe3d import Quad4R, Quad4RData, Quad4RProbe, INT, DOUBLE, DOF
-from pyfe3d.solver import linear_buckling
+from structfea.shellprop_utils import isotropic_plate
+from structfea import Quad4R, Quad4RData, Quad4RProbe, INT, DOUBLE, DOF
+from structfea.solver import linear_buckling
 
 
 def test_linear_buckling_plate(plot=False, mode=0, refinement=3):
@@ -37,7 +37,7 @@ def test_linear_buckling_plate(plot=False, mode=0, refinement=3):
     reference by 0.05 %, with 62x30 elements 0.25 %, with 30x14 elements
     1.45 %, with the physical stabilisation of the
     bending and of the transverse shear of Belytschko and Leviathan (1994) [2]_ that
-    Quad4R uses, see :mod:`pyfe3d.quad4r`.
+    Quad4R uses, see :mod:`structfea.quad4r`.
 
     References
     ----------
@@ -207,7 +207,7 @@ def test_linear_buckling_plate(plot=False, mode=0, refinement=3):
 
     num_eig_lb = max(mode+1, 4)
 
-    # NOTE pyfe3d.solver.linear_buckling equilibrates the diagonal,
+    # NOTE structfea.solver.linear_buckling equilibrates the diagonal,
     #      estimates the Cayley shift and verifies that no lower load
     #      multiplier was missed
     eigvals, eigvecsu = linear_buckling(KC0uu, KGuu, num_eigvalues=num_eig_lb, tol=1e-9)

@@ -1,9 +1,9 @@
-r"""Warping displacements and triangulation of :mod:`pyfe3d.vabs`
+r"""Warping displacements and triangulation of :mod:`structfea.vabs`
 
-Checks of :meth:`pyfe3d.vabs.CrossSection.warping` and
-:meth:`pyfe3d.vabs.CrossSection.triangles`: the torsional warping `w_1`
+Checks of :meth:`structfea.vabs.CrossSection.warping` and
+:meth:`structfea.vabs.CrossSection.triangles`: the torsional warping `w_1`
 of an elliptical section against the Saint-Venant solution of Timoshenko
-and Goodier (1970), linearity, the conversion from the strains of pyfe3d,
+and Goodier (1970), linearity, the conversion from the strains of structfea,
 the input errors, and the triangles of every element type, which cover
 the area of the section.
 
@@ -25,7 +25,7 @@ import os
 import numpy as np
 import pytest
 
-from pyfe3d.vabs import CrossSection, isotropic, _Ts
+from structfea.vabs import CrossSection, isotropic, _Ts
 
 sys.path.append(os.path.dirname(__file__))
 import vabs_meshes as vm
@@ -68,7 +68,7 @@ def test_ellipse_torsion(etype, rtol):
 
 def test_linearity_and_conventions():
     r"""``warping`` is linear in the strains and their derivatives, and
-    ``convention='pyfe3d'`` converts the strains of pyfe3d"""
+    ``convention='structfea'`` converts the strains of structfea"""
     x2, x3, els = vm.box(2., 1., 0.1, 4, 2, 1, 8)[:3]
     sec = section(x2, x3, els)
     rng = np.random.default_rng(0)
@@ -79,12 +79,12 @@ def test_linearity_and_conventions():
     assert np.allclose(sec.warping(e1, d1),
                        w1 + (sec.V1S @ d1).reshape(-1, 3), atol=1e-14)
     assert np.allclose(sec.warping(e1, np.zeros(4)), w1, atol=0)
-    # NOTE {eps, kx, ky, kz} of pyfe3d: kappa2 = kz, kappa3 = -ky
+    # NOTE {eps, kx, ky, kz} of structfea: kappa2 = kz, kappa3 = -ky
     Ts, _ = _Ts(4, 1.)
-    assert np.allclose(sec.warping(e1, d1, convention='pyfe3d'),
+    assert np.allclose(sec.warping(e1, d1, convention='structfea'),
                        sec.warping(Ts @ e1, Ts @ d1), atol=1e-14)
     es = np.array([0.1, 0.2, 0.3, 0.4])
-    assert np.allclose(sec.warping(es, convention='pyfe3d'),
+    assert np.allclose(sec.warping(es, convention='structfea'),
                        sec.warping([0.1, 0.2, 0.4, -0.3]), atol=1e-14)
 
 

@@ -60,10 +60,10 @@ import pytest
 from scipy.sparse import coo_matrix
 from scipy.sparse.linalg import spsolve
 
-from pyfe3d import (Quad4, Quad4Data, Quad4Probe, Quad4R, Quad4RData,
+from structfea import (Quad4, Quad4Data, Quad4Probe, Quad4R, Quad4RData,
                     Quad4RProbe, INT, DOUBLE, DOF)
-from pyfe3d.shellprop_utils import isotropic_plate, laminated_plate
-from pyfe3d.corotational import CorotationalShell, expso3
+from structfea.shellprop_utils import isotropic_plate, laminated_plate
+from structfea.corotational import CorotationalShell, expso3
 
 CLS = {'Quad4': (Quad4, Quad4Probe, Quad4Data),
        'Quad4R': (Quad4R, Quad4RProbe, Quad4RData)}
@@ -799,7 +799,7 @@ def test_corotational_model_von_karman_tangent():
     to ``update_KC0`` and ``update_fint`` only: ``calc_kC + calc_kG`` is the
     Jacobian of ``calc_fint``; with ``'corotational_von_karman'`` the
     wrapper switches the offsets of the element off"""
-    from pyfe3d.corotational import CorotationalModel
+    from structfea.corotational import CorotationalModel
     prop = laminate()
     x = X_WARPED.ravel()
     model = CorotationalModel(x)
@@ -842,7 +842,7 @@ def twisted_tip_nonlinear(name, kinematics, comp, loads, nx=12, ny=2):
     r"""Tip displacement along the load of the twisted beam, tip load along
     ``comp`` (1: y, 2: z) with the weights of the end nodes, and the
     iterations of each load level"""
-    from pyfe3d.corotational import CorotationalModel
+    from structfea.corotational import CorotationalModel
     X, nid, quads = twisted_mesh(nx, ny)
     prop = isotropic_plate(thickness=T_TW, E=E_TW, nu=NU_TW)
     x = X.ravel()

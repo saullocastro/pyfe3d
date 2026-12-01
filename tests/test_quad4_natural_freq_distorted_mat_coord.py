@@ -26,9 +26,9 @@ import numpy as np
 from numpy import isclose
 from scipy.sparse import coo_matrix
 
-from pyfe3d.shellprop_utils import laminated_plate
-from pyfe3d import Quad4, Quad4Data, Quad4Probe, INT, DOUBLE, DOF
-from pyfe3d.solver import natural_frequency
+from structfea.shellprop_utils import laminated_plate
+from structfea import Quad4, Quad4Data, Quad4Probe, INT, DOUBLE, DOF
+from structfea.solver import natural_frequency
 
 
 def test_nat_freq_plate(plot=False, mode=0):
@@ -160,7 +160,7 @@ def test_nat_freq_plate(plot=False, mode=0):
         # solves Ax = lambda M x
         # we have Ax - lambda M x = 0, with lambda = omegan**2
 
-        # NOTE pyfe3d.solver.natural_frequency equilibrates the diagonal
+        # NOTE structfea.solver.natural_frequency equilibrates the diagonal
         #      before calling the eigensolver and returns the circular
         #      frequencies already sorted
         omegan, eigvecsu = natural_frequency(KC0uu, Muu, num_eigvalues=num_eigenvalues, tol=1e-6)

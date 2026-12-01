@@ -14,9 +14,9 @@ import pytest
 from numpy import isclose
 from scipy.sparse import coo_matrix
 
-from pyfe3d.shellprop_utils import isotropic_plate
-from pyfe3d import Quad4, Quad4Data, Quad4Probe, INT, DOUBLE, DOF
-from pyfe3d.solver import natural_frequency
+from structfea.shellprop_utils import isotropic_plate
+from structfea import Quad4, Quad4Data, Quad4Probe, INT, DOUBLE, DOF
+from structfea.solver import natural_frequency
 
 
 @pytest.mark.slow
@@ -201,7 +201,7 @@ def test_linear_nat_freq_cylinder(mode=0, plot_pyvista=False, refinement=1):
 
     num_eig = max(mode+1, 6)
     eigvecs = np.zeros((N, num_eig))
-    # NOTE pyfe3d.solver.natural_frequency equilibrates the diagonal
+    # NOTE structfea.solver.natural_frequency equilibrates the diagonal
     #      before calling the eigensolver and returns the circular
     #      frequencies already sorted
     omegan, eigvecsu = natural_frequency(KC0uu, Muu, num_eigvalues=num_eig, tol=1e-8)

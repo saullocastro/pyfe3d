@@ -4,8 +4,8 @@ The analytic problem has the internal force of hardening springs and a load
 that depends on the configuration, with the unsymmetric load stiffness
 matrix `\boldsymbol{K}_F = -\partial \boldsymbol{F}/\partial \boldsymbol{c} = \lambda \boldsymbol{K}_{F_{ref}}`,
 with `\boldsymbol{K}_{F_{ref}}` given as ``-Q`` in the code, passed to
-:class:`pyfe3d.solver.Analysis` as described in
-:mod:`pyfe3d.solver.callbacks`: ``calc_fint(c, inc)`` contains
+:class:`structfea.solver.Analysis` as described in
+:mod:`structfea.solver.callbacks`: ``calc_fint(c, inc)`` contains
 `\boldsymbol{K}_F \boldsymbol{c}`, i.e. ``-inc Q c``,
 ``calc_kC(c, NLgeom, inc)`` contains `\boldsymbol{K}_F`, i.e. ``-inc Q``,
 and ``calc_fext(inc, c)`` is the load of the configuration ``c``. The
@@ -30,8 +30,8 @@ import numpy as np
 import pytest
 from scipy.sparse import csr_matrix
 
-from pyfe3d.solver import Analysis
-from pyfe3d.solver import callbacks
+from structfea.solver import Analysis
+from structfea.solver import callbacks
 
 
 class FollowerProblem(object):

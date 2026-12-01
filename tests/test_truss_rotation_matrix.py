@@ -14,8 +14,8 @@ sys.path.append('..')
 import numpy as np
 import pytest
 
-from pyfe3d.beamprop import BeamProp
-from pyfe3d import Truss, TrussData, TrussProbe, DOF, INT, DOUBLE
+from structfea.beamprop import BeamProp
+from structfea import Truss, TrussData, TrussProbe, DOF, INT, DOUBLE
 
 
 def _truss(axis):

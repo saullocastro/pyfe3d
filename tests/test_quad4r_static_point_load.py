@@ -13,8 +13,8 @@ import numpy as np
 from scipy.sparse.linalg import cg
 from scipy.sparse import coo_matrix
 
-from pyfe3d.shellprop_utils import isotropic_plate
-from pyfe3d import Quad4R, Quad4RData, Quad4RProbe, INT, DOUBLE, DOF
+from structfea.shellprop_utils import isotropic_plate
+from structfea import Quad4R, Quad4RData, Quad4RProbe, INT, DOUBLE, DOF
 
 
 def test_static_plate_quad_point_load(plot=False):
@@ -49,7 +49,7 @@ def test_static_plate_quad_point_load(plot=False):
     With 18x30 elements the deflection at the centre is 0.35 % below the
     reference, with the physical stabilisation of the
     bending and of the transverse shear of Belytschko and Leviathan (1994) [2]_ that
-    Quad4R uses, see :mod:`pyfe3d.quad4r`.
+    Quad4R uses, see :mod:`structfea.quad4r`.
 
     References
     ----------

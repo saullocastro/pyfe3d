@@ -1,8 +1,8 @@
-r"""Tests for :func:`pyfe3d.solver.natural_frequency`: verification, dense
+r"""Tests for :func:`structfea.solver.natural_frequency`: verification, dense
 fallback, rigid-body modes and unsymmetric matrices
 
 With analytic matrices and the Quad4 plate of ``test_solver.py``;
-:func:`pyfe3d.solver.natural_frequency` returns `\omega_n`. The unsymmetric
+:func:`structfea.solver.natural_frequency` returns `\omega_n`. The unsymmetric
 matrices are those of Ziegler's double pendulum under a follower force,
 Ziegler (1952), whose flutter load ``P_f`` and frequencies below it are
 checked against their analytical values.
@@ -44,8 +44,8 @@ from scipy.linalg import block_diag, eigh, eig
 from scipy.sparse import (csc_matrix, csr_matrix, diags, identity,
                           random as sprandom)
 
-from pyfe3d.solver import natural_frequency, DenseFallbackWarning
-from pyfe3d.solver import eigen
+from structfea.solver import natural_frequency, DenseFallbackWarning
+from structfea.solver import eigen
 
 from test_solver import plate_matrices
 
@@ -133,7 +133,7 @@ def freq_problem(symmetric, n=300, seed=0):
 def test_lowest_frequencies(symmetric, num_eigvalues):
     r"""The sparse solver, without dense fallback, returns the lowest
     frequencies of the full dense solution, also for many modes, which
-    :func:`pyfe3d.solver.arpackutils.capped_eigsh` computes in several
+    :func:`structfea.solver.arpackutils.capped_eigsh` computes in several
     passes when ``ncv`` is capped"""
     K, M = freq_problem(symmetric)
     omegan, eigvecs = natural_frequency(K, M, num_eigvalues=num_eigvalues,
@@ -283,7 +283,7 @@ def test_near_buckling(symmetric, precondition):
     dense solvers, larger than the default ``check_rtol=1e-6``, but backward
     errors at the round-off, and pass the verification of the sparse solver
     without the dense fallback and without a larger ``check_rtol``"""
-    from pyfe3d.solver import linear_buckling
+    from structfea.solver import linear_buckling
 
     K0, KG, M = beam_cantilever()
     lambda_cr = linear_buckling(K0, KG, num_eigvalues=1)[0][0]
@@ -316,7 +316,7 @@ def test_near_buckling(symmetric, precondition):
 
 
 def test_check_freq_backward_error():
-    r"""The residual check of :func:`pyfe3d.solver.natural_frequency` on both
+    r"""The residual check of :func:`structfea.solver.natural_frequency` on both
     sides of ``BACKWARD_ERROR_RTOL``, with eigenvalues perturbed from the
     dense eigenpairs: the lowest eigenpair of the cantilever pre-stressed to
     0.9999 of its buckling load, `\omega_n^2` 1e-5 too large, relative
@@ -364,7 +364,7 @@ def test_quad4_plate_prestress():
     r"""The Quad4 plate of ``test_solver.py`` under a compressive prestress
     `\lambda \boldsymbol{K}_G`: the frequencies decrease with `\lambda`, and the
     squared lowest one vanishes linearly at the critical load multiplier of
-    :func:`pyfe3d.solver.linear_buckling`; with ``symmetric=True`` the
+    :func:`structfea.solver.linear_buckling`; with ``symmetric=True`` the
     eigenvectors are normalized with respect to the mass matrix
 
     Notes
@@ -374,7 +374,7 @@ def test_quad4_plate_prestress():
     zero at `\lambda_1` gives the ratio `(1 - 0.99)/(1 - 0.999) = 10`,
     checked with ``rtol = 1e-2``.
     """
-    from pyfe3d.solver import linear_buckling
+    from structfea.solver import linear_buckling
     KC0uu, KGuu, Muu = plate_matrices(Nxx=-1., with_mass=True)
     lambda_1 = linear_buckling(KC0uu, KGuu, num_eigvalues=2)[0][0]
     omega2 = []
@@ -630,8 +630,8 @@ def reentrant_plate():
     the element size, along `x` and `y`, which makes elements re-entrant,
     and the number of re-entrant elements"""
     from scipy.sparse import coo_matrix
-    from pyfe3d.shellprop_utils import isotropic_plate
-    from pyfe3d import Quad4R, Quad4RData, Quad4RProbe, INT, DOUBLE, DOF
+    from structfea.shellprop_utils import isotropic_plate
+    from structfea import Quad4R, Quad4RData, Quad4RProbe, INT, DOUBLE, DOF
     nx, ny = 41, 51
     a, b, h = 0.3, 0.5, 0.01
     data = Quad4RData()
@@ -705,7 +705,7 @@ def test_reentrant_elements():
     analysis, for which the solvers fail, the linear buckling analysis and
     the linear static analysis raise errors that say so, with the likely
     causes"""
-    from pyfe3d.solver import linear_buckling, linear_static
+    from structfea.solver import linear_buckling, linear_static
     K, M, KG, num_reentrant = reentrant_plate()
     assert num_reentrant > 0
     count = eigen._negative_pivots(K)

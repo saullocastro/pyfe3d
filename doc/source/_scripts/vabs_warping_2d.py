@@ -7,7 +7,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 from matplotlib.tri import Triangulation
 
-from pyfe3d.vabs import CrossSection, isotropic
+from structfea.vabs import CrossSection, isotropic
 
 # channel: web of height h along x3, flanges of width b along x2,
 # thickness t, meshed with bilinear quadrilaterals of side t/2

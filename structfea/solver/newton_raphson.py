@@ -1,9 +1,9 @@
 r"""
-===========================================================
-Newton-Raphson solver (:mod:`pyfe3d.solver.newton_raphson`)
-===========================================================
+==============================================================
+Newton-Raphson solver (:mod:`structfea.solver.newton_raphson`)
+==============================================================
 
-.. currentmodule:: pyfe3d.solver.newton_raphson
+.. currentmodule:: structfea.solver.newton_raphson
 
 Load-controlled Newton-Raphson solver of the non-linear static analyses of
 :class:`.Analysis`, selected with ``Analysis.NL_method = 'NR'``. The

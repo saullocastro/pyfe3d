@@ -1,4 +1,4 @@
-r"""Tests for :class:`pyfe3d.solver.Analysis`, against the closed-form solutions of small linear systems
+r"""Tests for :class:`structfea.solver.Analysis`, against the closed-form solutions of small linear systems
 
 Linear static analysis, Newton-Raphson on a linear system, prescribed
 displacements and load-factor dependent loads through ``bu`` and ``uk``,
@@ -16,8 +16,8 @@ import pytest
 from numpy.linalg import LinAlgError
 from scipy.sparse import csc_matrix, csr_matrix
 
-from pyfe3d.solver import Analysis, crisfield_weights, crisfield_zeta
-from pyfe3d.solver.convergence import check_convergence
+from structfea.solver import Analysis, crisfield_weights, crisfield_zeta
+from structfea.solver.convergence import check_convergence
 
 
 def test_analysis_linear_static():
@@ -165,7 +165,7 @@ def test_check_convergence_roundoff_floor(convergence, monkeypatch):
     the criterion is not larger than ``ROUNDOFF_FACTOR`` `\varepsilon \|
     |\boldsymbol{K}_{C0}| |\boldsymbol{c}| \|`, whatever ``relTOL``, and only when ``Kc_abs`` is
     given; `\zeta` is unchanged"""
-    from pyfe3d.solver import convergence as cv
+    from structfea.solver import convergence as cv
 
     class An(object):
         relTOL = 1.e-20
@@ -213,7 +213,7 @@ def test_check_convergence_roundoff_floor(convergence, monkeypatch):
 def test_free_dofs_invalid_bu_and_uk():
     r"""``FreeDofs`` rejects a ``bu`` that is not a 1-D boolean array and a
     ``uk`` whose size differs from that of ``bu``"""
-    from pyfe3d.solver import FreeDofs
+    from structfea.solver import FreeDofs
 
     def f(*args, **kwargs):
         return None
@@ -288,7 +288,7 @@ def test_free_dofs_configuration_and_load_factor_dependent_load():
         assert c[0] == 0.
         np.testing.assert_allclose(c[1:], cr, rtol=1e-12)
     # NOTE the residual uses the reference load, calc_fext(c=c, lbd=lbd)
-    #      being -dR/dlbd, see pyfe3d.solver.callbacks
+    #      being -dR/dlbd, see structfea.solver.callbacks
     np.testing.assert_allclose(K[1:, :] @ full.cs[-1], [0., P],
                                rtol=1e-10, atol=1e-10)
     assert 3 in seen
@@ -318,7 +318,7 @@ def test_linear_static_follower_factorization_failure(monkeypatch, capsys):
     correction iterations with a warning, returning the last iterate. The
     factorization is the one of the matrix that has just solved the linear
     problem, therefore the failure is forced here"""
-    from pyfe3d.solver import analysis
+    from structfea.solver import analysis
 
     def fails(k0):
         raise LinAlgError('kT is exactly singular')

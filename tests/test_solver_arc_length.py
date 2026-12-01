@@ -37,7 +37,7 @@ References
 import numpy as np
 import pytest
 
-from pyfe3d.solver import arc_length
+from structfea.solver import arc_length
 
 from analytic_problems import (hardening_springs, von_mises_truss,
                                linear_problem, convergence_orders, Problem)

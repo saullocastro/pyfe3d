@@ -3,7 +3,7 @@ r"""Verification of the transverse shear stiffness and of how elements use it
 The transverse shear stiffness `A_{ts} = [[A_{44}, A_{45}], [A_{45},
 A_{55}]]` is a property of the laminate alone. Its equilibrium-based form is
 computed by
-:meth:`pyfe3d.shellprop.ShellProp.calc_transverse_shear_stiffness` following
+:meth:`structfea.shellprop.ShellProp.calc_transverse_shear_stiffness` following
 Rohwer (1988) and Vlachoutsis (1992).
 
 These tests check that `A_{ts}` does not depend on the mesh and that the
@@ -51,8 +51,8 @@ import numpy as np
 from scipy.sparse import coo_matrix
 from scipy.sparse.linalg import spsolve
 
-from pyfe3d.shellprop_utils import isotropic_plate, laminated_plate
-from pyfe3d import (Quad4, Quad4Data, Quad4Probe, Quad4R, Quad4RData,
+from structfea.shellprop_utils import isotropic_plate, laminated_plate
+from structfea import (Quad4, Quad4Data, Quad4Probe, Quad4R, Quad4RData,
                     Quad4RProbe, Tria3R, Tria3RData, Tria3RProbe,
                     INT, DOUBLE, DOF)
 
@@ -212,7 +212,7 @@ def test_quads_reproduce_a_constant_transverse_shear_state():
     r"""Quad4 and Quad4R use `A_{ts}` with no element-size dependence
 
     The sizes span `h/\sqrt{A}` from `10^{-4}` to `10`, which crosses the
-    ``prop.h/length >= 1`` switch of :mod:`pyfe3d.quad4` that selects the
+    ``prop.h/length >= 1`` switch of :mod:`structfea.quad4` that selects the
     quadrature of the transverse shear gradient term, so this also checks
     that the switch does not spoil the state on either side of it.
 
@@ -582,7 +582,7 @@ def test_the_stabilisation_error_is_a_discretisation_error():
     field still locks under the factor: on a simply supported square plate
     with `a/h = 1000` under a uniform pressure the error of its centre
     deflection stalls at -14 per cent from 32x32 to 128x128 squares cut in
-    two, see the Notes of :mod:`pyfe3d.tria3r`.
+    two, see the Notes of :mod:`structfea.tria3r`.
 
     For a strip of span `L` cut into `n` elements,
     `factor \sim \alpha (L/n)^2/h^2` while `f_s \sim c (h/L)^2`, so the

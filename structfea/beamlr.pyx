@@ -7,11 +7,11 @@
 #cython: embedsignature=True
 #cython: infer_types=False
 r"""
-==========================================================================================
-BeamLR - Linear Timoshenko 3D beam element with reduced integration (:mod:`pyfe3d.beamlr`)
-==========================================================================================
+=============================================================================================
+BeamLR - Linear Timoshenko 3D beam element with reduced integration (:mod:`structfea.beamlr`)
+=============================================================================================
 
-.. currentmodule:: pyfe3d.beamlr
+.. currentmodule:: structfea.beamlr
 
 Defines the two-node beam element :class:`.BeamLR`, with six
 degrees-of-freedom per node, its probe :class:`.BeamLRProbe` and
@@ -216,8 +216,8 @@ cdef class BeamLR:
 
     >>> import numpy as np
     >>> from scipy.sparse import coo_matrix
-    >>> from pyfe3d import BeamLR, BeamLRData, BeamLRProbe, DOF, INT, DOUBLE
-    >>> from pyfe3d.beamprop import BeamProp
+    >>> from structfea import BeamLR, BeamLRData, BeamLRProbe, DOF, INT, DOUBLE
+    >>> from structfea.beamprop import BeamProp
     >>> prop = BeamProp()
     >>> prop.A, prop.E, prop.G = 0.0025, 203e9, 78e9
     >>> prop.Iyy = prop.Izz = 0.05**4/12

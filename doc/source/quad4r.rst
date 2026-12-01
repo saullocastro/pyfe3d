@@ -1,4 +1,4 @@
-.. automodule:: pyfe3d.quad4r
+.. automodule:: structfea.quad4r
     :members:
 
 .. seealso:: The theory of the element, :doc:`shell_quad4r`, and of the

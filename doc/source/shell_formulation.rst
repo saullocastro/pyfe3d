@@ -1,7 +1,7 @@
 Shell elements: kinematics and formulation
 ==========================================
 
-The four shell elements of ``pyfe3d``, the quadrilaterals :class:`.Quad4` and
+The four shell elements of ``structfea``, the quadrilaterals :class:`.Quad4` and
 :class:`.Quad4R` and the triangles :class:`.Tria3DSG` and :class:`.Tria3R`,
 are flat facets with the six degrees of freedom `u`, `v`, `w`, `r_x`,
 `r_y`, `r_z` per node, such that they share the nodes of the beams, of the
@@ -301,7 +301,7 @@ Integrating the shear with fewer points removes the parasitic terms, but
 leaves zero-energy (hourglass) modes, deformation patterns with no strain
 at the integration points: with one point for the shear, the bilinear
 quadrilateral has two of them besides the rigid-body modes (Hughes et al.,
-1977). ``pyfe3d`` uses four remedies, each with its own page:
+1977). ``structfea`` uses four remedies, each with its own page:
 
 - **assumed transverse shear strains**, the mixed interpolation of the
   covariant shear strains of Dvorkin and Bathe (1984), tied at the
@@ -472,11 +472,11 @@ Limits of validity
 - **Thin limit.** Hughes et al. (1977) note that the transverse shear
   stiffness is of the order of `(\ell/h)^2` times the bending stiffness,
   such that round-off removes the bending stiffness of very thin elements.
-  ``pyfe3d`` applies no correction: in double precision the central
+  ``structfea`` applies no correction: in double precision the central
   deflection of a square plate with eight by eight :class:`.Quad4`
   elements changes by `10^{-4}` from `\ell/h = 1.25 \times 10^3` to `1.25
   \times 10^5`, and by -33 % at `\ell/h = 1.25 \times 10^7`, where the
-  round-off dominates, see the Notes of :mod:`pyfe3d.quad4`.
+  round-off dominates, see the Notes of :mod:`structfea.quad4`.
 
 
 References

@@ -1,12 +1,12 @@
 r"""Verify the transverse shear stiffness, its element-frame evaluation and stresses.
 
 The improved transverse shear stiffness of Rohwer (1988), the default
-``'rohwer'`` of :func:`pyfe3d.shellprop_utils.laminated_plate`, is compared
+``'rohwer'`` of :func:`structfea.shellprop_utils.laminated_plate`, is compared
 against the printed values of Rohwer (1988), Table 2, and against
 ``rohwer_stiffness``, an independent implementation of his Eq. (43), also for
 rotated plies, offsets and unsymmetric laminates. The evaluation in the
-element frame, :meth:`pyfe3d.shellprop.ShellProp.calc_Ats_element` and
-:meth:`pyfe3d.shellprop.ShellProp.calc_constitutive_element`, is compared
+element frame, :meth:`structfea.shellprop.ShellProp.calc_Ats_element` and
+:meth:`structfea.shellprop.ShellProp.calc_constitutive_element`, is compared
 against the laminate with all ply angles shifted by the element angle, also
 through the stiffness matrices of the Quad4, Quad4R and Tria3R elements. The
 transverse shear stress distribution is checked against the parabola of the
@@ -46,7 +46,7 @@ with the stated lay-up:
   to the printed values for G between 0.03999 and 0.04005 kN/mm^2, i.e. nu =
   0.25 with E = 0.1, which is the suspected value of the computation;
 - D13 = D23 = 9.36 kNmm, the bending-twisting couplings, written D16 and D26
-  in pyfe3d, are reproduced, 9.3573, but D11 = 1366.08, D12 = 395.09 and D22
+  in structfea, are reproduced, 9.3573, but D11 = 1366.08, D12 = 395.09 and D22
   = 1321.97 kNmm are not, +0.12, +0.62 and +0.47 per cent with nu = 0.3 and
   nearly the same with nu = 0.25;
 - the printed bending entries contradict each other for this lay-up: for any
@@ -103,10 +103,10 @@ from decimal import Decimal
 import numpy as np
 import pytest
 
-from pyfe3d.shellprop import ShellProp, shellprop_from_lamination_parameters
-from pyfe3d.shellprop_utils import (read_laminaprop, laminated_plate,
+from structfea.shellprop import ShellProp, shellprop_from_lamination_parameters
+from structfea.shellprop_utils import (read_laminaprop, laminated_plate,
         isotropic_plate)
-from pyfe3d import (Quad4, Quad4Data, Quad4Probe, Quad4R, Quad4RData,
+from structfea import (Quad4, Quad4Data, Quad4Probe, Quad4R, Quad4RData,
         Quad4RProbe, Tria3R, Tria3RData, Tria3RProbe, INT, DOUBLE, DOF)
 
 from test_shellprop import qbar
@@ -149,7 +149,7 @@ def tensor_rotation(Ats, thetadeg):
 def rohwer_stiffness(stack, plyts, laminaprops, offset=0.):
     r"""Improved transverse shear stiffness of Rohwer (1988), Eq. (43)
 
-    Written out here independently of pyfe3d, with the notation of Rohwer
+    Written out here independently of structfea, with the notation of Rohwer
     (1988), Sec. 3.4, pp. 15-17, Eqs. (34) to (36), (41) and (43), and the
     3-point Gauss-Legendre rule in each ply.
 
@@ -303,7 +303,7 @@ def test_rohwer_rotated_plies_reference_values():
 
     Notes
     -----
-    Tabulated values of these rotated-ply cases computed with pyfe3d exist
+    Tabulated values of these rotated-ply cases computed with structfea exist
     but are not used here; the reference is the independent
     ``rohwer_stiffness``, see its docstring for the equations of Rohwer
     (1988), Sec. 3.4, pp. 15-17.
@@ -749,7 +749,7 @@ def test_sandwich_vlachoutsis_1992_example_close_to_allen_1969():
     per cent below". The shear stiffness of Allen (1969), Eq. (2.15b), p. 17,
     ``A G = G_c d^2/c`` per unit width, with ``d = (h + c)/2``, Eq. (2.3), p.
     9, the distance between the centroids of the faces, includes the lever
-    arm d of the faces and rounds to the same printed K = 0.01964; pyfe3d
+    arm d of the faces and rounds to the same printed K = 0.01964; structfea
     gives A55/(G_c d^2/c) - 1 = 9.6e-5. The deviation from Allen is bounded
     with the terms that Allen neglects in
     :func:`test_sandwich_antiplane_core_converges_to_allen_1969`; here the
@@ -793,7 +793,7 @@ def test_sandwich_antiplane_core_converges_to_allen_1969():
     A/Abar``:
 
     ===  =======  =========  =============  ===========  ======
-    k    eps      phi^2-1    A/A_Allen - 1  pyfe3d vs    K
+    k    eps      phi^2-1    A/A_Allen - 1  structfea vs    K
                                             Eq. (45)
     ===  =======  =========  =============  ===========  ======
     1    3.4e-4   1.51e-3    1.17e-3        7e-16        0.1003
@@ -804,7 +804,7 @@ def test_sandwich_antiplane_core_converges_to_allen_1969():
     The deviation from Allen decreases by a factor 100 per step, as the
     bounds ``-eps`` and ``phi^2 - 1``, while K tends to 1/11, such that the
     constant 5/6 overestimates the shear stiffness 9.2 times. The column
-    "pyfe3d vs Eq. (45)" is the largest relative difference of ``A44`` and
+    "structfea vs Eq. (45)" is the largest relative difference of ``A44`` and
     ``A55`` of ``'rohwer'`` and ``'vlachoutsis'`` and of the independent
     ``rohwer_stiffness`` from ``K_ant sum_i G_i h_i``.
 

@@ -16,10 +16,10 @@ from scipy.linalg import expm
 from scipy.optimize import brentq
 from scipy.sparse import coo_matrix
 
-from pyfe3d.beamprop import BeamProp
-from pyfe3d import Spring, SpringData, SpringProbe
-from pyfe3d.solver import natural_frequency
-from pyfe3d import BeamC, BeamCData, BeamCProbe, DOF, INT, DOUBLE
+from structfea.beamprop import BeamProp
+from structfea import Spring, SpringData, SpringProbe
+from structfea.solver import natural_frequency
+from structfea import BeamC, BeamCData, BeamCProbe, DOF, INT, DOUBLE
 
 
 def euler_bernoulli_cantilever(num):
@@ -241,7 +241,7 @@ def test_nat_freq_cantilever(refinement=1, mtypes=range(2)):
         Muu = M[bu, :][:, bu]
 
         num_eigenvalues = 6
-        # NOTE pyfe3d.solver.natural_frequency equilibrates the diagonal
+        # NOTE structfea.solver.natural_frequency equilibrates the diagonal
         #      before calling the eigensolver and returns the circular
         #      frequencies already sorted
         omegan, eigvecsu = natural_frequency(Kuu, Muu, num_eigvalues=num_eigenvalues, tol=1e-4)

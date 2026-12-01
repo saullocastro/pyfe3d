@@ -30,7 +30,7 @@ sys.path.append('..')
 
 import numpy as np
 
-from pyfe3d.shellprop_utils import read_laminaprop
+from structfea.shellprop_utils import read_laminaprop
 
 E1, E2, E3 = 150.e9, 8.7e9, 10.1e9
 NU12, NU13, NU23 = 0.28, 0.3, 0.45

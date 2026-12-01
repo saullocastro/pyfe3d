@@ -18,9 +18,9 @@ from scipy.optimize import brentq
 from scipy.sparse.linalg import eigsh, spsolve
 from scipy.sparse import coo_matrix
 
-from pyfe3d.beamprop import BeamProp
-from pyfe3d import BeamLR, BeamLRData, BeamLRProbe, DOF, INT, DOUBLE
-from pyfe3d.solver import natural_frequency
+from structfea.beamprop import BeamProp
+from structfea import BeamLR, BeamLRData, BeamLRProbe, DOF, INT, DOUBLE
+from structfea.solver import natural_frequency
 
 
 def roots_by_sign_change(f, num, Omega_max):
@@ -291,7 +291,7 @@ def test_nat_freq_cantilever(refinement=1, mtypes=range(2)):
         assert np.isclose(Pcr, Pcr_shear, rtol=5e-4)
 
         num_eigenvalues = 3
-        # NOTE pyfe3d.solver.natural_frequency equilibrates the diagonal
+        # NOTE structfea.solver.natural_frequency equilibrates the diagonal
         #      before calling the eigensolver and returns the circular
         #      frequencies already sorted
         omegan, eigvecsu = natural_frequency(Kuu + KGuu, Muu, num_eigvalues=num_eigenvalues, tol=1e-3)

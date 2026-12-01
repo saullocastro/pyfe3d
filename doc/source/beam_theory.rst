@@ -10,7 +10,7 @@ does not hold near clamped ends, concentrated loads and abrupt changes of
 section, nor when the walls of the cross section deform or buckle locally,
 where a shell model is needed.
 
-pyfe3d has two Timoshenko beam elements, :class:`.BeamC` and :class:`.BeamLR`,
+structfea has two Timoshenko beam elements, :class:`.BeamC` and :class:`.BeamLR`,
 which share the kinematics, the sectional stiffness matrix of a
 :class:`.BeamProp` and the degrees of freedom, and differ in the interpolation
 along the element. This chapter derives the beam model they implement, the
@@ -29,7 +29,7 @@ The element coordinate system has its `x` axis from node 1 to node 2, the
 beam axis, and its `y` axis in the plane of `x` and of the vector ``vxyi,
 vxyj, vxyk`` given to ``update_rotation_matrix``; the cross section lies in
 the `y z` plane, see :doc:`conventions`. Each of the two nodes has the six
-degrees of freedom of every node of pyfe3d, and the element displacements, in
+degrees of freedom of every node of structfea, and the element displacements, in
 element coordinates, are ordered as
 
 .. math::
@@ -142,7 +142,7 @@ shear stress is uniform, and the shear stiffnesses are `G A`, against the
 shear correction factors `k_y`, `k_z`, e.g. `5/6` for a rectangle. The user
 applies them to the moduli, `G_{12} = k_y G` and `G_{13} = k_z G`, which
 leaves ``GJ`` unchanged; for an arbitrary section the cross-sectional
-analysis of :mod:`pyfe3d.vabs` gives the shear entries, the torsional
+analysis of :mod:`structfea.vabs` gives the shear entries, the torsional
 stiffness and the couplings without assumed factors.
 
 
@@ -298,8 +298,8 @@ than `C_{03}` they reduce to Eqs. :eq:`beamc-v` and :eq:`beamc-rz`, whose
 closed-form expressions are then used. Otherwise `\boldsymbol{S}`,
 `\boldsymbol{F}_c^{-1}`, `\boldsymbol{H}_f` and the coefficients of the shape
 functions are evaluated numerically for each element and call, in the C
-kernel ``_coupled_fields`` of :mod:`pyfe3d.beamc`, at a cost of a few
-microseconds per element. The derivation is that of pyfe3d, given step by
+kernel ``_coupled_fields`` of :mod:`structfea.beamc`, at a cost of a few
+microseconds per element. The derivation is that of structfea, given step by
 step in the Notes of :class:`.BeamC`.
 
 One element of :class:`.BeamC` is thus exact under nodal loads for any
@@ -465,7 +465,7 @@ Limits of validity
 
 - Rigid cross section: no in-plane deformation of the section, no shear lag,
   no local buckling of the walls; the warping enters only through ``GJ`` or
-  through a ``C`` computed by :mod:`pyfe3d.vabs`.
+  through a ``C`` computed by :mod:`structfea.vabs`.
 - Saint-Venant torsion: no warping degree of freedom, hence no restrained
   warping, whose stiffness can dominate the torsion of thin-walled open
   sections; the generalized Vlasov stiffness of
@@ -492,7 +492,7 @@ Choosing between BeamC and BeamLR
     * - Nodal loads, prismatic member
       - exact with one element per member, for any ``C``
       - converges as the square of the element length
-    * - Coupled ``C`` (e.g. from :mod:`pyfe3d.vabs`)
+    * - Coupled ``C`` (e.g. from :mod:`structfea.vabs`)
       - positive definite required; exact, a few microseconds more per
         element and call
       - positive semi-definite suffices; same convergence as uncoupled

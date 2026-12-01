@@ -28,8 +28,8 @@ import numpy as np
 from scipy.sparse.linalg import spsolve
 from scipy.sparse import coo_matrix
 
-from pyfe3d.shellprop_utils import laminated_plate
-from pyfe3d import Tria3R, Tria3RData, Tria3RProbe, INT, DOUBLE, DOF
+from structfea.shellprop_utils import laminated_plate
+from structfea import Tria3R, Tria3RData, Tria3RProbe, INT, DOUBLE, DOF
 
 
 def test_tria3r_static_point_load(plot=False, refinement=1):

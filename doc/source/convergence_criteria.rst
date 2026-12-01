@@ -7,8 +7,8 @@ The iterations of :doc:`newton_raphson_method` and of
 the residual, the actual imbalance of forces, and not on the size of the
 corrections, which measures only how far the last iteration moved.
 ``Analysis.convergence`` selects one of the two criteria of
-:mod:`pyfe3d.solver.convergence`, applied by
-:func:`pyfe3d.solver.convergence.check_convergence`: ``'crisfield'``, the
+:mod:`structfea.solver.convergence`, applied by
+:func:`structfea.solver.convergence.check_convergence`: ``'crisfield'``, the
 default, or ``'relative'``.
 
 
@@ -34,7 +34,7 @@ stiffness matrix of the free dofs,
     \|\boldsymbol{v}\|_{\boldsymbol{d}} = \sqrt{\sum_{j=1}^{n} \frac{v_j^2}{|d_j|}}
 
 with `n` the number of free dofs, see :func:`.crisfield_weights` and
-:func:`pyfe3d.solver.convergence.scaled_norm`. `d_j` is a stiffness, of the
+:func:`structfea.solver.convergence.scaled_norm`. `d_j` is a stiffness, of the
 units of the generalized force of the dof `j` divided by those of its
 generalized displacement, such that each term `v_j^2/|d_j|` has the units
 of energy, whether the dof is a translation or a rotation: the scaled norm
@@ -163,7 +163,7 @@ fails. An iteration has therefore also converged when
     \| |\boldsymbol{K}_{C0}| \, |\boldsymbol{u}_i| \|_{\boldsymbol{d}}, \qquad C = 3
 
 with `C` = ``ROUNDOFF_FACTOR`` and the Euclidean norm with the relative
-criterion, see :func:`pyfe3d.solver.convergence.roundoff_floor`. Like
+criterion, see :func:`structfea.solver.convergence.roundoff_floor`. Like
 ``absTOL``, the floor is an alternative to ``relTOL``; it does not change
 `\zeta_i`, which may then be larger than `\epsilon`, and the log marks the
 iterations converged at the round-off floor. `|\boldsymbol{K}_{C0}|` is computed
@@ -177,7 +177,7 @@ arc-length methods and both criteria with `\epsilon = 10^{-9}`, the
 analyses stop close to the null load between the two limit points without
 the floor, with residuals at 0.29 to 0.47 times `\varepsilon \| |\boldsymbol{K}_{C0}|
 \, |\boldsymbol{u}| \|`, and all of them reach the load factor 1.0 with it, see
-the module documentation of :mod:`pyfe3d.solver.convergence` and
+the module documentation of :mod:`structfea.solver.convergence` and
 ``tests/test_solver_arc_length_fung_kaplan.py``.
 
 The floor assumes that ``calc_fint`` computes the internal forces from the
@@ -186,7 +186,7 @@ displacements, whose round-off is then of the order of `\varepsilon
 nodal coordinates `\boldsymbol{X}`, e.g. of current positions computed as
 `\boldsymbol{X} + \boldsymbol{u}`, since a translation of the origin changes none of the
 quantities the criterion receives. Such a model should compute the
-positions relative to a nearby point, as :mod:`pyfe3d.corotational` does
+positions relative to a nearby point, as :mod:`structfea.corotational` does
 with the base centroid of each element, or else set ``absTOL``.
 
 

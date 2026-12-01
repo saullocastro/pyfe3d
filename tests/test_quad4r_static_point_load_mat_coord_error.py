@@ -14,8 +14,8 @@ import numpy as np
 from scipy.sparse.linalg import cg
 from scipy.sparse import coo_matrix
 
-from pyfe3d.shellprop_utils import isotropic_plate
-from pyfe3d import Quad4R, Quad4RData, Quad4RProbe, INT, DOUBLE, DOF
+from structfea.shellprop_utils import isotropic_plate
+from structfea import Quad4R, Quad4RData, Quad4RProbe, INT, DOUBLE, DOF
 
 
 def test_static_plate_quad_point_load(plot=False):
@@ -23,7 +23,7 @@ def test_static_plate_quad_point_load(plot=False):
     with the material direction given along the element normal
 
     A material direction parallel to the normal has no projection onto the
-    element, and :meth:`pyfe3d.Quad4R.update_rotation_matrix` leaves
+    element, and :meth:`structfea.Quad4R.update_rotation_matrix` leaves
     ``m11, m12, m21, m22`` unchanged, as for the zero vector, so the result
     must equal that of the element axes. No error or warning is issued. The
     deflection at the centre is compared with the Navier solution of
@@ -52,7 +52,7 @@ def test_static_plate_quad_point_load(plot=False):
     reference, identical to the case without a material direction,
     with the physical stabilisation of the bending and of the
     transverse shear of Belytschko and Leviathan (1994) [2]_ that Quad4R
-    uses, see :mod:`pyfe3d.quad4r`.
+    uses, see :mod:`structfea.quad4r`.
 
     References
     ----------

@@ -15,9 +15,9 @@ import numpy as np
 from numpy import isclose
 from scipy.sparse import coo_matrix
 
-from pyfe3d.shellprop_utils import isotropic_plate
-from pyfe3d import Quad4R, Quad4RData, Quad4RProbe, INT, DOUBLE, DOF
-from pyfe3d.solver import linear_buckling
+from structfea.shellprop_utils import isotropic_plate
+from structfea import Quad4R, Quad4RData, Quad4RProbe, INT, DOUBLE, DOF
+from structfea.solver import linear_buckling
 
 
 def test_linear_buckling_plate(plot=False, mode=0):
@@ -54,14 +54,14 @@ def test_linear_buckling_plate(plot=False, mode=0):
     30x14 elements it is 1.41 % above the reference,
     with the default stabilisation of Quad4R, the physical stabilisation of
     the bending and of the transverse shear of Belytschko and Leviathan
-    (1994) [4]_, see :mod:`pyfe3d.quad4r`.
+    (1994) [4]_, see :mod:`structfea.quad4r`.
 
     The grade A, at most 2 %, is that of [5]_, p. 14.
 
     With ``K6ROT = 1e4`` the thick plate (``h = 0.05`` m) has a worse
     drilling-to-bending stiffness ratio, causing an ill-conditioned
     ``KC0uu`` (condition number about 1e14);
-    :func:`pyfe3d.solver.linear_buckling` equilibrates the diagonal,
+    :func:`structfea.solver.linear_buckling` equilibrates the diagonal,
     estimates the Cayley shift and verifies that no lower load multiplier
     was missed.
 

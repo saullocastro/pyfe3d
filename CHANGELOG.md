@@ -4,7 +4,7 @@
 
 ### New features
 
-- New module `pyfe3d.vabs`, a variational asymptotic cross-sectional
+- New module `structfea.vabs`, a variational asymptotic cross-sectional
   analysis (VABS) of prismatic beams, after Cesnik and Hodges (1997), Yu et
   al. (2002) and Yu et al. (2012). `CrossSection` takes an arbitrary mesh of
   the cross section, with 3- and 6-node triangles and 4-, 8- and 9-node
@@ -16,15 +16,15 @@
   (2012) or of Yu et al. (2002), and `calc_mass` the mass matrix, the mass
   centre and the mass integrals of `BeamProp`.
 - The matrices are in the convention of Yu, `{gamma11, 2gamma12, 2gamma13,
-  kappa1, kappa2, kappa3}`; `yu_to_pyfe3d` and `pyfe3d_to_yu` convert them
+  kappa1, kappa2, kappa3}`; `yu_to_structfea` and `structfea_to_yu` convert them
   to and from that of the beam elements, `{N, Vy, Vz, Mx, Mz, My}`, with
   `kappa2 = kappa_z` and `kappa3 = -kappa_y`, `classical_from_timoshenko`
   condenses the shear strains, and `beamprop_from_vabs` creates a
   `BeamProp` with the full 6x6 matrix in its new attribute `C`, see below.
 - `CrossSection.warping` gives the warping displacements of the nodes for
-  given beam strains, in the convention of Yu or of pyfe3d, and
+  given beam strains, in the convention of Yu or of structfea, and
   `CrossSection.triangles` a triangulation of the mesh through all its
-  nodes, to plot the warping with any plotting library; pyfe3d does not
+  nodes, to plot the warping with any plotting library; structfea does not
   depend on one.
 - `CrossSection.calc_vlasov` gives the 5x5 stiffness `Kv` of the
   generalized Vlasov model of Yu et al. (2005), for thin-walled open
@@ -41,7 +41,7 @@
   that the inertia check finds missing below the highest one returned by
   the sparse solver, e.g. copies of the repeated eigenvalues of a cylinder
   that the Lanczos process missed, with deflated passes before any other
-  solver (new `pyfe3d.solver.arpackutils.deflated_eigsh`, at most
+  solver (new `structfea.solver.arpackutils.deflated_eigsh`, at most
   `MAX_COMPLETION_PASSES = 3`); `linear_buckling()` also completes the
   result of its second strategy, `eigsh()` with a 10 times larger shift,
   before the dense fallback. The torsion of the cylinder Z33 with 80
@@ -91,8 +91,8 @@
     laminates with a large offset. A non-finite inverse, as returned by
     the LAPACK of Pyodide for a singular matrix, is also caught.
 
-- New function `pyfe3d.solver.apply_inertia_relief`, module
-  `pyfe3d.solver.inertia_relief`: the linear static analysis of a structure
+- New function `structfea.solver.apply_inertia_relief`, module
+  `structfea.solver.inertia_relief`: the linear static analysis of a structure
   without supports under loads that need not be balanced, after Barnett et
   al. (1995). With the sparse `KC0` and `M` of all the dofs, the loads
   `fext`, a statically determinate reference support `bref` and the
@@ -106,9 +106,9 @@
   `pivot_rtol`), a statically indeterminate one (`rtol`) and a rigid-body
   mode without mass raise `numpy.linalg.LinAlgError`. The function is
   named with a verb so that it does not hide its module in the
-  `pyfe3d.solver` namespace.
+  `structfea.solver` namespace.
 
-- New module `pyfe3d.corotational`, an element-independent co-rotational
+- New module `structfea.corotational`, an element-independent co-rotational
   formulation (EICR) for large rotations, after Felippa and Haugen (2005),
   with the consistent tangent of their CSE variant, Nour-Omid and Rankin
   (1991), Crisfield (1997), Vol. 2, Section 17.4.2, and Battini and
@@ -130,8 +130,8 @@
   "Choosing the kinematics" of the user guide page `nonlinear_analyses`.
   `CorotationalModel`, `CorotationalShell`, `CorotationalBeam`,
   `CorotationalTruss` and `CorotationalSpring` are also exported from the
-  `pyfe3d` namespace, e.g. `from pyfe3d import CorotationalModel`; the
-  finite-rotation utilities, e.g. `expso3`, stay in `pyfe3d.corotational`.
+  `structfea` namespace, e.g. `from structfea import CorotationalModel`; the
+  finite-rotation utilities, e.g. `expso3`, stay in `structfea.corotational`.
   The current nodal positions are computed relative to the base centroid
   of each element, so that the round-off of the internal force does not
   depend on the origin of the coordinates and the default convergence
@@ -140,7 +140,7 @@
   the iterations stagnate on fine meshes, at `zeta` of about 1e-8 for the
   cantilever with 64 `BeamC` and 1e-6 with its root at 1000 from the
   origin, see `test_cantilever_end_shear_translated`.
-  `pyfe3d.corotational` is a Cython extension, `pyfe3d/corotational.pyx`,
+  `structfea.corotational` is a Cython extension, `structfea/corotational.pyx`,
   with the same classes, functions and signatures: the kinematics, the
   projector and the internal force and tangent stiffness matrix of each
   wrapper are computed by typed C kernels, and the finite-rotation
@@ -559,7 +559,7 @@
 
 - New attribute `BeamProp.C`, the symmetric 6x6 sectional stiffness matrix
   of the strains `{eps, gamma_y, gamma_z, kappa_x, kappa_y, kappa_z}`, the
-  order of `yu_to_pyfe3d`, with its 21 independent entries. It follows the
+  order of `yu_to_structfea`, with its 21 independent entries. It follows the
   11 stiffness attributes `A`, `E`, `G12`, `G13`, `GJ`, `Ay`, `Az`, `Iyy`,
   `Izz`, `Iyz` until it is set, as `G12`, `G13` and `GJ` follow `G`; once
   set, `BeamC` and `BeamLR` read the stiffness only from it, and `del
@@ -922,7 +922,7 @@
   the tutorials `tut-inertia-relief` and
   `tut-inertia-relief-aircraft-ha144a`; pointers from `overview`,
   `linear_analyses` and the introduction of the documentation.
-- API page `corotational` of `pyfe3d.corotational`, and the section
+- API page `corotational` of `structfea.corotational`, and the section
   "Choosing the kinematics" of `nonlinear_analyses`: the four kinematics
   of `CorotationalModel`, their assumptions, limits and elements, a model
   with an end moment, the applied moments, the warping of the shells, the
@@ -952,12 +952,12 @@
 - The example pages of the plate, the column and the cylinders name the
   references of their tests, and the figures of the cylinders are those of
   the new models.
-- The Notes of `pyfe3d.quad4r` describe the stabilisation of Belytschko
+- The Notes of `structfea.quad4r` describe the stabilisation of Belytschko
   and Leviathan (1994) with its equations and pages, the measurement of
   their physical membrane against that of Brockman, and the results before
   and after. `element_choice` and the README are updated for `Quad4R` and
   `Tria3R`, the recommended triangle.
-- The Notes of `pyfe3d.tria3r` and `pyfe3d.tria3dsg` and `element_choice`
+- The Notes of `structfea.tria3r` and `structfea.tria3dsg` and `element_choice`
   give the error of the former transverse shear of `Tria3R`, which stalls
   on thin plates instead of falling as `1/n^2`, and the comparison of the
   two triangles.
@@ -1009,7 +1009,7 @@
   `BeamC`, `BeamLR`, `Truss` and `Spring` give the element triad as
   formulae and the cause of `nan` entries, and those of the probe updates
   are completed. In
-  `pyfe3d.solver`, the summaries of `linear_buckling`, `natural_frequency`,
+  `structfea.solver`, the summaries of `linear_buckling`, `natural_frequency`,
   `complex_frequency` and `capped_eigsh` keep what the parameters and the
   result need, and the algorithms are described in their `Notes`. Comments
   with derivations in `shellprop`, `quad4r` and `beamprop` are shortened,
@@ -1026,8 +1026,8 @@
 - Tutorials `tut-corotational-large-rotations`,
   `tut-nafems-cap-axisymmetric` and
   `tut-prescribed-displacement-dome-riks`: the print of the version of
-  pyfe3d is removed; the last two no longer insert the repository root in
-  `sys.path`, so that the installed pyfe3d is imported.
+  structfea is removed; the last two no longer insert the repository root in
+  `sys.path`, so that the installed structfea is imported.
   `tut-opt-topology` says that SLSQP stops at its iteration limit.
 - Docstrings of the tests: the summary states what is verified and against
   what, with the source named, together with the tables and values of the
@@ -1039,9 +1039,9 @@
   `test_drilling_rank.py` give the zero eigenvalues of the full element
   with each `shear_model`; the hard simple support of the tests after
   Wang, Wang and Reddy (2005) is that of their Eq. (4.7.10b).
-- `pyfe3d.solver`: the measurements in the `Notes` of the eigenvalue
+- `structfea.solver`: the measurements in the `Notes` of the eigenvalue
   solvers and of the convergence criteria are given by their conclusion;
-  the API pages of `pyfe3d.solver` link the pages of the theory.
+  the API pages of `structfea.solver` link the pages of the theory.
 - `BeamC`: the cost of the numerical evaluation of the shape functions is
   given as a ratio of the calls with the closed-form expressions.
 
@@ -1063,7 +1063,7 @@ Documentation only: no change of the code or of any result.
 
 ### Documentation
 
-- `pyfe3d.shellprop`: the tensor rotation of the transverse shear stiffness is
+- `structfea.shellprop`: the tensor rotation of the transverse shear stiffness is
   written as in the book, `T_\gamma^\top A_{ts} T_\gamma`, with `T_\gamma =
   [[m_{22}, m_{12}], [m_{21}, m_{11}]]` the transpose of the former `T_s`,
   in `_rotate_ply`, `get_constitutive_element` and `calc_Ats_element`;
@@ -1077,10 +1077,10 @@ Documentation only: no change of the code or of any result.
   int(sigma_xx*y)` and `My = int(sigma_xx*z)`, as in Eq. (11) of Luo (2008);
   his Eq. (12), copied before, lists `My` before `Mz`. The matrix `D` is
   unchanged.
-- `pyfe3d.solver.convergence`: the round-off floor cites Higham (2002), Sec.
+- `structfea.solver.convergence`: the round-off floor cites Higham (2002), Sec.
   3.5, Eqs. (3.12) and (3.13), for the componentwise bound of the rounding
   error of a matrix-vector product.
-- `pyfe3d.solver.convergence`: the round-off floor assumes an internal
+- `structfea.solver.convergence`: the round-off floor assumes an internal
   force computed from the displacements; a round-off that depends on the
   nodal coordinates, e.g. of positions computed as `X + u`, is not covered,
   since a translation of the origin changes none of the quantities the
@@ -1094,25 +1094,25 @@ Documentation only: no change of the code or of any result.
 
 ### Packaging
 
-- Packaging: the metadata, with the version, in `pyproject.toml` (PEP 621), built with `setuptools>=77` and Cython; `setup.py` keeps only the Cython extensions with the compiler flags and writes `pyfe3d/version.py` from `pyproject.toml`. NumPy and SciPy, imported by pyfe3d, are now declared as run-time dependencies and are no longer build requirements; the license is given as the SPDX expression `BSD-3-Clause` instead of a classifier, wheel is no longer a build requirement, and README.md, AUTHORS and LICENSE are no longer installed in the root of the Python environment (`data_files`).
+- Packaging: the metadata, with the version, in `pyproject.toml` (PEP 621), built with `setuptools>=77` and Cython; `setup.py` keeps only the Cython extensions with the compiler flags and writes `structfea/version.py` from `pyproject.toml`. NumPy and SciPy, imported by structfea, are now declared as run-time dependencies and are no longer build requirements; the license is given as the SPDX expression `BSD-3-Clause` instead of a classifier, wheel is no longer a build requirement, and README.md, AUTHORS and LICENSE are no longer installed in the root of the Python environment (`data_files`).
 
-### Non-linear static solvers in `pyfe3d.solver`
+### Non-linear static solvers in `structfea.solver`
 
-`pyfe3d.solver` becomes a package; every import of the previous module keeps
+`structfea.solver` becomes a package; every import of the previous module keeps
 working. The features of structsolve are implemented in it, without
 depending on structsolve:
 
-- `pyfe3d.solver.static`: `solve()` and `linear_static()`;
-- `pyfe3d.solver.analysis.Analysis`: linear and non-linear static analyses
+- `structfea.solver.static`: `solve()` and `linear_static()`;
+- `structfea.solver.analysis.Analysis`: linear and non-linear static analyses
   of a model given by the callables `calc_fext`, `calc_fint`, `calc_kC` and
   `calc_kG`, with the Newton-Raphson method, full or modified, with an
   optional line search, and the arc-length methods of Riks and of
   Crisfield; configuration-dependent loads with unsymmetric tangent
   stiffness matrices and load-factor-dependent load vectors, see
-  `pyfe3d.solver.callbacks`; with `bu` and `uk`, the callables work with
+  `structfea.solver.callbacks`; with `bu` and `uk`, the callables work with
   all the degrees-of-freedom, as assembled by the elements, and prescribed
   displacements are imposed exactly, see `FreeDofs`;
-- `pyfe3d.solver.arc_length`, both methods: a converged step whose
+- `structfea.solver.arc_length`, both methods: a converged step whose
   increment points against the tangent predictor, i.e. a negative or null
   inner product of the arc-length constraint, is rejected and repeated with
   a shorter arc length, as in structsolve. The previous converged point is
@@ -1124,11 +1124,11 @@ depending on structsolve:
   method, and ended at load factors of about -15 instead of 1.0, with both
   methods and both convergence criteria. New test
   `test_arc_length_no_doubling_back`;
-- `pyfe3d.solver.convergence`: Crisfield's convergence criterion, the
+- `structfea.solver.convergence`: Crisfield's convergence criterion, the
   default of the non-linear solvers, the residual scaled with the diagonal
   of the linear stiffness matrix over the free degrees-of-freedom; the
   relative criterion remains available with `convergence='relative'`;
-- `pyfe3d.solver.convergence`, round-off floor, as in structsolve 0.9.3:
+- `structfea.solver.convergence`, round-off floor, as in structsolve 0.9.3:
   with both criteria, an iteration has also converged when the norm of its
   residual, `||R||_d` with `'crisfield'` and the Euclidean norm with
   `'relative'`, is not larger than `ROUNDOFF_FACTOR = 3` times the machine
@@ -1175,7 +1175,7 @@ depending on structsolve:
   unattached node, an unstiffened drilling rotation, a missing boundary
   condition), i.e. a modelling error, and the message gives the number of
   these degrees-of-freedom, their first indices and how to correct the
-  model, see the new `pyfe3d.solver.check_null_rows_cols()`; `KG` and `M`
+  model, see the new `structfea.solver.check_null_rows_cols()`; `KG` and `M`
   may have null rows and columns, e.g. a lumped mass matrix without rotary
   inertia. An exactly singular matrix also raises in `solve()`, instead of
   the `MatrixRankWarning` and NaN values of
@@ -1197,10 +1197,10 @@ depending on structsolve:
   ||B u||)` of each eigenpair, with `B = KG`, or `B = M` and `lambda =
   -omega_n^2`, without any floor of its denominator. Only the residual of a rigid-body mode of
   `natural_frequency()`, whose `||K u|| + |omega_n^2| ||M u||` is not larger
-  than `pyfe3d.solver.eigen.RIGID_BODY_RTOL = 100 eps` times the
+  than `structfea.solver.eigen.RIGID_BODY_RTOL = 100 eps` times the
   matrix-norm scale `(||K||_F + |omega_n^2| ||M||_F) ||u||`, is relative to
   this scale, i.e. the backward error, see
-  `pyfe3d.solver.eigen._relative_residuals(rigid_rtol)`: the relative
+  `structfea.solver.eigen._relative_residuals(rigid_rtol)`: the relative
   residual of the rigid-body modes, `omega_n^2 = 0` and `K u = 0` up to the
   round-off, is about 1. The floor of `1e-8` times the matrix-norm scale
   for every eigenpair, in the development version of 0.11.0, loosened the
@@ -1216,7 +1216,7 @@ depending on structsolve:
   when its normwise backward error, `||K u - omega_n^2 M u||/((||K||_F +
   |omega_n^2| ||M||_F) ||u||)`, or `||(lambda^2 M + lambda C + K) u||/
   ((|lambda|^2 ||M||_F + |lambda| ||C||_F + ||K||_F) ||u||)`, is not larger
-  than `pyfe3d.solver.eigen.BACKWARD_ERROR_RTOL`, the machine precision,
+  than `structfea.solver.eigen.BACKWARD_ERROR_RTOL`, the machine precision,
   i.e. when it is accurate up to the round-off, as in structsolve (issue
   #49, structsolve issue #14). The genuine eigenpairs with an eigenvalue
   close to zero of a nearly singular `K`, e.g. pre-stressed close to
@@ -1230,7 +1230,7 @@ depending on structsolve:
   eigenpairs of the penalty models above, with backward errors of 14 times
   the machine precision and more, are still rejected; `linear_buckling()`
   and `check_eigenpairs()` keep the relative residual only. New
-  `pyfe3d.solver.eigen._backward_errors` and `_quadratic_backward_errors`,
+  `structfea.solver.eigen._backward_errors` and `_quadratic_backward_errors`,
   and test data `tests/data/beam_cantilever_K.npz`, `_KG.npz` and `_M.npz`.
 
 ### Sign convention of the residual
@@ -1256,7 +1256,7 @@ depending on structsolve:
 
 ### Damped frequencies: `complex_frequency()`
 
-- New `pyfe3d.solver.complex_frequency(K, C, M, ...)`: the complex
+- New `structfea.solver.complex_frequency(K, C, M, ...)`: the complex
   eigenvalues `lambda` of the damped free vibrations, `(lambda**2 M +
   lambda C + K) u = 0`, with the damped circular frequency
   `abs(lambda.imag)` and the damping ratio `-lambda.real/abs(lambda)`;
@@ -1286,7 +1286,7 @@ depending on structsolve:
   `sqrt(2)`, where `mu < 0`, and the flutter onset moves from the
   coalescence of the frequencies, Mach 2.804 (`Quad4`) and 2.890
   (`Quad4R`), to Mach 2.824 and 2.910 with the damping.
-- `pyfe3d.solver` no longer uses `warnings.catch_warnings()`, whose exit
+- `structfea.solver` no longer uses `warnings.catch_warnings()`, whose exit
   resets the registry of the warnings already shown, of every module: a
   warning of the caller, shown once per location with the `'default'`
   action, was shown again after each call of `linear_buckling()`,
@@ -1300,12 +1300,12 @@ depending on structsolve:
   into an error; its keyword arguments are passed to `splu`. New
   `tests/test_solver_warnings_shown_once.py`.
 
-### Breaking: `pyfe3d.shellprop` mirrors `composites.Laminate`
+### Breaking: `structfea.shellprop` mirrors `composites.Laminate`
 
 `ShellProp`, `Lamina`, `MatLamina`, the lamination-parameter functions and
 `GradABD` now have the names and the behaviour of `composites.Laminate`,
 `Lamina`, `MatLamina` and of the functions of `composites.core`, implemented
-in pyfe3d, which does not depend on composites. The class `ShellProp`, the
+in structfea, which does not depend on composites. The class `ShellProp`, the
 functions `shellprop_from_LaminationParameters` and
 `shellprop_from_lamination_parameters`, and the element-frame methods
 `get_constitutive_element`, `calc_constitutive_element` and
@@ -1373,7 +1373,7 @@ New:
   0.855 and 0.852, sandwich 0.943 and 0.861, isotropic 0.921 and 0.921.
   The previous stiffnesses are recovered with `hgfactor_w = (E1eq +
   E2eq)/(E1b + E2b)`, `hgfactor_rx = E2eq/E2b` and `hgfactor_ry =
-  E1eq/E1b`. Documented in the Notes of `pyfe3d.quad4r` and of
+  E1eq/E1b`. Documented in the Notes of `structfea.quad4r` and of
   `Quad4R.update_KC0` and on the page on the choice of the element.
 - New tests in `tests/test_quad4r_hourglass_control.py`: the five
   hourglass stiffnesses of six plates, among them an isotropic plate with
@@ -1462,14 +1462,14 @@ New:
 - The curved beam frequency tests clamped an extra node with fine meshes;
   the end nodes are now selected by index.
 - `linear_buckling()`, `natural_frequency()` and
-  `pyfe3d.solver.arpackutils.capped_eigsh`: the calls of ARPACK are
+  `structfea.solver.arpackutils.capped_eigsh`: the calls of ARPACK are
   reproducible with SciPy 1.17 or newer. When the Krylov subspace is
   invariant, e.g. with a nilpotent `K^-1 KG`, ARPACK draws new starting
   vectors from the argument `rng` of `eigs` and `eigsh`, by default from
   the entropy of the operating system: with the same `v0` the results
   differed between calls, e.g. `linear_buckling()` on Ziegler's double
   pendulum raised a `RuntimeError` or returned a spurious load multiplier
-  of about `1e16` at random. New `pyfe3d.solver.arpackutils.start_kwargs(n)`,
+  of about `1e16` at random. New `structfea.solver.arpackutils.start_kwargs(n)`,
   the arguments `v0` and, when supported, `rng` with the seed `42`, used by
   every call of ARPACK.
 - `linear_buckling()` with unsymmetric matrices, sparse shift search: the
@@ -1486,7 +1486,7 @@ New:
   the next, on the calls made before in the same process (SciPy 1.15.3: a
   load multiplier of `3e16` to `3e18` returned in 43 of 200 successive
   calls). They are now all null, and the shift search raises "no finite
-  load multiplier was found". New `pyfe3d.solver.eigen._norm_estimate`.
+  load multiplier was found". New `structfea.solver.eigen._norm_estimate`.
   The same rule as structsolve.
 - `linear_buckling()`, dense solvers (`sparse_solver=False` and the dense
   fallback, symmetric and unsymmetric): an eigenvalue `mu` of
@@ -1502,12 +1502,12 @@ New:
   also in complex arrays; the dense fallback then finds no finite load
   multiplier and fails the verification. Well-conditioned eigenvalues are
   null only below `2.2e-15 ||KG||_F`. New
-  `pyfe3d.solver.eigen._null_mu_pencil`, `NULL_MU_PERTURBATION_FACTOR`;
+  `structfea.solver.eigen._null_mu_pencil`, `NULL_MU_PERTURBATION_FACTOR`;
   argument `left` of `_eig_complex`. The same rule as structsolve.
 
 ### Breaking: the Jacobi equilibration matrix is `P`
 
-The diagonal matrix returned by `pyfe3d.solver.diagonal_preconditioner()`,
+The diagonal matrix returned by `structfea.solver.diagonal_preconditioner()`,
 public since 0.10.0, where it was documented as `D`, is now `P`, as in
 the book, which keeps `D` for the diagonal of the `LDL^\top` factorization:
 the returned value of the docstring, `P @ K @ P` instead of `D @ K @ D`,
@@ -1605,7 +1605,7 @@ select the other matrix.
 ### Derivation scripts
 
 - The SymPy scripts that generate the element code are moved from the
-  repository pyfe3d-dev (commit 9b9971c) to `theory/`, with the derivations
+  repository structfea-dev (commit 9b9971c) to `theory/`, with the derivations
   of the piston-theory slope and of the sign of the `BeamC` shear parameters
   corrected as above.
 - The scripts of `beamc`, `beamLR` and `truss` use `G12`, `G13` and `GJ`;
@@ -1647,11 +1647,11 @@ select the other matrix.
     `S1_x_x1`, ..., and the rows `Nvx`, `Nwx`, `Nwy` and `NwX` to `Sv_x`,
     `Sw_x`, `Sw_y` and `Sw_X`;
   - the derivatives of the bubbles of the Allman enrichment, `Nb1xi`,
-    `Nb1eta`, `Nb1x`, `Nb1y`, ... of `pyfe3d.quad4.allman_enrichment` and
-    `Nbx`, `Nby` of `pyfe3d.tria3r.allman_enrichment`, become `Sb1_xi`,
+    `Nb1eta`, `Nb1x`, `Nb1y`, ... of `structfea.quad4.allman_enrichment` and
+    `Nbx`, `Nby` of `structfea.tria3r.allman_enrichment`, become `Sb1_xi`,
     `Sb1_eta`, `Sb1_x`, `Sb1_y`, ... and `Sb_x`, `Sb_y`; the arguments
     `Nx`, `Ny` of `allman_enrichment` and `allman_delta_Ke` of
-    `pyfe3d.tria3r`, and the local arrays `Nxv`, `Nyv` of `Tria3R` and
+    `structfea.tria3r`, and the local arrays `Nxv`, `Nyv` of `Tria3R` and
     `Nxa`, `Nya` of `Tria3DSG` that are passed to them or used alike,
     become `S_x`, `S_y`; the local arrays `Nx`, `Ny` of
     `Tria3DSG.update_KG_given_stress`, which hold the `w` entries of the
@@ -1701,9 +1701,9 @@ select the other matrix.
   bits. The 14 lines of the drilling penalty of `Quad4R` and `Tria3R`
   that the renaming of the derivatives alone would have printed with
   another order of the factors are printed as in the `.pyx` again.
-- `pyfe3d.solver.eigen` no longer imports `scipy.sparse.linalg.eigsh`,
+- `structfea.solver.eigen` no longer imports `scipy.sparse.linalg.eigsh`,
   which it did not use (the solvers call `capped_eigsh` of
-  `pyfe3d.solver.arpackutils`).
+  `structfea.solver.arpackutils`).
 
 ### Documentation
 
@@ -1719,7 +1719,7 @@ select the other matrix.
   coupling terms of the consistent mass matrix; the code was right, new
   `tests/test_truss_consistent_mass.py`.
 - Reddy's book is cited as Reddy (2003), https://doi.org/10.1201/b12409.
-- `pyfe3d.solver.convergence`: the origin of the scaled norm is cited as
+- `structfea.solver.convergence`: the origin of the scaled norm is cited as
   the sources state it: Crisfield (1981, p. 58) attributes the scaling to
   Peano and Riccioni and uses it in his arc-length procedure, and Crisfield
   (1991, Sec. 9.5.4, Eq. 9.48) presents it as an alternative to the
@@ -1746,14 +1746,14 @@ select the other matrix.
   deficiency of Allman's enrichment alone is a single global mode that one
   prescribed drilling rotation suppresses (Allman, 1984, Sec. 5). In
   `BeamC`, Eq. (20) of Luo (2008) prints the functions of `w` and `r_y`
-  with the signs of those of `v` and `r_z`. In `pyfe3d.solver.convergence`,
+  with the signs of those of `v` and `r_z`. In `structfea.solver.convergence`,
   the dependence of the Euclidean norm on the units is no longer attributed
   to Crisfield (1991).
 - The load stiffness matrix of a follower load is written
   `\boldsymbol{K}_F` instead of `[K_L]`, as in the book.
 - The page on the non-linear static analyses gives the cases in which
   `\boldsymbol{K}_F` is symmetric, as Hibbitt (1979, pp. 938-939) and Schweizerhof and
-  Ramm (1984, Table 2, Sec. 3.2.1, Eqs. 32-35) state them, and that pyfe3d
+  Ramm (1984, Table 2, Sec. 3.2.1, Eqs. 32-35) state them, and that structfea
   keeps the unsymmetric `\boldsymbol{K}_F` and factorizes the tangent stiffness matrix
   with LU.
 - The transformation matrix of an element is written `\boldsymbol{T}`
@@ -1770,14 +1770,14 @@ select the other matrix.
   and attributes of the elements, the code comments and the tests. The
   bubbles of the Allman enrichment are written `\hat{S}_k` instead of
   `N_k`.
-- In `pyfe3d.solver`, the basis of the null space of the constraints of
+- In `structfea.solver`, the basis of the null space of the constraints of
   the prescribed displacements imposed exactly is written
   `\boldsymbol{Z}` instead of `[T]`, `\boldsymbol{T}` being the
   transformation matrix of the elements: `\boldsymbol{u} = \boldsymbol{Z}
   \boldsymbol{c} + \lambda \boldsymbol{u}_k` in `Analysis`, `\boldsymbol{c} =
   \boldsymbol{Z} \boldsymbol{c}_r + \boldsymbol{c}_{p0} + \lambda
   \boldsymbol{c}_{p1}` and `\boldsymbol{Z}^\top` in the reduced residual in
-  `pyfe3d.solver.callbacks`, and the variable `Z` of
+  `structfea.solver.callbacks`, and the variable `Z` of
   `tests/test_solver_load_factor_dependent_load.py`. No public name
   changes: the matrix is not an argument, attribute or function of the
   API.
@@ -1848,7 +1848,7 @@ select the other matrix.
   and `\boldsymbol{CA}` in the docstrings of `Quad4` and `Quad4R`, the
   tests and the user guide; the methods and attributes, e.g.
   `update_KA_beta`, `KA_BETA_SPARSE_SIZE` and `init_k_CA`, keep their
-  names. In `pyfe3d.solver.eigen`, the permutation matrices of the sparse
+  names. In `structfea.solver.eigen`, the permutation matrices of the sparse
   factorizations are `\boldsymbol{\Pi}`, `\boldsymbol{\Pi}_r` and
   `\boldsymbol{\Pi}_c`, `\boldsymbol{\Pi} \boldsymbol{A}
   \boldsymbol{\Pi}^\top = \boldsymbol{L} \boldsymbol{D} \boldsymbol{L}^\top`
@@ -1890,9 +1890,9 @@ select the other matrix.
   with the transverse shear stiffness multiplied by 100, than the Ritz
   solution. The comparison with Tables 9a and 9d of the paper keeps the
   default. The hourglass stiffness is problem-dependent and the default,
-  which follows the references documented in `pyfe3d.quad4r`, is unchanged:
+  which follows the references documented in `structfea.quad4r`, is unchanged:
   new default values need further studies. Noted in the Notes of
-  `pyfe3d.quad4r` and on the page on the choice of the element.
+  `structfea.quad4r` and on the page on the choice of the element.
 - Documented limitations, replacing developer notes: `Quad4` does not apply
   the correction of Hughes et al. (1977) for extremely thin elements, which
   a comment said was applied; in double precision the deflection of a thin
@@ -1916,7 +1916,7 @@ select the other matrix.
 
 ### New element: `Tria3DSG`, a triangle without a locking parameter
 
-`Tria3DSG`, `Tria3DSGData` and `Tria3DSGProbe` (new, `pyfe3d/tria3dsg.pyx`):
+`Tria3DSG`, `Tria3DSGData` and `Tria3DSGProbe` (new, `structfea/tria3dsg.pyx`):
 a three-node flat shell element whose transverse shear strains come from the
 discrete shear gap method of
 
@@ -2063,9 +2063,9 @@ of the four points, leaving a zero-energy mode that no value of `gamma_rz`
 can remove. The bending term always uses two-by-two, so that the drilling
 model does not change the bending response of the element.
 
-### New: `pyfe3d.solver`
+### New: `structfea.solver`
 
-`pyfe3d/solver.py` (new module, exposed as `pyfe3d.solver` and documented in
+`structfea/solver.py` (new module, exposed as `structfea.solver` and documented in
 `doc/source/solver.rst`) collects the preparation that the two eigenvalue
 problems of this package need and that is easy to get wrong silently:
 
@@ -2134,7 +2134,7 @@ Results are unchanged: the whole test suite passes with the new build.
 
 ### Documentation
 
-- `pyfe3d.tria3r`: the `alpha_shear_locking` documentation now states that no
+- `structfea.tria3r`: the `alpha_shear_locking` documentation now states that no
   single value serves every problem class and that it has to be verified per
   problem. On the plate of `tests/test_tria3r_natural_freq.py`, with the
   consistent mass matrix, the error in the first natural frequency is
@@ -2148,9 +2148,9 @@ Results are unchanged: the whole test suite passes with the new build.
   while at `0.1` the physical mode is critical and agrees to 3 per cent with
   `Quad4` and `Tria3DSG`. The previously quoted figures mixed two mass matrix
   types and are replaced by a consistent set.
-- `pyfe3d.tria3r` now points at `pyfe3d.tria3dsg` as the triangle to reach
+- `structfea.tria3r` now points at `structfea.tria3dsg` as the triangle to reach
   for by default.
-- A literal `0x07` byte in `pyfe3d/tria3r.pyx`, where `\alpha` was meant, is
+- A literal `0x07` byte in `structfea/tria3r.pyx`, where `\alpha` was meant, is
   fixed.
 - `doc/source/fe_overview.rst` gains a paragraph on which element to use, and
   lists `tria3dsg` before `tria3r`.
@@ -2199,14 +2199,14 @@ which the element frame makes unreachable and which are marked
 
 ### Packaging
 
-- `pyfe3d.Tria3DSG`, `Tria3DSGData` and `Tria3DSGProbe` are exported from
-  `pyfe3d`, and `pyfe3d.solver` is imported with the package.
-- `setup.py` builds the new `pyfe3d.tria3dsg` extension, and `.gitignore`
+- `structfea.Tria3DSG`, `Tria3DSGData` and `Tria3DSGProbe` are exported from
+  `structfea`, and `structfea.solver` is imported with the package.
+- `setup.py` builds the new `structfea.tria3dsg` extension, and `.gitignore`
   covers its generated `tria3dsg.cpp`.
 - `doc/source/tria3dsg.rst` and `doc/source/solver.rst` are new, and
   `doc/source/index.rst` gains a "Solvers and preconditioners" section.
 - `Quad4`, `Quad4R` and `Tria3R` have new C attributes (`drilling_model`,
-  `gamma_rz`), so packages that `cimport pyfe3d` must be recompiled against
+  `gamma_rz`), so packages that `cimport structfea` must be recompiled against
   this version.
 - Coverage build (`CYTHON_TRACE_NOGIL` in the environment, or
   `--define CYTHON_TRACE_NOGIL` on the command line): legacy tracing is
@@ -2268,7 +2268,7 @@ No backward compatibility is kept.
 - Lamination parameters and gradients: `xiE1`, `xiE2` renamed to `xiAts1`,
   `xiAts2`; `GradABDE` renamed to `GradABD`; `gradEij` renamed to
   `gradAtsij`, which contains the gradients of `Abar44`, `Abar45`, `Abar55`.
-- `ShellProp` has new C attributes, so packages that `cimport pyfe3d` must be
+- `ShellProp` has new C attributes, so packages that `cimport structfea` must be
   recompiled against this version.
 
 ### Transverse shear stiffness in the element coordinate system

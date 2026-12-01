@@ -8,7 +8,7 @@ element matrix are empty, and a mesh of coplanar elements gives a singular
 global stiffness matrix; when the elements are not coplanar, the drilling
 rotation of one element combines with the bending rotations of its
 neighbours. Shells connected to beams also need the drilling rotation to
-transmit in-plane moments. Every shell element of ``pyfe3d`` ties `r_z` to
+transmit in-plane moments. Every shell element of ``structfea`` ties `r_z` to
 the in-plane rotation of the membrane field,
 
 .. math::
@@ -93,8 +93,8 @@ at every corner:
     \text{triangle:} \quad \hat{S}_k = 4 S_i S_j
 
 the mid-side functions of the eight-node serendipity element for the
-quadrilateral, see the Notes of :mod:`pyfe3d.quad4` and
-:mod:`pyfe3d.tria3r`. The enrichment fills the drilling
+quadrilateral, see the Notes of :mod:`structfea.quad4` and
+:mod:`structfea.tria3r`. The enrichment fills the drilling
 columns of the membrane rows, `\tilde{\boldsymbol{B}}_m`, and of the
 drilling row, `\tilde{\boldsymbol{B}}_{r_z} = \boldsymbol{S}^{r_z} +
 \frac{1}{2} \tilde{\boldsymbol{S}}^u_{,y} - \frac{1}{2}
