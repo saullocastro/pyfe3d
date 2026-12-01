@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Mass matrices of the shells &#8212; pyfe3d 0.12.3 documentation</title>
+    <title>Mass matrices of the shells &#8212; structfea 0.12.4 documentation</title>
   
   
   
@@ -38,7 +38,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="_static/documentation_options.js?v=56343b9b"></script>
+    <script src="_static/documentation_options.js?v=9dbdab56"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
@@ -121,7 +121,7 @@
   
   
   
-    <p class="title logo__title">pyfe3d 0.12.3 documentation</p>
+    <p class="title logo__title">structfea 0.12.4 documentation</p>
   
 </a></div>
     
@@ -382,7 +382,7 @@
 
 <li class=" ">
   <a class="nav-link dropdown-item nav-internal" href="notebooks/ex_nonlinear_static.html">
-    Non-linear static analysis with pyfe3d.solver
+    Non-linear static analysis with structfea.solver
   </a>
 </li>
 
@@ -403,7 +403,7 @@
 
 <li class=" ">
   <a class="nav-link dropdown-item nav-internal" href="notebooks/tut-opt-topology.html">
-    Tutorial: topology optimisation using pyfe3d
+    Tutorial: topology optimisation using structfea
   </a>
 </li>
 
@@ -438,7 +438,7 @@
 
 <li class=" ">
   <a class="nav-link dropdown-item nav-internal" href="notebooks/tut-nonlinear-benchmarks.html">
-    Tutorial: geometrically non-linear benchmarks with pyfe3d.solver
+    Tutorial: geometrically non-linear benchmarks with structfea.solver
   </a>
 </li>
 
@@ -835,7 +835,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="notebooks/ex_nonlinear_static.html">
-    Non-linear static analysis with pyfe3d.solver
+    Non-linear static analysis with structfea.solver
   </a>
 </li>
 
@@ -856,7 +856,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="notebooks/tut-opt-topology.html">
-    Tutorial: topology optimisation using pyfe3d
+    Tutorial: topology optimisation using structfea
   </a>
 </li>
 
@@ -891,7 +891,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="notebooks/tut-nonlinear-benchmarks.html">
-    Tutorial: geometrically non-linear benchmarks with pyfe3d.solver
+    Tutorial: geometrically non-linear benchmarks with structfea.solver
   </a>
 </li>
 
@@ -1066,7 +1066,7 @@
   <section id="mass-matrices-of-the-shells">
 <h1>Mass matrices of the shells<a class="headerlink" href="#mass-matrices-of-the-shells" title="Link to this heading">#</a></h1>
 <p>The mass matrices of the shell elements, computed by <code class="docutils literal notranslate"><span class="pre">update_M</span></code>, e.g.
-<a class="reference internal" href="quad4.html#pyfe3d.quad4.Quad4.update_M" title="pyfe3d.quad4.Quad4.update_M"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Quad4.update_M()</span></code></a>, follow from the kinetic energy of the FSDT
+<a class="reference internal" href="quad4.html#structfea.quad4.Quad4.update_M" title="structfea.quad4.Quad4.update_M"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Quad4.update_M()</span></code></a>, follow from the kinetic energy of the FSDT
 displacement field <a class="reference internal" href="shell_formulation.html#equation-sh-displacement-field">(2)</a>, integrated through the
 thickness, Brockman (1987), Eq. (20):</p>
 <div class="math notranslate nohighlight" id="equation-sh-kinetic-energy">
@@ -1076,7 +1076,7 @@ thickness, Brockman (1987), Eq. (20):</p>
 \right) \right] dA\]</div>
 <p>with <span class="math notranslate nohighlight">\(I_\rho\)</span>, <span class="math notranslate nohighlight">\(I_{\rho z}\)</span> and <span class="math notranslate nohighlight">\(I_{\rho z^2}\)</span> the thickness integrals of
 the density times <span class="math notranslate nohighlight">\(1\)</span>, <span class="math notranslate nohighlight">\(z\)</span> and <span class="math notranslate nohighlight">\(z^2\)</span>, the attributes <code class="docutils literal notranslate"><span class="pre">intrho</span></code>,
-<code class="docutils literal notranslate"><span class="pre">intrhoz</span></code> and <code class="docutils literal notranslate"><span class="pre">intrhoz2</span></code> of the <a class="reference internal" href="shellprop.html#pyfe3d.shellprop.ShellProp" title="pyfe3d.shellprop.ShellProp"><code class="xref py py-class docutils literal notranslate"><span class="pre">ShellProp</span></code></a>, measured from the
+<code class="docutils literal notranslate"><span class="pre">intrhoz</span></code> and <code class="docutils literal notranslate"><span class="pre">intrhoz2</span></code> of the <a class="reference internal" href="shellprop.html#structfea.shellprop.ShellProp" title="structfea.shellprop.ShellProp"><code class="xref py py-class docutils literal notranslate"><span class="pre">ShellProp</span></code></a>, measured from the
 reference surface and therefore including the <code class="docutils literal notranslate"><span class="pre">offset</span></code>, see
 <a class="reference internal" href="shell_properties.html"><span class="doc">Shell properties</span></a>. With all the fields interpolated by the same
 shape functions <span class="math notranslate nohighlight">\(S_i\)</span>, the block of the nodes <span class="math notranslate nohighlight">\(i\)</span> and <span class="math notranslate nohighlight">\(j\)</span> is, in element
@@ -1100,8 +1100,8 @@ r_y\)</span> and <span class="math notranslate nohighlight">\(v - z r_x\)</span>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
 <tr class="row-odd"><th class="head"><p><code class="docutils literal notranslate"><span class="pre">mtype</span></code></p></th>
-<th class="head"><p>Quadrilaterals, <a class="reference internal" href="quad4.html#pyfe3d.quad4.Quad4" title="pyfe3d.quad4.Quad4"><code class="xref py py-class docutils literal notranslate"><span class="pre">Quad4</span></code></a>, <a class="reference internal" href="quad4r.html#pyfe3d.quad4r.Quad4R" title="pyfe3d.quad4r.Quad4R"><code class="xref py py-class docutils literal notranslate"><span class="pre">Quad4R</span></code></a></p></th>
-<th class="head"><p>Triangles, <a class="reference internal" href="tria3r.html#pyfe3d.tria3r.Tria3R" title="pyfe3d.tria3r.Tria3R"><code class="xref py py-class docutils literal notranslate"><span class="pre">Tria3R</span></code></a>, <a class="reference internal" href="tria3dsg.html#pyfe3d.tria3dsg.Tria3DSG" title="pyfe3d.tria3dsg.Tria3DSG"><code class="xref py py-class docutils literal notranslate"><span class="pre">Tria3DSG</span></code></a></p></th>
+<th class="head"><p>Quadrilaterals, <a class="reference internal" href="quad4.html#structfea.quad4.Quad4" title="structfea.quad4.Quad4"><code class="xref py py-class docutils literal notranslate"><span class="pre">Quad4</span></code></a>, <a class="reference internal" href="quad4r.html#structfea.quad4r.Quad4R" title="structfea.quad4r.Quad4R"><code class="xref py py-class docutils literal notranslate"><span class="pre">Quad4R</span></code></a></p></th>
+<th class="head"><p>Triangles, <a class="reference internal" href="tria3r.html#structfea.tria3r.Tria3R" title="structfea.tria3r.Tria3R"><code class="xref py py-class docutils literal notranslate"><span class="pre">Tria3R</span></code></a>, <a class="reference internal" href="tria3dsg.html#structfea.tria3dsg.Tria3DSG" title="structfea.tria3dsg.Tria3DSG"><code class="xref py py-class docutils literal notranslate"><span class="pre">Tria3DSG</span></code></a></p></th>
 </tr>
 </thead>
 <tbody>
@@ -1117,12 +1117,12 @@ determinant at node <span class="math notranslate nohighlight">\(i\)</span>, <sp
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">2</span></code>, one point</p></td>
 <td><p>centroid, <span class="math notranslate nohighlight">\(h_{ij} = A/16\)</span></p></td>
-<td><p>centroid, <span class="math notranslate nohighlight">\(h_{ij} = A_e/9\)</span>, <a class="reference internal" href="tria3r.html#pyfe3d.tria3r.Tria3R" title="pyfe3d.tria3r.Tria3R"><code class="xref py py-class docutils literal notranslate"><span class="pre">Tria3R</span></code></a> only</p></td>
+<td><p>centroid, <span class="math notranslate nohighlight">\(h_{ij} = A_e/9\)</span>, <a class="reference internal" href="tria3r.html#structfea.tria3r.Tria3R" title="structfea.tria3r.Tria3R"><code class="xref py py-class docutils literal notranslate"><span class="pre">Tria3R</span></code></a> only</p></td>
 </tr>
 </tbody>
 </table>
 </div>
-<p>Any other value, and <code class="docutils literal notranslate"><span class="pre">2</span></code> for <a class="reference internal" href="tria3dsg.html#pyfe3d.tria3dsg.Tria3DSG" title="pyfe3d.tria3dsg.Tria3DSG"><code class="xref py py-class docutils literal notranslate"><span class="pre">Tria3DSG</span></code></a>, raises a
+<p>Any other value, and <code class="docutils literal notranslate"><span class="pre">2</span></code> for <a class="reference internal" href="tria3dsg.html#structfea.tria3dsg.Tria3DSG" title="structfea.tria3dsg.Tria3DSG"><code class="xref py py-class docutils literal notranslate"><span class="pre">Tria3DSG</span></code></a>, raises a
 <code class="docutils literal notranslate"><span class="pre">ValueError</span></code>. With <code class="docutils literal notranslate"><span class="pre">mtype</span> <span class="pre">=</span> <span class="pre">2</span></code> the mass of a quadrilateral is placed at
 the average of its node positions, the centroid of its area only for a
 parallelogram.</p>
@@ -1155,7 +1155,7 @@ the size of the elements.</p>
 <span class="math notranslate nohighlight">\(\boldsymbol{J}^\top \boldsymbol{M} \boldsymbol{J}\)</span>, with the rigid
 offsets of <a class="reference internal" href="element_choice.html"><span class="doc">Choosing an element</span></a>; it keeps the form <a class="reference internal" href="#equation-sh-mass-block">(2)</a>
 with <span class="math notranslate nohighlight">\(I_{\rho z}\)</span> and <span class="math notranslate nohighlight">\(I_{\rho z^2}\)</span> replaced by the moments of the mass
-about the warped nodes, see <a class="reference internal" href="quad4.html#pyfe3d.quad4.Quad4.update_M" title="pyfe3d.quad4.Quad4.update_M"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Quad4.update_M()</span></code></a>, and the lumped matrix
+about the warped nodes, see <a class="reference internal" href="quad4.html#structfea.quad4.Quad4.update_M" title="structfea.quad4.Quad4.update_M"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Quad4.update_M()</span></code></a>, and the lumped matrix
 remains block-diagonal per node.</p>
 </section>
 <section id="choosing-a-mass-matrix">

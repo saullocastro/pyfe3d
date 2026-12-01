@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Eigenvalue solvers and their verification &#8212; pyfe3d 0.12.3 documentation</title>
+    <title>Eigenvalue solvers and their verification &#8212; structfea 0.12.4 documentation</title>
   
   
   
@@ -38,7 +38,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="_static/documentation_options.js?v=56343b9b"></script>
+    <script src="_static/documentation_options.js?v=9dbdab56"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
@@ -121,7 +121,7 @@
   
   
   
-    <p class="title logo__title">pyfe3d 0.12.3 documentation</p>
+    <p class="title logo__title">structfea 0.12.4 documentation</p>
   
 </a></div>
     
@@ -382,7 +382,7 @@
 
 <li class=" ">
   <a class="nav-link dropdown-item nav-internal" href="notebooks/ex_nonlinear_static.html">
-    Non-linear static analysis with pyfe3d.solver
+    Non-linear static analysis with structfea.solver
   </a>
 </li>
 
@@ -403,7 +403,7 @@
 
 <li class=" ">
   <a class="nav-link dropdown-item nav-internal" href="notebooks/tut-opt-topology.html">
-    Tutorial: topology optimisation using pyfe3d
+    Tutorial: topology optimisation using structfea
   </a>
 </li>
 
@@ -438,7 +438,7 @@
 
 <li class=" ">
   <a class="nav-link dropdown-item nav-internal" href="notebooks/tut-nonlinear-benchmarks.html">
-    Tutorial: geometrically non-linear benchmarks with pyfe3d.solver
+    Tutorial: geometrically non-linear benchmarks with structfea.solver
   </a>
 </li>
 
@@ -835,7 +835,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="notebooks/ex_nonlinear_static.html">
-    Non-linear static analysis with pyfe3d.solver
+    Non-linear static analysis with structfea.solver
   </a>
 </li>
 
@@ -856,7 +856,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="notebooks/tut-opt-topology.html">
-    Tutorial: topology optimisation using pyfe3d
+    Tutorial: topology optimisation using structfea
   </a>
 </li>
 
@@ -891,7 +891,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="notebooks/tut-nonlinear-benchmarks.html">
-    Tutorial: geometrically non-linear benchmarks with pyfe3d.solver
+    Tutorial: geometrically non-linear benchmarks with structfea.solver
   </a>
 </li>
 
@@ -1072,12 +1072,12 @@ nearest a shift. The iterative solvers of ARPACK, through
 <code class="xref py py-func docutils literal notranslate"><span class="pre">scipy.sparse.linalg.eigsh()</span></code> and <code class="xref py py-func docutils literal notranslate"><span class="pre">scipy.sparse.linalg.eigs()</span></code>,
 find them from one factorization, but they return the eigenvalues nearest
 a shift, not necessarily the lowest ones, may miss copies of repeated
-eigenvalues, and do not raise when they do. <a class="reference internal" href="solver_eigen.html#module-pyfe3d.solver.eigen" title="pyfe3d.solver.eigen"><code class="xref py py-mod docutils literal notranslate"><span class="pre">pyfe3d.solver.eigen</span></code></a>
+eigenvalues, and do not raise when they do. <a class="reference internal" href="solver_eigen.html#module-structfea.solver.eigen" title="structfea.solver.eigen"><code class="xref py py-mod docutils literal notranslate"><span class="pre">structfea.solver.eigen</span></code></a>
 therefore transforms each problem into one that the sparse solvers solve
 reliably, verifies every result, and uses a dense solver only as a last
 resort. This page describes the transformations, the verifications and the
-solver policy shared by <a class="reference internal" href="solver_eigen.html#pyfe3d.solver.eigen.linear_buckling" title="pyfe3d.solver.eigen.linear_buckling"><code class="xref py py-func docutils literal notranslate"><span class="pre">linear_buckling()</span></code></a>,
-<a class="reference internal" href="solver_eigen.html#pyfe3d.solver.eigen.natural_frequency" title="pyfe3d.solver.eigen.natural_frequency"><code class="xref py py-func docutils literal notranslate"><span class="pre">natural_frequency()</span></code></a> and <a class="reference internal" href="solver_eigen.html#pyfe3d.solver.eigen.complex_frequency" title="pyfe3d.solver.eigen.complex_frequency"><code class="xref py py-func docutils literal notranslate"><span class="pre">complex_frequency()</span></code></a>.</p>
+solver policy shared by <a class="reference internal" href="solver_eigen.html#structfea.solver.eigen.linear_buckling" title="structfea.solver.eigen.linear_buckling"><code class="xref py py-func docutils literal notranslate"><span class="pre">linear_buckling()</span></code></a>,
+<a class="reference internal" href="solver_eigen.html#structfea.solver.eigen.natural_frequency" title="structfea.solver.eigen.natural_frequency"><code class="xref py py-func docutils literal notranslate"><span class="pre">natural_frequency()</span></code></a> and <a class="reference internal" href="solver_eigen.html#structfea.solver.eigen.complex_frequency" title="structfea.solver.eigen.complex_frequency"><code class="xref py py-func docutils literal notranslate"><span class="pre">complex_frequency()</span></code></a>.</p>
 <section id="equilibration-of-the-diagonal">
 <h2>Equilibration of the diagonal<a class="headerlink" href="#equilibration-of-the-diagonal" title="Link to this heading">#</a></h2>
 <p>The matrices of beam and shell models mix translations and rotations, such
@@ -1088,7 +1088,7 @@ matrices <span class="math notranslate nohighlight">\(\boldsymbol{P} \boldsymbol
 Jacobi scaling</p>
 <div class="math notranslate nohighlight" id="equation-es-jacobi">
 <span class="eqno">(1)<a class="headerlink" href="#equation-es-jacobi" title="Link to this equation">#</a></span>\[P_{ii} = \frac{1}{\sqrt{\max(|K_{ii}|, \mathrm{floor})}}\]</div>
-<p>of <a class="reference internal" href="solver_eigen.html#pyfe3d.solver.eigen.diagonal_preconditioner" title="pyfe3d.solver.eigen.diagonal_preconditioner"><code class="xref py py-func docutils literal notranslate"><span class="pre">diagonal_preconditioner()</span></code></a>, whose <span class="math notranslate nohighlight">\(\boldsymbol{P} \boldsymbol{K} \boldsymbol{P}\)</span> has a
+<p>of <a class="reference internal" href="solver_eigen.html#structfea.solver.eigen.diagonal_preconditioner" title="structfea.solver.eigen.diagonal_preconditioner"><code class="xref py py-func docutils literal notranslate"><span class="pre">diagonal_preconditioner()</span></code></a>, whose <span class="math notranslate nohighlight">\(\boldsymbol{P} \boldsymbol{K} \boldsymbol{P}\)</span> has a
 unit diagonal up to the signs. Since <span class="math notranslate nohighlight">\(\boldsymbol{P}\)</span> is non-singular, <span class="math notranslate nohighlight">\(\boldsymbol{P}
 \boldsymbol{A} \boldsymbol{P} \boldsymbol{y} = w \boldsymbol{P} \boldsymbol{B} \boldsymbol{P} \boldsymbol{y}\)</span> is <span class="math notranslate nohighlight">\(\boldsymbol{A}
 \boldsymbol{u} = w \boldsymbol{B} \boldsymbol{u}\)</span> with <span class="math notranslate nohighlight">\(\boldsymbol{u} = \boldsymbol{P} \boldsymbol{y}\)</span>: the eigenvalues
@@ -1098,7 +1098,7 @@ condition number and often decides whether the iterative solver converges.</p>
 </section>
 <section id="linear-buckling-the-cayley-mode">
 <h2>Linear buckling: the Cayley mode<a class="headerlink" href="#linear-buckling-the-cayley-mode" title="Link to this heading">#</a></h2>
-<p><a class="reference internal" href="solver_eigen.html#pyfe3d.solver.eigen.linear_buckling" title="pyfe3d.solver.eigen.linear_buckling"><code class="xref py py-func docutils literal notranslate"><span class="pre">linear_buckling()</span></code></a> writes <a class="reference internal" href="eigenvalue_analyses.html#equation-ev-buckling">(1)</a> as</p>
+<p><a class="reference internal" href="solver_eigen.html#structfea.solver.eigen.linear_buckling" title="structfea.solver.eigen.linear_buckling"><code class="xref py py-func docutils literal notranslate"><span class="pre">linear_buckling()</span></code></a> writes <a class="reference internal" href="eigenvalue_analyses.html#equation-ev-buckling">(1)</a> as</p>
 <div class="math notranslate nohighlight" id="equation-es-mu">
 <span class="eqno">(2)<a class="headerlink" href="#equation-es-mu" title="Link to this equation">#</a></span>\[\boldsymbol{K}_G \boldsymbol{u} = \mu \boldsymbol{K}_{C0} \boldsymbol{u}, \qquad \lambda = -\frac{1}{\mu}\]</div>
 <p>whose lowest positive load multipliers are the most negative <span class="math notranslate nohighlight">\(\mu\)</span>. For
@@ -1112,8 +1112,8 @@ of all the eigenvalues, <span class="math notranslate nohighlight">\((\mu + \sig
 with <span class="math notranslate nohighlight">\(\mu\)</span> in <span class="math notranslate nohighlight">\((-\sigma, \sigma)\)</span>, and the most negative <span class="math notranslate nohighlight">\(\mu\)</span>, i.e. the
 lowest positive load multipliers, come first; otherwise the eigenvalues
 closest to <span class="math notranslate nohighlight">\(-\sigma\)</span> come back instead, without warning, see
-<code class="xref py py-func docutils literal notranslate"><span class="pre">pyfe3d.solver.eigen._eigsh_cayley()</span></code>. The shift is therefore estimated
-from the matrices by <a class="reference internal" href="solver_eigen.html#pyfe3d.solver.eigen.estimate_cayley_sigma" title="pyfe3d.solver.eigen.estimate_cayley_sigma"><code class="xref py py-func docutils literal notranslate"><span class="pre">estimate_cayley_sigma()</span></code></a>: power iterations on
+<code class="xref py py-func docutils literal notranslate"><span class="pre">structfea.solver.eigen._eigsh_cayley()</span></code>. The shift is therefore estimated
+from the matrices by <a class="reference internal" href="solver_eigen.html#structfea.solver.eigen.estimate_cayley_sigma" title="structfea.solver.eigen.estimate_cayley_sigma"><code class="xref py py-func docutils literal notranslate"><span class="pre">estimate_cayley_sigma()</span></code></a>: power iterations on
 <span class="math notranslate nohighlight">\(\boldsymbol{K}_{C0}^{-1} \boldsymbol{K}_G\)</span>, self-adjoint in the inner product of
 <span class="math notranslate nohighlight">\(\boldsymbol{K}_{C0}\)</span>, whose ratio of <span class="math notranslate nohighlight">\(\boldsymbol{K}_{C0}\)</span>-norms grows towards the
 spectral radius <span class="math notranslate nohighlight">\(\max|\mu|\)</span>, multiplied by a safety factor of 10. The
@@ -1124,22 +1124,22 @@ exist, the remaining ones are computed with <span class="math notranslate nohigh
 requested of each sign is limited by the count of the multipliers of that
 sign, from the inertia below, since ARPACK may not converge when it is
 asked for more eigenvalues of one sign than exist, see
-<code class="xref py py-func docutils literal notranslate"><span class="pre">pyfe3d.solver.eigen._eigsh_both_signs()</span></code>.</p>
+<code class="xref py py-func docutils literal notranslate"><span class="pre">structfea.solver.eigen._eigsh_both_signs()</span></code>.</p>
 </section>
 <section id="verification-residuals-and-the-inertia-count">
 <h2>Verification: residuals and the inertia count<a class="headerlink" href="#verification-residuals-and-the-inertia-count" title="Link to this heading">#</a></h2>
 <p>Every eigenpair returned by a sparse solver is verified, see
-<a class="reference internal" href="solver_eigen.html#pyfe3d.solver.eigen.check_eigenpairs" title="pyfe3d.solver.eigen.check_eigenpairs"><code class="xref py py-func docutils literal notranslate"><span class="pre">check_eigenpairs()</span></code></a>:</p>
+<a class="reference internal" href="solver_eigen.html#structfea.solver.eigen.check_eigenpairs" title="structfea.solver.eigen.check_eigenpairs"><code class="xref py py-func docutils literal notranslate"><span class="pre">check_eigenpairs()</span></code></a>:</p>
 <ul>
 <li><p>the relative residual of each eigenpair, e.g. for buckling</p>
 <div class="math notranslate nohighlight" id="equation-es-residual">
 <span class="eqno">(3)<a class="headerlink" href="#equation-es-residual" title="Link to this equation">#</a></span>\[\frac{\|\boldsymbol{K}_{C0} \boldsymbol{u} + \lambda \boldsymbol{K}_G \boldsymbol{u}\|}
 {\|\boldsymbol{K}_{C0} \boldsymbol{u}\| + |\lambda| \, \|\boldsymbol{K}_G \boldsymbol{u}\|}\]</div>
-<p>must not exceed <code class="docutils literal notranslate"><span class="pre">check_rtol</span></code>, <span class="math notranslate nohighlight">\(10^{-3}\)</span> for <a class="reference internal" href="solver_eigen.html#pyfe3d.solver.eigen.linear_buckling" title="pyfe3d.solver.eigen.linear_buckling"><code class="xref py py-func docutils literal notranslate"><span class="pre">linear_buckling()</span></code></a>
+<p>must not exceed <code class="docutils literal notranslate"><span class="pre">check_rtol</span></code>, <span class="math notranslate nohighlight">\(10^{-3}\)</span> for <a class="reference internal" href="solver_eigen.html#structfea.solver.eigen.linear_buckling" title="structfea.solver.eigen.linear_buckling"><code class="xref py py-func docutils literal notranslate"><span class="pre">linear_buckling()</span></code></a>
 and <span class="math notranslate nohighlight">\(10^{-6}\)</span> for the frequencies; for a rigid-body mode, whose residual
 and denominator are both round-off errors, the residual is taken
 relative to the matrix norms, see
-<code class="xref py py-func docutils literal notranslate"><span class="pre">pyfe3d.solver.eigen._relative_residuals()</span></code>;</p>
+<code class="xref py py-func docutils literal notranslate"><span class="pre">structfea.solver.eigen._relative_residuals()</span></code>;</p>
 </li>
 <li><p>for symmetric matrices, the absence of an eigenvalue missed below the
 highest one returned, from the inertia of a shifted matrix. With a
@@ -1158,11 +1158,11 @@ This is the Sturm sequence check of the eigenvalue solvers of structural
 analysis (Bathe 2014, Sec. 10.2.2, p. 849, Sec. 11.4.3, p. 943, and
 Sec. 11.6, p. 954), and it is what distinguishes a converged answer from
 a plausible-looking one. The factorization is that of
-<a class="reference internal" href="solver_eigen.html#pyfe3d.solver.eigen.is_positive_definite" title="pyfe3d.solver.eigen.is_positive_definite"><code class="xref py py-func docutils literal notranslate"><span class="pre">is_positive_definite()</span></code></a>, with a symmetric permutation and without
+<a class="reference internal" href="solver_eigen.html#structfea.solver.eigen.is_positive_definite" title="structfea.solver.eigen.is_positive_definite"><code class="xref py py-func docutils literal notranslate"><span class="pre">is_positive_definite()</span></code></a>, with a symmetric permutation and without
 row interchanges.</p>
 </li>
 </ul>
-<p>An eigenpair of <a class="reference internal" href="solver_eigen.html#pyfe3d.solver.eigen.natural_frequency" title="pyfe3d.solver.eigen.natural_frequency"><code class="xref py py-func docutils literal notranslate"><span class="pre">natural_frequency()</span></code></a> or <a class="reference internal" href="solver_eigen.html#pyfe3d.solver.eigen.complex_frequency" title="pyfe3d.solver.eigen.complex_frequency"><code class="xref py py-func docutils literal notranslate"><span class="pre">complex_frequency()</span></code></a>
+<p>An eigenpair of <a class="reference internal" href="solver_eigen.html#structfea.solver.eigen.natural_frequency" title="structfea.solver.eigen.natural_frequency"><code class="xref py py-func docutils literal notranslate"><span class="pre">natural_frequency()</span></code></a> or <a class="reference internal" href="solver_eigen.html#structfea.solver.eigen.complex_frequency" title="structfea.solver.eigen.complex_frequency"><code class="xref py py-func docutils literal notranslate"><span class="pre">complex_frequency()</span></code></a>
 whose relative residual is too large still passes when its normwise
 backward error</p>
 <div class="math notranslate nohighlight" id="equation-es-backward">
@@ -1172,8 +1172,8 @@ backward error</p>
 matrices that differ from the given ones by perturbations of the order of
 the round-off of their entries (Tisseur 2000, Theorem 1, Eq. (2.3)), e.g. an
 eigenvalue close to zero of a model pre-stressed close to buckling, see
-<code class="xref py py-func docutils literal notranslate"><span class="pre">pyfe3d.solver.eigen._backward_errors()</span></code> and
-<code class="xref py py-func docutils literal notranslate"><span class="pre">pyfe3d.solver.eigen._quadratic_backward_errors()</span></code>. The buckling
+<code class="xref py py-func docutils literal notranslate"><span class="pre">structfea.solver.eigen._backward_errors()</span></code> and
+<code class="xref py py-func docutils literal notranslate"><span class="pre">structfea.solver.eigen._quadratic_backward_errors()</span></code>. The buckling
 analysis keeps the relative residual only: a finite load multiplier is never
 null, and a backward error at the round-off does not tell that an
 eigenpair is accurate when the matrix norms are set by stiff penalty
@@ -1188,17 +1188,17 @@ a single vector, finds in exact arithmetic one eigenvector of each
 eigenspace only, and the other copies only through the rounding errors.
 When the inertia count finds eigenvalues missing below the highest one
 returned, they are computed by deflated passes before the next solver, see
-<code class="xref py py-func docutils literal notranslate"><span class="pre">pyfe3d.solver.eigen._complete_repeated()</span></code>: each pass calls
-<a class="reference internal" href="solver_arpackutils.html#pyfe3d.solver.arpackutils.deflated_eigsh" title="pyfe3d.solver.arpackutils.deflated_eigsh"><code class="xref py py-func docutils literal notranslate"><span class="pre">deflated_eigsh()</span></code></a>, the shift-invert mode with the eigenvectors already
+<code class="xref py py-func docutils literal notranslate"><span class="pre">structfea.solver.eigen._complete_repeated()</span></code>: each pass calls
+<a class="reference internal" href="solver_arpackutils.html#structfea.solver.arpackutils.deflated_eigsh" title="structfea.solver.arpackutils.deflated_eigsh"><code class="xref py py-func docutils literal notranslate"><span class="pre">deflated_eigsh()</span></code></a>, the shift-invert mode with the eigenvectors already
 found deflated from the operator and another starting vector, which returns
 the eigenvalues nearest the shift not found yet, and the eigenvectors are
 combined with a Rayleigh-Ritz projection that keeps them orthonormal; the
 result is verified as any other. <code class="docutils literal notranslate"><span class="pre">tests/test_solver_linear_buckling.py</span></code>
-checks the completion on a <a class="reference internal" href="quad4.html#pyfe3d.quad4.Quad4" title="pyfe3d.quad4.Quad4"><code class="xref py py-class docutils literal notranslate"><span class="pre">Quad4</span></code></a> cylinder under torsion.</p>
+checks the completion on a <a class="reference internal" href="quad4.html#structfea.quad4.Quad4" title="structfea.quad4.Quad4"><code class="xref py py-class docutils literal notranslate"><span class="pre">Quad4</span></code></a> cylinder under torsion.</p>
 </section>
 <section id="natural-frequencies-shift-invert-mode">
 <h2>Natural frequencies: shift-invert mode<a class="headerlink" href="#natural-frequencies-shift-invert-mode" title="Link to this heading">#</a></h2>
-<p><a class="reference internal" href="solver_eigen.html#pyfe3d.solver.eigen.natural_frequency" title="pyfe3d.solver.eigen.natural_frequency"><code class="xref py py-func docutils literal notranslate"><span class="pre">natural_frequency()</span></code></a> computes the eigenvalues <span class="math notranslate nohighlight">\(\omega_n^2\)</span> nearest the
+<p><a class="reference internal" href="solver_eigen.html#structfea.solver.eigen.natural_frequency" title="structfea.solver.eigen.natural_frequency"><code class="xref py py-func docutils literal notranslate"><span class="pre">natural_frequency()</span></code></a> computes the eigenvalues <span class="math notranslate nohighlight">\(\omega_n^2\)</span> nearest the
 shift <span class="math notranslate nohighlight">\(\sigma = -1\)</span> in the shift-invert mode, with
 <code class="xref py py-func docutils literal notranslate"><span class="pre">scipy.sparse.linalg.eigsh()</span></code> for symmetric matrices and
 <code class="xref py py-func docutils literal notranslate"><span class="pre">scipy.sparse.linalg.eigs()</span></code> otherwise, factorizing <span class="math notranslate nohighlight">\(\boldsymbol{K} +
@@ -1209,18 +1209,18 @@ rigid-body modes that have mass. An indefinite <span class="math notranslate noh
 beyond buckling, is accepted, its negative <span class="math notranslate nohighlight">\(\omega_n^2\)</span> giving null
 frequencies. The eigenpairs are verified with the residuals, the backward
 error and, for symmetric matrices, the inertia count of
-<a class="reference internal" href="#equation-es-sturm">(4)</a>, see <code class="xref py py-func docutils literal notranslate"><span class="pre">pyfe3d.solver.eigen._check_freq()</span></code>.</p>
+<a class="reference internal" href="#equation-es-sturm">(4)</a>, see <code class="xref py py-func docutils literal notranslate"><span class="pre">structfea.solver.eigen._check_freq()</span></code>.</p>
 </section>
 <section id="unsymmetric-problems">
 <h2>Unsymmetric problems<a class="headerlink" href="#unsymmetric-problems" title="Link to this heading">#</a></h2>
 <p>The load stiffness of a follower load makes the buckling problem
 unsymmetric, with possibly complex load multipliers, many of which may have
-a smaller modulus than the critical one. <a class="reference internal" href="solver_eigen.html#pyfe3d.solver.eigen.linear_buckling" title="pyfe3d.solver.eigen.linear_buckling"><code class="xref py py-func docutils literal notranslate"><span class="pre">linear_buckling()</span></code></a> then
+a smaller modulus than the critical one. <a class="reference internal" href="solver_eigen.html#structfea.solver.eigen.linear_buckling" title="structfea.solver.eigen.linear_buckling"><code class="xref py py-func docutils literal notranslate"><span class="pre">linear_buckling()</span></code></a> then
 searches along the positive real axis: <code class="xref py py-func docutils literal notranslate"><span class="pre">scipy.sparse.linalg.eigs()</span></code>
 finds the multipliers nearest a shift <span class="math notranslate nohighlight">\(s_j\)</span> within a radius <span class="math notranslate nohighlight">\(r_j\)</span>; the next
 shift is placed beyond the interval of the real axis already covered, until
 the lowest positive real multiplier found is not beyond the covered
-interval, see <code class="xref py py-func docutils literal notranslate"><span class="pre">pyfe3d.solver.eigen._eigs_shift_search()</span></code>. A parity
+interval, see <code class="xref py py-func docutils literal notranslate"><span class="pre">structfea.solver.eigen._eigs_shift_search()</span></code>. A parity
 check completes the verification of the residuals:</p>
 <div class="math notranslate nohighlight" id="equation-es-parity">
 <span class="eqno">(6)<a class="headerlink" href="#equation-es-parity" title="Link to this equation">#</a></span>\[\det(\boldsymbol{K} + s \boldsymbol{K}_G) = \det \boldsymbol{K} \prod_i (1 + s \mu_i)\]</div>
@@ -1233,7 +1233,7 @@ a missing complex pair.</p>
 </section>
 <section id="damped-frequencies-linearization">
 <h2>Damped frequencies: linearization<a class="headerlink" href="#damped-frequencies-linearization" title="Link to this heading">#</a></h2>
-<p><a class="reference internal" href="solver_eigen.html#pyfe3d.solver.eigen.complex_frequency" title="pyfe3d.solver.eigen.complex_frequency"><code class="xref py py-func docutils literal notranslate"><span class="pre">complex_frequency()</span></code></a> writes the quadratic problem <a class="reference internal" href="eigenvalue_analyses.html#equation-ev-qep">(5)</a>, with
+<p><a class="reference internal" href="solver_eigen.html#structfea.solver.eigen.complex_frequency" title="structfea.solver.eigen.complex_frequency"><code class="xref py py-func docutils literal notranslate"><span class="pre">complex_frequency()</span></code></a> writes the quadratic problem <a class="reference internal" href="eigenvalue_analyses.html#equation-ev-qep">(5)</a>, with
 <span class="math notranslate nohighlight">\(\boldsymbol{z} = \{\boldsymbol{u}^\top, \lambda \boldsymbol{u}^\top\}^\top\)</span>, as the
 generalized eigenvalue problem of size <span class="math notranslate nohighlight">\(2n\)</span></p>
 <div class="math notranslate nohighlight" id="equation-es-companion">
@@ -1245,8 +1245,8 @@ non-singular <span class="math notranslate nohighlight">\(\boldsymbol{K}\)</span
 only gives infinite eigenvalues, discarded. Its shift-invert operator needs
 the factorization of the <span class="math notranslate nohighlight">\(n \times n\)</span> matrix <span class="math notranslate nohighlight">\(\boldsymbol{K}_{dyn}(\sigma) =
 \sigma^2 \boldsymbol{M} + \sigma \boldsymbol{C} + \boldsymbol{K}\)</span> only (Sec. 6.1, Eq. (6.3)), see
-<code class="xref py py-func docutils literal notranslate"><span class="pre">pyfe3d.solver.eigen._eigs_qep()</span></code>. The default shift <span class="math notranslate nohighlight">\(\sigma = 1\)</span> rad/s
-is the counterpart of the shift <span class="math notranslate nohighlight">\(-1\)</span> of <a class="reference internal" href="solver_eigen.html#pyfe3d.solver.eigen.natural_frequency" title="pyfe3d.solver.eigen.natural_frequency"><code class="xref py py-func docutils literal notranslate"><span class="pre">natural_frequency()</span></code></a>: with
+<code class="xref py py-func docutils literal notranslate"><span class="pre">structfea.solver.eigen._eigs_qep()</span></code>. The default shift <span class="math notranslate nohighlight">\(\sigma = 1\)</span> rad/s
+is the counterpart of the shift <span class="math notranslate nohighlight">\(-1\)</span> of <a class="reference internal" href="solver_eigen.html#structfea.solver.eigen.natural_frequency" title="structfea.solver.eigen.natural_frequency"><code class="xref py py-func docutils literal notranslate"><span class="pre">natural_frequency()</span></code></a>: with
 <span class="math notranslate nohighlight">\(\boldsymbol{C} = \boldsymbol{0}\)</span> the factorized matrix is the same, <span class="math notranslate nohighlight">\(\boldsymbol{K} +
 \boldsymbol{M}\)</span>, and, for <span class="math notranslate nohighlight">\(\lambda = \omega_n(-\zeta \pm i \sqrt{1 -
 \zeta^2})\)</span>, <span class="math notranslate nohighlight">\(|\lambda - 1|^2 = 1 + 2 \zeta \omega_n + \omega_n^2\)</span> grows with
@@ -1266,32 +1266,32 @@ every problem size, and each result must pass the verification. Only when
 all of them failed, e.g. a failed verification, an ARPACK error or a
 singular factorization, a dense solver of SciPy is used, if the dense
 problem has at most <code class="docutils literal notranslate"><span class="pre">max_dense_size</span></code> dofs, 2000 by default, with a
-<a class="reference internal" href="solver_eigen.html#pyfe3d.solver.eigen.DenseFallbackWarning" title="pyfe3d.solver.eigen.DenseFallbackWarning"><code class="xref py py-class docutils literal notranslate"><span class="pre">DenseFallbackWarning</span></code></a> giving the reasons of the failures; its
+<a class="reference internal" href="solver_eigen.html#structfea.solver.eigen.DenseFallbackWarning" title="structfea.solver.eigen.DenseFallbackWarning"><code class="xref py py-class docutils literal notranslate"><span class="pre">DenseFallbackWarning</span></code></a> giving the reasons of the failures; its
 result is verified as well. Otherwise a <code class="docutils literal notranslate"><span class="pre">RuntimeError</span></code> lists every
 attempted solver, such that no unverified result is returned silently, see
-<code class="xref py py-func docutils literal notranslate"><span class="pre">pyfe3d.solver.eigen._sparse_first()</span></code>. The dense fallback of the
+<code class="xref py py-func docutils literal notranslate"><span class="pre">structfea.solver.eigen._sparse_first()</span></code>. The dense fallback of the
 buckling problem condenses out the dofs where <code class="docutils literal notranslate"><span class="pre">KG</span></code> has null rows, see
-<code class="xref py py-func docutils literal notranslate"><span class="pre">pyfe3d.solver.eigen._condense()</span></code>. <code class="docutils literal notranslate"><span class="pre">sparse_solver=False</span></code> solves the
+<code class="xref py py-func docutils literal notranslate"><span class="pre">structfea.solver.eigen._condense()</span></code>. <code class="docutils literal notranslate"><span class="pre">sparse_solver=False</span></code> solves the
 full problem with a dense solver and returns all the eigenvalues, without
 verification, as a reference for validations, and <code class="docutils literal notranslate"><span class="pre">check=False</span></code> returns
 the first sparse result without verification. The fallback can be turned
 into an error, e.g. in a test suite, with
 <code class="docutils literal notranslate"><span class="pre">warnings.simplefilter('error',</span> <span class="pre">DenseFallbackWarning)</span></code>.</p>
-<p>For symmetric matrices, <a class="reference internal" href="solver_eigen.html#pyfe3d.solver.eigen.linear_buckling" title="pyfe3d.solver.eigen.linear_buckling"><code class="xref py py-func docutils literal notranslate"><span class="pre">linear_buckling()</span></code></a> requires a positive
+<p>For symmetric matrices, <a class="reference internal" href="solver_eigen.html#structfea.solver.eigen.linear_buckling" title="structfea.solver.eigen.linear_buckling"><code class="xref py py-func docutils literal notranslate"><span class="pre">linear_buckling()</span></code></a> requires a positive
 definite <span class="math notranslate nohighlight">\(\boldsymbol{K}_{C0}\)</span>, the matrix of its Cayley mode and of its inertia
 count: with <code class="docutils literal notranslate"><span class="pre">check=True</span></code> a negative or a zero pivot raises a
 <code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.linalg.LinAlgError</span></code> naming the likely causes, insufficient
 boundary conditions, a mechanism, distorted elements or a preload beyond
 the buckling load, see <a class="reference internal" href="boundary_conditions.html"><span class="doc">Boundary conditions and prescribed displacements</span></a>. When the solvers of
-<a class="reference internal" href="solver_eigen.html#pyfe3d.solver.eigen.natural_frequency" title="pyfe3d.solver.eigen.natural_frequency"><code class="xref py py-func docutils literal notranslate"><span class="pre">natural_frequency()</span></code></a> fail and <span class="math notranslate nohighlight">\(\boldsymbol{K}\)</span> is not positive definite,
+<a class="reference internal" href="solver_eigen.html#structfea.solver.eigen.natural_frequency" title="structfea.solver.eigen.natural_frequency"><code class="xref py py-func docutils literal notranslate"><span class="pre">natural_frequency()</span></code></a> fail and <span class="math notranslate nohighlight">\(\boldsymbol{K}\)</span> is not positive definite,
 its <code class="docutils literal notranslate"><span class="pre">RuntimeError</span></code> starts with the same diagnosis.</p>
 <p>A dof without stiffness, a null row or column of <span class="math notranslate nohighlight">\(\boldsymbol{K}\)</span>, raises a
 <code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.linalg.LinAlgError</span></code> naming the dofs, see
-<a class="reference internal" href="solver_sparseutils.html#pyfe3d.solver.sparseutils.check_null_rows_cols" title="pyfe3d.solver.sparseutils.check_null_rows_cols"><code class="xref py py-func docutils literal notranslate"><span class="pre">check_null_rows_cols()</span></code></a>: with the same null row of <span class="math notranslate nohighlight">\(\boldsymbol{K}_G\)</span> or
+<a class="reference internal" href="solver_sparseutils.html#structfea.solver.sparseutils.check_null_rows_cols" title="structfea.solver.sparseutils.check_null_rows_cols"><code class="xref py py-func docutils literal notranslate"><span class="pre">check_null_rows_cols()</span></code></a>: with the same null row of <span class="math notranslate nohighlight">\(\boldsymbol{K}_G\)</span> or
 <span class="math notranslate nohighlight">\(\boldsymbol{M}\)</span> the pencil is singular, every value being an eigenvalue, and
 otherwise it gives a spurious null eigenvalue. <span class="math notranslate nohighlight">\(\boldsymbol{K}_G\)</span>, <span class="math notranslate nohighlight">\(\boldsymbol{C}\)</span> and
 <span class="math notranslate nohighlight">\(\boldsymbol{M}\)</span> may have null rows, e.g. a lumped mass matrix without rotary
-inertia. <a class="reference internal" href="solver_sparseutils.html#pyfe3d.solver.sparseutils.is_symmetric" title="pyfe3d.solver.sparseutils.is_symmetric"><code class="xref py py-func docutils literal notranslate"><span class="pre">is_symmetric()</span></code></a> selects the solvers of symmetric or
+inertia. <a class="reference internal" href="solver_sparseutils.html#structfea.solver.sparseutils.is_symmetric" title="structfea.solver.sparseutils.is_symmetric"><code class="xref py py-func docutils literal notranslate"><span class="pre">is_symmetric()</span></code></a> selects the solvers of symmetric or
 unsymmetric matrices when <code class="docutils literal notranslate"><span class="pre">symmetric=None</span></code>.</p>
 </section>
 <section id="arpack-and-intel-mkl">
@@ -1301,12 +1301,12 @@ symmetric drivers of ARPACK call on the tridiagonal matrix of the Lanczos
 process, returns wrong eigenvectors for matrices larger than 32 by 32, and
 <code class="xref py py-func docutils literal notranslate"><span class="pre">scipy.sparse.linalg.eigsh()</span></code> returns wrong eigenpairs, without error,
 whenever its number of Lanczos vectors <code class="docutils literal notranslate"><span class="pre">ncv</span></code> exceeds 32. These versions
-are detected, see <a class="reference internal" href="solver_arpackutils.html#pyfe3d.solver.arpackutils.dsteqr_is_faulty" title="pyfe3d.solver.arpackutils.dsteqr_is_faulty"><code class="xref py py-func docutils literal notranslate"><span class="pre">dsteqr_is_faulty()</span></code></a> and <a class="reference internal" href="solver_arpackutils.html#pyfe3d.solver.arpackutils.arpack_max_ncv" title="pyfe3d.solver.arpackutils.arpack_max_ncv"><code class="xref py py-func docutils literal notranslate"><span class="pre">arpack_max_ncv()</span></code></a>,
-and <code class="docutils literal notranslate"><span class="pre">ncv</span></code> is then capped at 32: <a class="reference internal" href="solver_arpackutils.html#pyfe3d.solver.arpackutils.capped_eigsh" title="pyfe3d.solver.arpackutils.capped_eigsh"><code class="xref py py-func docutils literal notranslate"><span class="pre">capped_eigsh()</span></code></a> computes more than
+are detected, see <a class="reference internal" href="solver_arpackutils.html#structfea.solver.arpackutils.dsteqr_is_faulty" title="structfea.solver.arpackutils.dsteqr_is_faulty"><code class="xref py py-func docutils literal notranslate"><span class="pre">dsteqr_is_faulty()</span></code></a> and <a class="reference internal" href="solver_arpackutils.html#structfea.solver.arpackutils.arpack_max_ncv" title="structfea.solver.arpackutils.arpack_max_ncv"><code class="xref py py-func docutils literal notranslate"><span class="pre">arpack_max_ncv()</span></code></a>,
+and <code class="docutils literal notranslate"><span class="pre">ncv</span></code> is then capped at 32: <a class="reference internal" href="solver_arpackutils.html#structfea.solver.arpackutils.capped_eigsh" title="structfea.solver.arpackutils.capped_eigsh"><code class="xref py py-func docutils literal notranslate"><span class="pre">capped_eigsh()</span></code></a> computes more than
 15 eigenpairs in passes with the eigenvectors already found deflated,
 combined with a Rayleigh-Ritz projection, see
-<a class="reference internal" href="solver_arpackutils.html#module-pyfe3d.solver.arpackutils" title="pyfe3d.solver.arpackutils"><code class="xref py py-mod docutils literal notranslate"><span class="pre">pyfe3d.solver.arpackutils</span></code></a>, which also describes the override with
-the environment variable <code class="docutils literal notranslate"><span class="pre">PYFE3D_ARPACK_MAX_NCV</span></code>. The verification above
+<a class="reference internal" href="solver_arpackutils.html#module-structfea.solver.arpackutils" title="structfea.solver.arpackutils"><code class="xref py py-mod docutils literal notranslate"><span class="pre">structfea.solver.arpackutils</span></code></a>, which also describes the override with
+the environment variable <code class="docutils literal notranslate"><span class="pre">STRUCTFEA_ARPACK_MAX_NCV</span></code>. The verification above
 catches such a failure too, which is another reason to keep it on.</p>
 </section>
 <section id="references">

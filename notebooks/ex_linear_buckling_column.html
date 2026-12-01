@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Linear buckling analysis of a column &#8212; pyfe3d 0.12.3 documentation</title>
+    <title>Linear buckling analysis of a column &#8212; structfea 0.12.4 documentation</title>
   
   
   
@@ -39,7 +39,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=56343b9b"></script>
+    <script src="../_static/documentation_options.js?v=9dbdab56"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
@@ -122,7 +122,7 @@
   
   
   
-    <p class="title logo__title">pyfe3d 0.12.3 documentation</p>
+    <p class="title logo__title">structfea 0.12.4 documentation</p>
   
 </a></div>
     
@@ -383,7 +383,7 @@
 
 <li class=" ">
   <a class="nav-link dropdown-item nav-internal" href="ex_nonlinear_static.html">
-    Non-linear static analysis with pyfe3d.solver
+    Non-linear static analysis with structfea.solver
   </a>
 </li>
 
@@ -404,7 +404,7 @@
 
 <li class=" ">
   <a class="nav-link dropdown-item nav-internal" href="tut-opt-topology.html">
-    Tutorial: topology optimisation using pyfe3d
+    Tutorial: topology optimisation using structfea
   </a>
 </li>
 
@@ -439,7 +439,7 @@
 
 <li class=" ">
   <a class="nav-link dropdown-item nav-internal" href="tut-nonlinear-benchmarks.html">
-    Tutorial: geometrically non-linear benchmarks with pyfe3d.solver
+    Tutorial: geometrically non-linear benchmarks with structfea.solver
   </a>
 </li>
 
@@ -836,7 +836,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="ex_nonlinear_static.html">
-    Non-linear static analysis with pyfe3d.solver
+    Non-linear static analysis with structfea.solver
   </a>
 </li>
 
@@ -857,7 +857,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="tut-opt-topology.html">
-    Tutorial: topology optimisation using pyfe3d
+    Tutorial: topology optimisation using structfea
   </a>
 </li>
 
@@ -892,7 +892,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="tut-nonlinear-benchmarks.html">
-    Tutorial: geometrically non-linear benchmarks with pyfe3d.solver
+    Tutorial: geometrically non-linear benchmarks with structfea.solver
   </a>
 </li>
 
@@ -1079,10 +1079,10 @@ from numpy import pi
 from scipy.linalg import eigh
 from scipy.sparse import coo_matrix
 
-from pyfe3d import (BeamC, BeamCData, BeamCProbe, BeamLR, BeamLRData,
+from structfea import (BeamC, BeamCData, BeamCProbe, BeamLR, BeamLRData,
                     BeamLRProbe, DOF, DOUBLE, INT)
-from pyfe3d.beamprop import BeamProp
-from pyfe3d.solver import solve
+from structfea.beamprop import BeamProp
+from structfea.solver import solve
 </pre></div>
 </div>
 </div>
@@ -1109,7 +1109,7 @@ from pyfe3d.solver import solve
 <div class="math notranslate nohighlight">
 \[(\boldsymbol{K}_{C0} + \lambda \boldsymbol{K}_G) \boldsymbol{u} = \boldsymbol{0}\]</div>
 <p>here with the dense <code class="docutils literal notranslate"><span class="pre">scipy.linalg.eigh</span></code>, as <span class="math notranslate nohighlight">\(-\boldsymbol{K}_G \boldsymbol{u}
-= \mu \boldsymbol{K}_{C0} \boldsymbol{u}\)</span>, <span class="math notranslate nohighlight">\(\lambda = 1/\mu\)</span> (for large models <code class="docutils literal notranslate"><span class="pre">pyfe3d.solver.linear_buckling</span></code> solves the same problem with a sparse eigensolver). Since the reference load is 1 N, the load multipliers are the buckling loads in N.</p>
+= \mu \boldsymbol{K}_{C0} \boldsymbol{u}\)</span>, <span class="math notranslate nohighlight">\(\lambda = 1/\mu\)</span> (for large models <code class="docutils literal notranslate"><span class="pre">structfea.solver.linear_buckling</span></code> solves the same problem with a sparse eigensolver). Since the reference load is 1 N, the load multipliers are the buckling loads in N.</p>
 <p>With <code class="docutils literal notranslate"><span class="pre">shear_ratio</span></code>, the shear modulus is set such that <span class="math notranslate nohighlight">\(P_e/(\kappa G A)\)</span> of the weak plane equals <code class="docutils literal notranslate"><span class="pre">shear_ratio</span></code>, to study columns whose buckling load is governed by the shear deformation:</p>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[2]:
@@ -1197,7 +1197,7 @@ plane) and 0.071 % (strong plane of the rectangular section):</p>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>shear = lambda Pe, kGA: Pe/(1 + Pe/kGA) # Eq. (2-57), n/(A*G) = 1/(kappa*G*A)
 print('%-7s %4s %-11s %-10s %4s %12s %12s %10s' % ('element', 'n_e', 'b x h',
-      'direction', 'mode', 'pyfe3d (N)', 'Eq. (2-57)', 'rel. diff.'))
+      'direction', 'mode', 'structfea (N)', 'Eq. (2-57)', 'rel. diff.'))
 for name, num_elements in [('BeamC', 20), ('BeamLR', 100)]:
     for b, h in [(0.05, 0.05), (0.10, 0.05)]:
         for direction, vxy in [((1, 0, 0), (0, 1, 0)), ((1, 2, 3), (0, 0, 1))]:
@@ -1217,7 +1217,7 @@ for name, num_elements in [('BeamC', 20), ('BeamLR', 100)]:
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-element  n_e b x h       direction  mode   pyfe3d (N)   Eq. (2-57) rel. diff.
+element  n_e b x h       direction  mode structfea (N)   Eq. (2-57) rel. diff.
 BeamC     20 0.05x0.05   (1, 0, 0)     1     28981.09     28981.09   1.44e-07
 BeamC     20 0.05x0.05   (1, 0, 0)     2     28981.09     28981.09   1.44e-07
 BeamC     20 0.05x0.05   (1, 2, 3)     1     28981.09     28981.09   1.44e-07
@@ -1247,7 +1247,7 @@ element length, about <span class="math notranslate nohighlight">\(4 \times 10^{
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>print('%-7s %4s %11s %12s %12s %12s %10s' % ('element', 'n_e', 'Pe/(kGA)',
-      'Euler (N)', 'pyfe3d (N)', 'Eq. (2-57)', 'rel. diff.'))
+      'Euler (N)', 'structfea (N)', 'Eq. (2-57)', 'rel. diff.'))
 for name, num_elements in [('BeamC', 20), ('BeamLR', 40)]:
     for shear_ratio in [0.2, 0.6]:
         loads, euler, _, kGA = buckling_loads(name, 0.05, 0.05, (1, 2, 3),
@@ -1265,7 +1265,7 @@ for name, num_elements in [('BeamC', 20), ('BeamLR', 40)]:
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-element  n_e    Pe/(kGA)    Euler (N)   pyfe3d (N)   Eq. (2-57) rel. diff.
+element  n_e    Pe/(kGA)    Euler (N) structfea (N)   Eq. (2-57) rel. diff.
 BeamC     20         0.2      28986.3      24156.9      24155.2   7.14e-05
 BeamC     20         0.6      28986.3      18118.6      18116.4   1.20e-04
 BeamLR    40         0.2      28986.3      24160.4      24155.2   2.14e-04

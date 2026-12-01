@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Choosing an element &#8212; pyfe3d 0.12.3 documentation</title>
+    <title>Choosing an element &#8212; structfea 0.12.4 documentation</title>
   
   
   
@@ -38,7 +38,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="_static/documentation_options.js?v=56343b9b"></script>
+    <script src="_static/documentation_options.js?v=9dbdab56"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
@@ -121,7 +121,7 @@
   
   
   
-    <p class="title logo__title">pyfe3d 0.12.3 documentation</p>
+    <p class="title logo__title">structfea 0.12.4 documentation</p>
   
 </a></div>
     
@@ -382,7 +382,7 @@
 
 <li class=" ">
   <a class="nav-link dropdown-item nav-internal" href="notebooks/ex_nonlinear_static.html">
-    Non-linear static analysis with pyfe3d.solver
+    Non-linear static analysis with structfea.solver
   </a>
 </li>
 
@@ -403,7 +403,7 @@
 
 <li class=" ">
   <a class="nav-link dropdown-item nav-internal" href="notebooks/tut-opt-topology.html">
-    Tutorial: topology optimisation using pyfe3d
+    Tutorial: topology optimisation using structfea
   </a>
 </li>
 
@@ -438,7 +438,7 @@
 
 <li class=" ">
   <a class="nav-link dropdown-item nav-internal" href="notebooks/tut-nonlinear-benchmarks.html">
-    Tutorial: geometrically non-linear benchmarks with pyfe3d.solver
+    Tutorial: geometrically non-linear benchmarks with structfea.solver
   </a>
 </li>
 
@@ -835,7 +835,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="notebooks/ex_nonlinear_static.html">
-    Non-linear static analysis with pyfe3d.solver
+    Non-linear static analysis with structfea.solver
   </a>
 </li>
 
@@ -856,7 +856,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="notebooks/tut-opt-topology.html">
-    Tutorial: topology optimisation using pyfe3d
+    Tutorial: topology optimisation using structfea
   </a>
 </li>
 
@@ -891,7 +891,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="notebooks/tut-nonlinear-benchmarks.html">
-    Tutorial: geometrically non-linear benchmarks with pyfe3d.solver
+    Tutorial: geometrically non-linear benchmarks with structfea.solver
   </a>
 </li>
 
@@ -1071,7 +1071,7 @@ share the dofs of the nodes, see <a class="reference internal" href="conventions
 <section id="shells">
 <h2>Shells<a class="headerlink" href="#shells" title="Link to this heading">#</a></h2>
 <p>The shell elements are flat, with first-order shear deformation theory
-(FSDT) kinematics, the constitutive matrices of a <a class="reference internal" href="shellprop.html#pyfe3d.shellprop.ShellProp" title="pyfe3d.shellprop.ShellProp"><code class="xref py py-class docutils literal notranslate"><span class="pre">ShellProp</span></code></a>, see
+(FSDT) kinematics, the constitutive matrices of a <a class="reference internal" href="shellprop.html#structfea.shellprop.ShellProp" title="structfea.shellprop.ShellProp"><code class="xref py py-class docutils literal notranslate"><span class="pre">ShellProp</span></code></a>, see
 <a class="reference internal" href="shell_properties.html"><span class="doc">Shell properties</span></a>, and the von Kármán membrane strains in the
 geometrically non-linear analyses, see <a class="reference internal" href="shell_formulation.html"><span class="doc">Shell elements: kinematics and formulation</span></a>. They
 differ in how they avoid shear locking and spurious modes, in their
@@ -1087,31 +1087,31 @@ membrane and in their cost; the theory of each one is in
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><a class="reference internal" href="quad4.html#pyfe3d.quad4.Quad4" title="pyfe3d.quad4.Quad4"><code class="xref py py-class docutils literal notranslate"><span class="pre">Quad4</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="quad4.html#structfea.quad4.Quad4" title="structfea.quad4.Quad4"><code class="xref py py-class docutils literal notranslate"><span class="pre">Quad4</span></code></a></p></td>
 <td><p>4</p></td>
 <td><p>The recommended quadrilateral. Assumed transverse shear strains of
 the MITC4 element against shear locking, two-by-two bending, and
 the drilling enrichment of the in-plane displacement field, see
-<a class="reference internal" href="quad4.html#module-pyfe3d.quad4" title="pyfe3d.quad4"><code class="xref py py-mod docutils literal notranslate"><span class="pre">quad4</span></code></a>; only the six rigid-body modes have zero energy and
+<a class="reference internal" href="quad4.html#module-structfea.quad4" title="structfea.quad4"><code class="xref py py-mod docutils literal notranslate"><span class="pre">quad4</span></code></a>; only the six rigid-body modes have zero energy and
 the element passes the membrane and bending patch tests. With
 <code class="docutils literal notranslate"><span class="pre">shear_model</span> <span class="pre">=</span> <span class="pre">0</span></code>, the transverse shear of the elements with
 <span class="math notranslate nohighlight">\(h/\ell &lt; 1\)</span> is integrated with one point, after Hughes et al.
 (1977), whose two zero-energy modes make a strip one element wide
 too flexible in torsion, see the zero-energy modes in
-the Notes of <a class="reference internal" href="quad4.html#module-pyfe3d.quad4" title="pyfe3d.quad4"><code class="xref py py-mod docutils literal notranslate"><span class="pre">quad4</span></code></a>. The geometric stiffness takes the
+the Notes of <a class="reference internal" href="quad4.html#module-structfea.quad4" title="structfea.quad4"><code class="xref py py-mod docutils literal notranslate"><span class="pre">quad4</span></code></a>. The geometric stiffness takes the
 slopes of <span class="math notranslate nohighlight">\(w\)</span> at the two-by-two points by default, and at the
 centroid with <code class="docutils literal notranslate"><span class="pre">shear_model</span> <span class="pre">=</span> <span class="pre">0</span></code> or <code class="docutils literal notranslate"><span class="pre">centroid_slopes</span> <span class="pre">=</span> <span class="pre">1</span></code>, such
 that the hourglass mode of <span class="math notranslate nohighlight">\(w\)</span> is not a spurious buckling mode with
-either transverse shear, see <a class="reference internal" href="quad4.html#pyfe3d.quad4.Quad4.update_KG" title="pyfe3d.quad4.Quad4.update_KG"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Quad4.update_KG()</span></code></a>; the default
+either transverse shear, see <a class="reference internal" href="quad4.html#structfea.quad4.Quad4.update_KG" title="structfea.quad4.Quad4.update_KG"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Quad4.update_KG()</span></code></a>; the default
 gives the more accurate buckling loads on coarse meshes, e.g. 4.3 %
 instead of 6.8 % above the exact load of a plate with 5 elements
 per half-wave.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="quad4r.html#pyfe3d.quad4r.Quad4R" title="pyfe3d.quad4r.Quad4R"><code class="xref py py-class docutils literal notranslate"><span class="pre">Quad4R</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="quad4r.html#structfea.quad4r.Quad4R" title="structfea.quad4r.Quad4R"><code class="xref py py-class docutils literal notranslate"><span class="pre">Quad4R</span></code></a></p></td>
 <td><p>4</p></td>
-<td><p>One integration point, cheaper than <a class="reference internal" href="quad4.html#pyfe3d.quad4.Quad4" title="pyfe3d.quad4.Quad4"><code class="xref py py-class docutils literal notranslate"><span class="pre">Quad4</span></code></a> for the
+<td><p>One integration point, cheaper than <a class="reference internal" href="quad4.html#structfea.quad4.Quad4" title="structfea.quad4.Quad4"><code class="xref py py-class docutils literal notranslate"><span class="pre">Quad4</span></code></a> for the
 internal forces and the stiffness matrices; no drilling enrichment,
-see <a class="reference internal" href="quad4r.html#module-pyfe3d.quad4r" title="pyfe3d.quad4r"><code class="xref py py-mod docutils literal notranslate"><span class="pre">quad4r</span></code></a>. The bending and the transverse shear, the
+see <a class="reference internal" href="quad4r.html#module-structfea.quad4r" title="structfea.quad4r"><code class="xref py py-mod docutils literal notranslate"><span class="pre">quad4r</span></code></a>. The bending and the transverse shear, the
 assumed strains of Dvorkin and Bathe, have the physical
 stabilisation of Belytschko and Leviathan (1994), without parameter,
 which controls the hourglass modes of <span class="math notranslate nohighlight">\(w\)</span>, <span class="math notranslate nohighlight">\(r_x\)</span> and <span class="math notranslate nohighlight">\(r_y\)</span> and
@@ -1120,35 +1120,35 @@ the hourglass modes of <span class="math notranslate nohighlight">\(u\)</span> a
 Brockman (1987), with the membrane moduli of a laminate, and the
 one-element-deep strips of MacNeal and Harder lock in in-plane
 bending. <code class="docutils literal notranslate"><span class="pre">hgfactor_physical</span></code> and <code class="docutils literal notranslate"><span class="pre">hgfactor_membrane</span></code> of
-<a class="reference internal" href="quad4r.html#pyfe3d.quad4r.Quad4R.update_KC0" title="pyfe3d.quad4r.Quad4R.update_KC0"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Quad4R.update_KC0()</span></code></a> multiply the two. Brockman’s artificial
+<a class="reference internal" href="quad4r.html#structfea.quad4r.Quad4R.update_KC0" title="structfea.quad4r.Quad4R.update_KC0"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Quad4R.update_KC0()</span></code></a> multiply the two. Brockman’s artificial
 stiffnesses on the hourglass modes of <span class="math notranslate nohighlight">\(w\)</span>, <span class="math notranslate nohighlight">\(r_x\)</span> and <span class="math notranslate nohighlight">\(r_y\)</span> would
 also stiffen a uniform twist, by up to 78 % of its energy whatever
 the mesh where the element areas are large in the unit of length.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="tria3dsg.html#pyfe3d.tria3dsg.Tria3DSG" title="pyfe3d.tria3dsg.Tria3DSG"><code class="xref py py-class docutils literal notranslate"><span class="pre">Tria3DSG</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="tria3dsg.html#structfea.tria3dsg.Tria3DSG" title="structfea.tria3dsg.Tria3DSG"><code class="xref py py-class docutils literal notranslate"><span class="pre">Tria3DSG</span></code></a></p></td>
 <td><p>3</p></td>
 <td><p>Discrete shear gap transverse shear field, free of shear locking
 by construction and without a tuning parameter, see
-<a class="reference internal" href="tria3dsg.html#module-pyfe3d.tria3dsg" title="pyfe3d.tria3dsg"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tria3dsg</span></code></a>. Constant-strain membrane without drilling
+<a class="reference internal" href="tria3dsg.html#module-structfea.tria3dsg" title="structfea.tria3dsg"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tria3dsg</span></code></a>. Constant-strain membrane without drilling
 enrichment, stiff in in-plane bending: Cook’s membrane is 54 % too
 stiff with 4x4 cells split in two, against 14 % for
-<a class="reference internal" href="tria3r.html#pyfe3d.tria3r.Tria3R" title="pyfe3d.tria3r.Tria3R"><code class="xref py py-class docutils literal notranslate"><span class="pre">Tria3R</span></code></a>. Same results as <a class="reference internal" href="tria3r.html#pyfe3d.tria3r.Tria3R" title="pyfe3d.tria3r.Tria3R"><code class="xref py py-class docutils literal notranslate"><span class="pre">Tria3R</span></code></a> on flat plates
+<a class="reference internal" href="tria3r.html#structfea.tria3r.Tria3R" title="structfea.tria3r.Tria3R"><code class="xref py py-class docutils literal notranslate"><span class="pre">Tria3R</span></code></a>. Same results as <a class="reference internal" href="tria3r.html#structfea.tria3r.Tria3R" title="structfea.tria3r.Tria3R"><code class="xref py py-class docutils literal notranslate"><span class="pre">Tria3R</span></code></a> on flat plates
 in bending, buckling and vibration. Preferable on coarse meshes of
 doubly curved shells, where it is the less stiff of the two
 triangles: 0.45 against 0.29 of the reference on the pinched
 hemisphere with 8x8 cells, the two agreeing from 32x32, see
-<a class="reference internal" href="tria3r.html#module-pyfe3d.tria3r" title="pyfe3d.tria3r"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tria3r</span></code></a>.</p></td>
+<a class="reference internal" href="tria3r.html#module-structfea.tria3r" title="structfea.tria3r"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tria3r</span></code></a>.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="tria3r.html#pyfe3d.tria3r.Tria3R" title="pyfe3d.tria3r.Tria3R"><code class="xref py py-class docutils literal notranslate"><span class="pre">Tria3R</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="tria3r.html#structfea.tria3r.Tria3R" title="structfea.tria3r.Tria3R"><code class="xref py py-class docutils literal notranslate"><span class="pre">Tria3R</span></code></a></p></td>
 <td><p>3</p></td>
 <td><p>The recommended triangle. The same discrete shear gap
-transverse shear field as <a class="reference internal" href="tria3dsg.html#pyfe3d.tria3dsg.Tria3DSG" title="pyfe3d.tria3dsg.Tria3DSG"><code class="xref py py-class docutils literal notranslate"><span class="pre">Tria3DSG</span></code></a>, <code class="docutils literal notranslate"><span class="pre">shear_model</span> <span class="pre">=</span> <span class="pre">1</span></code>,
+transverse shear field as <a class="reference internal" href="tria3dsg.html#structfea.tria3dsg.Tria3DSG" title="structfea.tria3dsg.Tria3DSG"><code class="xref py py-class docutils literal notranslate"><span class="pre">Tria3DSG</span></code></a>, <code class="docutils literal notranslate"><span class="pre">shear_model</span> <span class="pre">=</span> <span class="pre">1</span></code>,
 free of shear locking without a tuning parameter, with the membrane
 enriched by the drilling rotations of Allman: identical to
-<a class="reference internal" href="tria3dsg.html#pyfe3d.tria3dsg.Tria3DSG" title="pyfe3d.tria3dsg.Tria3DSG"><code class="xref py py-class docutils literal notranslate"><span class="pre">Tria3DSG</span></code></a> on flat plates in bending, buckling and
+<a class="reference internal" href="tria3dsg.html#structfea.tria3dsg.Tria3DSG" title="structfea.tria3dsg.Tria3DSG"><code class="xref py py-class docutils literal notranslate"><span class="pre">Tria3DSG</span></code></a> on flat plates in bending, buckling and
 vibration, better in in-plane bending, on the Scordelis-Lo roof and
 on the twisted beam, stiffer on the coarse meshes of the pinched
-hemisphere, and assembled in half the time, see <a class="reference internal" href="tria3r.html#module-pyfe3d.tria3r" title="pyfe3d.tria3r"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tria3r</span></code></a>.
+hemisphere, and assembled in half the time, see <a class="reference internal" href="tria3r.html#module-structfea.tria3r" title="structfea.tria3r"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tria3r</span></code></a>.
 <code class="docutils literal notranslate"><span class="pre">shear_model</span> <span class="pre">=</span> <span class="pre">0</span></code> with <code class="docutils literal notranslate"><span class="pre">alpha_shear_locking</span> <span class="pre">=</span> <span class="pre">0.7</span></code> gives the
 centroid-sampled shear, which does not converge on thin plates and shells: -14 % on the deflection of a
 simply supported plate with <span class="math notranslate nohighlight">\(a/h = 1000\)</span>.</p></td>
@@ -1161,8 +1161,8 @@ simply supported plate with <span class="math notranslate nohighlight">\(a/h = 1
 <li><p>Prefer quadrilaterals in bending-dominated regions. A mesh of linear
 triangles is stiffer than the quadrilateral mesh it is split from, and its
 response depends on the direction of the diagonals; where triangles are
-needed, alternating the diagonals reduces this bias. <a class="reference internal" href="tria3r.html#pyfe3d.tria3r.Tria3R" title="pyfe3d.tria3r.Tria3R"><code class="xref py py-class docutils literal notranslate"><span class="pre">Tria3R</span></code></a> is
-the recommended triangle, <a class="reference internal" href="tria3dsg.html#pyfe3d.tria3dsg.Tria3DSG" title="pyfe3d.tria3dsg.Tria3DSG"><code class="xref py py-class docutils literal notranslate"><span class="pre">Tria3DSG</span></code></a> the alternative for coarse
+needed, alternating the diagonals reduces this bias. <a class="reference internal" href="tria3r.html#structfea.tria3r.Tria3R" title="structfea.tria3r.Tria3R"><code class="xref py py-class docutils literal notranslate"><span class="pre">Tria3R</span></code></a> is
+the recommended triangle, <a class="reference internal" href="tria3dsg.html#structfea.tria3dsg.Tria3DSG" title="structfea.tria3dsg.Tria3DSG"><code class="xref py py-class docutils literal notranslate"><span class="pre">Tria3DSG</span></code></a> the alternative for coarse
 meshes of doubly curved shells.</p></li>
 <li><p>The four nodes of a quadrilateral in a curved surface are, in general,
 not coplanar, and the element is flat: keep the warping small, see
@@ -1175,22 +1175,22 @@ physics-based stiffness, <code class="docutils literal notranslate"><span class=
 <code class="docutils literal notranslate"><span class="pre">drilling_model</span> <span class="pre">=</span> <span class="pre">1</span></code> selects the fictitious penalty of Nastran,
 controlled by <code class="docutils literal notranslate"><span class="pre">K6ROT</span></code>.</p></li>
 <li><p>The aerodynamic matrices of the piston theory, <code class="docutils literal notranslate"><span class="pre">update_KA_beta</span></code>,
-<code class="docutils literal notranslate"><span class="pre">update_KA_gamma</span></code> and <code class="docutils literal notranslate"><span class="pre">update_CA</span></code>, exist for <a class="reference internal" href="quad4.html#pyfe3d.quad4.Quad4" title="pyfe3d.quad4.Quad4"><code class="xref py py-class docutils literal notranslate"><span class="pre">Quad4</span></code></a> and
-<a class="reference internal" href="quad4r.html#pyfe3d.quad4r.Quad4R" title="pyfe3d.quad4r.Quad4R"><code class="xref py py-class docutils literal notranslate"><span class="pre">Quad4R</span></code></a> only.</p></li>
+<code class="docutils literal notranslate"><span class="pre">update_KA_gamma</span></code> and <code class="docutils literal notranslate"><span class="pre">update_CA</span></code>, exist for <a class="reference internal" href="quad4.html#structfea.quad4.Quad4" title="structfea.quad4.Quad4"><code class="xref py py-class docutils literal notranslate"><span class="pre">Quad4</span></code></a> and
+<a class="reference internal" href="quad4r.html#structfea.quad4r.Quad4R" title="structfea.quad4r.Quad4R"><code class="xref py py-class docutils literal notranslate"><span class="pre">Quad4R</span></code></a> only.</p></li>
 <li><p>For large rotations, every element can be added to a
-<a class="reference internal" href="corotational.html#pyfe3d.corotational.CorotationalModel" title="pyfe3d.corotational.CorotationalModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">CorotationalModel</span></code></a>, see <a class="reference internal" href="nonlinear_analyses.html"><span class="doc">Non-linear static analyses</span></a>.</p></li>
+<a class="reference internal" href="corotational.html#structfea.corotational.CorotationalModel" title="structfea.corotational.CorotationalModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">CorotationalModel</span></code></a>, see <a class="reference internal" href="nonlinear_analyses.html"><span class="doc">Non-linear static analyses</span></a>.</p></li>
 </ul>
 </section>
 <section id="warped-quadrilaterals">
 <h2>Warped quadrilaterals<a class="headerlink" href="#warped-quadrilaterals" title="Link to this heading">#</a></h2>
-<p>The matrices of <a class="reference internal" href="quad4.html#pyfe3d.quad4.Quad4" title="pyfe3d.quad4.Quad4"><code class="xref py py-class docutils literal notranslate"><span class="pre">Quad4</span></code></a> and <a class="reference internal" href="quad4r.html#pyfe3d.quad4r.Quad4R" title="pyfe3d.quad4r.Quad4R"><code class="xref py py-class docutils literal notranslate"><span class="pre">Quad4R</span></code></a> are those of the
+<p>The matrices of <a class="reference internal" href="quad4.html#structfea.quad4.Quad4" title="structfea.quad4.Quad4"><code class="xref py py-class docutils literal notranslate"><span class="pre">Quad4</span></code></a> and <a class="reference internal" href="quad4r.html#structfea.quad4r.Quad4R" title="structfea.quad4r.Quad4R"><code class="xref py py-class docutils literal notranslate"><span class="pre">Quad4R</span></code></a> are those of the
 projected facet: the flat element in the mean plane of the four nodes,
 the plane of the element coordinates, parallel to both diagonals. The
 nodes of a warped element are at the offsets <span class="math notranslate nohighlight">\(\tilde{z}_1 = \tilde{z}_3 =
 -\tilde{z}_2 = -\tilde{z}_4\)</span> from the mean plane, and the warping ratio
 <span class="math notranslate nohighlight">\(d_w/\ell = \max_a|\tilde{z}_a|/\sqrt{A}\)</span>, with <span class="math notranslate nohighlight">\(A\)</span> the area of the
 projected facet, measures it; it is the attribute <code class="docutils literal notranslate"><span class="pre">warp_ratio</span></code> of
-<a class="reference internal" href="corotational.html#pyfe3d.corotational.CorotationalShell" title="pyfe3d.corotational.CorotationalShell"><code class="xref py py-class docutils literal notranslate"><span class="pre">CorotationalShell</span></code></a>. A rigid rotation of the warped nodes about an
+<a class="reference internal" href="corotational.html#structfea.corotational.CorotationalShell" title="structfea.corotational.CorotationalShell"><code class="xref py py-class docutils literal notranslate"><span class="pre">CorotationalShell</span></code></a>. A rigid rotation of the warped nodes about an
 in-plane axis moves the nodes of the facet in an alternating in-plane
 pattern, which strains it, and the facet alone is too stiff in warped
 meshes.</p>
@@ -1208,11 +1208,11 @@ each node, which <code class="docutils literal notranslate"><span class="pre">KC
 <span class="math notranslate nohighlight">\(\boldsymbol{K}^f\)</span> the <code class="docutils literal notranslate"><span class="pre">KCNL</span></code> of the facet, so that <code class="docutils literal notranslate"><span class="pre">KC0</span> <span class="pre">+</span>
 <span class="pre">KCNL</span> <span class="pre">+</span> <span class="pre">KG</span></code> remains the exact Jacobian of the von Kármán internal forces,
 and <code class="docutils literal notranslate"><span class="pre">KC0</span></code> annihilates the six rigid motions of the warped nodes, see the
-Notes of <a class="reference internal" href="quad4.html#pyfe3d.quad4.Quad4" title="pyfe3d.quad4.Quad4"><code class="xref py py-class docutils literal notranslate"><span class="pre">Quad4</span></code></a>, <a class="reference internal" href="quad4.html#pyfe3d.quad4.Quad4.update_KG" title="pyfe3d.quad4.Quad4.update_KG"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Quad4.update_KG()</span></code></a> and
-<a class="reference internal" href="quad4.html#pyfe3d.quad4.Quad4.update_KCNL" title="pyfe3d.quad4.Quad4.update_KCNL"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Quad4.update_KCNL()</span></code></a>. Flat elements
+Notes of <a class="reference internal" href="quad4.html#structfea.quad4.Quad4" title="structfea.quad4.Quad4"><code class="xref py py-class docutils literal notranslate"><span class="pre">Quad4</span></code></a>, <a class="reference internal" href="quad4.html#structfea.quad4.Quad4.update_KG" title="structfea.quad4.Quad4.update_KG"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Quad4.update_KG()</span></code></a> and
+<a class="reference internal" href="quad4.html#structfea.quad4.Quad4.update_KCNL" title="structfea.quad4.Quad4.update_KCNL"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Quad4.update_KCNL()</span></code></a>. Flat elements
 give the same results, bit for bit, with <code class="docutils literal notranslate"><span class="pre">warp_offsets</span></code> <code class="docutils literal notranslate"><span class="pre">0</span></code> and <code class="docutils literal notranslate"><span class="pre">1</span></code>,
 and <code class="docutils literal notranslate"><span class="pre">0</span></code> uses the facet alone. The correction is derived in
-pyfe3d; MacNeal (1978), p. 180, and Cook (1994), p. 552, correct warped
+structfea; MacNeal (1978), p. 180, and Cook (1994), p. 552, correct warped
 quadrilaterals differently, balancing the moment of the offset membrane
 forces with normal nodal forces, and Belytschko, Wong and Chiang (1992),
 Section 3.3, with warping terms in the curvatures.</p>
@@ -1227,19 +1227,19 @@ out of plane, normalised by those of their Table 3:</p>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><a class="reference internal" href="quad4.html#pyfe3d.quad4.Quad4" title="pyfe3d.quad4.Quad4"><code class="xref py py-class docutils literal notranslate"><span class="pre">Quad4</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="quad4.html#structfea.quad4.Quad4" title="structfea.quad4.Quad4"><code class="xref py py-class docutils literal notranslate"><span class="pre">Quad4</span></code></a></p></td>
 <td><p>0.996, 0.997</p></td>
 <td><p>0.25, 0.33</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="quad4r.html#pyfe3d.quad4r.Quad4R" title="pyfe3d.quad4r.Quad4R"><code class="xref py py-class docutils literal notranslate"><span class="pre">Quad4R</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="quad4r.html#structfea.quad4r.Quad4R" title="structfea.quad4r.Quad4R"><code class="xref py py-class docutils literal notranslate"><span class="pre">Quad4R</span></code></a></p></td>
 <td><p>0.991, 0.930</p></td>
 <td><p>0.24, 0.32</p></td>
 </tr>
 </tbody>
 </table>
 </div>
-<p>The remaining error of <a class="reference internal" href="quad4r.html#pyfe3d.quad4r.Quad4R" title="pyfe3d.quad4r.Quad4R"><code class="xref py py-class docutils literal notranslate"><span class="pre">Quad4R</span></code></a> is that of its in-plane bending
-with one element across the width. With 6x1 <a class="reference internal" href="quad4.html#pyfe3d.quad4.Quad4" title="pyfe3d.quad4.Quad4"><code class="xref py py-class docutils literal notranslate"><span class="pre">Quad4</span></code></a> elements,
+<p>The remaining error of <a class="reference internal" href="quad4r.html#structfea.quad4r.Quad4R" title="structfea.quad4r.Quad4R"><code class="xref py py-class docutils literal notranslate"><span class="pre">Quad4R</span></code></a> is that of its in-plane bending
+with one element across the width. With 6x1 <a class="reference internal" href="quad4.html#structfea.quad4.Quad4" title="structfea.quad4.Quad4"><code class="xref py py-class docutils literal notranslate"><span class="pre">Quad4</span></code></a> elements,
 warping ratio 0.049, the tip displacements are within 1 % of those of a
 96x16 mesh, and more than 70 % too small without the offsets. On the same
 beam, the offsets
@@ -1251,12 +1251,12 @@ correction and the twisted beam.</p>
 <ul class="simple">
 <li><p>Keep the default <code class="docutils literal notranslate"><span class="pre">warp_offsets</span> <span class="pre">=</span> <span class="pre">1</span></code>; with <code class="docutils literal notranslate"><span class="pre">0</span></code> the facet alone is too
 stiff in warped meshes. The offsets were measured up to the warping ratio of
-0.049 above, and <a class="reference internal" href="corotational.html#pyfe3d.corotational.CorotationalShell" title="pyfe3d.corotational.CorotationalShell"><code class="xref py py-class docutils literal notranslate"><span class="pre">CorotationalShell</span></code></a> warns above 0.07, the
+0.049 above, and <a class="reference internal" href="corotational.html#structfea.corotational.CorotationalShell" title="structfea.corotational.CorotationalShell"><code class="xref py py-class docutils literal notranslate"><span class="pre">CorotationalShell</span></code></a> warns above 0.07, the
 ratio up to which its exact offsets were verified: beyond it, refine the
 mesh or use triangles.</p></li>
-<li><p><a class="reference internal" href="quad4.html#pyfe3d.quad4.Quad4Probe.update_BL" title="pyfe3d.quad4.Quad4Probe.update_BL"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Quad4Probe.update_BL()</span></code></a> takes the <code class="docutils literal notranslate"><span class="pre">warp_offsets</span></code> of the element,
+<li><p><a class="reference internal" href="quad4.html#structfea.quad4.Quad4Probe.update_BL" title="structfea.quad4.Quad4Probe.update_BL"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Quad4Probe.update_BL()</span></code></a> takes the <code class="docutils literal notranslate"><span class="pre">warp_offsets</span></code> of the element,
 such that the strains recovered with <code class="docutils literal notranslate"><span class="pre">ue</span></code> are those of the facet.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">update_KG</span></code> and <code class="docutils literal notranslate"><span class="pre">update_KCNL</span></code> of <a class="reference internal" href="quad4r.html#pyfe3d.quad4r.Quad4R" title="pyfe3d.quad4r.Quad4R"><code class="xref py py-class docutils literal notranslate"><span class="pre">Quad4R</span></code></a> take the
+<li><p><code class="docutils literal notranslate"><span class="pre">update_KG</span></code> and <code class="docutils literal notranslate"><span class="pre">update_KCNL</span></code> of <a class="reference internal" href="quad4r.html#structfea.quad4r.Quad4R" title="structfea.quad4r.Quad4R"><code class="xref py py-class docutils literal notranslate"><span class="pre">Quad4R</span></code></a> take the
 <code class="docutils literal notranslate"><span class="pre">hgfactor_*</span></code> arguments for the nodal forces of the eccentricity term
 of a warped element: pass them the values of <code class="docutils literal notranslate"><span class="pre">update_KC0</span></code>, and the
 same values to both for the exact tangent stiffness matrix of the von
@@ -1276,7 +1276,7 @@ per node.</p></li>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><a class="reference internal" href="beamc.html#pyfe3d.beamc.BeamC" title="pyfe3d.beamc.BeamC"><code class="xref py py-class docutils literal notranslate"><span class="pre">BeamC</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="beamc.html#structfea.beamc.BeamC" title="structfea.beamc.BeamC"><code class="xref py py-class docutils literal notranslate"><span class="pre">BeamC</span></code></a></p></td>
 <td><p>The recommended beam. Timoshenko kinematics with the consistent
 shape functions of Luo (2008), which solve the static equilibrium
 equations of the beam with an uncoupled section, such that one
@@ -1288,36 +1288,36 @@ centroid or the bending-shear couplings of a composite section, its
 shape functions are derived from the same equations with the full
 matrix, evaluated numerically for each element, and one element
 remains exact under nodal loads, see the Notes of
-<a class="reference internal" href="beamc.html#pyfe3d.beamc.BeamC" title="pyfe3d.beamc.BeamC"><code class="xref py py-class docutils literal notranslate"><span class="pre">BeamC</span></code></a>. Its von Kármán axial
+<a class="reference internal" href="beamc.html#structfea.beamc.BeamC" title="structfea.beamc.BeamC"><code class="xref py py-class docutils literal notranslate"><span class="pre">BeamC</span></code></a>. Its von Kármán axial
 strain takes the element mean of <span class="math notranslate nohighlight">\((v_{,x}^2 + w_{,x}^2)/2\)</span>, after
 Crisfield (1991), Section 7.1.3, which removes its membrane
 locking: the lower limit load of the arch of Fung and Kaplan (1952)
 with 40 elements is within 0.38 % of theirs, against 5.8 % with
-the pointwise strain, see the Notes of <a class="reference internal" href="beamc.html#pyfe3d.beamc.BeamC" title="pyfe3d.beamc.BeamC"><code class="xref py py-class docutils literal notranslate"><span class="pre">BeamC</span></code></a> and
+the pointwise strain, see the Notes of <a class="reference internal" href="beamc.html#structfea.beamc.BeamC" title="structfea.beamc.BeamC"><code class="xref py py-class docutils literal notranslate"><span class="pre">BeamC</span></code></a> and
 <code class="docutils literal notranslate"><span class="pre">tests/test_solver_arc_length_fung_kaplan.py</span></code>.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="beamlr.html#pyfe3d.beamlr.BeamLR" title="pyfe3d.beamlr.BeamLR"><code class="xref py py-class docutils literal notranslate"><span class="pre">BeamLR</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="beamlr.html#structfea.beamlr.BeamLR" title="structfea.beamlr.BeamLR"><code class="xref py py-class docutils literal notranslate"><span class="pre">BeamLR</span></code></a></p></td>
 <td><p>Timoshenko kinematics with linear interpolation and reduced
 integration; it converges to the same solutions with mesh
 refinement, quadratically, and needs many more elements, see
 <code class="docutils literal notranslate"><span class="pre">tests/test_timoshenko_beam_literature.py</span></code>. Its buckling load includes the reduction due to shear deformation,
 see <code class="docutils literal notranslate"><span class="pre">tests/test_beam_linear_buckling_3D_column.py</span></code>, and its constant slopes leave
 it free of membrane locking in the geometrically non-linear
-cantilever under an end moment, as <a class="reference internal" href="beamc.html#pyfe3d.beamc.BeamC" title="pyfe3d.beamc.BeamC"><code class="xref py py-class docutils literal notranslate"><span class="pre">BeamC</span></code></a> with its
+cantilever under an end moment, as <a class="reference internal" href="beamc.html#structfea.beamc.BeamC" title="structfea.beamc.BeamC"><code class="xref py py-class docutils literal notranslate"><span class="pre">BeamC</span></code></a> with its
 averaged axial strain, see <code class="docutils literal notranslate"><span class="pre">tests/test_nonlinear_benchmarks_sze2004.py</span></code>. Its
 interpolation does not depend on the sectional stiffness matrix,
 and it converges as fast with strong bending-shear couplings, e.g.
-of composite box beams, as without them, while <a class="reference internal" href="beamc.html#pyfe3d.beamc.BeamC" title="pyfe3d.beamc.BeamC"><code class="xref py py-class docutils literal notranslate"><span class="pre">BeamC</span></code></a> is
+of composite box beams, as without them, while <a class="reference internal" href="beamc.html#structfea.beamc.BeamC" title="structfea.beamc.BeamC"><code class="xref py py-class docutils literal notranslate"><span class="pre">BeamC</span></code></a> is
 exact with one element under nodal loads, see
 <a class="reference internal" href="cross_sectional_analysis.html"><span class="doc">Cross-sectional analysis of beams</span></a>.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="truss.html#pyfe3d.truss.Truss" title="pyfe3d.truss.Truss"><code class="xref py py-class docutils literal notranslate"><span class="pre">Truss</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="truss.html#structfea.truss.Truss" title="structfea.truss.Truss"><code class="xref py py-class docutils literal notranslate"><span class="pre">Truss</span></code></a></p></td>
 <td><p>Axial and torsional stiffness only, linear analyses and mass matrix,
 without geometric stiffness matrix, hence no linear buckling.
-<a class="reference internal" href="beamc.html#pyfe3d.beamc.BeamC" title="pyfe3d.beamc.BeamC"><code class="xref py py-class docutils literal notranslate"><span class="pre">BeamC</span></code></a> is recommended instead, because of its better
+<a class="reference internal" href="beamc.html#structfea.beamc.BeamC" title="structfea.beamc.BeamC"><code class="xref py py-class docutils literal notranslate"><span class="pre">BeamC</span></code></a> is recommended instead, because of its better
 physical representation.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="spring.html#pyfe3d.spring.Spring" title="pyfe3d.spring.Spring"><code class="xref py py-class docutils literal notranslate"><span class="pre">Spring</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="spring.html#structfea.spring.Spring" title="structfea.spring.Spring"><code class="xref py py-class docutils literal notranslate"><span class="pre">Spring</span></code></a></p></td>
 <td><p>Six constant stiffnesses, <code class="docutils literal notranslate"><span class="pre">kxe,</span> <span class="pre">kye,</span> <span class="pre">kze,</span> <span class="pre">krxe,</span> <span class="pre">krye,</span> <span class="pre">krze</span></code>,
 between the same dofs of two nodes, in the element coordinate
 system, e.g. for elastic supports and connections; no mass and no
@@ -1327,7 +1327,7 @@ geometric stiffness matrix.</p></td>
 </table>
 </div>
 <p>The cross section of the beams and of the truss is given by a
-<a class="reference internal" href="beamprop.html#pyfe3d.beamprop.BeamProp" title="pyfe3d.beamprop.BeamProp"><code class="xref py py-class docutils literal notranslate"><span class="pre">BeamProp</span></code></a>, whose integrals are taken in the element coordinate
+<a class="reference internal" href="beamprop.html#structfea.beamprop.BeamProp" title="structfea.beamprop.BeamProp"><code class="xref py py-class docutils literal notranslate"><span class="pre">BeamProp</span></code></a>, whose integrals are taken in the element coordinate
 system, see <a class="reference internal" href="beam_properties.html"><span class="doc">Beam properties</span></a>. Its orientation is defined by the
 vector <code class="docutils literal notranslate"><span class="pre">vxyi,</span> <span class="pre">vxyj,</span> <span class="pre">vxyk</span></code> of <code class="docutils literal notranslate"><span class="pre">update_rotation_matrix</span></code>, see
 <a class="reference internal" href="conventions.html"><span class="doc">Conventions</span></a>. The beams have a transverse shear modulus for each
@@ -1335,8 +1335,8 @@ plane of bending, <code class="docutils literal notranslate"><span class="pre">G
 <span class="math notranslate nohighlight">\(xz\)</span> plane, and the beams and the truss take the torsional stiffness
 <code class="docutils literal notranslate"><span class="pre">GJ</span></code>; the three follow <code class="docutils literal notranslate"><span class="pre">G</span></code> unless they are set. The beams read the
 stiffness through the <span class="math notranslate nohighlight">\(6 \times 6\)</span> sectional stiffness matrix <code class="docutils literal notranslate"><span class="pre">C</span></code> of
-<a class="reference internal" href="beamprop.html#pyfe3d.beamprop.BeamProp" title="pyfe3d.beamprop.BeamProp"><code class="xref py py-class docutils literal notranslate"><span class="pre">BeamProp</span></code></a>, built from these attributes unless it is set, e.g. by
-<a class="reference internal" href="vabs.html#pyfe3d.vabs.beamprop_from_vabs" title="pyfe3d.vabs.beamprop_from_vabs"><code class="xref py py-func docutils literal notranslate"><span class="pre">beamprop_from_vabs()</span></code></a> with the 21 entries of a composite section;
+<a class="reference internal" href="beamprop.html#structfea.beamprop.BeamProp" title="structfea.beamprop.BeamProp"><code class="xref py py-class docutils literal notranslate"><span class="pre">BeamProp</span></code></a>, built from these attributes unless it is set, e.g. by
+<a class="reference internal" href="vabs.html#structfea.vabs.beamprop_from_vabs" title="structfea.vabs.beamprop_from_vabs"><code class="xref py py-func docutils literal notranslate"><span class="pre">beamprop_from_vabs()</span></code></a> with the 21 entries of a composite section;
 the truss reads only its entries <span class="math notranslate nohighlight">\(E A\)</span> and <span class="math notranslate nohighlight">\(G J\)</span>.</p>
 </section>
 <section id="methods-of-each-element">
@@ -1438,8 +1438,8 @@ the element is integrated, with the same values for every element:</p>
 mass matrix, raises a <code class="docutils literal notranslate"><span class="pre">ValueError</span></code>. Each matrix is the integral over
 the element of the inertia of the section between the interpolated
 velocities: for the shells, the integrals <code class="docutils literal notranslate"><span class="pre">intrho</span></code>, <code class="docutils literal notranslate"><span class="pre">intrhoz</span></code> and
-<code class="docutils literal notranslate"><span class="pre">intrhoz2</span></code> of the <a class="reference internal" href="shellprop.html#pyfe3d.shellprop.ShellProp" title="pyfe3d.shellprop.ShellProp"><code class="xref py py-class docutils literal notranslate"><span class="pre">ShellProp</span></code></a>, which include the offset; for the
-beams, the integrals of the <a class="reference internal" href="beamprop.html#pyfe3d.beamprop.BeamProp" title="pyfe3d.beamprop.BeamProp"><code class="xref py py-class docutils literal notranslate"><span class="pre">BeamProp</span></code></a>. The consistent matrices
+<code class="docutils literal notranslate"><span class="pre">intrhoz2</span></code> of the <a class="reference internal" href="shellprop.html#structfea.shellprop.ShellProp" title="structfea.shellprop.ShellProp"><code class="xref py py-class docutils literal notranslate"><span class="pre">ShellProp</span></code></a>, which include the offset; for the
+beams, the integrals of the <a class="reference internal" href="beamprop.html#structfea.beamprop.BeamProp" title="structfea.beamprop.BeamProp"><code class="xref py py-class docutils literal notranslate"><span class="pre">BeamProp</span></code></a>. The consistent matrices
 integrate it exactly, and the lumped matrices with the points at the
 nodes, such that they couple no different nodes. A lumped shell matrix is
 block-diagonal per node, diagonal only when <code class="docutils literal notranslate"><span class="pre">intrhoz</span></code> is zero, and keeps
@@ -1448,7 +1448,7 @@ and rotary inertia of each scheme are derived in <a class="reference internal" h
 warped quadrilateral adds the coupling of its rigid offsets, see <a class="reference internal" href="#warped-quadrilaterals">Warped
 quadrilaterals</a>. The lumped beam matrices are diagonal, without
 the first moments <code class="docutils literal notranslate"><span class="pre">intrhoy</span></code>, <code class="docutils literal notranslate"><span class="pre">intrhoz</span></code> and the product <code class="docutils literal notranslate"><span class="pre">intrhoyz</span></code> of
-the section, see <a class="reference internal" href="beamc.html#pyfe3d.beamc.BeamC.update_M" title="pyfe3d.beamc.BeamC.update_M"><code class="xref py py-meth docutils literal notranslate"><span class="pre">BeamC.update_M()</span></code></a>.</p>
+the section, see <a class="reference internal" href="beamc.html#structfea.beamc.BeamC.update_M" title="structfea.beamc.BeamC.update_M"><code class="xref py py-meth docutils literal notranslate"><span class="pre">BeamC.update_M()</span></code></a>.</p>
 </section>
 <section id="references">
 <h2>References<a class="headerlink" href="#references" title="Link to this heading">#</a></h2>

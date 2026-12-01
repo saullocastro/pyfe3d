@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>General-purpose finite element solver - pyfe3d &#8212; pyfe3d 0.12.3 documentation</title>
+    <title>General-purpose finite element solver - structfea &#8212; structfea 0.12.4 documentation</title>
   
   
   
@@ -38,7 +38,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="_static/documentation_options.js?v=56343b9b"></script>
+    <script src="_static/documentation_options.js?v=9dbdab56"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
@@ -120,7 +120,7 @@
   
   
   
-    <p class="title logo__title">pyfe3d 0.12.3 documentation</p>
+    <p class="title logo__title">structfea 0.12.4 documentation</p>
   
 </a></div>
     
@@ -381,7 +381,7 @@
 
 <li class=" ">
   <a class="nav-link dropdown-item nav-internal" href="notebooks/ex_nonlinear_static.html">
-    Non-linear static analysis with pyfe3d.solver
+    Non-linear static analysis with structfea.solver
   </a>
 </li>
 
@@ -402,7 +402,7 @@
 
 <li class=" ">
   <a class="nav-link dropdown-item nav-internal" href="notebooks/tut-opt-topology.html">
-    Tutorial: topology optimisation using pyfe3d
+    Tutorial: topology optimisation using structfea
   </a>
 </li>
 
@@ -437,7 +437,7 @@
 
 <li class=" ">
   <a class="nav-link dropdown-item nav-internal" href="notebooks/tut-nonlinear-benchmarks.html">
-    Tutorial: geometrically non-linear benchmarks with pyfe3d.solver
+    Tutorial: geometrically non-linear benchmarks with structfea.solver
   </a>
 </li>
 
@@ -836,7 +836,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="notebooks/ex_nonlinear_static.html">
-    Non-linear static analysis with pyfe3d.solver
+    Non-linear static analysis with structfea.solver
   </a>
 </li>
 
@@ -857,7 +857,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="notebooks/tut-opt-topology.html">
-    Tutorial: topology optimisation using pyfe3d
+    Tutorial: topology optimisation using structfea
   </a>
 </li>
 
@@ -892,7 +892,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="notebooks/tut-nonlinear-benchmarks.html">
-    Tutorial: geometrically non-linear benchmarks with pyfe3d.solver
+    Tutorial: geometrically non-linear benchmarks with structfea.solver
   </a>
 </li>
 
@@ -1023,53 +1023,53 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section id="general-purpose-finite-element-solver-pyfe3d">
-<h1>General-purpose finite element solver - pyfe3d<a class="headerlink" href="#general-purpose-finite-element-solver-pyfe3d" title="Link to this heading">#</a></h1>
-<p>The <code class="docutils literal notranslate"><span class="pre">pyfe3d</span></code> module is a general-purpose finite element solver for structural
+  <section id="general-purpose-finite-element-solver-structfea">
+<h1>General-purpose finite element solver - structfea<a class="headerlink" href="#general-purpose-finite-element-solver-structfea" title="Link to this heading">#</a></h1>
+<p>The <code class="docutils literal notranslate"><span class="pre">structfea</span></code> module is a general-purpose finite element solver for structural
 analysis and optimization based on Python and Cython. The main principles
-guiding the development of <code class="docutils literal notranslate"><span class="pre">pyfe3d</span></code> are: simplicity, efficiency and
+guiding the development of <code class="docutils literal notranslate"><span class="pre">structfea</span></code> are: simplicity, efficiency and
 compatibility. The aimed level of compatibility allows one to run this solver
 in any platform, including the Google Colab environment.</p>
-<p>With <code class="docutils literal notranslate"><span class="pre">pyfe3d</span></code> you can build models of:</p>
+<p>With <code class="docutils literal notranslate"><span class="pre">structfea</span></code> you can build models of:</p>
 <ul class="simple">
-<li><p>Shells, with the quadrilaterals <a class="reference internal" href="quad4.html#pyfe3d.quad4.Quad4" title="pyfe3d.quad4.Quad4"><code class="xref py py-class docutils literal notranslate"><span class="pre">Quad4</span></code></a> and <a class="reference internal" href="quad4r.html#pyfe3d.quad4r.Quad4R" title="pyfe3d.quad4r.Quad4R"><code class="xref py py-class docutils literal notranslate"><span class="pre">Quad4R</span></code></a> and
-the triangles <a class="reference internal" href="tria3dsg.html#pyfe3d.tria3dsg.Tria3DSG" title="pyfe3d.tria3dsg.Tria3DSG"><code class="xref py py-class docutils literal notranslate"><span class="pre">Tria3DSG</span></code></a> and <a class="reference internal" href="tria3r.html#pyfe3d.tria3r.Tria3R" title="pyfe3d.tria3r.Tria3R"><code class="xref py py-class docutils literal notranslate"><span class="pre">Tria3R</span></code></a>, and laminated or
-isotropic properties, <a class="reference internal" href="shellprop.html#pyfe3d.shellprop.ShellProp" title="pyfe3d.shellprop.ShellProp"><code class="xref py py-class docutils literal notranslate"><span class="pre">ShellProp</span></code></a></p></li>
-<li><p>Beams, with the Timoshenko elements <a class="reference internal" href="beamc.html#pyfe3d.beamc.BeamC" title="pyfe3d.beamc.BeamC"><code class="xref py py-class docutils literal notranslate"><span class="pre">BeamC</span></code></a> and <a class="reference internal" href="beamlr.html#pyfe3d.beamlr.BeamLR" title="pyfe3d.beamlr.BeamLR"><code class="xref py py-class docutils literal notranslate"><span class="pre">BeamLR</span></code></a>,
-trusses, <a class="reference internal" href="truss.html#pyfe3d.truss.Truss" title="pyfe3d.truss.Truss"><code class="xref py py-class docutils literal notranslate"><span class="pre">Truss</span></code></a>, and springs, <a class="reference internal" href="spring.html#pyfe3d.spring.Spring" title="pyfe3d.spring.Spring"><code class="xref py py-class docutils literal notranslate"><span class="pre">Spring</span></code></a>, with the
+<li><p>Shells, with the quadrilaterals <a class="reference internal" href="quad4.html#structfea.quad4.Quad4" title="structfea.quad4.Quad4"><code class="xref py py-class docutils literal notranslate"><span class="pre">Quad4</span></code></a> and <a class="reference internal" href="quad4r.html#structfea.quad4r.Quad4R" title="structfea.quad4r.Quad4R"><code class="xref py py-class docutils literal notranslate"><span class="pre">Quad4R</span></code></a> and
+the triangles <a class="reference internal" href="tria3dsg.html#structfea.tria3dsg.Tria3DSG" title="structfea.tria3dsg.Tria3DSG"><code class="xref py py-class docutils literal notranslate"><span class="pre">Tria3DSG</span></code></a> and <a class="reference internal" href="tria3r.html#structfea.tria3r.Tria3R" title="structfea.tria3r.Tria3R"><code class="xref py py-class docutils literal notranslate"><span class="pre">Tria3R</span></code></a>, and laminated or
+isotropic properties, <a class="reference internal" href="shellprop.html#structfea.shellprop.ShellProp" title="structfea.shellprop.ShellProp"><code class="xref py py-class docutils literal notranslate"><span class="pre">ShellProp</span></code></a></p></li>
+<li><p>Beams, with the Timoshenko elements <a class="reference internal" href="beamc.html#structfea.beamc.BeamC" title="structfea.beamc.BeamC"><code class="xref py py-class docutils literal notranslate"><span class="pre">BeamC</span></code></a> and <a class="reference internal" href="beamlr.html#structfea.beamlr.BeamLR" title="structfea.beamlr.BeamLR"><code class="xref py py-class docutils literal notranslate"><span class="pre">BeamLR</span></code></a>,
+trusses, <a class="reference internal" href="truss.html#structfea.truss.Truss" title="structfea.truss.Truss"><code class="xref py py-class docutils literal notranslate"><span class="pre">Truss</span></code></a>, and springs, <a class="reference internal" href="spring.html#structfea.spring.Spring" title="structfea.spring.Spring"><code class="xref py py-class docutils literal notranslate"><span class="pre">Spring</span></code></a>, with the
 sectional stiffness matrices of composite beams computed by the
-cross-sectional analysis of <a class="reference internal" href="vabs.html#module-pyfe3d.vabs" title="pyfe3d.vabs"><code class="xref py py-mod docutils literal notranslate"><span class="pre">pyfe3d.vabs</span></code></a>, see
+cross-sectional analysis of <a class="reference internal" href="vabs.html#module-structfea.vabs" title="structfea.vabs"><code class="xref py py-mod docutils literal notranslate"><span class="pre">structfea.vabs</span></code></a>, see
 <a class="reference internal" href="cross_sectional_analysis.html"><span class="doc">Cross-sectional analysis of beams</span></a></p></li>
 </ul>
 <p>all with six degrees of freedom per node, whose element matrices are written
 into sparse arrays: the linear constitutive stiffness matrix, the
 non-linear constitutive and geometric stiffness matrices, the mass matrix
 and, for the quadrilaterals, the aerodynamic matrices of the piston theory.
-With the solvers of <a class="reference internal" href="solver.html#module-pyfe3d.solver" title="pyfe3d.solver"><code class="xref py py-mod docutils literal notranslate"><span class="pre">pyfe3d.solver</span></code></a> you can run:</p>
+With the solvers of <a class="reference internal" href="solver.html#module-structfea.solver" title="structfea.solver"><code class="xref py py-mod docutils literal notranslate"><span class="pre">structfea.solver</span></code></a> you can run:</p>
 <ul class="simple">
-<li><p>Linear static analyses, <span class="math notranslate nohighlight">\(\boldsymbol{K}_{C0} \boldsymbol{u} = \boldsymbol{f}\)</span>, with <a class="reference internal" href="solver_static.html#pyfe3d.solver.static.solve" title="pyfe3d.solver.static.solve"><code class="xref py py-func docutils literal notranslate"><span class="pre">solve()</span></code></a> or
-<a class="reference internal" href="solver_analysis.html#pyfe3d.solver.analysis.Analysis" title="pyfe3d.solver.analysis.Analysis"><code class="xref py py-class docutils literal notranslate"><span class="pre">Analysis</span></code></a></p></li>
+<li><p>Linear static analyses, <span class="math notranslate nohighlight">\(\boldsymbol{K}_{C0} \boldsymbol{u} = \boldsymbol{f}\)</span>, with <a class="reference internal" href="solver_static.html#structfea.solver.static.solve" title="structfea.solver.static.solve"><code class="xref py py-func docutils literal notranslate"><span class="pre">solve()</span></code></a> or
+<a class="reference internal" href="solver_analysis.html#structfea.solver.analysis.Analysis" title="structfea.solver.analysis.Analysis"><code class="xref py py-class docutils literal notranslate"><span class="pre">Analysis</span></code></a></p></li>
 <li><p>Linear static analyses of unsupported structures with inertia relief,
 balancing the loads with the inertia forces of the rigid-body
-acceleration, with <a class="reference internal" href="solver_inertia_relief.html#pyfe3d.solver.inertia_relief.apply_inertia_relief" title="pyfe3d.solver.inertia_relief.apply_inertia_relief"><code class="xref py py-func docutils literal notranslate"><span class="pre">apply_inertia_relief()</span></code></a>, see <a class="reference internal" href="inertia_relief.html"><span class="doc">Inertia relief</span></a></p></li>
+acceleration, with <a class="reference internal" href="solver_inertia_relief.html#structfea.solver.inertia_relief.apply_inertia_relief" title="structfea.solver.inertia_relief.apply_inertia_relief"><code class="xref py py-func docutils literal notranslate"><span class="pre">apply_inertia_relief()</span></code></a>, see <a class="reference internal" href="inertia_relief.html"><span class="doc">Inertia relief</span></a></p></li>
 <li><p>Linear buckling analyses, <span class="math notranslate nohighlight">\((\boldsymbol{K}_{C0} + \lambda \boldsymbol{K}_G) \boldsymbol{u} = \boldsymbol{0}\)</span>, with
-<a class="reference internal" href="solver_eigen.html#pyfe3d.solver.eigen.linear_buckling" title="pyfe3d.solver.eigen.linear_buckling"><code class="xref py py-func docutils literal notranslate"><span class="pre">linear_buckling()</span></code></a></p></li>
+<a class="reference internal" href="solver_eigen.html#structfea.solver.eigen.linear_buckling" title="structfea.solver.eigen.linear_buckling"><code class="xref py py-func docutils literal notranslate"><span class="pre">linear_buckling()</span></code></a></p></li>
 <li><p>Natural frequency analyses, <span class="math notranslate nohighlight">\((\boldsymbol{K}_{C0} - \omega_n^2 \boldsymbol{M}) \boldsymbol{u} = \boldsymbol{0}\)</span>,
-with <a class="reference internal" href="solver_eigen.html#pyfe3d.solver.eigen.natural_frequency" title="pyfe3d.solver.eigen.natural_frequency"><code class="xref py py-func docutils literal notranslate"><span class="pre">natural_frequency()</span></code></a>, and complex frequencies of damped
+with <a class="reference internal" href="solver_eigen.html#structfea.solver.eigen.natural_frequency" title="structfea.solver.eigen.natural_frequency"><code class="xref py py-func docutils literal notranslate"><span class="pre">natural_frequency()</span></code></a>, and complex frequencies of damped
 systems, <span class="math notranslate nohighlight">\((\lambda^2 \boldsymbol{M} + \lambda \boldsymbol{C} + \boldsymbol{K}) \boldsymbol{u} = \boldsymbol{0}\)</span>, with
-<a class="reference internal" href="solver_eigen.html#pyfe3d.solver.eigen.complex_frequency" title="pyfe3d.solver.eigen.complex_frequency"><code class="xref py py-func docutils literal notranslate"><span class="pre">complex_frequency()</span></code></a></p></li>
-<li><p>Geometrically non-linear static analyses with <a class="reference internal" href="solver_analysis.html#pyfe3d.solver.analysis.Analysis" title="pyfe3d.solver.analysis.Analysis"><code class="xref py py-class docutils literal notranslate"><span class="pre">Analysis</span></code></a>, using
+<a class="reference internal" href="solver_eigen.html#structfea.solver.eigen.complex_frequency" title="structfea.solver.eigen.complex_frequency"><code class="xref py py-func docutils literal notranslate"><span class="pre">complex_frequency()</span></code></a></p></li>
+<li><p>Geometrically non-linear static analyses with <a class="reference internal" href="solver_analysis.html#structfea.solver.analysis.Analysis" title="structfea.solver.analysis.Analysis"><code class="xref py py-class docutils literal notranslate"><span class="pre">Analysis</span></code></a>, using
 the Newton-Raphson method or the arc-length methods of Riks and of
 Crisfield, with Crisfield’s convergence criterion, configuration-dependent
 loads and prescribed displacements, and with large rotations through the
 element-independent co-rotational formulation of
-<a class="reference internal" href="corotational.html#module-pyfe3d.corotational" title="pyfe3d.corotational"><code class="xref py py-mod docutils literal notranslate"><span class="pre">pyfe3d.corotational</span></code></a></p></li>
+<a class="reference internal" href="corotational.html#module-structfea.corotational" title="structfea.corotational"><code class="xref py py-mod docutils literal notranslate"><span class="pre">structfea.corotational</span></code></a></p></li>
 </ul>
 <p>The eigenvalue solvers verify their results and use a dense solver only as
 a last resort, see <a class="reference internal" href="eigenvalue_solvers.html"><span class="doc">Eigenvalue solvers and their verification</span></a>.</p>
 <section id="code-repository">
 <h2>Code repository<a class="headerlink" href="#code-repository" title="Link to this heading">#</a></h2>
-<p><a class="github reference external" href="https://github.com/saullocastro/pyfe3d">saullocastro/pyfe3d</a></p>
+<p><a class="github reference external" href="https://github.com/saullocastro/structfea">saullocastro/structfea</a></p>
 </section>
 <section id="user-guide">
 <h2>User guide<a class="headerlink" href="#user-guide" title="Link to this heading">#</a></h2>
@@ -1121,7 +1121,7 @@ a last resort, see <a class="reference internal" href="eigenvalue_solvers.html">
 <li class="toctree-l1"><a class="reference internal" href="notebooks/ex_linear_buckling_cylinder_torsion.html">Linear buckling analysis of a cylinder under torsion</a></li>
 <li class="toctree-l1"><a class="reference internal" href="notebooks/ex_natural_frequency_plate.html">Natural frequency analysis of a plate</a></li>
 <li class="toctree-l1"><a class="reference internal" href="notebooks/ex_natural_frequency_cylinder.html">Natural frequency analysis of a cylinder</a></li>
-<li class="toctree-l1"><a class="reference internal" href="notebooks/ex_nonlinear_static.html">Non-linear static analysis with pyfe3d.solver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="notebooks/ex_nonlinear_static.html">Non-linear static analysis with structfea.solver</a></li>
 </ul>
 </div>
 <div class="toctree-wrapper compound">
@@ -1129,12 +1129,12 @@ a last resort, see <a class="reference internal" href="eigenvalue_solvers.html">
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="notebooks/tut-opt-lightweight-smeared-deflection-GA.html">Tutorial: Ply tailoring using GA for a simply-supported plate under normal load</a></li>
 <li class="toctree-l1"><a class="reference internal" href="notebooks/tut-opt-lightweight-smeared-deflection-SLSQP.html">Tutorial: Ply tailoring using SLSQP for a simply-supported plate under normal load</a></li>
-<li class="toctree-l1"><a class="reference internal" href="notebooks/tut-opt-topology.html">Tutorial: topology optimisation using pyfe3d</a></li>
+<li class="toctree-l1"><a class="reference internal" href="notebooks/tut-opt-topology.html">Tutorial: topology optimisation using structfea</a></li>
 <li class="toctree-l1"><a class="reference internal" href="notebooks/tut-timoshenko-beam-benchmarks.html">Tutorial: Timoshenko beam benchmarks with BeamC and BeamLR</a></li>
 <li class="toctree-l1"><a class="reference internal" href="notebooks/tut-shell-lumped-mass.html">Tutorial: lumped mass matrices of the shells with an offset</a></li>
 <li class="toctree-l1"><a class="reference internal" href="notebooks/tut-bench-macneal-harder.html">Benchmark: MacNeal-Harder standard problems for the shell elements</a></li>
 <li class="toctree-l1"><a class="reference internal" href="notebooks/tut-bench-shell-obstacle-course.html">Benchmark: shell obstacle course</a></li>
-<li class="toctree-l1"><a class="reference internal" href="notebooks/tut-nonlinear-benchmarks.html">Tutorial: geometrically non-linear benchmarks with pyfe3d.solver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="notebooks/tut-nonlinear-benchmarks.html">Tutorial: geometrically non-linear benchmarks with structfea.solver</a></li>
 <li class="toctree-l1"><a class="reference internal" href="notebooks/tut-corotational-large-rotations.html">Tutorial: large rotations with the co-rotational kinematics</a></li>
 <li class="toctree-l1"><a class="reference internal" href="notebooks/tut-corotational-large-rotations.html#1.-Cantilever-under-an-end-shear-force-(Section-3.1)">1. Cantilever under an end shear force (Section 3.1)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="notebooks/tut-corotational-large-rotations.html#2.-Cantilever-rolled-up-into-a-circle-(Section-3.2)">2. Cantilever rolled up into a circle (Section 3.2)</a></li>
@@ -1155,119 +1155,119 @@ a last resort, see <a class="reference internal" href="eigenvalue_solvers.html">
 </ul>
 </div>
 </section>
-<section id="pyfe3d-api">
-<h2>pyfe3d API<a class="headerlink" href="#pyfe3d-api" title="Link to this heading">#</a></h2>
+<section id="structfea-api">
+<h2>structfea API<a class="headerlink" href="#structfea-api" title="Link to this heading">#</a></h2>
 <div class="toctree-wrapper compound">
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="api.html">API reference</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="api.html#finite-elements-for-3d-problems-in-python-cython">Finite elements for 3D problems in Python/Cython</a></li>
 <li class="toctree-l2"><a class="reference internal" href="fe_overview.html">Finite elements</a></li>
 <li class="toctree-l2"><a class="reference internal" href="properties.html">Properties</a></li>
-<li class="toctree-l2"><a class="reference internal" href="corotational.html">Co-rotational kinematics, EICR (<code class="xref py py-mod docutils literal notranslate"><span class="pre">pyfe3d.corotational</span></code>)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="corotational.html#pyfe3d.corotational.CorotationalBeam"><code class="docutils literal notranslate"><span class="pre">CorotationalBeam</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="corotational.html#pyfe3d.corotational.CorotationalModel"><code class="docutils literal notranslate"><span class="pre">CorotationalModel</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="corotational.html#pyfe3d.corotational.CorotationalShell"><code class="docutils literal notranslate"><span class="pre">CorotationalShell</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="corotational.html#pyfe3d.corotational.CorotationalSpring"><code class="docutils literal notranslate"><span class="pre">CorotationalSpring</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="corotational.html#pyfe3d.corotational.CorotationalTruss"><code class="docutils literal notranslate"><span class="pre">CorotationalTruss</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="corotational.html#pyfe3d.corotational.Hmat"><code class="docutils literal notranslate"><span class="pre">Hmat()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="corotational.html#pyfe3d.corotational.Lambda"><code class="docutils literal notranslate"><span class="pre">Lambda()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="corotational.html#pyfe3d.corotational.Lmat"><code class="docutils literal notranslate"><span class="pre">Lmat()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="corotational.html#pyfe3d.corotational.axial"><code class="docutils literal notranslate"><span class="pre">axial()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="corotational.html#pyfe3d.corotational.dLambdaT_m"><code class="docutils literal notranslate"><span class="pre">dLambdaT_m()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="corotational.html#pyfe3d.corotational.expso3"><code class="docutils literal notranslate"><span class="pre">expso3()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="corotational.html#pyfe3d.corotational.logso3"><code class="docutils literal notranslate"><span class="pre">logso3()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="corotational.html#pyfe3d.corotational.spin"><code class="docutils literal notranslate"><span class="pre">spin()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="solver.html">Solvers (<code class="xref py py-mod docutils literal notranslate"><span class="pre">pyfe3d.solver</span></code>)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="solver_static.html">Linear static solution (<code class="xref py py-mod docutils literal notranslate"><span class="pre">pyfe3d.solver.static</span></code>)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="solver_static.html#pyfe3d.solver.static.linear_static"><code class="docutils literal notranslate"><span class="pre">linear_static()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="solver_static.html#pyfe3d.solver.static.solve"><code class="docutils literal notranslate"><span class="pre">solve()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="solver_inertia_relief.html">Static analysis with inertia relief (<code class="xref py py-mod docutils literal notranslate"><span class="pre">pyfe3d.solver.inertia_relief</span></code>)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="solver_inertia_relief.html#pyfe3d.solver.inertia_relief.apply_inertia_relief"><code class="docutils literal notranslate"><span class="pre">apply_inertia_relief()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="solver_analysis.html">Static analyses of a model given by callables (<code class="xref py py-mod docutils literal notranslate"><span class="pre">pyfe3d.solver.analysis</span></code>)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="solver_analysis.html#pyfe3d.solver.analysis.Analysis"><code class="docutils literal notranslate"><span class="pre">Analysis</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="solver_analysis.html#pyfe3d.solver.analysis.FreeDofs"><code class="docutils literal notranslate"><span class="pre">FreeDofs</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="solver_convergence.html">Convergence criteria of the non-linear solvers (<code class="xref py py-mod docutils literal notranslate"><span class="pre">pyfe3d.solver.convergence</span></code>)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="solver_convergence.html#pyfe3d.solver.convergence.CRITERIA"><code class="docutils literal notranslate"><span class="pre">CRITERIA</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="solver_convergence.html#pyfe3d.solver.convergence.ROUNDOFF_FACTOR"><code class="docutils literal notranslate"><span class="pre">ROUNDOFF_FACTOR</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="solver_convergence.html#pyfe3d.solver.convergence.check_convergence"><code class="docutils literal notranslate"><span class="pre">check_convergence()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="solver_convergence.html#pyfe3d.solver.convergence.crisfield_weights"><code class="docutils literal notranslate"><span class="pre">crisfield_weights()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="solver_convergence.html#pyfe3d.solver.convergence.crisfield_zeta"><code class="docutils literal notranslate"><span class="pre">crisfield_zeta()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="solver_convergence.html#pyfe3d.solver.convergence.roundoff_floor"><code class="docutils literal notranslate"><span class="pre">roundoff_floor()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="solver_convergence.html#pyfe3d.solver.convergence.scaled_norm"><code class="docutils literal notranslate"><span class="pre">scaled_norm()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="solver_newton_raphson.html">Newton-Raphson solver (<code class="xref py py-mod docutils literal notranslate"><span class="pre">pyfe3d.solver.newton_raphson</span></code>)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="solver_newton_raphson.html#pyfe3d.solver.newton_raphson.DIVERGENCE_FACTOR"><code class="docutils literal notranslate"><span class="pre">DIVERGENCE_FACTOR</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="solver_newton_raphson.html#pyfe3d.solver.newton_raphson.INC_CUT_FACTOR"><code class="docutils literal notranslate"><span class="pre">INC_CUT_FACTOR</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="solver_newton_raphson.html#pyfe3d.solver.newton_raphson.INC_GROWTH_FACTOR"><code class="docutils literal notranslate"><span class="pre">INC_GROWTH_FACTOR</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="solver_newton_raphson.html#pyfe3d.solver.newton_raphson.LINE_SEARCH_ALPHA"><code class="docutils literal notranslate"><span class="pre">LINE_SEARCH_ALPHA</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="solver_newton_raphson.html#pyfe3d.solver.newton_raphson.NUM_ITER_BEFORE_DIVERGENCE_CHECK"><code class="docutils literal notranslate"><span class="pre">NUM_ITER_BEFORE_DIVERGENCE_CHECK</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="solver_newton_raphson.html#pyfe3d.solver.newton_raphson.TOO_SLOW_WINDOW"><code class="docutils literal notranslate"><span class="pre">TOO_SLOW_WINDOW</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="solver_newton_raphson.html#pyfe3d.solver.newton_raphson._NR_iterations"><code class="docutils literal notranslate"><span class="pre">_NR_iterations()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="solver_newton_raphson.html#pyfe3d.solver.newton_raphson._abs_matrix"><code class="docutils literal notranslate"><span class="pre">_abs_matrix()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="solver_newton_raphson.html#pyfe3d.solver.newton_raphson._check_divergence"><code class="docutils literal notranslate"><span class="pre">_check_divergence()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="solver_newton_raphson.html#pyfe3d.solver.newton_raphson._log_iteration"><code class="docutils literal notranslate"><span class="pre">_log_iteration()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="solver_newton_raphson.html#pyfe3d.solver.newton_raphson._norm"><code class="docutils literal notranslate"><span class="pre">_norm()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="solver_newton_raphson.html#pyfe3d.solver.newton_raphson._solver_NR"><code class="docutils literal notranslate"><span class="pre">_solver_NR()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="solver_newton_raphson.html#pyfe3d.solver.newton_raphson._weights"><code class="docutils literal notranslate"><span class="pre">_weights()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="solver_arc_length.html">Arc-length solvers (<code class="xref py py-mod docutils literal notranslate"><span class="pre">pyfe3d.solver.arc_length</span></code>)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="solver_arc_length.html#pyfe3d.solver.arc_length.DESIRED_NUM_ITER"><code class="docutils literal notranslate"><span class="pre">DESIRED_NUM_ITER</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="solver_arc_length.html#pyfe3d.solver.arc_length.MAX_GROWTH_FACTOR"><code class="docutils literal notranslate"><span class="pre">MAX_GROWTH_FACTOR</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="solver_arc_length.html#pyfe3d.solver.arc_length.MAX_NUM_STEPS"><code class="docutils literal notranslate"><span class="pre">MAX_NUM_STEPS</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="solver_arc_length.html#pyfe3d.solver.arc_length.METHODS"><code class="docutils literal notranslate"><span class="pre">METHODS</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="solver_arc_length.html#pyfe3d.solver.arc_length.MIN_GROWTH_FACTOR"><code class="docutils literal notranslate"><span class="pre">MIN_GROWTH_FACTOR</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="solver_arc_length.html#pyfe3d.solver.arc_length.PSI"><code class="docutils literal notranslate"><span class="pre">PSI</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="solver_arc_length.html#pyfe3d.solver.arc_length._solver_arc_length"><code class="docutils literal notranslate"><span class="pre">_solver_arc_length()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="solver_callbacks.html">Calls to the callables of the non-linear solvers (<code class="xref py py-mod docutils literal notranslate"><span class="pre">pyfe3d.solver.callbacks</span></code>)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="solver_callbacks.html#pyfe3d.solver.callbacks.accepts_kwarg"><code class="docutils literal notranslate"><span class="pre">accepts_kwarg()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="solver_callbacks.html#pyfe3d.solver.callbacks.calc_fint"><code class="docutils literal notranslate"><span class="pre">calc_fint()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="solver_callbacks.html#pyfe3d.solver.callbacks.calc_kT"><code class="docutils literal notranslate"><span class="pre">calc_kT()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="solver_callbacks.html#pyfe3d.solver.callbacks.calc_load_vector"><code class="docutils literal notranslate"><span class="pre">calc_load_vector()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="solver_callbacks.html#pyfe3d.solver.callbacks.is_load_configuration_dependent"><code class="docutils literal notranslate"><span class="pre">is_load_configuration_dependent()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="solver_callbacks.html#pyfe3d.solver.callbacks.is_load_factor_dependent"><code class="docutils literal notranslate"><span class="pre">is_load_factor_dependent()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="solver_eigen.html">Eigenvalue analyses (<code class="xref py py-mod docutils literal notranslate"><span class="pre">pyfe3d.solver.eigen</span></code>)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="solver_eigen.html#pyfe3d.solver.eigen.DenseFallbackWarning"><code class="docutils literal notranslate"><span class="pre">DenseFallbackWarning</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="solver_eigen.html#pyfe3d.solver.eigen.check_eigenpairs"><code class="docutils literal notranslate"><span class="pre">check_eigenpairs()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="solver_eigen.html#pyfe3d.solver.eigen.complex_frequency"><code class="docutils literal notranslate"><span class="pre">complex_frequency()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="solver_eigen.html#pyfe3d.solver.eigen.diagonal_preconditioner"><code class="docutils literal notranslate"><span class="pre">diagonal_preconditioner()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="solver_eigen.html#pyfe3d.solver.eigen.estimate_cayley_sigma"><code class="docutils literal notranslate"><span class="pre">estimate_cayley_sigma()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="solver_eigen.html#pyfe3d.solver.eigen.is_positive_definite"><code class="docutils literal notranslate"><span class="pre">is_positive_definite()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="solver_eigen.html#pyfe3d.solver.eigen.linear_buckling"><code class="docutils literal notranslate"><span class="pre">linear_buckling()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="solver_eigen.html#pyfe3d.solver.eigen.natural_frequency"><code class="docutils literal notranslate"><span class="pre">natural_frequency()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="solver_arpackutils.html">Utilities for ARPACK, against the Intel MKL bug of <code class="docutils literal notranslate"><span class="pre">dsteqr</span></code> (<code class="xref py py-mod docutils literal notranslate"><span class="pre">pyfe3d.solver.arpackutils</span></code>)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="solver_arpackutils.html#pyfe3d.solver.arpackutils.ARPACK_MAX_NCV"><code class="docutils literal notranslate"><span class="pre">ARPACK_MAX_NCV</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="solver_arpackutils.html#pyfe3d.solver.arpackutils.DSTEQR_MAX_SIZE"><code class="docutils literal notranslate"><span class="pre">DSTEQR_MAX_SIZE</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="solver_arpackutils.html#pyfe3d.solver.arpackutils.MKL_FAULTY_VERSIONS"><code class="docutils literal notranslate"><span class="pre">MKL_FAULTY_VERSIONS</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="solver_arpackutils.html#pyfe3d.solver.arpackutils._arpack_takes_rng"><code class="docutils literal notranslate"><span class="pre">_arpack_takes_rng()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="solver_arpackutils.html#pyfe3d.solver.arpackutils._auto_max_ncv"><code class="docutils literal notranslate"><span class="pre">_auto_max_ncv()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="solver_arpackutils.html#pyfe3d.solver.arpackutils._deflation_shift"><code class="docutils literal notranslate"><span class="pre">_deflation_shift()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="solver_arpackutils.html#pyfe3d.solver.arpackutils._lapack_name_from_config"><code class="docutils literal notranslate"><span class="pre">_lapack_name_from_config()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="solver_arpackutils.html#pyfe3d.solver.arpackutils._parse_mkl_version"><code class="docutils literal notranslate"><span class="pre">_parse_mkl_version()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="solver_arpackutils.html#pyfe3d.solver.arpackutils._rayleigh_ritz"><code class="docutils literal notranslate"><span class="pre">_rayleigh_ritz()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="solver_arpackutils.html#pyfe3d.solver.arpackutils.arpack_max_ncv"><code class="docutils literal notranslate"><span class="pre">arpack_max_ncv()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="solver_arpackutils.html#pyfe3d.solver.arpackutils.arpack_ncv"><code class="docutils literal notranslate"><span class="pre">arpack_ncv()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="solver_arpackutils.html#pyfe3d.solver.arpackutils.capped_eigsh"><code class="docutils literal notranslate"><span class="pre">capped_eigsh()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="solver_arpackutils.html#pyfe3d.solver.arpackutils.deflated_eigsh"><code class="docutils literal notranslate"><span class="pre">deflated_eigsh()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="solver_arpackutils.html#pyfe3d.solver.arpackutils.dsteqr_is_faulty"><code class="docutils literal notranslate"><span class="pre">dsteqr_is_faulty()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="solver_arpackutils.html#pyfe3d.solver.arpackutils.lapack_is_mkl"><code class="docutils literal notranslate"><span class="pre">lapack_is_mkl()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="solver_arpackutils.html#pyfe3d.solver.arpackutils.mkl_version"><code class="docutils literal notranslate"><span class="pre">mkl_version()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="solver_arpackutils.html#pyfe3d.solver.arpackutils.release_memory"><code class="docutils literal notranslate"><span class="pre">release_memory()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="solver_arpackutils.html#pyfe3d.solver.arpackutils.start_kwargs"><code class="docutils literal notranslate"><span class="pre">start_kwargs()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="solver_arpackutils.html#pyfe3d.solver.arpackutils.start_vector"><code class="docutils literal notranslate"><span class="pre">start_vector()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="solver_sparseutils.html">Utilities for sparse matrices (<code class="xref py py-mod docutils literal notranslate"><span class="pre">pyfe3d.solver.sparseutils</span></code>)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="solver_sparseutils.html#pyfe3d.solver.sparseutils.NUM_LISTED_DOFS"><code class="docutils literal notranslate"><span class="pre">NUM_LISTED_DOFS</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="solver_sparseutils.html#pyfe3d.solver.sparseutils.check_null_rows_cols"><code class="docutils literal notranslate"><span class="pre">check_null_rows_cols()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="solver_sparseutils.html#pyfe3d.solver.sparseutils.is_symmetric"><code class="docutils literal notranslate"><span class="pre">is_symmetric()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="solver_logger.html">Log messages of the solvers (<code class="xref py py-mod docutils literal notranslate"><span class="pre">pyfe3d.solver.logger</span></code>)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="solver_logger.html#pyfe3d.solver.logger.msg"><code class="docutils literal notranslate"><span class="pre">msg()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="solver_logger.html#pyfe3d.solver.logger.warn"><code class="docutils literal notranslate"><span class="pre">warn()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="corotational.html">Co-rotational kinematics, EICR (<code class="xref py py-mod docutils literal notranslate"><span class="pre">structfea.corotational</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="corotational.html#structfea.corotational.CorotationalBeam"><code class="docutils literal notranslate"><span class="pre">CorotationalBeam</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="corotational.html#structfea.corotational.CorotationalModel"><code class="docutils literal notranslate"><span class="pre">CorotationalModel</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="corotational.html#structfea.corotational.CorotationalShell"><code class="docutils literal notranslate"><span class="pre">CorotationalShell</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="corotational.html#structfea.corotational.CorotationalSpring"><code class="docutils literal notranslate"><span class="pre">CorotationalSpring</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="corotational.html#structfea.corotational.CorotationalTruss"><code class="docutils literal notranslate"><span class="pre">CorotationalTruss</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="corotational.html#structfea.corotational.Hmat"><code class="docutils literal notranslate"><span class="pre">Hmat()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="corotational.html#structfea.corotational.Lambda"><code class="docutils literal notranslate"><span class="pre">Lambda()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="corotational.html#structfea.corotational.Lmat"><code class="docutils literal notranslate"><span class="pre">Lmat()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="corotational.html#structfea.corotational.axial"><code class="docutils literal notranslate"><span class="pre">axial()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="corotational.html#structfea.corotational.dLambdaT_m"><code class="docutils literal notranslate"><span class="pre">dLambdaT_m()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="corotational.html#structfea.corotational.expso3"><code class="docutils literal notranslate"><span class="pre">expso3()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="corotational.html#structfea.corotational.logso3"><code class="docutils literal notranslate"><span class="pre">logso3()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="corotational.html#structfea.corotational.spin"><code class="docutils literal notranslate"><span class="pre">spin()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="solver.html">Solvers (<code class="xref py py-mod docutils literal notranslate"><span class="pre">structfea.solver</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="solver_static.html">Linear static solution (<code class="xref py py-mod docutils literal notranslate"><span class="pre">structfea.solver.static</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="solver_static.html#structfea.solver.static.linear_static"><code class="docutils literal notranslate"><span class="pre">linear_static()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="solver_static.html#structfea.solver.static.solve"><code class="docutils literal notranslate"><span class="pre">solve()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="solver_inertia_relief.html">Static analysis with inertia relief (<code class="xref py py-mod docutils literal notranslate"><span class="pre">structfea.solver.inertia_relief</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="solver_inertia_relief.html#structfea.solver.inertia_relief.apply_inertia_relief"><code class="docutils literal notranslate"><span class="pre">apply_inertia_relief()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="solver_analysis.html">Static analyses of a model given by callables (<code class="xref py py-mod docutils literal notranslate"><span class="pre">structfea.solver.analysis</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="solver_analysis.html#structfea.solver.analysis.Analysis"><code class="docutils literal notranslate"><span class="pre">Analysis</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="solver_analysis.html#structfea.solver.analysis.FreeDofs"><code class="docutils literal notranslate"><span class="pre">FreeDofs</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="solver_convergence.html">Convergence criteria of the non-linear solvers (<code class="xref py py-mod docutils literal notranslate"><span class="pre">structfea.solver.convergence</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="solver_convergence.html#structfea.solver.convergence.CRITERIA"><code class="docutils literal notranslate"><span class="pre">CRITERIA</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="solver_convergence.html#structfea.solver.convergence.ROUNDOFF_FACTOR"><code class="docutils literal notranslate"><span class="pre">ROUNDOFF_FACTOR</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="solver_convergence.html#structfea.solver.convergence.check_convergence"><code class="docutils literal notranslate"><span class="pre">check_convergence()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="solver_convergence.html#structfea.solver.convergence.crisfield_weights"><code class="docutils literal notranslate"><span class="pre">crisfield_weights()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="solver_convergence.html#structfea.solver.convergence.crisfield_zeta"><code class="docutils literal notranslate"><span class="pre">crisfield_zeta()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="solver_convergence.html#structfea.solver.convergence.roundoff_floor"><code class="docutils literal notranslate"><span class="pre">roundoff_floor()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="solver_convergence.html#structfea.solver.convergence.scaled_norm"><code class="docutils literal notranslate"><span class="pre">scaled_norm()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="solver_newton_raphson.html">Newton-Raphson solver (<code class="xref py py-mod docutils literal notranslate"><span class="pre">structfea.solver.newton_raphson</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="solver_newton_raphson.html#structfea.solver.newton_raphson.DIVERGENCE_FACTOR"><code class="docutils literal notranslate"><span class="pre">DIVERGENCE_FACTOR</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="solver_newton_raphson.html#structfea.solver.newton_raphson.INC_CUT_FACTOR"><code class="docutils literal notranslate"><span class="pre">INC_CUT_FACTOR</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="solver_newton_raphson.html#structfea.solver.newton_raphson.INC_GROWTH_FACTOR"><code class="docutils literal notranslate"><span class="pre">INC_GROWTH_FACTOR</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="solver_newton_raphson.html#structfea.solver.newton_raphson.LINE_SEARCH_ALPHA"><code class="docutils literal notranslate"><span class="pre">LINE_SEARCH_ALPHA</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="solver_newton_raphson.html#structfea.solver.newton_raphson.NUM_ITER_BEFORE_DIVERGENCE_CHECK"><code class="docutils literal notranslate"><span class="pre">NUM_ITER_BEFORE_DIVERGENCE_CHECK</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="solver_newton_raphson.html#structfea.solver.newton_raphson.TOO_SLOW_WINDOW"><code class="docutils literal notranslate"><span class="pre">TOO_SLOW_WINDOW</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="solver_newton_raphson.html#structfea.solver.newton_raphson._NR_iterations"><code class="docutils literal notranslate"><span class="pre">_NR_iterations()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="solver_newton_raphson.html#structfea.solver.newton_raphson._abs_matrix"><code class="docutils literal notranslate"><span class="pre">_abs_matrix()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="solver_newton_raphson.html#structfea.solver.newton_raphson._check_divergence"><code class="docutils literal notranslate"><span class="pre">_check_divergence()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="solver_newton_raphson.html#structfea.solver.newton_raphson._log_iteration"><code class="docutils literal notranslate"><span class="pre">_log_iteration()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="solver_newton_raphson.html#structfea.solver.newton_raphson._norm"><code class="docutils literal notranslate"><span class="pre">_norm()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="solver_newton_raphson.html#structfea.solver.newton_raphson._solver_NR"><code class="docutils literal notranslate"><span class="pre">_solver_NR()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="solver_newton_raphson.html#structfea.solver.newton_raphson._weights"><code class="docutils literal notranslate"><span class="pre">_weights()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="solver_arc_length.html">Arc-length solvers (<code class="xref py py-mod docutils literal notranslate"><span class="pre">structfea.solver.arc_length</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="solver_arc_length.html#structfea.solver.arc_length.DESIRED_NUM_ITER"><code class="docutils literal notranslate"><span class="pre">DESIRED_NUM_ITER</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="solver_arc_length.html#structfea.solver.arc_length.MAX_GROWTH_FACTOR"><code class="docutils literal notranslate"><span class="pre">MAX_GROWTH_FACTOR</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="solver_arc_length.html#structfea.solver.arc_length.MAX_NUM_STEPS"><code class="docutils literal notranslate"><span class="pre">MAX_NUM_STEPS</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="solver_arc_length.html#structfea.solver.arc_length.METHODS"><code class="docutils literal notranslate"><span class="pre">METHODS</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="solver_arc_length.html#structfea.solver.arc_length.MIN_GROWTH_FACTOR"><code class="docutils literal notranslate"><span class="pre">MIN_GROWTH_FACTOR</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="solver_arc_length.html#structfea.solver.arc_length.PSI"><code class="docutils literal notranslate"><span class="pre">PSI</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="solver_arc_length.html#structfea.solver.arc_length._solver_arc_length"><code class="docutils literal notranslate"><span class="pre">_solver_arc_length()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="solver_callbacks.html">Calls to the callables of the non-linear solvers (<code class="xref py py-mod docutils literal notranslate"><span class="pre">structfea.solver.callbacks</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="solver_callbacks.html#structfea.solver.callbacks.accepts_kwarg"><code class="docutils literal notranslate"><span class="pre">accepts_kwarg()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="solver_callbacks.html#structfea.solver.callbacks.calc_fint"><code class="docutils literal notranslate"><span class="pre">calc_fint()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="solver_callbacks.html#structfea.solver.callbacks.calc_kT"><code class="docutils literal notranslate"><span class="pre">calc_kT()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="solver_callbacks.html#structfea.solver.callbacks.calc_load_vector"><code class="docutils literal notranslate"><span class="pre">calc_load_vector()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="solver_callbacks.html#structfea.solver.callbacks.is_load_configuration_dependent"><code class="docutils literal notranslate"><span class="pre">is_load_configuration_dependent()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="solver_callbacks.html#structfea.solver.callbacks.is_load_factor_dependent"><code class="docutils literal notranslate"><span class="pre">is_load_factor_dependent()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="solver_eigen.html">Eigenvalue analyses (<code class="xref py py-mod docutils literal notranslate"><span class="pre">structfea.solver.eigen</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="solver_eigen.html#structfea.solver.eigen.DenseFallbackWarning"><code class="docutils literal notranslate"><span class="pre">DenseFallbackWarning</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="solver_eigen.html#structfea.solver.eigen.check_eigenpairs"><code class="docutils literal notranslate"><span class="pre">check_eigenpairs()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="solver_eigen.html#structfea.solver.eigen.complex_frequency"><code class="docutils literal notranslate"><span class="pre">complex_frequency()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="solver_eigen.html#structfea.solver.eigen.diagonal_preconditioner"><code class="docutils literal notranslate"><span class="pre">diagonal_preconditioner()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="solver_eigen.html#structfea.solver.eigen.estimate_cayley_sigma"><code class="docutils literal notranslate"><span class="pre">estimate_cayley_sigma()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="solver_eigen.html#structfea.solver.eigen.is_positive_definite"><code class="docutils literal notranslate"><span class="pre">is_positive_definite()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="solver_eigen.html#structfea.solver.eigen.linear_buckling"><code class="docutils literal notranslate"><span class="pre">linear_buckling()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="solver_eigen.html#structfea.solver.eigen.natural_frequency"><code class="docutils literal notranslate"><span class="pre">natural_frequency()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="solver_arpackutils.html">Utilities for ARPACK, against the Intel MKL bug of <code class="docutils literal notranslate"><span class="pre">dsteqr</span></code> (<code class="xref py py-mod docutils literal notranslate"><span class="pre">structfea.solver.arpackutils</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="solver_arpackutils.html#structfea.solver.arpackutils.ARPACK_MAX_NCV"><code class="docutils literal notranslate"><span class="pre">ARPACK_MAX_NCV</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="solver_arpackutils.html#structfea.solver.arpackutils.DSTEQR_MAX_SIZE"><code class="docutils literal notranslate"><span class="pre">DSTEQR_MAX_SIZE</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="solver_arpackutils.html#structfea.solver.arpackutils.MKL_FAULTY_VERSIONS"><code class="docutils literal notranslate"><span class="pre">MKL_FAULTY_VERSIONS</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="solver_arpackutils.html#structfea.solver.arpackutils._arpack_takes_rng"><code class="docutils literal notranslate"><span class="pre">_arpack_takes_rng()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="solver_arpackutils.html#structfea.solver.arpackutils._auto_max_ncv"><code class="docutils literal notranslate"><span class="pre">_auto_max_ncv()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="solver_arpackutils.html#structfea.solver.arpackutils._deflation_shift"><code class="docutils literal notranslate"><span class="pre">_deflation_shift()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="solver_arpackutils.html#structfea.solver.arpackutils._lapack_name_from_config"><code class="docutils literal notranslate"><span class="pre">_lapack_name_from_config()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="solver_arpackutils.html#structfea.solver.arpackutils._parse_mkl_version"><code class="docutils literal notranslate"><span class="pre">_parse_mkl_version()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="solver_arpackutils.html#structfea.solver.arpackutils._rayleigh_ritz"><code class="docutils literal notranslate"><span class="pre">_rayleigh_ritz()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="solver_arpackutils.html#structfea.solver.arpackutils.arpack_max_ncv"><code class="docutils literal notranslate"><span class="pre">arpack_max_ncv()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="solver_arpackutils.html#structfea.solver.arpackutils.arpack_ncv"><code class="docutils literal notranslate"><span class="pre">arpack_ncv()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="solver_arpackutils.html#structfea.solver.arpackutils.capped_eigsh"><code class="docutils literal notranslate"><span class="pre">capped_eigsh()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="solver_arpackutils.html#structfea.solver.arpackutils.deflated_eigsh"><code class="docutils literal notranslate"><span class="pre">deflated_eigsh()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="solver_arpackutils.html#structfea.solver.arpackutils.dsteqr_is_faulty"><code class="docutils literal notranslate"><span class="pre">dsteqr_is_faulty()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="solver_arpackutils.html#structfea.solver.arpackutils.lapack_is_mkl"><code class="docutils literal notranslate"><span class="pre">lapack_is_mkl()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="solver_arpackutils.html#structfea.solver.arpackutils.mkl_version"><code class="docutils literal notranslate"><span class="pre">mkl_version()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="solver_arpackutils.html#structfea.solver.arpackutils.release_memory"><code class="docutils literal notranslate"><span class="pre">release_memory()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="solver_arpackutils.html#structfea.solver.arpackutils.start_kwargs"><code class="docutils literal notranslate"><span class="pre">start_kwargs()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="solver_arpackutils.html#structfea.solver.arpackutils.start_vector"><code class="docutils literal notranslate"><span class="pre">start_vector()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="solver_sparseutils.html">Utilities for sparse matrices (<code class="xref py py-mod docutils literal notranslate"><span class="pre">structfea.solver.sparseutils</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="solver_sparseutils.html#structfea.solver.sparseutils.NUM_LISTED_DOFS"><code class="docutils literal notranslate"><span class="pre">NUM_LISTED_DOFS</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="solver_sparseutils.html#structfea.solver.sparseutils.check_null_rows_cols"><code class="docutils literal notranslate"><span class="pre">check_null_rows_cols()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="solver_sparseutils.html#structfea.solver.sparseutils.is_symmetric"><code class="docutils literal notranslate"><span class="pre">is_symmetric()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="solver_logger.html">Log messages of the solvers (<code class="xref py py-mod docutils literal notranslate"><span class="pre">structfea.solver.logger</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="solver_logger.html#structfea.solver.logger.msg"><code class="docutils literal notranslate"><span class="pre">msg()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="solver_logger.html#structfea.solver.logger.warn"><code class="docutils literal notranslate"><span class="pre">warn()</span></code></a></li>
 </ul>
 </li>
 </ul>
 </div>
 </section>
-<section id="installing-pyfe3d">
-<h2>Installing pyfe3d<a class="headerlink" href="#installing-pyfe3d" title="Link to this heading">#</a></h2>
+<section id="installing-structfea">
+<h2>Installing structfea<a class="headerlink" href="#installing-structfea" title="Link to this heading">#</a></h2>
 <p>Install the distributed binaries by simply doing:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">python</span> <span class="o">-</span><span class="n">m</span> <span class="n">pip</span> <span class="n">install</span> <span class="n">pyfe3d</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">python</span> <span class="o">-</span><span class="n">m</span> <span class="n">pip</span> <span class="n">install</span> <span class="n">structfea</span>
 </pre></div>
 </div>
 <p>or, from the source code, with a C++ compiler:</p>
@@ -1311,7 +1311,7 @@ layout of the repository.</p>
 </section>
 <section id="citing-this-library">
 <h2>Citing this library<a class="headerlink" href="#citing-this-library" title="Link to this heading">#</a></h2>
-<p>Saullo G. P. Castro. (2026). General-purpose finite element solver based on Python and Cython (Version 0.12.3). Zenodo. DOI: <a class="reference external" href="https://doi.org/10.5281/zenodo.6573489">https://doi.org/10.5281/zenodo.6573489</a>.</p>
+<p>Saullo G. P. Castro. (2026). General-purpose finite element solver based on Python and Cython (Version 0.12.4). Zenodo. DOI: <a class="reference external" href="https://doi.org/10.5281/zenodo.6573489">https://doi.org/10.5281/zenodo.6573489</a>.</p>
 <p>The DOI represents all the versions and resolves to the latest one. The
 repository also has a <code class="docutils literal notranslate"><span class="pre">CITATION.cff</span></code> file with the same data.</p>
 </section>
@@ -1368,8 +1368,8 @@ repository also has a <code class="docutils literal notranslate"><span class="pr
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#analyses-and-solvers">Analyses and solvers</a><ul class="nav section-nav flex-column">
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pyfe3d-api">pyfe3d API</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#installing-pyfe3d">Installing pyfe3d</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#structfea-api">structfea API</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#installing-structfea">Installing structfea</a><ul class="nav section-nav flex-column">
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#license">License</a></li>

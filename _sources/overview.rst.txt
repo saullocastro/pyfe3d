@@ -1,12 +1,12 @@
 Overview and workflow
 =====================
 
-``pyfe3d`` gives finite elements, not a pre-processor: the model is built
+``structfea`` gives finite elements, not a pre-processor: the model is built
 in Python, with NumPy arrays for the nodes and the boundary conditions,
 and each element writes its contributions into sparse arrays that SciPy
 turns into the structural matrices. The same arrays serve linear static,
 linear buckling, natural frequency and geometrically non-linear analyses,
-solved with :mod:`pyfe3d.solver` or with any SciPy solver.
+solved with :mod:`structfea.solver` or with any SciPy solver.
 
 
 The pieces of a model
@@ -52,8 +52,8 @@ Assembly of the structural matrices
 
 The structural matrices are assembled in the coordinate (COO) format: one
 array of row indices, one of column indices and one of values, each with
-``*_SPARSE_SIZE`` entries per element, of the types ``pyfe3d.INT`` and
-``pyfe3d.DOUBLE``. An element writes its entries at the positions
+``*_SPARSE_SIZE`` entries per element, of the types ``structfea.INT`` and
+``structfea.DOUBLE``. An element writes its entries at the positions
 ``init_k_KC0`` to ``init_k_KC0 + KC0_SPARSE_SIZE - 1``, so consecutive
 elements get ``init_k_KC0`` incremented by ``KC0_SPARSE_SIZE``. The entries
 of different elements at the same row and column are summed when the

@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Drilling rotations &#8212; pyfe3d 0.12.3 documentation</title>
+    <title>Drilling rotations &#8212; structfea 0.12.4 documentation</title>
   
   
   
@@ -38,7 +38,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="_static/documentation_options.js?v=56343b9b"></script>
+    <script src="_static/documentation_options.js?v=9dbdab56"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
@@ -121,7 +121,7 @@
   
   
   
-    <p class="title logo__title">pyfe3d 0.12.3 documentation</p>
+    <p class="title logo__title">structfea 0.12.4 documentation</p>
   
 </a></div>
     
@@ -382,7 +382,7 @@
 
 <li class=" ">
   <a class="nav-link dropdown-item nav-internal" href="notebooks/ex_nonlinear_static.html">
-    Non-linear static analysis with pyfe3d.solver
+    Non-linear static analysis with structfea.solver
   </a>
 </li>
 
@@ -403,7 +403,7 @@
 
 <li class=" ">
   <a class="nav-link dropdown-item nav-internal" href="notebooks/tut-opt-topology.html">
-    Tutorial: topology optimisation using pyfe3d
+    Tutorial: topology optimisation using structfea
   </a>
 </li>
 
@@ -438,7 +438,7 @@
 
 <li class=" ">
   <a class="nav-link dropdown-item nav-internal" href="notebooks/tut-nonlinear-benchmarks.html">
-    Tutorial: geometrically non-linear benchmarks with pyfe3d.solver
+    Tutorial: geometrically non-linear benchmarks with structfea.solver
   </a>
 </li>
 
@@ -835,7 +835,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="notebooks/ex_nonlinear_static.html">
-    Non-linear static analysis with pyfe3d.solver
+    Non-linear static analysis with structfea.solver
   </a>
 </li>
 
@@ -856,7 +856,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="notebooks/tut-opt-topology.html">
-    Tutorial: topology optimisation using pyfe3d
+    Tutorial: topology optimisation using structfea
   </a>
 </li>
 
@@ -891,7 +891,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="notebooks/tut-nonlinear-benchmarks.html">
-    Tutorial: geometrically non-linear benchmarks with pyfe3d.solver
+    Tutorial: geometrically non-linear benchmarks with structfea.solver
   </a>
 </li>
 
@@ -1072,7 +1072,7 @@ element matrix are empty, and a mesh of coplanar elements gives a singular
 global stiffness matrix; when the elements are not coplanar, the drilling
 rotation of one element combines with the bending rotations of its
 neighbours. Shells connected to beams also need the drilling rotation to
-transmit in-plane moments. Every shell element of <code class="docutils literal notranslate"><span class="pre">pyfe3d</span></code> ties <span class="math notranslate nohighlight">\(r_z\)</span> to
+transmit in-plane moments. Every shell element of <code class="docutils literal notranslate"><span class="pre">structfea</span></code> ties <span class="math notranslate nohighlight">\(r_z\)</span> to
 the in-plane rotation of the membrane field,</p>
 <div class="math notranslate nohighlight" id="equation-sh-thetaz">
 <span class="eqno">(1)<a class="headerlink" href="#equation-sh-thetaz" title="Link to this equation">#</a></span>\[\theta_z = \frac{1}{2} \left( v_{,x} - u_{,y} \right)\]</div>
@@ -1081,7 +1081,7 @@ the in-plane rotation of the membrane field,</p>
 <span class="eqno">(2)<a class="headerlink" href="#equation-sh-brz" title="Link to this equation">#</a></span>\[\boldsymbol{B}_{r_z} = \boldsymbol{S}^{r_z} + \frac{1}{2}
 \boldsymbol{S}^u_{,y} - \frac{1}{2} \boldsymbol{S}^v_{,x}, \qquad
 r_z - \theta_z = \boldsymbol{B}_{r_z} \boldsymbol{u}_e\]</div>
-<p>the row <code class="docutils literal notranslate"><span class="pre">BLdrilling</span></code> of the probes, see <a class="reference internal" href="quad4.html#pyfe3d.quad4.Quad4Probe.update_BL" title="pyfe3d.quad4.Quad4Probe.update_BL"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Quad4Probe.update_BL()</span></code></a>.
+<p>the row <code class="docutils literal notranslate"><span class="pre">BLdrilling</span></code> of the probes, see <a class="reference internal" href="quad4.html#structfea.quad4.Quad4Probe.update_BL" title="structfea.quad4.Quad4Probe.update_BL"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Quad4Probe.update_BL()</span></code></a>.
 Being built from <span class="math notranslate nohighlight">\(r_z - \theta_z\)</span>, and not added on the diagonal, the term
 does not stiffen a rigid rotation of the element about its normal, such
 that all rigid-body motions and constant-strain states are represented
@@ -1107,8 +1107,8 @@ should not be used. The approach is similar to Eq. (2.20) of Adam et al.
 <p>The default replaces the penalty coefficient by the regularisation of
 Hughes and Brezzi (1989), with the coefficient <span class="math notranslate nohighlight">\(\gamma_{r_z} = A_{66}\)</span> of
 the laminate, <span class="math notranslate nohighlight">\(G h\)</span> for an isotropic plate, the value that they identify
-as natural for the isotropic problem. In <a class="reference internal" href="quad4.html#pyfe3d.quad4.Quad4" title="pyfe3d.quad4.Quad4"><code class="xref py py-class docutils literal notranslate"><span class="pre">Quad4</span></code></a> and
-<a class="reference internal" href="tria3r.html#pyfe3d.tria3r.Tria3R" title="pyfe3d.tria3r.Tria3R"><code class="xref py py-class docutils literal notranslate"><span class="pre">Tria3R</span></code></a> the in-plane field is, in addition, enriched with the
+as natural for the isotropic problem. In <a class="reference internal" href="quad4.html#structfea.quad4.Quad4" title="structfea.quad4.Quad4"><code class="xref py py-class docutils literal notranslate"><span class="pre">Quad4</span></code></a> and
+<a class="reference internal" href="tria3r.html#structfea.tria3r.Tria3R" title="structfea.tria3r.Tria3R"><code class="xref py py-class docutils literal notranslate"><span class="pre">Tria3R</span></code></a> the in-plane field is, in addition, enriched with the
 drilling rotations after Allman (1984), in the combination of
 Ibrahimbegovic, Taylor and Wilson (1990) for the quadrilateral, such that
 the drilling rotation produces membrane strain energy. Each edge <span class="math notranslate nohighlight">\(k\)</span>,
@@ -1132,8 +1132,8 @@ at every corner:</p>
 \qquad
 \text{triangle:} \quad \hat{S}_k = 4 S_i S_j\]</div>
 <p>the mid-side functions of the eight-node serendipity element for the
-quadrilateral, see the Notes of <a class="reference internal" href="quad4.html#module-pyfe3d.quad4" title="pyfe3d.quad4"><code class="xref py py-mod docutils literal notranslate"><span class="pre">pyfe3d.quad4</span></code></a> and
-<a class="reference internal" href="tria3r.html#module-pyfe3d.tria3r" title="pyfe3d.tria3r"><code class="xref py py-mod docutils literal notranslate"><span class="pre">pyfe3d.tria3r</span></code></a>. The enrichment fills the drilling
+quadrilateral, see the Notes of <a class="reference internal" href="quad4.html#module-structfea.quad4" title="structfea.quad4"><code class="xref py py-mod docutils literal notranslate"><span class="pre">structfea.quad4</span></code></a> and
+<a class="reference internal" href="tria3r.html#module-structfea.tria3r" title="structfea.tria3r"><code class="xref py py-mod docutils literal notranslate"><span class="pre">structfea.tria3r</span></code></a>. The enrichment fills the drilling
 columns of the membrane rows, <span class="math notranslate nohighlight">\(\tilde{\boldsymbol{B}}_m\)</span>, and of the
 drilling row, <span class="math notranslate nohighlight">\(\tilde{\boldsymbol{B}}_{r_z} = \boldsymbol{S}^{r_z} +
 \frac{1}{2} \tilde{\boldsymbol{S}}^u_{,y} - \frac{1}{2}
@@ -1150,8 +1150,8 @@ produces no strain, although it is not a rigid motion; the term
 \omega_0^2\)</span> and restores the rank of the element.</p>
 <p>Two quadratures matter, following Ibrahimbegovic et al. (1990). The edge
 modes make the membrane strains vary linearly, and the membrane is
-integrated with three by three points in <a class="reference internal" href="quad4.html#pyfe3d.quad4.Quad4" title="pyfe3d.quad4.Quad4"><code class="xref py py-class docutils literal notranslate"><span class="pre">Quad4</span></code></a> and the Allman
-terms with three points in <a class="reference internal" href="tria3r.html#pyfe3d.tria3r.Tria3R" title="pyfe3d.tria3r.Tria3R"><code class="xref py py-class docutils literal notranslate"><span class="pre">Tria3R</span></code></a>: with two by two points the
+integrated with three by three points in <a class="reference internal" href="quad4.html#structfea.quad4.Quad4" title="structfea.quad4.Quad4"><code class="xref py py-class docutils literal notranslate"><span class="pre">Quad4</span></code></a> and the Allman
+terms with three points in <a class="reference internal" href="tria3r.html#structfea.tria3r.Tria3R" title="structfea.tria3r.Tria3R"><code class="xref py py-class docutils literal notranslate"><span class="pre">Tria3R</span></code></a>: with two by two points the
 alternating pattern of the drilling rotations of the quadrilateral
 produces no membrane strain at any of the four points, a zero-energy mode
 that no value of <span class="math notranslate nohighlight">\(\gamma_{r_z}\)</span> removes. The term <a class="reference internal" href="#equation-sh-hughes-brezzi">(6)</a>
@@ -1185,23 +1185,23 @@ geometric stiffness and the non-linear terms, such that <code class="docutils li
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><a class="reference internal" href="quad4.html#pyfe3d.quad4.Quad4" title="pyfe3d.quad4.Quad4"><code class="xref py py-class docutils literal notranslate"><span class="pre">Quad4</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="quad4.html#structfea.quad4.Quad4" title="structfea.quad4.Quad4"><code class="xref py py-class docutils literal notranslate"><span class="pre">Quad4</span></code></a></p></td>
 <td><p>Allman enrichment, membrane with 3x3 points, term
 <a class="reference internal" href="#equation-sh-hughes-brezzi">(6)</a> at the centroid</p></td>
 <td><p><a class="reference internal" href="#equation-sh-k6rot">(3)</a> with 2x2 points, membrane with 2x2 points</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="quad4r.html#pyfe3d.quad4r.Quad4R" title="pyfe3d.quad4r.Quad4R"><code class="xref py py-class docutils literal notranslate"><span class="pre">Quad4R</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="quad4r.html#structfea.quad4r.Quad4R" title="structfea.quad4r.Quad4R"><code class="xref py py-class docutils literal notranslate"><span class="pre">Quad4R</span></code></a></p></td>
 <td><p>no enrichment, <a class="reference internal" href="#equation-sh-brz">(2)</a> with <span class="math notranslate nohighlight">\(\gamma_{r_z} = A_{66}\)</span>, 2x2
 points</p></td>
 <td><p>same operator and quadrature, <span class="math notranslate nohighlight">\(\gamma_{r_z} = K6ROT \cdot 10^{-6}
 A_{66}\)</span></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="tria3dsg.html#pyfe3d.tria3dsg.Tria3DSG" title="pyfe3d.tria3dsg.Tria3DSG"><code class="xref py py-class docutils literal notranslate"><span class="pre">Tria3DSG</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="tria3dsg.html#structfea.tria3dsg.Tria3DSG" title="structfea.tria3dsg.Tria3DSG"><code class="xref py py-class docutils literal notranslate"><span class="pre">Tria3DSG</span></code></a></p></td>
 <td><p>no enrichment, <a class="reference internal" href="#equation-sh-brz">(2)</a> with <span class="math notranslate nohighlight">\(\gamma_{r_z} = A_{66}\)</span>, 3 points</p></td>
 <td><p>same operator and quadrature, <span class="math notranslate nohighlight">\(\gamma_{r_z} = K6ROT \cdot 10^{-6}
 A_{66}\)</span></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="tria3r.html#pyfe3d.tria3r.Tria3R" title="pyfe3d.tria3r.Tria3R"><code class="xref py py-class docutils literal notranslate"><span class="pre">Tria3R</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="tria3r.html#structfea.tria3r.Tria3R" title="structfea.tria3r.Tria3R"><code class="xref py py-class docutils literal notranslate"><span class="pre">Tria3R</span></code></a></p></td>
 <td><p>Allman enrichment with 3 points, term <a class="reference internal" href="#equation-sh-hughes-brezzi">(6)</a> at
 the centroid</p></td>
 <td><p><a class="reference internal" href="#equation-sh-k6rot">(3)</a> with 3 points</p></td>
@@ -1209,13 +1209,13 @@ the centroid</p></td>
 </tbody>
 </table>
 </div>
-<p>The default <code class="docutils literal notranslate"><span class="pre">K6ROT</span></code> is <code class="docutils literal notranslate"><span class="pre">100.</span></code> for <a class="reference internal" href="quad4.html#pyfe3d.quad4.Quad4" title="pyfe3d.quad4.Quad4"><code class="xref py py-class docutils literal notranslate"><span class="pre">Quad4</span></code></a>, <a class="reference internal" href="quad4r.html#pyfe3d.quad4r.Quad4R" title="pyfe3d.quad4r.Quad4R"><code class="xref py py-class docutils literal notranslate"><span class="pre">Quad4R</span></code></a> and
-<a class="reference internal" href="tria3r.html#pyfe3d.tria3r.Tria3R" title="pyfe3d.tria3r.Tria3R"><code class="xref py py-class docutils literal notranslate"><span class="pre">Tria3R</span></code></a> and <code class="docutils literal notranslate"><span class="pre">1.</span></code> for <a class="reference internal" href="tria3dsg.html#pyfe3d.tria3dsg.Tria3DSG" title="pyfe3d.tria3dsg.Tria3DSG"><code class="xref py py-class docutils literal notranslate"><span class="pre">Tria3DSG</span></code></a>, see the attributes of
-each class. <a class="reference internal" href="quad4r.html#pyfe3d.quad4r.Quad4R" title="pyfe3d.quad4r.Quad4R"><code class="xref py py-class docutils literal notranslate"><span class="pre">Quad4R</span></code></a> has no enrichment because its one-point
+<p>The default <code class="docutils literal notranslate"><span class="pre">K6ROT</span></code> is <code class="docutils literal notranslate"><span class="pre">100.</span></code> for <a class="reference internal" href="quad4.html#structfea.quad4.Quad4" title="structfea.quad4.Quad4"><code class="xref py py-class docutils literal notranslate"><span class="pre">Quad4</span></code></a>, <a class="reference internal" href="quad4r.html#structfea.quad4r.Quad4R" title="structfea.quad4r.Quad4R"><code class="xref py py-class docutils literal notranslate"><span class="pre">Quad4R</span></code></a> and
+<a class="reference internal" href="tria3r.html#structfea.tria3r.Tria3R" title="structfea.tria3r.Tria3R"><code class="xref py py-class docutils literal notranslate"><span class="pre">Tria3R</span></code></a> and <code class="docutils literal notranslate"><span class="pre">1.</span></code> for <a class="reference internal" href="tria3dsg.html#structfea.tria3dsg.Tria3DSG" title="structfea.tria3dsg.Tria3DSG"><code class="xref py py-class docutils literal notranslate"><span class="pre">Tria3DSG</span></code></a>, see the attributes of
+each class. <a class="reference internal" href="quad4r.html#structfea.quad4r.Quad4R" title="structfea.quad4r.Quad4R"><code class="xref py py-class docutils literal notranslate"><span class="pre">Quad4R</span></code></a> has no enrichment because its one-point
 integration already removes the excessive in-plane bending stiffness that
-the enrichment removes in <a class="reference internal" href="quad4.html#pyfe3d.quad4.Quad4" title="pyfe3d.quad4.Quad4"><code class="xref py py-class docutils literal notranslate"><span class="pre">Quad4</span></code></a>, see <a class="reference internal" href="shell_quad4r.html"><span class="doc">Quad4R: one-point integration and hourglass control</span></a>, and
-<a class="reference internal" href="tria3dsg.html#pyfe3d.tria3dsg.Tria3DSG" title="pyfe3d.tria3dsg.Tria3DSG"><code class="xref py py-class docutils literal notranslate"><span class="pre">Tria3DSG</span></code></a> because it is aimed at the transverse shear, see
-<a class="reference internal" href="shell_tria3dsg.html"><span class="doc">Tria3DSG: the discrete shear gap triangle</span></a>. The three-point rule of <a class="reference internal" href="tria3dsg.html#pyfe3d.tria3dsg.Tria3DSG" title="pyfe3d.tria3dsg.Tria3DSG"><code class="xref py py-class docutils literal notranslate"><span class="pre">Tria3DSG</span></code></a> is
+the enrichment removes in <a class="reference internal" href="quad4.html#structfea.quad4.Quad4" title="structfea.quad4.Quad4"><code class="xref py py-class docutils literal notranslate"><span class="pre">Quad4</span></code></a>, see <a class="reference internal" href="shell_quad4r.html"><span class="doc">Quad4R: one-point integration and hourglass control</span></a>, and
+<a class="reference internal" href="tria3dsg.html#structfea.tria3dsg.Tria3DSG" title="structfea.tria3dsg.Tria3DSG"><code class="xref py py-class docutils literal notranslate"><span class="pre">Tria3DSG</span></code></a> because it is aimed at the transverse shear, see
+<a class="reference internal" href="shell_tria3dsg.html"><span class="doc">Tria3DSG: the discrete shear gap triangle</span></a>. The three-point rule of <a class="reference internal" href="tria3dsg.html#structfea.tria3dsg.Tria3DSG" title="structfea.tria3dsg.Tria3DSG"><code class="xref py py-class docutils literal notranslate"><span class="pre">Tria3DSG</span></code></a> is
 needed, since one point would constrain a single combination of its three
 drilling rotations.</p>
 </section>
@@ -1226,10 +1226,10 @@ the drilling moment is part of the load path, when shells are connected to
 beams or stiffeners that transmit in-plane moments, or when the mesh is too
 coarse for the unenriched membrane to be trusted. It is much more accurate
 in in-plane bending: on the skew membrane of Cook, reference 23.9, a two
-by two mesh of <a class="reference internal" href="quad4.html#pyfe3d.quad4.Quad4" title="pyfe3d.quad4.Quad4"><code class="xref py py-class docutils literal notranslate"><span class="pre">Quad4</span></code></a> gives 20.8 against 11.8 with the penalty,
-and a four by four mesh of split quadrilaterals of <a class="reference internal" href="tria3r.html#pyfe3d.tria3r.Tria3R" title="pyfe3d.tria3r.Tria3R"><code class="xref py py-class docutils literal notranslate"><span class="pre">Tria3R</span></code></a> gives
+by two mesh of <a class="reference internal" href="quad4.html#structfea.quad4.Quad4" title="structfea.quad4.Quad4"><code class="xref py py-class docutils literal notranslate"><span class="pre">Quad4</span></code></a> gives 20.8 against 11.8 with the penalty,
+and a four by four mesh of split quadrilaterals of <a class="reference internal" href="tria3r.html#structfea.tria3r.Tria3R" title="structfea.tria3r.Tria3R"><code class="xref py py-class docutils literal notranslate"><span class="pre">Tria3R</span></code></a> gives
 20.7 against 11.3. On coarse meshes of doubly curved shells the
-enrichment stiffens <a class="reference internal" href="tria3r.html#pyfe3d.tria3r.Tria3R" title="pyfe3d.tria3r.Tria3R"><code class="xref py py-class docutils literal notranslate"><span class="pre">Tria3R</span></code></a>, see <a class="reference internal" href="shell_tria3r.html"><span class="doc">Tria3R: discrete shear gap with the Allman membrane</span></a>.</p>
+enrichment stiffens <a class="reference internal" href="tria3r.html#structfea.tria3r.Tria3R" title="structfea.tria3r.Tria3R"><code class="xref py py-class docutils literal notranslate"><span class="pre">Tria3R</span></code></a>, see <a class="reference internal" href="shell_tria3r.html"><span class="doc">Tria3R: discrete shear gap with the Allman membrane</span></a>.</p>
 </section>
 <section id="references">
 <h2>References<a class="headerlink" href="#references" title="Link to this heading">#</a></h2>

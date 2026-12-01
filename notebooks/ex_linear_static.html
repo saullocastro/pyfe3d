@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Linear static analysis of a plate &#8212; pyfe3d 0.12.3 documentation</title>
+    <title>Linear static analysis of a plate &#8212; structfea 0.12.4 documentation</title>
   
   
   
@@ -39,7 +39,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=56343b9b"></script>
+    <script src="../_static/documentation_options.js?v=9dbdab56"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
@@ -122,7 +122,7 @@
   
   
   
-    <p class="title logo__title">pyfe3d 0.12.3 documentation</p>
+    <p class="title logo__title">structfea 0.12.4 documentation</p>
   
 </a></div>
     
@@ -383,7 +383,7 @@
 
 <li class=" ">
   <a class="nav-link dropdown-item nav-internal" href="ex_nonlinear_static.html">
-    Non-linear static analysis with pyfe3d.solver
+    Non-linear static analysis with structfea.solver
   </a>
 </li>
 
@@ -404,7 +404,7 @@
 
 <li class=" ">
   <a class="nav-link dropdown-item nav-internal" href="tut-opt-topology.html">
-    Tutorial: topology optimisation using pyfe3d
+    Tutorial: topology optimisation using structfea
   </a>
 </li>
 
@@ -439,7 +439,7 @@
 
 <li class=" ">
   <a class="nav-link dropdown-item nav-internal" href="tut-nonlinear-benchmarks.html">
-    Tutorial: geometrically non-linear benchmarks with pyfe3d.solver
+    Tutorial: geometrically non-linear benchmarks with structfea.solver
   </a>
 </li>
 
@@ -836,7 +836,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="ex_nonlinear_static.html">
-    Non-linear static analysis with pyfe3d.solver
+    Non-linear static analysis with structfea.solver
   </a>
 </li>
 
@@ -857,7 +857,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="tut-opt-topology.html">
-    Tutorial: topology optimisation using pyfe3d
+    Tutorial: topology optimisation using structfea
   </a>
 </li>
 
@@ -892,7 +892,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="tut-nonlinear-benchmarks.html">
-    Tutorial: geometrically non-linear benchmarks with pyfe3d.solver
+    Tutorial: geometrically non-linear benchmarks with structfea.solver
   </a>
 </li>
 
@@ -1077,9 +1077,9 @@ import numpy as np
 import matplotlib.pyplot as plt
 from scipy.sparse import coo_matrix
 
-from pyfe3d import DOF, DOUBLE, INT, Quad4, Quad4Data, Quad4Probe
-from pyfe3d.shellprop_utils import isotropic_plate
-from pyfe3d.solver import solve
+from structfea import DOF, DOUBLE, INT, Quad4, Quad4Data, Quad4Probe
+from structfea.shellprop_utils import isotropic_plate
+from structfea.solver import solve
 </pre></div>
 </div>
 </div>
@@ -1131,7 +1131,7 @@ w_max = 6.598363e-05 m
 <section id="The-model">
 <h2>The model<a class="headerlink" href="#The-model" title="Link to this heading">#</a></h2>
 <p>The function below builds a mesh of <code class="docutils literal notranslate"><span class="pre">nx</span></code> by <code class="docutils literal notranslate"><span class="pre">ny</span></code> nodes. Each element receives the node ids <code class="docutils literal notranslate"><span class="pre">n1,</span> <span class="pre">...,</span> <span class="pre">n4</span></code>, counterclockwise about the normal <span class="math notranslate nohighlight">\(+z\)</span>, the positions <code class="docutils literal notranslate"><span class="pre">c1,</span> <span class="pre">...,</span> <span class="pre">c4</span></code> of their dofs in the global vectors and <code class="docutils literal notranslate"><span class="pre">init_k_KC0</span></code>, its position in the sparse arrays of <span class="math notranslate nohighlight">\(\boldsymbol{K}_{C0}\)</span>; <code class="docutils literal notranslate"><span class="pre">K6ROT</span></code> is the stiffness of the drilling rotation. The boundary conditions are the Boolean arrays <code class="docutils literal notranslate"><span class="pre">bk</span></code> (known dofs) and <code class="docutils literal notranslate"><span class="pre">bu</span> <span class="pre">=</span> <span class="pre">~bk</span></code>, and the free dofs are solved with
-<code class="docutils literal notranslate"><span class="pre">pyfe3d.solver.solve</span></code>:</p>
+<code class="docutils literal notranslate"><span class="pre">structfea.solver.solve</span></code>:</p>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[3]:
 </pre></div>

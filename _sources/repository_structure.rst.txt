@@ -1,7 +1,7 @@
 Repository structure
 --------------------
 
-The ``pyfe3d`` repository provides a general-purpose finite element solver
+The ``structfea`` repository provides a general-purpose finite element solver
 implemented in Python and Cython. This overview describes the layout of the
 repository and where each kind of resource lives.
 
@@ -10,12 +10,12 @@ Overall layout
 
 .. code-block:: text
 
-    pyfe3d/
+    structfea/
     ├── README.md
     ├── CITATION.cff
     ├── LICENSE
     ├── AUTHORS
-    ├── pyfe3d/                 # library: elements and properties (Cython),
+    ├── structfea/                 # library: elements and properties (Cython),
     │   └── solver/             #   solvers (Python)
     ├── tests/                  # tests, verifications against the literature
     ├── benchmarks/             # timing scripts of the element methods
@@ -30,12 +30,12 @@ Key components
 * **README and citation** - an introduction to the solver and the citation
   information, also in ``CITATION.cff``.
 * **Library modules (Cython)** - the element, property and co-rotational
-  modules live in ``pyfe3d`` as ``.pyx`` files compiled with Cython, with
+  modules live in ``structfea`` as ``.pyx`` files compiled with Cython, with
   the declaration files ``beamprop.pxd`` and ``shellprop.pxd``;
   ``setup.py`` collects these extensions and generates
-  ``pyfe3d/version.py`` during the build, see :doc:`installation`.
-  :mod:`pyfe3d.shellprop_utils` is pure Python.
-* **Solvers (Python)** - the package :mod:`pyfe3d.solver`, with the linear,
+  ``structfea/version.py`` during the build, see :doc:`installation`.
+  :mod:`structfea.shellprop_utils` is pure Python.
+* **Solvers (Python)** - the package :mod:`structfea.solver`, with the linear,
   non-linear and eigenvalue solvers, see :doc:`nonlinear_analyses` and
   :doc:`eigenvalue_solvers`.
 * **Tests** - the files ``tests/test_*.py``, run with pytest, verify the

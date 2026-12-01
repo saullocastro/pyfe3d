@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Quad4R: one-point integration and hourglass control &#8212; pyfe3d 0.12.3 documentation</title>
+    <title>Quad4R: one-point integration and hourglass control &#8212; structfea 0.12.4 documentation</title>
   
   
   
@@ -38,7 +38,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="_static/documentation_options.js?v=56343b9b"></script>
+    <script src="_static/documentation_options.js?v=9dbdab56"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
@@ -121,7 +121,7 @@
   
   
   
-    <p class="title logo__title">pyfe3d 0.12.3 documentation</p>
+    <p class="title logo__title">structfea 0.12.4 documentation</p>
   
 </a></div>
     
@@ -382,7 +382,7 @@
 
 <li class=" ">
   <a class="nav-link dropdown-item nav-internal" href="notebooks/ex_nonlinear_static.html">
-    Non-linear static analysis with pyfe3d.solver
+    Non-linear static analysis with structfea.solver
   </a>
 </li>
 
@@ -403,7 +403,7 @@
 
 <li class=" ">
   <a class="nav-link dropdown-item nav-internal" href="notebooks/tut-opt-topology.html">
-    Tutorial: topology optimisation using pyfe3d
+    Tutorial: topology optimisation using structfea
   </a>
 </li>
 
@@ -438,7 +438,7 @@
 
 <li class=" ">
   <a class="nav-link dropdown-item nav-internal" href="notebooks/tut-nonlinear-benchmarks.html">
-    Tutorial: geometrically non-linear benchmarks with pyfe3d.solver
+    Tutorial: geometrically non-linear benchmarks with structfea.solver
   </a>
 </li>
 
@@ -835,7 +835,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="notebooks/ex_nonlinear_static.html">
-    Non-linear static analysis with pyfe3d.solver
+    Non-linear static analysis with structfea.solver
   </a>
 </li>
 
@@ -856,7 +856,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="notebooks/tut-opt-topology.html">
-    Tutorial: topology optimisation using pyfe3d
+    Tutorial: topology optimisation using structfea
   </a>
 </li>
 
@@ -891,7 +891,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="notebooks/tut-nonlinear-benchmarks.html">
-    Tutorial: geometrically non-linear benchmarks with pyfe3d.solver
+    Tutorial: geometrically non-linear benchmarks with structfea.solver
   </a>
 </li>
 
@@ -1065,13 +1065,13 @@
                   
   <section id="quad4r-one-point-integration-and-hourglass-control">
 <h1>Quad4R: one-point integration and hourglass control<a class="headerlink" href="#quad4r-one-point-integration-and-hourglass-control" title="Link to this heading">#</a></h1>
-<p><a class="reference internal" href="quad4r.html#pyfe3d.quad4r.Quad4R" title="pyfe3d.quad4r.Quad4R"><code class="xref py py-class docutils literal notranslate"><span class="pre">Quad4R</span></code></a>, module <a class="reference internal" href="quad4r.html#module-pyfe3d.quad4r" title="pyfe3d.quad4r"><code class="xref py py-mod docutils literal notranslate"><span class="pre">pyfe3d.quad4r</span></code></a>, has the kinematics,
-interpolation and constitutive relation of <a class="reference internal" href="quad4.html#pyfe3d.quad4.Quad4" title="pyfe3d.quad4.Quad4"><code class="xref py py-class docutils literal notranslate"><span class="pre">Quad4</span></code></a>, see
+<p><a class="reference internal" href="quad4r.html#structfea.quad4r.Quad4R" title="structfea.quad4r.Quad4R"><code class="xref py py-class docutils literal notranslate"><span class="pre">Quad4R</span></code></a>, module <a class="reference internal" href="quad4r.html#module-structfea.quad4r" title="structfea.quad4r"><code class="xref py py-mod docutils literal notranslate"><span class="pre">structfea.quad4r</span></code></a>, has the kinematics,
+interpolation and constitutive relation of <a class="reference internal" href="quad4.html#structfea.quad4.Quad4" title="structfea.quad4.Quad4"><code class="xref py py-class docutils literal notranslate"><span class="pre">Quad4</span></code></a>, see
 <a class="reference internal" href="shell_formulation.html"><span class="doc">Shell elements: kinematics and formulation</span></a>, but integrates the membrane, coupling, bending
 and transverse shear terms with a single point at the centroid, <span class="math notranslate nohighlight">\(\xi =
 \eta = 0\)</span> with the weight 4, <span class="math notranslate nohighlight">\(4 \det \boldsymbol{J}_0\)</span> being the area <span class="math notranslate nohighlight">\(A\)</span>
 of a parallelogram. One point makes the internal forces and the stiffness
-matrices cheaper than those of <a class="reference internal" href="quad4.html#pyfe3d.quad4.Quad4" title="pyfe3d.quad4.Quad4"><code class="xref py py-class docutils literal notranslate"><span class="pre">Quad4</span></code></a>, and it leaves hourglass
+matrices cheaper than those of <a class="reference internal" href="quad4.html#structfea.quad4.Quad4" title="structfea.quad4.Quad4"><code class="xref py py-class docutils literal notranslate"><span class="pre">Quad4</span></code></a>, and it leaves hourglass
 modes, deformations with no strain at the centroid, which must be given
 stiffness. The strain energy is that of <a class="reference internal" href="shell_formulation.html#equation-sh-strain-energy">(5)</a> plus the
 hourglass energy <span class="math notranslate nohighlight">\(U_{hg}\)</span>:</p>
@@ -1083,8 +1083,8 @@ Leviathan (1994), without parameter;</p></li>
 <strong>artificial stiffness</strong> of Brockman (1987).</p></li>
 </ul>
 <p>The arguments <code class="docutils literal notranslate"><span class="pre">hgfactor_physical</span></code> and <code class="docutils literal notranslate"><span class="pre">hgfactor_membrane</span></code> of
-<a class="reference internal" href="quad4r.html#pyfe3d.quad4r.Quad4R.update_KC0" title="pyfe3d.quad4r.Quad4R.update_KC0"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Quad4R.update_KC0()</span></code></a>, <a class="reference internal" href="quad4r.html#pyfe3d.quad4r.Quad4R.update_probe_finte" title="pyfe3d.quad4r.Quad4R.update_probe_finte"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Quad4R.update_probe_finte()</span></code></a> and
-<a class="reference internal" href="quad4r.html#pyfe3d.quad4r.Quad4R.update_fint" title="pyfe3d.quad4r.Quad4R.update_fint"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Quad4R.update_fint()</span></code></a> multiply the two; <code class="docutils literal notranslate"><span class="pre">1.</span></code>, the default, is the
+<a class="reference internal" href="quad4r.html#structfea.quad4r.Quad4R.update_KC0" title="structfea.quad4r.Quad4R.update_KC0"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Quad4R.update_KC0()</span></code></a>, <a class="reference internal" href="quad4r.html#structfea.quad4r.Quad4R.update_probe_finte" title="structfea.quad4r.Quad4R.update_probe_finte"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Quad4R.update_probe_finte()</span></code></a> and
+<a class="reference internal" href="quad4r.html#structfea.quad4r.Quad4R.update_fint" title="structfea.quad4r.Quad4R.update_fint"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Quad4R.update_fint()</span></code></a> multiply the two; <code class="docutils literal notranslate"><span class="pre">1.</span></code>, the default, is the
 formulation described here, other values serve verification and
 sensitivity studies.</p>
 <section id="decomposition-of-the-bilinear-field">
@@ -1132,7 +1132,7 @@ stabilisation of Eq. (4.13), integrated exactly with <span class="math notransla
 <p>with <span class="math notranslate nohighlight">\(f_p\)</span> = <code class="docutils literal notranslate"><span class="pre">hgfactor_physical</span></code> and <span class="math notranslate nohighlight">\(\boldsymbol{A}_s\)</span> the matrix of
 <span class="math notranslate nohighlight">\(A_{55}\)</span>, <span class="math notranslate nohighlight">\(A_{45}\)</span> and <span class="math notranslate nohighlight">\(A_{44}\)</span> for <span class="math notranslate nohighlight">\(\gamma_{xz}\)</span> and <span class="math notranslate nohighlight">\(\gamma_{yz}\)</span>; the
 coupling of the constant and non-constant parts is omitted, as in the
-paper. On a parallelogram this is the transverse shear of <a class="reference internal" href="quad4.html#pyfe3d.quad4.Quad4" title="pyfe3d.quad4.Quad4"><code class="xref py py-class docutils literal notranslate"><span class="pre">Quad4</span></code></a>
+paper. On a parallelogram this is the transverse shear of <a class="reference internal" href="quad4.html#structfea.quad4.Quad4" title="structfea.quad4.Quad4"><code class="xref py py-class docutils literal notranslate"><span class="pre">Quad4</span></code></a>
 with two by two points, see <a class="reference internal" href="shell_quad4.html"><span class="doc">Quad4: assumed transverse shear strains (MITC4)</span></a>.</p>
 </section>
 <section id="physical-stabilisation-of-the-bending">
@@ -1158,7 +1158,7 @@ and <span class="math notranslate nohighlight">\(h_{,x} h_{,y}\)</span> over the
 points, and <span class="math notranslate nohighlight">\(D_{ij}\)</span> the entries of the bending stiffness with zero
 membrane forces, <span class="math notranslate nohighlight">\(\boldsymbol{D} - \boldsymbol{B} \boldsymbol{A}^{-1}
 \boldsymbol{B}\)</span>, which is <span class="math notranslate nohighlight">\(\boldsymbol{D}\)</span> for a symmetric laminate and
-does not depend on the <code class="docutils literal notranslate"><span class="pre">offset</span></code> of the <a class="reference internal" href="shellprop.html#pyfe3d.shellprop.ShellProp" title="pyfe3d.shellprop.ShellProp"><code class="xref py py-class docutils literal notranslate"><span class="pre">ShellProp</span></code></a>. On a
+does not depend on the <code class="docutils literal notranslate"><span class="pre">offset</span></code> of the <a class="reference internal" href="shellprop.html#structfea.shellprop.ShellProp" title="structfea.shellprop.ShellProp"><code class="xref py py-class docutils literal notranslate"><span class="pre">ShellProp</span></code></a>. On a
 parallelogram the one-point bending plus this stabilisation is the bending
 integrated with two by two points.</p>
 <p>Neither stabilisation has a parameter. The rigid-body motions and every
@@ -1186,7 +1186,7 @@ h_x = x_1 - x_2 + x_3 - x_4, \quad h_y = y_1 - y_2 + y_3 - y_4\]</div>
 correction terms in <span class="math notranslate nohighlight">\(h_x\)</span>, <span class="math notranslate nohighlight">\(h_y\)</span> vanishing for a parallelogram. The
 generalised stiffnesses of Brockman, <span class="math notranslate nohighlight">\(0.10 E t/(1 + 1/A)\)</span>, are not
 dimensionally homogeneous, and tend to the area <span class="math notranslate nohighlight">\(A\)</span> only for <span class="math notranslate nohighlight">\(A \ll 1\)</span> in
-the unit of length of the model; <code class="docutils literal notranslate"><span class="pre">pyfe3d</span></code> uses the area itself and,
+the unit of length of the model; <code class="docutils literal notranslate"><span class="pre">structfea</span></code> uses the area itself and,
 for a laminate, the membrane moduli of the extensional compliance
 <span class="math notranslate nohighlight">\(\boldsymbol{A}^{-1} = [a_{ij}]\)</span> in the element axes,</p>
 <div class="math notranslate nohighlight" id="equation-sh-brockman-moduli">
@@ -1202,7 +1202,7 @@ in-plane bending, and is not used. Neither form is free of locking in the
 in-plane bending of strips one element deep, e.g. 0.119, 0.033 and 0.064
 of the reference tip displacement of the straight cantilever of MacNeal
 and Harder (1985), 6 by 1 elements, on the regular, trapezoidal and
-parallelogram meshes; <a class="reference internal" href="quad4.html#pyfe3d.quad4.Quad4" title="pyfe3d.quad4.Quad4"><code class="xref py py-class docutils literal notranslate"><span class="pre">Quad4</span></code></a> does not lock there.</p>
+parallelogram meshes; <a class="reference internal" href="quad4.html#structfea.quad4.Quad4" title="structfea.quad4.Quad4"><code class="xref py py-class docutils literal notranslate"><span class="pre">Quad4</span></code></a> does not lock there.</p>
 </section>
 <section id="drilling-stiffness-without-enrichment">
 <h2>Drilling stiffness without enrichment<a class="headerlink" href="#drilling-stiffness-without-enrichment" title="Link to this heading">#</a></h2>
@@ -1210,23 +1210,23 @@ parallelogram meshes; <a class="reference internal" href="quad4.html#pyfe3d.quad
 the Hughes-Brezzi term, integrated with two by two points, with
 <span class="math notranslate nohighlight">\(\gamma_{r_z} = A_{66}\)</span> for <code class="docutils literal notranslate"><span class="pre">drilling_model</span> <span class="pre">=</span> <span class="pre">0</span></code> and <span class="math notranslate nohighlight">\(K6ROT \cdot
 10^{-6} A_{66}\)</span> otherwise, see <a class="reference internal" href="shell_drilling.html"><span class="doc">Drilling rotations</span></a>. Unlike
-<a class="reference internal" href="quad4.html#pyfe3d.quad4.Quad4" title="pyfe3d.quad4.Quad4"><code class="xref py py-class docutils literal notranslate"><span class="pre">Quad4</span></code></a> and <a class="reference internal" href="tria3r.html#pyfe3d.tria3r.Tria3R" title="pyfe3d.tria3r.Tria3R"><code class="xref py py-class docutils literal notranslate"><span class="pre">Tria3R</span></code></a>, the membrane is not enriched with
+<a class="reference internal" href="quad4.html#structfea.quad4.Quad4" title="structfea.quad4.Quad4"><code class="xref py py-class docutils literal notranslate"><span class="pre">Quad4</span></code></a> and <a class="reference internal" href="tria3r.html#structfea.tria3r.Tria3R" title="structfea.tria3r.Tria3R"><code class="xref py py-class docutils literal notranslate"><span class="pre">Tria3R</span></code></a>, the membrane is not enriched with
 the drilling rotations: the enrichment removes the excessive in-plane
 bending stiffness of the bilinear field, which the one-point integration
 already removes. On the skew membrane of Cook, reference 23.96, the tip
 displacement is 30.14, 24.66, 24.08 and 23.97 with 2x2 to 16x16
 elements, against 20.75, 22.83, 23.54 and 23.81 for the enriched
-<a class="reference internal" href="quad4.html#pyfe3d.quad4.Quad4" title="pyfe3d.quad4.Quad4"><code class="xref py py-class docutils literal notranslate"><span class="pre">Quad4</span></code></a>. An enrichment sampled at one point would leave the
+<a class="reference internal" href="quad4.html#structfea.quad4.Quad4" title="structfea.quad4.Quad4"><code class="xref py py-class docutils literal notranslate"><span class="pre">Quad4</span></code></a>. An enrichment sampled at one point would leave the
 spurious mode <span class="math notranslate nohighlight">\(u \propto x\)</span>, <span class="math notranslate nohighlight">\(v \propto -y\)</span>, <span class="math notranslate nohighlight">\(r_z \propto \boldsymbol{h}\)</span>,
 whose membrane strain at the centroid is cancelled by the enrichment, see
-the Notes of <a class="reference internal" href="quad4r.html#module-pyfe3d.quad4r" title="pyfe3d.quad4r"><code class="xref py py-mod docutils literal notranslate"><span class="pre">pyfe3d.quad4r</span></code></a>.</p>
+the Notes of <a class="reference internal" href="quad4r.html#module-structfea.quad4r" title="structfea.quad4r"><code class="xref py py-mod docutils literal notranslate"><span class="pre">structfea.quad4r</span></code></a>.</p>
 </section>
 <section id="geometric-stiffness">
 <h2>Geometric stiffness<a class="headerlink" href="#geometric-stiffness" title="Link to this heading">#</a></h2>
 <p>The membrane forces of <a class="reference internal" href="shell_formulation.html#equation-sh-kg">(12)</a> are integrated with two by two points,
 and the slopes of <span class="math notranslate nohighlight">\(w\)</span> are taken at the centroid, the single point of the
 curvatures and of the transverse shear in <code class="docutils literal notranslate"><span class="pre">KC0</span></code>, see
-<a class="reference internal" href="quad4r.html#pyfe3d.quad4r.Quad4R.update_KG" title="pyfe3d.quad4r.Quad4R.update_KG"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Quad4R.update_KG()</span></code></a>. The hourglass pattern <span class="math notranslate nohighlight">\(w = \xi \eta\)</span> then has no
+<a class="reference internal" href="quad4r.html#structfea.quad4r.Quad4R.update_KG" title="structfea.quad4r.Quad4R.update_KG"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Quad4R.update_KG()</span></code></a>. The hourglass pattern <span class="math notranslate nohighlight">\(w = \xi \eta\)</span> then has no
 geometric stiffness, as it has no stiffness in <code class="docutils literal notranslate"><span class="pre">KC0</span></code> besides the
 stabilisation of the transverse shear; with the slopes at the two by two
 points, a linear buckling analysis could return a spurious mode of <span class="math notranslate nohighlight">\(w\)</span>
@@ -1245,23 +1245,23 @@ term of the rigid offsets, see <a class="reference internal" href="element_choic
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><a class="reference internal" href="quad4r.html#pyfe3d.quad4r.Quad4R.update_KC0" title="pyfe3d.quad4r.Quad4R.update_KC0"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Quad4R.update_KC0()</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="quad4r.html#structfea.quad4r.Quad4R.update_KC0" title="structfea.quad4r.Quad4R.update_KC0"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Quad4R.update_KC0()</span></code></a></p></td>
 <td><p>one-point <a class="reference internal" href="shell_formulation.html#equation-sh-kc0">(9)</a>, <a class="reference internal" href="#equation-sh-bl94-shear-stab">(3)</a>,
 <a class="reference internal" href="#equation-sh-bl94-bending-stab">(5)</a>, <a class="reference internal" href="#equation-sh-brockman">(6)</a> and the drilling term</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="quad4r.html#pyfe3d.quad4r.Quad4R.update_fint" title="pyfe3d.quad4r.Quad4R.update_fint"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Quad4R.update_fint()</span></code></a>, <a class="reference internal" href="quad4r.html#pyfe3d.quad4r.Quad4R.update_probe_finte" title="pyfe3d.quad4r.Quad4R.update_probe_finte"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Quad4R.update_probe_finte()</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="quad4r.html#structfea.quad4r.Quad4R.update_fint" title="structfea.quad4r.Quad4R.update_fint"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Quad4R.update_fint()</span></code></a>, <a class="reference internal" href="quad4r.html#structfea.quad4r.Quad4R.update_probe_finte" title="structfea.quad4r.Quad4R.update_probe_finte"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Quad4R.update_probe_finte()</span></code></a></p></td>
 <td><p>gradient of the strain energy with the hourglass terms; with
 <code class="docutils literal notranslate"><span class="pre">nonlinear=1</span></code> the von Kármán terms of <a class="reference internal" href="shell_formulation.html#equation-sh-von-karman">(10)</a></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="quad4r.html#pyfe3d.quad4r.Quad4R.update_KCNL" title="pyfe3d.quad4r.Quad4R.update_KCNL"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Quad4R.update_KCNL()</span></code></a>, <a class="reference internal" href="quad4r.html#pyfe3d.quad4r.Quad4R.update_KG" title="pyfe3d.quad4r.Quad4R.update_KG"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Quad4R.update_KG()</span></code></a>,
-<a class="reference internal" href="quad4r.html#pyfe3d.quad4r.Quad4R.update_KG_given_stress" title="pyfe3d.quad4r.Quad4R.update_KG_given_stress"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Quad4R.update_KG_given_stress()</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="quad4r.html#structfea.quad4r.Quad4R.update_KCNL" title="structfea.quad4r.Quad4R.update_KCNL"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Quad4R.update_KCNL()</span></code></a>, <a class="reference internal" href="quad4r.html#structfea.quad4r.Quad4R.update_KG" title="structfea.quad4r.Quad4R.update_KG"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Quad4R.update_KG()</span></code></a>,
+<a class="reference internal" href="quad4r.html#structfea.quad4r.Quad4R.update_KG_given_stress" title="structfea.quad4r.Quad4R.update_KG_given_stress"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Quad4R.update_KG_given_stress()</span></code></a></p></td>
 <td><p><a class="reference internal" href="shell_formulation.html#equation-sh-tangent">(11)</a> and <a class="reference internal" href="shell_formulation.html#equation-sh-kg">(12)</a>, slopes at the centroid</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="quad4r.html#pyfe3d.quad4r.Quad4R.update_M" title="pyfe3d.quad4r.Quad4R.update_M"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Quad4R.update_M()</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="quad4r.html#structfea.quad4r.Quad4R.update_M" title="structfea.quad4r.Quad4R.update_M"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Quad4R.update_M()</span></code></a></p></td>
 <td><p>mass matrices, see <a class="reference internal" href="shell_mass.html"><span class="doc">Mass matrices of the shells</span></a></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="quad4r.html#pyfe3d.quad4r.Quad4R.update_KA_beta" title="pyfe3d.quad4r.Quad4R.update_KA_beta"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Quad4R.update_KA_beta()</span></code></a>, <a class="reference internal" href="quad4r.html#pyfe3d.quad4r.Quad4R.update_KA_gamma" title="pyfe3d.quad4r.Quad4R.update_KA_gamma"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Quad4R.update_KA_gamma()</span></code></a>,
-<a class="reference internal" href="quad4r.html#pyfe3d.quad4r.Quad4R.update_CA" title="pyfe3d.quad4r.Quad4R.update_CA"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Quad4R.update_CA()</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="quad4r.html#structfea.quad4r.Quad4R.update_KA_beta" title="structfea.quad4r.Quad4R.update_KA_beta"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Quad4R.update_KA_beta()</span></code></a>, <a class="reference internal" href="quad4r.html#structfea.quad4r.Quad4R.update_KA_gamma" title="structfea.quad4r.Quad4R.update_KA_gamma"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Quad4R.update_KA_gamma()</span></code></a>,
+<a class="reference internal" href="quad4r.html#structfea.quad4r.Quad4R.update_CA" title="structfea.quad4r.Quad4R.update_CA"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Quad4R.update_CA()</span></code></a></p></td>
 <td><p>piston theory, <a class="reference internal" href="shell_formulation.html#equation-sh-piston-matrices">(14)</a></p></td>
 </tr>
 </tbody>

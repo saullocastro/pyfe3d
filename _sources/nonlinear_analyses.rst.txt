@@ -6,7 +6,7 @@ equilibrium, e.g. the membrane stiffening of a plate under pressure, the
 softening of a compressed shell after buckling, or the snap-through of an
 arch, the equilibrium equations are non-linear in the displacements and
 are solved incrementally and iteratively. This chapter states the
-equations that pyfe3d solves, how a model is passed to the solvers, and how
+equations that structfea solves, how a model is passed to the solvers, and how
 to choose the solution method and the kinematics. The algorithms are in
 :doc:`newton_raphson_method` and :doc:`arc_length_methods`, the stopping
 test of the iterations in :doc:`convergence_criteria`, and the loads that
@@ -105,8 +105,8 @@ factor themselves; ``calc_kC()``, the linear stiffness matrix, gives the
 predictor of the first increment, the scaling of the arc length and the
 scaling of the convergence criterion; and the tangent stiffness matrix is
 ``calc_kC(c, NLgeom=True) + calc_kG(c, NLgeom=True)``, see
-:func:`pyfe3d.solver.callbacks.calc_kT`. A callable may declare the
-optional keyword arguments of :mod:`pyfe3d.solver.callbacks`, for loads
+:func:`structfea.solver.callbacks.calc_kT`. A callable may declare the
+optional keyword arguments of :mod:`structfea.solver.callbacks`, for loads
 that depend on the configuration or on the load factor, see
 :doc:`configuration_dependent_loads`. The ``Model`` class of
 ``tests/test_solver_nonlinear_static.py`` wraps a list of elements of one
@@ -131,12 +131,12 @@ selects how the load factor of each increment is set:
 
 - ``'NR'``, the default, load control: `\lambda` is prescribed at each
   increment and the iterations solve for `\boldsymbol{u}`, see
-  :func:`pyfe3d.solver.newton_raphson._solver_NR` and
+  :func:`structfea.solver.newton_raphson._solver_NR` and
   :doc:`newton_raphson_method`;
 - ``'arc_length_riks'`` and ``'arc_length_crisfield'``, path following:
   `\lambda` is an unknown of each increment, together with `\boldsymbol{u}`, and
   an arc-length constraint fixes the size of the increment, see
-  :func:`pyfe3d.solver.arc_length._solver_arc_length` and
+  :func:`structfea.solver.arc_length._solver_arc_length` and
   :doc:`arc_length_methods`.
 
 Both stop at the load factor 1.0 exactly, or earlier, keeping the
@@ -201,7 +201,7 @@ Choosing the kinematics
 
 The callables of the table above give the von Kármán kinematics of the
 elements. For large rotations, :class:`.CorotationalModel` of
-:mod:`pyfe3d.corotational` assembles a model in which each element is added
+:mod:`structfea.corotational` assembles a model in which each element is added
 with one of four kinematics, and provides the four callables of
 :class:`.Analysis`, which is used unchanged:
 
@@ -255,7 +255,7 @@ Log messages
 
 The solvers print the increments and, at each iteration, the largest
 absolute residual and the `\zeta` of Crisfield's criterion, with
-:mod:`pyfe3d.solver.logger`, unless ``silent=True`` is passed to
+:mod:`structfea.solver.logger`, unless ``silent=True`` is passed to
 :meth:`.Analysis.static`; the callables must accept ``silent``. The number
 of iterations per increment is the first diagnostic of a model: with a
 consistent tangent, two to four iterations per moderate increment, see

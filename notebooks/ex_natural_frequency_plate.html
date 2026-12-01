@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Natural frequency analysis of a plate &#8212; pyfe3d 0.12.3 documentation</title>
+    <title>Natural frequency analysis of a plate &#8212; structfea 0.12.4 documentation</title>
   
   
   
@@ -39,7 +39,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=56343b9b"></script>
+    <script src="../_static/documentation_options.js?v=9dbdab56"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
@@ -122,7 +122,7 @@
   
   
   
-    <p class="title logo__title">pyfe3d 0.12.3 documentation</p>
+    <p class="title logo__title">structfea 0.12.4 documentation</p>
   
 </a></div>
     
@@ -383,7 +383,7 @@
 
 <li class=" ">
   <a class="nav-link dropdown-item nav-internal" href="ex_nonlinear_static.html">
-    Non-linear static analysis with pyfe3d.solver
+    Non-linear static analysis with structfea.solver
   </a>
 </li>
 
@@ -404,7 +404,7 @@
 
 <li class=" ">
   <a class="nav-link dropdown-item nav-internal" href="tut-opt-topology.html">
-    Tutorial: topology optimisation using pyfe3d
+    Tutorial: topology optimisation using structfea
   </a>
 </li>
 
@@ -439,7 +439,7 @@
 
 <li class=" ">
   <a class="nav-link dropdown-item nav-internal" href="tut-nonlinear-benchmarks.html">
-    Tutorial: geometrically non-linear benchmarks with pyfe3d.solver
+    Tutorial: geometrically non-linear benchmarks with structfea.solver
   </a>
 </li>
 
@@ -836,7 +836,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="ex_nonlinear_static.html">
-    Non-linear static analysis with pyfe3d.solver
+    Non-linear static analysis with structfea.solver
   </a>
 </li>
 
@@ -857,7 +857,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="tut-opt-topology.html">
-    Tutorial: topology optimisation using pyfe3d
+    Tutorial: topology optimisation using structfea
   </a>
 </li>
 
@@ -892,7 +892,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="tut-nonlinear-benchmarks.html">
-    Tutorial: geometrically non-linear benchmarks with pyfe3d.solver
+    Tutorial: geometrically non-linear benchmarks with structfea.solver
   </a>
 </li>
 
@@ -1066,7 +1066,7 @@
                   
   <section id="Natural-frequency-analysis-of-a-plate">
 <h1>Natural frequency analysis of a plate<a class="headerlink" href="#Natural-frequency-analysis-of-a-plate" title="Link to this heading">#</a></h1>
-<p>Simply supported plates of <code class="docutils literal notranslate"><span class="pre">Quad4</span></code> elements, whose lowest natural frequencies are compared with the exact ones of Leissa (1969): first with the consistent mass matrix, with and without the equilibration of the diagonal done by <code class="docutils literal notranslate"><span class="pre">pyfe3d.solver.natural_frequency</span></code>, then with the three mass matrices of <code class="docutils literal notranslate"><span class="pre">Quad4</span></code>. The analysis is described in <a class="reference internal" href="../eigenvalue_analyses.html"><span class="doc">Linear buckling and natural frequencies</span></a> and the mass matrices in <a class="reference internal" href="../shell_mass.html"><span class="doc">Mass matrices of the shells</span></a>; the
+<p>Simply supported plates of <code class="docutils literal notranslate"><span class="pre">Quad4</span></code> elements, whose lowest natural frequencies are compared with the exact ones of Leissa (1969): first with the consistent mass matrix, with and without the equilibration of the diagonal done by <code class="docutils literal notranslate"><span class="pre">structfea.solver.natural_frequency</span></code>, then with the three mass matrices of <code class="docutils literal notranslate"><span class="pre">Quad4</span></code>. The analysis is described in <a class="reference internal" href="../eigenvalue_analyses.html"><span class="doc">Linear buckling and natural frequencies</span></a> and the mass matrices in <a class="reference internal" href="../shell_mass.html"><span class="doc">Mass matrices of the shells</span></a>; the
 full references are at the end of the notebook.</p>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[1]:
@@ -1078,9 +1078,9 @@ import matplotlib.pyplot as plt
 from numpy import isclose
 from scipy.sparse import coo_matrix
 
-from pyfe3d import DOF, DOUBLE, INT, Quad4, Quad4Data, Quad4Probe
-from pyfe3d.shellprop_utils import isotropic_plate
-from pyfe3d.solver import natural_frequency
+from structfea import DOF, DOUBLE, INT, Quad4, Quad4Data, Quad4Probe
+from structfea.shellprop_utils import isotropic_plate
+from structfea.solver import natural_frequency
 </pre></div>
 </div>
 </div>

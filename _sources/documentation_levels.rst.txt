@@ -1,7 +1,7 @@
 How the documentation is organised
 ==================================
 
-The documentation of ``pyfe3d`` is written in four cumulative levels, each
+The documentation of ``structfea`` is written in four cumulative levels, each
 with its own place, so that a reader, or a tool, can go from what a
 function does to why it does it without the levels repeating each other.
 

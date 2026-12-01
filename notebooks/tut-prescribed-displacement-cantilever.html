@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Tutorial: prescribed displacement at the tip of a cantilever &#8212; pyfe3d 0.12.3 documentation</title>
+    <title>Tutorial: prescribed displacement at the tip of a cantilever &#8212; structfea 0.12.4 documentation</title>
   
   
   
@@ -39,7 +39,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=56343b9b"></script>
+    <script src="../_static/documentation_options.js?v=9dbdab56"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
@@ -122,7 +122,7 @@
   
   
   
-    <p class="title logo__title">pyfe3d 0.12.3 documentation</p>
+    <p class="title logo__title">structfea 0.12.4 documentation</p>
   
 </a></div>
     
@@ -383,7 +383,7 @@
 
 <li class=" ">
   <a class="nav-link dropdown-item nav-internal" href="ex_nonlinear_static.html">
-    Non-linear static analysis with pyfe3d.solver
+    Non-linear static analysis with structfea.solver
   </a>
 </li>
 
@@ -404,7 +404,7 @@
 
 <li class=" ">
   <a class="nav-link dropdown-item nav-internal" href="tut-opt-topology.html">
-    Tutorial: topology optimisation using pyfe3d
+    Tutorial: topology optimisation using structfea
   </a>
 </li>
 
@@ -439,7 +439,7 @@
 
 <li class=" ">
   <a class="nav-link dropdown-item nav-internal" href="tut-nonlinear-benchmarks.html">
-    Tutorial: geometrically non-linear benchmarks with pyfe3d.solver
+    Tutorial: geometrically non-linear benchmarks with structfea.solver
   </a>
 </li>
 
@@ -836,7 +836,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="ex_nonlinear_static.html">
-    Non-linear static analysis with pyfe3d.solver
+    Non-linear static analysis with structfea.solver
   </a>
 </li>
 
@@ -857,7 +857,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="tut-opt-topology.html">
-    Tutorial: topology optimisation using pyfe3d
+    Tutorial: topology optimisation using structfea
   </a>
 </li>
 
@@ -892,7 +892,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="tut-nonlinear-benchmarks.html">
-    Tutorial: geometrically non-linear benchmarks with pyfe3d.solver
+    Tutorial: geometrically non-linear benchmarks with structfea.solver
   </a>
 </li>
 
@@ -1088,8 +1088,8 @@ import matplotlib.pyplot as plt
 import sympy as sp
 from scipy.sparse import csr_matrix
 
-from pyfe3d import DOF
-from pyfe3d.solver import solve, Analysis
+from structfea import DOF
+from structfea.solver import solve, Analysis
 from test_prescribed_displacement_linear import (cantilever_prop, cantilever,
     boundary_conditions, timoshenko_cantilever, tip_force, internal_forces)
 </pre></div>
@@ -1138,7 +1138,7 @@ w(x) = \frac{P}{E I}\left(\frac{L x^2}{2} - \frac{x^3}{6}\right)
 \[P = \frac{\delta}{\dfrac{L^3}{3 E I} + \dfrac{L}{k G A}}
 \quad \xrightarrow{k G A \to \infty} \quad
 P_{EB} = \frac{3 E I \delta}{L^3}\]</div>
-<p>the Euler-Bernoulli value. The clamp reactions balance it: the force <span class="math notranslate nohighlight">\(-P\)</span> along <span class="math notranslate nohighlight">\(Z\)</span> and the moment <span class="math notranslate nohighlight">\(M_Y = P L\)</span>, from the moment equilibrium about the clamp, <span class="math notranslate nohighlight">\(M_Y \boldsymbol{e}_Y + (L, 0, 0) \times (0, 0, P) = \boldsymbol{0}\)</span>. In pyfe3d the rotation about <span class="math notranslate nohighlight">\(Y\)</span> is <span class="math notranslate nohighlight">\(r_y = -\theta\)</span>, since the axial displacement of a point at the height <span class="math notranslate nohighlight">\(z\)</span> is <span class="math notranslate nohighlight">\(u + z r_y\)</span> (<em>Conventions</em>, sign conventions). The derivation is checked with SymPy, as in
+<p>the Euler-Bernoulli value. The clamp reactions balance it: the force <span class="math notranslate nohighlight">\(-P\)</span> along <span class="math notranslate nohighlight">\(Z\)</span> and the moment <span class="math notranslate nohighlight">\(M_Y = P L\)</span>, from the moment equilibrium about the clamp, <span class="math notranslate nohighlight">\(M_Y \boldsymbol{e}_Y + (L, 0, 0) \times (0, 0, P) = \boldsymbol{0}\)</span>. In structfea the rotation about <span class="math notranslate nohighlight">\(Y\)</span> is <span class="math notranslate nohighlight">\(r_y = -\theta\)</span>, since the axial displacement of a point at the height <span class="math notranslate nohighlight">\(z\)</span> is <span class="math notranslate nohighlight">\(u + z r_y\)</span> (<em>Conventions</em>, sign conventions). The derivation is checked with SymPy, as in
 <code class="docutils literal notranslate"><span class="pre">test_closed_form_timoshenko_cantilever</span></code> of the test file: the two constitutive equations and the clamp conditions are satisfied, and solving <span class="math notranslate nohighlight">\(w(L) = \delta\)</span> for <span class="math notranslate nohighlight">\(P\)</span> gives the tip reaction and its Euler-Bernoulli limit:</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[3]:
@@ -1184,7 +1184,7 @@ shear/bending flexibility 3EI/(L^2 kGA) = 0.0312
 <p>The dofs need not be reordered: the Boolean arrays select the blocks. The free dofs solve</p>
 <div class="math notranslate nohighlight">
 \[\boldsymbol{K}_{{C0}_{uu}} \boldsymbol{u}_u = \boldsymbol{f}_u - \boldsymbol{K}_{{C0}_{uk}} \boldsymbol{u}_k\]</div>
-<p>and the reactions follow from the second row of the partition, <span class="math notranslate nohighlight">\(\boldsymbol{K}_{{C0}_{ku}} \boldsymbol{u}_u + \boldsymbol{K}_{{C0}_{kk}} \boldsymbol{u}_k - \boldsymbol{f}_k\)</span>, equal to the internal forces of <code class="docutils literal notranslate"><span class="pre">update_fint</span></code> at the known dofs minus the loads applied there, <span class="math notranslate nohighlight">\(\boldsymbol{F}_{{int}_k} - \boldsymbol{f}_k\)</span>. These are Eqs. (4.43) and (4.45) of Bathe (2014), with the known set written <span class="math notranslate nohighlight">\(k\)</span>, as in pyfe3d.</p>
+<p>and the reactions follow from the second row of the partition, <span class="math notranslate nohighlight">\(\boldsymbol{K}_{{C0}_{ku}} \boldsymbol{u}_u + \boldsymbol{K}_{{C0}_{kk}} \boldsymbol{u}_k - \boldsymbol{f}_k\)</span>, equal to the internal forces of <code class="docutils literal notranslate"><span class="pre">update_fint</span></code> at the known dofs minus the loads applied there, <span class="math notranslate nohighlight">\(\boldsymbol{F}_{{int}_k} - \boldsymbol{f}_k\)</span>. These are Eqs. (4.43) and (4.45) of Bathe (2014), with the known set written <span class="math notranslate nohighlight">\(k\)</span>, as in structfea.</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[4]:
 </pre></div>

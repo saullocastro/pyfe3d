@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Conventions &#8212; pyfe3d 0.12.3 documentation</title>
+    <title>Conventions &#8212; structfea 0.12.4 documentation</title>
   
   
   
@@ -38,7 +38,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="_static/documentation_options.js?v=56343b9b"></script>
+    <script src="_static/documentation_options.js?v=9dbdab56"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
@@ -121,7 +121,7 @@
   
   
   
-    <p class="title logo__title">pyfe3d 0.12.3 documentation</p>
+    <p class="title logo__title">structfea 0.12.4 documentation</p>
   
 </a></div>
     
@@ -382,7 +382,7 @@
 
 <li class=" ">
   <a class="nav-link dropdown-item nav-internal" href="notebooks/ex_nonlinear_static.html">
-    Non-linear static analysis with pyfe3d.solver
+    Non-linear static analysis with structfea.solver
   </a>
 </li>
 
@@ -403,7 +403,7 @@
 
 <li class=" ">
   <a class="nav-link dropdown-item nav-internal" href="notebooks/tut-opt-topology.html">
-    Tutorial: topology optimisation using pyfe3d
+    Tutorial: topology optimisation using structfea
   </a>
 </li>
 
@@ -438,7 +438,7 @@
 
 <li class=" ">
   <a class="nav-link dropdown-item nav-internal" href="notebooks/tut-nonlinear-benchmarks.html">
-    Tutorial: geometrically non-linear benchmarks with pyfe3d.solver
+    Tutorial: geometrically non-linear benchmarks with structfea.solver
   </a>
 </li>
 
@@ -835,7 +835,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="notebooks/ex_nonlinear_static.html">
-    Non-linear static analysis with pyfe3d.solver
+    Non-linear static analysis with structfea.solver
   </a>
 </li>
 
@@ -856,7 +856,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="notebooks/tut-opt-topology.html">
-    Tutorial: topology optimisation using pyfe3d
+    Tutorial: topology optimisation using structfea
   </a>
 </li>
 
@@ -891,7 +891,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="notebooks/tut-nonlinear-benchmarks.html">
-    Tutorial: geometrically non-linear benchmarks with pyfe3d.solver
+    Tutorial: geometrically non-linear benchmarks with structfea.solver
   </a>
 </li>
 
@@ -1080,8 +1080,8 @@ e.g. <code class="docutils literal notranslate"><span class="pre">u[2::DOF]</spa
 array of size <code class="docutils literal notranslate"><span class="pre">3*M</span></code>, <span class="math notranslate nohighlight">\(X_1, Y_1, Z_1, X_2, ...\)</span>, where the elements read
 the coordinates of a node at the position <code class="docutils literal notranslate"><span class="pre">c1//2</span></code>, i.e. <code class="docutils literal notranslate"><span class="pre">3*pos</span></code>.</p>
 <p>The integer arrays of the sparse row and column indices must have the
-type <code class="docutils literal notranslate"><span class="pre">pyfe3d.INT</span></code>, the NumPy type of the C <code class="docutils literal notranslate"><span class="pre">long</span></code> of the platform, and
-the arrays of values the type <code class="docutils literal notranslate"><span class="pre">pyfe3d.DOUBLE</span></code>, see <a class="reference internal" href="api.html#module-pyfe3d" title="pyfe3d"><code class="xref py py-mod docutils literal notranslate"><span class="pre">pyfe3d</span></code></a>.</p>
+type <code class="docutils literal notranslate"><span class="pre">structfea.INT</span></code>, the NumPy type of the C <code class="docutils literal notranslate"><span class="pre">long</span></code> of the platform, and
+the arrays of values the type <code class="docutils literal notranslate"><span class="pre">structfea.DOUBLE</span></code>, see <a class="reference internal" href="api.html#module-structfea" title="structfea"><code class="xref py py-mod docutils literal notranslate"><span class="pre">structfea</span></code></a>.</p>
 </section>
 <section id="coordinate-systems">
 <h2>Coordinate systems<a class="headerlink" href="#coordinate-systems" title="Link to this heading">#</a></h2>
@@ -1123,25 +1123,25 @@ coordinates. The element axes are defined by <code class="docutils literal notra
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><a class="reference internal" href="beamc.html#pyfe3d.beamc.BeamC" title="pyfe3d.beamc.BeamC"><code class="xref py py-class docutils literal notranslate"><span class="pre">BeamC</span></code></a>, <a class="reference internal" href="beamlr.html#pyfe3d.beamlr.BeamLR" title="pyfe3d.beamlr.BeamLR"><code class="xref py py-class docutils literal notranslate"><span class="pre">BeamLR</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="beamc.html#structfea.beamc.BeamC" title="structfea.beamc.BeamC"><code class="xref py py-class docutils literal notranslate"><span class="pre">BeamC</span></code></a>, <a class="reference internal" href="beamlr.html#structfea.beamlr.BeamLR" title="structfea.beamlr.BeamLR"><code class="xref py py-class docutils literal notranslate"><span class="pre">BeamLR</span></code></a></p></td>
 <td><p>from node 1 to node 2</p></td>
 <td><p><span class="math notranslate nohighlight">\(x \times v_{xy}\)</span>, with the vector <code class="docutils literal notranslate"><span class="pre">vxyi,</span> <span class="pre">vxyj,</span> <span class="pre">vxyk</span></code> in the <span class="math notranslate nohighlight">\(xy\)</span>
 plane of the element, which must not be parallel to <span class="math notranslate nohighlight">\(x\)</span></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="spring.html#pyfe3d.spring.Spring" title="pyfe3d.spring.Spring"><code class="xref py py-class docutils literal notranslate"><span class="pre">Spring</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="spring.html#structfea.spring.Spring" title="structfea.spring.Spring"><code class="xref py py-class docutils literal notranslate"><span class="pre">Spring</span></code></a></p></td>
 <td><p>the vector <code class="docutils literal notranslate"><span class="pre">xi,</span> <span class="pre">xj,</span> <span class="pre">xk</span></code></p></td>
 <td><p><span class="math notranslate nohighlight">\(x \times v_{xy}\)</span>, as for the beams; the identity matrix by default</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="truss.html#pyfe3d.truss.Truss" title="pyfe3d.truss.Truss"><code class="xref py py-class docutils literal notranslate"><span class="pre">Truss</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="truss.html#structfea.truss.Truss" title="structfea.truss.Truss"><code class="xref py py-class docutils literal notranslate"><span class="pre">Truss</span></code></a></p></td>
 <td><p>from node 1 to node 2</p></td>
 <td><p>normal to <span class="math notranslate nohighlight">\(x\)</span> and to the cyclic permutation of its components</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="quad4.html#pyfe3d.quad4.Quad4" title="pyfe3d.quad4.Quad4"><code class="xref py py-class docutils literal notranslate"><span class="pre">Quad4</span></code></a>, <a class="reference internal" href="quad4r.html#pyfe3d.quad4r.Quad4R" title="pyfe3d.quad4r.Quad4R"><code class="xref py py-class docutils literal notranslate"><span class="pre">Quad4R</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="quad4.html#structfea.quad4.Quad4" title="structfea.quad4.Quad4"><code class="xref py py-class docutils literal notranslate"><span class="pre">Quad4</span></code></a>, <a class="reference internal" href="quad4r.html#structfea.quad4r.Quad4R" title="structfea.quad4r.Quad4R"><code class="xref py py-class docutils literal notranslate"><span class="pre">Quad4R</span></code></a></p></td>
 <td><p>along the sum of the diagonals <span class="math notranslate nohighlight">\(r_2 - r_4\)</span> and <span class="math notranslate nohighlight">\(r_3 - r_1\)</span></p></td>
 <td><p>along <span class="math notranslate nohighlight">\((r_2 - r_4) \times (r_3 - r_1)\)</span>, with <span class="math notranslate nohighlight">\(r_i\)</span> the position of
 node <span class="math notranslate nohighlight">\(i\)</span></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="tria3r.html#pyfe3d.tria3r.Tria3R" title="pyfe3d.tria3r.Tria3R"><code class="xref py py-class docutils literal notranslate"><span class="pre">Tria3R</span></code></a>, <a class="reference internal" href="tria3dsg.html#pyfe3d.tria3dsg.Tria3DSG" title="pyfe3d.tria3dsg.Tria3DSG"><code class="xref py py-class docutils literal notranslate"><span class="pre">Tria3DSG</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="tria3r.html#structfea.tria3r.Tria3R" title="structfea.tria3r.Tria3R"><code class="xref py py-class docutils literal notranslate"><span class="pre">Tria3R</span></code></a>, <a class="reference internal" href="tria3dsg.html#structfea.tria3dsg.Tria3DSG" title="structfea.tria3dsg.Tria3DSG"><code class="xref py py-class docutils literal notranslate"><span class="pre">Tria3DSG</span></code></a></p></td>
 <td><p>from node 1 to node 2</p></td>
 <td><p>the normal <span class="math notranslate nohighlight">\((r_2 - r_1) \times (r_3 - r_1)\)</span></p></td>
 </tr>
@@ -1151,8 +1151,8 @@ node <span class="math notranslate nohighlight">\(i\)</span></p></td>
 <p>and <span class="math notranslate nohighlight">\(y = z \times x\)</span> completes the right-handed system. The normal of a
 shell element, hence the side towards which its <code class="docutils literal notranslate"><span class="pre">offset</span></code> is positive,
 follows the node numbering: counterclockwise when
-seen from the tip of <span class="math notranslate nohighlight">\(z\)</span>, see the figures of <a class="reference internal" href="quad4.html#pyfe3d.quad4.Quad4" title="pyfe3d.quad4.Quad4"><code class="xref py py-class docutils literal notranslate"><span class="pre">Quad4</span></code></a> and
-<a class="reference internal" href="tria3r.html#pyfe3d.tria3r.Tria3R" title="pyfe3d.tria3r.Tria3R"><code class="xref py py-class docutils literal notranslate"><span class="pre">Tria3R</span></code></a>. Neighbouring elements numbered in the same sense have
+seen from the tip of <span class="math notranslate nohighlight">\(z\)</span>, see the figures of <a class="reference internal" href="quad4.html#structfea.quad4.Quad4" title="structfea.quad4.Quad4"><code class="xref py py-class docutils literal notranslate"><span class="pre">Quad4</span></code></a> and
+<a class="reference internal" href="tria3r.html#structfea.tria3r.Tria3R" title="structfea.tria3r.Tria3R"><code class="xref py py-class docutils literal notranslate"><span class="pre">Tria3R</span></code></a>. Neighbouring elements numbered in the same sense have
 their normals on the same side of the surface, so that a common <code class="docutils literal notranslate"><span class="pre">offset</span></code>
 or a quantity given along the element <span class="math notranslate nohighlight">\(z\)</span> axis refers to the same side.</p>
 <p>The laminate of a shell element is oriented by a material direction, the
@@ -1168,14 +1168,14 @@ material direction to the element axes is stored in <code class="docutils litera
 <ul class="simple">
 <li><p>The rotations follow the right-hand rule about the axes. In the element
 system of the shells, the displacements at a distance <span class="math notranslate nohighlight">\(z\)</span> from the
-reference surface are <span class="math notranslate nohighlight">\(u + z r_y\)</span> and <span class="math notranslate nohighlight">\(v - z r_x\)</span>, see <a class="reference internal" href="quad4.html#module-pyfe3d.quad4" title="pyfe3d.quad4"><code class="xref py py-mod docutils literal notranslate"><span class="pre">quad4</span></code></a>,
+reference surface are <span class="math notranslate nohighlight">\(u + z r_y\)</span> and <span class="math notranslate nohighlight">\(v - z r_x\)</span>, see <a class="reference internal" href="quad4.html#module-structfea.quad4" title="structfea.quad4"><code class="xref py py-mod docutils literal notranslate"><span class="pre">quad4</span></code></a>,
 and in the element system of the beams the displacements of the point
 <span class="math notranslate nohighlight">\((y, z)\)</span> of the cross section are <span class="math notranslate nohighlight">\(u - y r_z + z r_y\)</span>, <span class="math notranslate nohighlight">\(v - z r_x\)</span> and <span class="math notranslate nohighlight">\(w
-+ y r_x\)</span>, see <a class="reference internal" href="beamc.html#pyfe3d.beamc.BeamC" title="pyfe3d.beamc.BeamC"><code class="xref py py-class docutils literal notranslate"><span class="pre">BeamC</span></code></a>.</p></li>
++ y r_x\)</span>, see <a class="reference internal" href="beamc.html#structfea.beamc.BeamC" title="structfea.beamc.BeamC"><code class="xref py py-class docutils literal notranslate"><span class="pre">BeamC</span></code></a>.</p></li>
 <li><p>Forces and moments are positive along the positive axes, the external
 force vector and the internal force vector of <code class="docutils literal notranslate"><span class="pre">update_fint</span></code> alike. A
 pressure is a set of nodal forces given by the user.</p></li>
-<li><p>The residual of <a class="reference internal" href="solver_analysis.html#pyfe3d.solver.analysis.Analysis" title="pyfe3d.solver.analysis.Analysis"><code class="xref py py-class docutils literal notranslate"><span class="pre">Analysis</span></code></a> is <span class="math notranslate nohighlight">\(\boldsymbol{R} = \boldsymbol{F}_{int} -
+<li><p>The residual of <a class="reference internal" href="solver_analysis.html#structfea.solver.analysis.Analysis" title="structfea.solver.analysis.Analysis"><code class="xref py py-class docutils literal notranslate"><span class="pre">Analysis</span></code></a> is <span class="math notranslate nohighlight">\(\boldsymbol{R} = \boldsymbol{F}_{int} -
 \lambda \boldsymbol{F}_{ext}\)</span>, with the tangent stiffness matrix <span class="math notranslate nohighlight">\(\boldsymbol{K}_T = \partial
 \boldsymbol{R}/\partial \boldsymbol{u}\)</span>, such that the Newton-Raphson corrections solve
 <span class="math notranslate nohighlight">\(\boldsymbol{K}_T \delta \boldsymbol{u} = -\boldsymbol{R}\)</span>, and <span class="math notranslate nohighlight">\(\partial \boldsymbol{R}/\partial
@@ -1189,7 +1189,7 @@ and the frequency problem <span class="math notranslate nohighlight">\((\boldsym
 <h2>Shell elements<a class="headerlink" href="#shell-elements" title="Link to this heading">#</a></h2>
 <ul class="simple">
 <li><p><strong>Element vectors.</strong> The element displacements, e.g. <code class="docutils literal notranslate"><span class="pre">ue</span></code> of
-<a class="reference internal" href="quad4.html#pyfe3d.quad4.Quad4Probe" title="pyfe3d.quad4.Quad4Probe"><code class="xref py py-class docutils literal notranslate"><span class="pre">Quad4Probe</span></code></a>, and the internal forces <code class="docutils literal notranslate"><span class="pre">finte</span></code> are ordered node
+<a class="reference internal" href="quad4.html#structfea.quad4.Quad4Probe" title="structfea.quad4.Quad4Probe"><code class="xref py py-class docutils literal notranslate"><span class="pre">Quad4Probe</span></code></a>, and the internal forces <code class="docutils literal notranslate"><span class="pre">finte</span></code> are ordered node
 by node, <span class="math notranslate nohighlight">\(u, v, w, r_x, r_y, r_z\)</span> of node 1, then node 2, …, in element
 coordinates; the coordinates <code class="docutils literal notranslate"><span class="pre">xe</span></code> are <span class="math notranslate nohighlight">\(x, y, z\)</span> of each node.</p></li>
 <li><p><strong>Rotations.</strong> <span class="math notranslate nohighlight">\(r_x\)</span> and <span class="math notranslate nohighlight">\(r_y\)</span> are right-hand rotations about the
@@ -1202,12 +1202,12 @@ w_{,y} - r_x\)</span>.</p></li>
 <li><p><strong>Transverse shear.</strong> The strains, the stresses and the forces are
 ordered <span class="math notranslate nohighlight">\(\{\gamma_{yz}, \gamma_{xz}\}\)</span>, <span class="math notranslate nohighlight">\(\{\tau_{yz}, \tau_{xz}\}\)</span> and
 <span class="math notranslate nohighlight">\(\{Q_y, Q_x\}\)</span>, with <span class="math notranslate nohighlight">\(\boldsymbol{A}_{ts} = [[A_{44}, A_{45}], [A_{45},
-A_{55}]]\)</span>: index 4 for <span class="math notranslate nohighlight">\(yz\)</span> and 5 for <span class="math notranslate nohighlight">\(xz\)</span>, see <a class="reference internal" href="shellprop.html#pyfe3d.shellprop.ShellProp" title="pyfe3d.shellprop.ShellProp"><code class="xref py py-class docutils literal notranslate"><span class="pre">ShellProp</span></code></a>.</p></li>
+A_{55}]]\)</span>: index 4 for <span class="math notranslate nohighlight">\(yz\)</span> and 5 for <span class="math notranslate nohighlight">\(xz\)</span>, see <a class="reference internal" href="shellprop.html#structfea.shellprop.ShellProp" title="structfea.shellprop.ShellProp"><code class="xref py py-class docutils literal notranslate"><span class="pre">ShellProp</span></code></a>.</p></li>
 <li><p><strong>Stress resultants.</strong> <span class="math notranslate nohighlight">\(\boldsymbol{N} = \int \{\sigma_{xx},
 \sigma_{yy}, \tau_{xy}\} dz\)</span> and <span class="math notranslate nohighlight">\(\boldsymbol{M} = \int z \{\sigma_{xx},
 \sigma_{yy}, \tau_{xy}\} dz\)</span>, with <span class="math notranslate nohighlight">\(z\)</span> measured from the reference
 surface along the element normal; the laminate occupies <span class="math notranslate nohighlight">\(-h/2 + e \le z
-\le h/2 + e\)</span>, <span class="math notranslate nohighlight">\(e\)</span> the <code class="docutils literal notranslate"><span class="pre">offset</span></code> of the <a class="reference internal" href="shellprop.html#pyfe3d.shellprop.ShellProp" title="pyfe3d.shellprop.ShellProp"><code class="xref py py-class docutils literal notranslate"><span class="pre">ShellProp</span></code></a>. The
+\le h/2 + e\)</span>, <span class="math notranslate nohighlight">\(e\)</span> the <code class="docutils literal notranslate"><span class="pre">offset</span></code> of the <a class="reference internal" href="shellprop.html#structfea.shellprop.ShellProp" title="structfea.shellprop.ShellProp"><code class="xref py py-class docutils literal notranslate"><span class="pre">ShellProp</span></code></a>. The
 membrane forces <span class="math notranslate nohighlight">\(N_{xx}\)</span>, <span class="math notranslate nohighlight">\(N_{yy}\)</span>, <span class="math notranslate nohighlight">\(N_{xy}\)</span> given to
 <code class="docutils literal notranslate"><span class="pre">update_KG_given_stress</span></code> are in element coordinates.</p></li>
 <li><p><strong>Angles.</strong> The ply angles of <code class="docutils literal notranslate"><span class="pre">stack</span></code> are measured from the laminate
@@ -1215,14 +1215,14 @@ membrane forces <span class="math notranslate nohighlight">\(N_{xx}\)</span>, <s
 direction 1. The angle <span class="math notranslate nohighlight">\(\theta\)</span> from the element <span class="math notranslate nohighlight">\(x\)</span> axis to the material
 direction projected on the element, positive towards the element <span class="math notranslate nohighlight">\(y\)</span>
 axis, gives <code class="docutils literal notranslate"><span class="pre">m11</span> <span class="pre">=</span> <span class="pre">m22</span> <span class="pre">=</span></code> <span class="math notranslate nohighlight">\(\cos\theta\)</span> and <code class="docutils literal notranslate"><span class="pre">m21</span> <span class="pre">=</span> <span class="pre">-m12</span> <span class="pre">=</span></code>
-<span class="math notranslate nohighlight">\(\sin\theta\)</span>, see <a class="reference internal" href="shellprop.html#pyfe3d.shellprop.ShellProp.calc_constitutive_element" title="pyfe3d.shellprop.ShellProp.calc_constitutive_element"><code class="xref py py-meth docutils literal notranslate"><span class="pre">ShellProp.calc_constitutive_element()</span></code></a>.</p></li>
+<span class="math notranslate nohighlight">\(\sin\theta\)</span>, see <a class="reference internal" href="shellprop.html#structfea.shellprop.ShellProp.calc_constitutive_element" title="structfea.shellprop.ShellProp.calc_constitutive_element"><code class="xref py py-meth docutils literal notranslate"><span class="pre">ShellProp.calc_constitutive_element()</span></code></a>.</p></li>
 </ul>
 </section>
 <section id="units">
 <h2>Units<a class="headerlink" href="#units" title="Link to this heading">#</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">pyfe3d</span></code> has no units. The coordinates, the properties and the loads
+<p><code class="docutils literal notranslate"><span class="pre">structfea</span></code> has no units. The coordinates, the properties and the loads
 must use a consistent system of units, e.g. N, m, kg and s, or N, mm, t and
-s. The natural frequencies of <a class="reference internal" href="solver_eigen.html#pyfe3d.solver.eigen.natural_frequency" title="pyfe3d.solver.eigen.natural_frequency"><code class="xref py py-func docutils literal notranslate"><span class="pre">natural_frequency()</span></code></a> are then circular
+s. The natural frequencies of <a class="reference internal" href="solver_eigen.html#structfea.solver.eigen.natural_frequency" title="structfea.solver.eigen.natural_frequency"><code class="xref py py-func docutils literal notranslate"><span class="pre">natural_frequency()</span></code></a> are then circular
 frequencies, in rad/s, and the rotations are in radians. The dimension of
 each argument is given in the API documentation.</p>
 </section>

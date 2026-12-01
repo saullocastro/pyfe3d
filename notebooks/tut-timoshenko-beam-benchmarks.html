@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Tutorial: Timoshenko beam benchmarks with BeamC and BeamLR &#8212; pyfe3d 0.12.3 documentation</title>
+    <title>Tutorial: Timoshenko beam benchmarks with BeamC and BeamLR &#8212; structfea 0.12.4 documentation</title>
   
   
   
@@ -39,7 +39,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=56343b9b"></script>
+    <script src="../_static/documentation_options.js?v=9dbdab56"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
@@ -50,7 +50,7 @@
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="Tutorial: lumped mass matrices of the shells with an offset" href="tut-shell-lumped-mass.html" />
-    <link rel="prev" title="Tutorial: topology optimisation using pyfe3d" href="tut-opt-topology.html" />
+    <link rel="prev" title="Tutorial: topology optimisation using structfea" href="tut-opt-topology.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
@@ -122,7 +122,7 @@
   
   
   
-    <p class="title logo__title">pyfe3d 0.12.3 documentation</p>
+    <p class="title logo__title">structfea 0.12.4 documentation</p>
   
 </a></div>
     
@@ -383,7 +383,7 @@
 
 <li class=" ">
   <a class="nav-link dropdown-item nav-internal" href="ex_nonlinear_static.html">
-    Non-linear static analysis with pyfe3d.solver
+    Non-linear static analysis with structfea.solver
   </a>
 </li>
 
@@ -404,7 +404,7 @@
 
 <li class=" ">
   <a class="nav-link dropdown-item nav-internal" href="tut-opt-topology.html">
-    Tutorial: topology optimisation using pyfe3d
+    Tutorial: topology optimisation using structfea
   </a>
 </li>
 
@@ -439,7 +439,7 @@
 
 <li class=" ">
   <a class="nav-link dropdown-item nav-internal" href="tut-nonlinear-benchmarks.html">
-    Tutorial: geometrically non-linear benchmarks with pyfe3d.solver
+    Tutorial: geometrically non-linear benchmarks with structfea.solver
   </a>
 </li>
 
@@ -836,7 +836,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="ex_nonlinear_static.html">
-    Non-linear static analysis with pyfe3d.solver
+    Non-linear static analysis with structfea.solver
   </a>
 </li>
 
@@ -857,7 +857,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="tut-opt-topology.html">
-    Tutorial: topology optimisation using pyfe3d
+    Tutorial: topology optimisation using structfea
   </a>
 </li>
 
@@ -892,7 +892,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="tut-nonlinear-benchmarks.html">
-    Tutorial: geometrically non-linear benchmarks with pyfe3d.solver
+    Tutorial: geometrically non-linear benchmarks with structfea.solver
   </a>
 </li>
 
@@ -1066,7 +1066,7 @@
                   
   <section id="Tutorial:-Timoshenko-beam-benchmarks-with-BeamC-and-BeamLR">
 <h1>Tutorial: Timoshenko beam benchmarks with BeamC and BeamLR<a class="headerlink" href="#Tutorial:-Timoshenko-beam-benchmarks-with-BeamC-and-BeamLR" title="Link to this heading">#</a></h1>
-<p>Static deflections and natural frequencies of Timoshenko cantilevers computed with the two beam elements of pyfe3d and compared with published values:</p>
+<p>Static deflections and natural frequencies of Timoshenko cantilevers computed with the two beam elements of structfea and compared with published values:</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">BeamC</span></code>: consistent (interdependent) interpolation, cubic deflection and quadratic rotation that depend on the shear parameter, such that the element solves the homogeneous equilibrium equations of the Timoshenko beam exactly;</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">BeamLR</span></code>: linear interpolation of the deflection and of the rotation, with reduced integration of the transverse shear;</p></li>
@@ -1091,7 +1091,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 from scipy.optimize import brentq
 
-from pyfe3d.beamprop import BeamProp
+from structfea.beamprop import BeamProp
 from test_timoshenko_beam_literature import (bathe_prop, cantilever_tip,
                                              petyt_coefficients)
 import test_beamc_timoshenko_shape_functions as sf
@@ -1456,7 +1456,7 @@ forces.</p>
 <thead>
 <tr class="row-odd"><th class="head"><p>benchmark</p></th>
 <th class="head"><p>reference</p></th>
-<th class="head"><p>pyfe3d</p></th>
+<th class="head"><p>structfea</p></th>
 </tr>
 </thead>
 <tbody>
@@ -1498,7 +1498,7 @@ forces.</p>
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">Tutorial: topology optimisation using pyfe3d</p>
+        <p class="prev-next-title">Tutorial: topology optimisation using structfea</p>
       </div>
     </a>
     <a class="right-next"

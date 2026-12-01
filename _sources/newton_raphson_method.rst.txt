@@ -6,8 +6,8 @@ problem of :doc:`nonlinear_analyses` under load control: the load factor
 `\lambda` goes from zero to one in increments, and at each increment the
 equilibrium `\boldsymbol{R}(\boldsymbol{u}, \lambda) = \boldsymbol{0}` is solved for the
 configuration by Newton's method, with the solver
-:func:`pyfe3d.solver.newton_raphson._solver_NR` and the iterations of
-:func:`pyfe3d.solver.newton_raphson._NR_iterations`. The same iterations
+:func:`structfea.solver.newton_raphson._solver_NR` and the iterations of
+:func:`structfea.solver.newton_raphson._NR_iterations`. The same iterations
 correct the increments of the arc-length methods, see
 :doc:`arc_length_methods`.
 
@@ -40,7 +40,7 @@ iterations, which ``tests/test_solver_newton_raphson.py`` measures.
 
 The tangent stiffness matrix is factorized with the sparse LU
 factorization of :func:`scipy.sparse.linalg.splu`, valid for unsymmetric
-matrices, see :func:`pyfe3d.solver.static._factorize`: the load stiffness
+matrices, see :func:`structfea.solver.static._factorize`: the load stiffness
 of a follower load needs no symmetrisation. A singular tangent, e.g. at a
 limit point, does not raise; it stops the iterations of the step, which is
 then cut, see below.
@@ -70,7 +70,7 @@ Increments
 
 The increments of the load factor are controlled by the attributes of
 :class:`.Analysis` and by the module constants of
-:mod:`pyfe3d.solver.newton_raphson`:
+:mod:`structfea.solver.newton_raphson`:
 
 1. The first increment is ``an.initialInc``, 0.1 by default, and its
    predictor is the linear solution scaled by it, `\Delta \boldsymbol{u} = \Delta
@@ -94,7 +94,7 @@ The increments of the load factor are controlled by the attributes of
    that a completed analysis ends with ``an.increments[-1] == 1.``.
 
 A step fails when the iterations are stopped by
-:func:`pyfe3d.solver.newton_raphson._check_divergence` or by a singular
+:func:`structfea.solver.newton_raphson._check_divergence` or by a singular
 tangent. With `r_i` the norm of the residual at the iteration `i` of the
 step, in the norm of the convergence criterion, the iterations stop at
 iteration `j` when `r_j` is not finite; when ``an.maxNumIter``
@@ -134,7 +134,7 @@ chosen to reduce the merit function
 in the norm of the convergence criterion, the scaled norm
 `\|\cdot\|_{\boldsymbol{d}}` of Crisfield's criterion or the Euclidean norm,
 such that the line search and the convergence check measure the residual
-in the same way, see :func:`pyfe3d.solver.newton_raphson._norm`. Along a
+in the same way, see :func:`structfea.solver.newton_raphson._norm`. Along a
 Newton direction, `\phi'(0) = -2 \phi(0)` in any norm whose weights do not
 change along the line, exactly when `\boldsymbol{K}_T` is the exact Jacobian
 at `\boldsymbol{u}^{(i)}` and approximately with the modified method. The step
@@ -169,7 +169,7 @@ three differences: the quadratic interpolation is used at every reduction,
 instead of the cubic one from the second reduction on; the bound `0.5
 \eta` is imposed at the first reduction too; and the number of reductions
 is limited instead of the length of the step, see
-:func:`pyfe3d.solver.newton_raphson._NR_iterations`. The line search
+:func:`structfea.solver.newton_raphson._NR_iterations`. The line search
 safeguards the iterations when the full correction overshoots, e.g. with
 strongly non-linear springs or long increments; it does not make load
 control pass a limit point.

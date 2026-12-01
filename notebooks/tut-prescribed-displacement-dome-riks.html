@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Tutorial: shells pressed down by a prescribed displacement, Riks’ method &#8212; pyfe3d 0.12.3 documentation</title>
+    <title>Tutorial: shells pressed down by a prescribed displacement, Riks’ method &#8212; structfea 0.12.4 documentation</title>
   
   
   
@@ -39,7 +39,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=56343b9b"></script>
+    <script src="../_static/documentation_options.js?v=9dbdab56"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
@@ -122,7 +122,7 @@
   
   
   
-    <p class="title logo__title">pyfe3d 0.12.3 documentation</p>
+    <p class="title logo__title">structfea 0.12.4 documentation</p>
   
 </a></div>
     
@@ -383,7 +383,7 @@
 
 <li class=" ">
   <a class="nav-link dropdown-item nav-internal" href="ex_nonlinear_static.html">
-    Non-linear static analysis with pyfe3d.solver
+    Non-linear static analysis with structfea.solver
   </a>
 </li>
 
@@ -404,7 +404,7 @@
 
 <li class=" ">
   <a class="nav-link dropdown-item nav-internal" href="tut-opt-topology.html">
-    Tutorial: topology optimisation using pyfe3d
+    Tutorial: topology optimisation using structfea
   </a>
 </li>
 
@@ -439,7 +439,7 @@
 
 <li class=" ">
   <a class="nav-link dropdown-item nav-internal" href="tut-nonlinear-benchmarks.html">
-    Tutorial: geometrically non-linear benchmarks with pyfe3d.solver
+    Tutorial: geometrically non-linear benchmarks with structfea.solver
   </a>
 </li>
 
@@ -836,7 +836,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="ex_nonlinear_static.html">
-    Non-linear static analysis with pyfe3d.solver
+    Non-linear static analysis with structfea.solver
   </a>
 </li>
 
@@ -857,7 +857,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="tut-opt-topology.html">
-    Tutorial: topology optimisation using pyfe3d
+    Tutorial: topology optimisation using structfea
   </a>
 </li>
 
@@ -892,7 +892,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="tut-nonlinear-benchmarks.html">
-    Tutorial: geometrically non-linear benchmarks with pyfe3d.solver
+    Tutorial: geometrically non-linear benchmarks with structfea.solver
   </a>
 </li>
 
@@ -1066,16 +1066,16 @@
                   
   <section id="Tutorial:-shells-pressed-down-by-a-prescribed-displacement,-Riks'-method">
 <h1>Tutorial: shells pressed down by a prescribed displacement, Riks’ method<a class="headerlink" href="#Tutorial:-shells-pressed-down-by-a-prescribed-displacement,-Riks'-method" title="Link to this heading">#</a></h1>
-<p>Two shells are pressed down by a deflection prescribed at their centre, without any applied load, and the reaction is traced against the deflection with Riks’ arc-length method of <code class="docutils literal notranslate"><span class="pre">pyfe3d.solver</span></code>, with <code class="docutils literal notranslate"><span class="pre">Analysis(...,</span> <span class="pre">bu=bu,</span> <span class="pre">uk=uk)</span></code> and <code class="docutils literal notranslate"><span class="pre">calc_fext</span></code> returning zeros, see the user guide page <em>Non-linear static analyses</em>. The non-linear reaction is compared with the linear one and with published results:</p>
+<p>Two shells are pressed down by a deflection prescribed at their centre, without any applied load, and the reaction is traced against the deflection with Riks’ arc-length method of <code class="docutils literal notranslate"><span class="pre">structfea.solver</span></code>, with <code class="docutils literal notranslate"><span class="pre">Analysis(...,</span> <span class="pre">bu=bu,</span> <span class="pre">uk=uk)</span></code> and <code class="docutils literal notranslate"><span class="pre">calc_fext</span></code> returning zeros, see the user guide page <em>Non-linear static analyses</em>. The non-linear reaction is compared with the linear one and with published results:</p>
 <ol class="arabic simple">
 <li><p>A deep clamped spherical cap driven far past its inversion, the benchmark of Lyons, P. and Holsgrove, S., <em>Finite Element Benchmarks for 2D Beams and Axisymmetric Shells Involving Geometric Non-Linearity</em>, NAFEMS, 2005 (no DOI), whose reference values are tabulated in the open verification model COMSOL, <em>Spherical Cap with Central Point Load</em>, COMSOL Multiphysics 6.4, Application Library, Structural Mechanics Module, Verification Examples,
-<a class="reference external" href="https://doc.comsol.com/6.4/doc/com.comsol.help.models.sme.spherical_cap_with_central_point_load/models.sme.spherical_cap_with_central_point_load.pdf">doc.comsol.com</a>: the problem on p. 2, the reference values in Tables 1 to 4, pp. 6-7, the parameters and nondimensional variables on p. 9, the geometry on pp. 9-10 and the shell offset on p. 13. The whole path shows where the von Kármán strains of the pyfe3d shells stop being valid; a separate comparison is restricted to the moderate
+<a class="reference external" href="https://doc.comsol.com/6.4/doc/com.comsol.help.models.sme.spherical_cap_with_central_point_load/models.sme.spherical_cap_with_central_point_load.pdf">doc.comsol.com</a>: the problem on p. 2, the reference values in Tables 1 to 4, pp. 6-7, the parameters and nondimensional variables on p. 9, the geometry on pp. 9-10 and the shell offset on p. 13. The whole path shows where the von Kármán strains of the structfea shells stop being valid; a separate comparison is restricted to the moderate
 rotations.</p></li>
 <li><p>A hinged shallow spherical shell on a square base, whose snap-through stays within moderate rotations: Fig. 17 (p. 33) of Horrigmoe, G. and Bergan, P. G., Nonlinear analysis of free-form shells by flat finite elements, <em>Computer Methods in Applied Mechanics and Engineering</em>, 16(1), 11-35, 1978, <a class="reference external" href="https://doi.org/10.1016/0045-7825(78)90030-0">doi:10.1016/0045-7825(78)90030-0</a>, and Fig. 4 (p. 1688) of Bergan, P. G., Horrigmoe, G., Krakeland, B. and Soreide, T. H., Solution techniques for
 non-linear finite element problems, <em>International Journal for Numerical Methods in Engineering</em>, 12(11), 1677-1696, 1978, <a class="reference external" href="https://doi.org/10.1002/nme.1620121106">doi:10.1002/nme.1620121106</a>, both with the series solution of Leicester, R. H., Finite deformations of shallow shells, <em>Journal of the Engineering Mechanics Division, ASCE</em>, 94(EM6), 1409-1423, 1968 (not consulted here; read from the figures).</p></li>
 </ol>
 <p>The arc-length method is that of Riks, E., An incremental approach to the solution of snapping and buckling problems, <em>International Journal of Solids and Structures</em>, 15(7), 529-551, 1979, <a class="reference external" href="https://doi.org/10.1016/0020-7683(79)90081-7">doi:10.1016/0020-7683(79)90081-7</a>.</p>
-<p>The models are built by the functions of <code class="docutils literal notranslate"><span class="pre">tests/test_dome_prescribed_displacement.py</span></code>, which also runs the comparisons of this notebook as tests. Each case has one function returning its path for a given formulation, collected in the dictionary <code class="docutils literal notranslate"><span class="pre">FORMULATIONS</span></code>: the von Kármán strains of the elements, <code class="docutils literal notranslate"><span class="pre">cap_path</span></code> and <code class="docutils literal notranslate"><span class="pre">leicester_path</span></code>, and the co-rotational kinematics of <code class="docutils literal notranslate"><span class="pre">pyfe3d.corotational.CorotationalModel</span></code> with <code class="docutils literal notranslate"><span class="pre">kinematics='corotational'</span></code>, valid for large rotations with small
+<p>The models are built by the functions of <code class="docutils literal notranslate"><span class="pre">tests/test_dome_prescribed_displacement.py</span></code>, which also runs the comparisons of this notebook as tests. Each case has one function returning its path for a given formulation, collected in the dictionary <code class="docutils literal notranslate"><span class="pre">FORMULATIONS</span></code>: the von Kármán strains of the elements, <code class="docutils literal notranslate"><span class="pre">cap_path</span></code> and <code class="docutils literal notranslate"><span class="pre">leicester_path</span></code>, and the co-rotational kinematics of <code class="docutils literal notranslate"><span class="pre">structfea.corotational.CorotationalModel</span></code> with <code class="docutils literal notranslate"><span class="pre">kinematics='corotational'</span></code>, valid for large rotations with small
 strains, <code class="docutils literal notranslate"><span class="pre">cap_path_cr</span></code> and <code class="docutils literal notranslate"><span class="pre">leicester_path_cr</span></code>, both with <code class="docutils literal notranslate"><span class="pre">Quad4R</span></code>. The co-rotational paths are compared with the references in the sections <em>Large rotations: the co-rotational kinematics</em> of each case.</p>
 <p>The cells below run in about eight minutes.</p>
 <div class="nbinput nblast docutils container">
@@ -1091,9 +1091,9 @@ sys.path.insert(0, os.path.join('..', 'tests'))
 import numpy as np
 import matplotlib.pyplot as plt
 
-import pyfe3d
-from pyfe3d import DOF
-from pyfe3d.solver import solve
+import structfea
+from structfea import DOF
+from structfea.solver import solve
 from test_dome_prescribed_displacement import (CAP, TABLE_SHELL_REF,
     TABLE_SHELL_COMSOL16, TABLE_SOLID_REF, LEICESTER, LEICESTER_RISING,
     LEICESTER_UPPER, LEICESTER_LOWER, HORRIGMOE_LIMIT_LOADS, cap_model,
@@ -1290,8 +1290,8 @@ print('decreasing monotonically: Quad4 %s, Tria3R %s'
 decreasing monotonically: Quad4 True, Tria3R True
 </pre></div></div>
 </div>
-<p>Both elements converge monotonically, from above: <code class="docutils literal notranslate"><span class="pre">Quad4</span></code>, whose transverse shear uses the assumed strains of the MITC4 element at any thickness (see the Notes of <code class="docutils literal notranslate"><span class="pre">pyfe3d.quad4</span></code>), from 0.3802 with 8x8 cells to 0.3531 with 32x32, and <code class="docutils literal notranslate"><span class="pre">Tria3R</span></code> from 0.4107 to 0.3598, 1.9 % stiffer than <code class="docutils literal notranslate"><span class="pre">Quad4</span></code> on the finest mesh. <code class="docutils literal notranslate"><span class="pre">Tria3R</span></code> is used below, as in the tests. The slow decrease that remains is expected: under a point load the transverse shear force is <span class="math notranslate nohighlight">\(Q = F/(2 \pi r)\)</span> near the load, from
-the vertical equilibrium of a disc of radius <span class="math notranslate nohighlight">\(r\)</span>, so that with a finite transverse shear stiffness the shear deflection grows as <span class="math notranslate nohighlight">\(\ln r\)</span>, and the deflection under the load of a shear-deformable shell is singular; the mesh resolves it only logarithmically.</p>
+<p>Both elements converge monotonically, from above: <code class="docutils literal notranslate"><span class="pre">Quad4</span></code>, whose transverse shear uses the assumed strains of the MITC4 element at any thickness (see the Notes of <code class="docutils literal notranslate"><span class="pre">structfea.quad4</span></code>), from 0.3802 with 8x8 cells to 0.3531 with 32x32, and <code class="docutils literal notranslate"><span class="pre">Tria3R</span></code> from 0.4107 to 0.3598, 1.9 % stiffer than <code class="docutils literal notranslate"><span class="pre">Quad4</span></code> on the finest mesh. <code class="docutils literal notranslate"><span class="pre">Tria3R</span></code> is used below, as in the tests. The slow decrease that remains is expected: under a point load the transverse shear force is <span class="math notranslate nohighlight">\(Q = F/(2 \pi r)\)</span> near the load,
+from the vertical equilibrium of a disc of radius <span class="math notranslate nohighlight">\(r\)</span>, so that with a finite transverse shear stiffness the shear deflection grows as <span class="math notranslate nohighlight">\(\ln r\)</span>, and the deflection under the load of a shear-deformable shell is singular; the mesh resolves it only logarithmically.</p>
 </section>
 <section id="Riks'-arc-length-method">
 <h2>Riks’ arc-length method<a class="headerlink" href="#Riks'-arc-length-method" title="Link to this heading">#</a></h2>
@@ -1320,9 +1320,9 @@ for form in ['von Kármán']:
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-von Kármán, R = a        : 127 increments, last load factor 1.000, w/th = 30.00, linear slope 0.3740, 86 s
+von Kármán, R = a        : 127 increments, last load factor 1.000, w/th = 30.00, linear slope 0.3740, 89 s
     w/th increases monotonically: True
-von Kármán, R = a + th/2 : 127 increments, last load factor 1.000, w/th = 30.00, linear slope 0.3706, 86 s
+von Kármán, R = a + th/2 : 127 increments, last load factor 1.000, w/th = 30.00, linear slope 0.3706, 85 s
     w/th increases monotonically: True
 </pre></div></div>
 </div>
@@ -1367,7 +1367,7 @@ for i, (F, w) in enumerate(TABLE_SHELL_REF):
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>fig, ax = plt.subplots(figsize=(8, 5.5))
 for (k, p), c in zip(cap_paths.items(), ['C0', 'C1', 'C2', 'C3']):
     ax.plot(p['w'], p['F'], '-', color=c, lw=1.5,
-            label='pyfe3d %s, 16x16 Tria3R pairs, %s' % k)
+            label='structfea %s, 16x16 Tria3R pairs, %s' % k)
     ax.plot([0, 30], [0, 30*p['slope']], '--', color=c, lw=1,
             label='linear, %s' % k[1])
 ax.plot(TABLE_SHELL_REF[:, 1], TABLE_SHELL_REF[:, 0], 'ks', ms=7,
@@ -1393,9 +1393,9 @@ plt.show()
 <img alt="../_images/notebooks_tut-prescribed-displacement-dome-riks_13_0.png" src="../_images/notebooks_tut-prescribed-displacement-dome-riks_13_0.png" />
 </div>
 </div>
-<p>The non-linear reaction falls below the linear one from the start: the cap softens. Up to <span class="math notranslate nohighlight">\(w/t_h = 6.72\)</span> the path agrees with the reference; at <span class="math notranslate nohighlight">\(w/t_h = 13.64\)</span> it is more than 5 % below, then about 20 % below before the limit load of the reference, and pyfe3d does not find the steep stiffening of the inverted cap: the last reference point, <span class="math notranslate nohighlight">\(F_n = 3.705\)</span> at <span class="math notranslate nohighlight">\(w/t_h = 28.68\)</span>, is about twice the computed load. The solver itself reaches <span class="math notranslate nohighlight">\(w/t_h = 30\)</span>, the load factor 1.0;
-the departure comes from the kinematics of the elements.</p>
-<p>The shell elements of pyfe3d use the von Kármán membrane strains in the frame of each undeformed element, valid for moderate rotations, see <em>Choosing an element</em> and the cantilever under an end moment in <em>Geometrically non-linear benchmarks</em>. The rotations listed above exceed 30 degrees beyond <span class="math notranslate nohighlight">\(w/t_h \approx 7\)</span>, where the path starts to depart from the reference, and reach 85 degrees when the cap is inverted: far outside the range of the von Kármán strains, and a shell formulation for
+<p>The non-linear reaction falls below the linear one from the start: the cap softens. Up to <span class="math notranslate nohighlight">\(w/t_h = 6.72\)</span> the path agrees with the reference; at <span class="math notranslate nohighlight">\(w/t_h = 13.64\)</span> it is more than 5 % below, then about 20 % below before the limit load of the reference, and structfea does not find the steep stiffening of the inverted cap: the last reference point, <span class="math notranslate nohighlight">\(F_n = 3.705\)</span> at <span class="math notranslate nohighlight">\(w/t_h = 28.68\)</span>, is about twice the computed load. The solver itself reaches <span class="math notranslate nohighlight">\(w/t_h = 30\)</span>, the load factor
+1.0; the departure comes from the kinematics of the elements.</p>
+<p>The shell elements of structfea use the von Kármán membrane strains in the frame of each undeformed element, valid for moderate rotations, see <em>Choosing an element</em> and the cantilever under an end moment in <em>Geometrically non-linear benchmarks</em>. The rotations listed above exceed 30 degrees beyond <span class="math notranslate nohighlight">\(w/t_h \approx 7\)</span>, where the path starts to depart from the reference, and reach 85 degrees when the cap is inverted: far outside the range of the von Kármán strains, and a shell formulation for
 large rotations is needed for the whole path, see the co-rotational kinematics below. The largest circumferential displacement over the crown deflection, which vanishes for an axisymmetric deformation, and the deformed meridian, without amplification:</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[9]:
@@ -1458,7 +1458,7 @@ for (k, p), c in zip(cap_paths.items(), ['C0', 'C1', 'C2', 'C3']):
         TABLE_SHELL_REF[inside, 1], 100*TOL, ', '.join('%+.1f %%' % (100*r)
                                                        for r in rel[k][inside]))))
     m = p['w'] &lt;= 8.
-    ax.plot(p['w'][m], p['F'][m], '-', color=c, lw=1.5, label='pyfe3d %s, %s' % k)
+    ax.plot(p['w'][m], p['F'][m], '-', color=c, lw=1.5, label='structfea %s, %s' % k)
     ax.plot([0, 8], [0, 8*p['slope']], '--', color=c, lw=1, label='linear, %s' % k[1])
     ax2.plot(p['w'][m], p['rot'][m], '-', color=c, lw=1.5)
 ax.plot(TABLE_SHELL_REF[:2, 1], TABLE_SHELL_REF[:2, 0], 'ks', ms=7,
@@ -1523,9 +1523,9 @@ for n in [8, 12, 16, 24]:
 <div class="output_area docutils container">
 <div class="highlight"><pre>
  8x8  cells: F_n 0.3571 (+7.5 %), 0.6300 (+8.6 %), 3 s
-12x12 cells: F_n 0.3404 (+2.5 %), 0.5922 (+2.1 %), 9 s
-16x16 cells: F_n 0.3346 (+0.8 %), 0.5787 (-0.2 %), 21 s
-24x24 cells: F_n 0.3302 (-0.6 %), 0.5688 (-1.9 %), 67 s
+12x12 cells: F_n 0.3404 (+2.5 %), 0.5922 (+2.1 %), 10 s
+16x16 cells: F_n 0.3346 (+0.8 %), 0.5787 (-0.2 %), 23 s
+24x24 cells: F_n 0.3302 (-0.6 %), 0.5688 (-1.9 %), 66 s
 </pre></div></div>
 </div>
 <p>The loads decrease with the mesh, at <span class="math notranslate nohighlight">\(w/t_h = 6.72\)</span> by 6.0, 2.3 and 1.7 % at each refinement, and are within 5 % of the reference from 12x12 cells; with 8x8 cells they are 7.5 and 8.6 % too high. Measured separately from this notebook, 32x32 cells give <span class="math notranslate nohighlight">\(F_n = 0.3284\)</span> and <span class="math notranslate nohighlight">\(0.5650\)</span>, -1.1 and -2.6 %, with <span class="math notranslate nohighlight">\(R = a\)</span>, and <span class="math notranslate nohighlight">\(0.3253\)</span> and <span class="math notranslate nohighlight">\(0.5596\)</span>, -2.0 and -3.5 %, with <span class="math notranslate nohighlight">\(R = a + t_h/2\)</span>. The decrease slows down without stopping, as the linear crown stiffness above,
@@ -1610,8 +1610,8 @@ plt.show()
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-co-rotational, 12x12 Quad4R, R = a: 164 increments, last load factor 1.000, 91 s
-von Kármán, 12x12 Quad4R, R = a: 126 increments, 49 s
+co-rotational, 12x12 Quad4R, R = a: 164 increments, last load factor 1.000, 81 s
+von Kármán, 12x12 Quad4R, R = a: 126 increments, 43 s
 co-rotational: w/th decreases between 24.61 and 22.75
     w/th  F_n ref |           co-rotational, Quad4R |     von Kármán, Quad4R |     von Kármán, Tria3R
    2.326    0.332 |   0.3344    +0.7 %     14 deg |    +1.2 %            |    +0.8 %
@@ -1700,7 +1700,7 @@ rise above the mid-points of the edges 124.3 mm, above the corners 255.4 mm
 <section id="The-model-and-the-transverse-shear">
 <h2>The model and the transverse shear<a class="headerlink" href="#The-model-and-the-transverse-shear" title="Link to this heading">#</a></h2>
 <p>One quarter, <span class="math notranslate nohighlight">\(0 \le X, Y \le a\)</span>, with <span class="math notranslate nohighlight">\(n \times n\)</span> cells of the plan, the nodes on the sphere, each cell split into two <code class="docutils literal notranslate"><span class="pre">Tria3R</span></code>; the symmetry conditions of the cap on <span class="math notranslate nohighlight">\(X = 0\)</span> and <span class="math notranslate nohighlight">\(Y = 0\)</span>, <span class="math notranslate nohighlight">\(u = v = w = 0\)</span> on the edges <span class="math notranslate nohighlight">\(X = a\)</span> and <span class="math notranslate nohighlight">\(Y = a\)</span>, and the deflection of the crown prescribed up to 300 mm.</p>
-<p>This shell is thick, <span class="math notranslate nohighlight">\(R/h = 25.5\)</span> and <span class="math notranslate nohighlight">\(a/h = 7.9\)</span>, and the references use shallow shell theory, which neglects the transverse shear deformation, whereas the pyfe3d shells have the first-order shear deformation theory. Under a point load the shear deflection is singular, as explained for the cap, and with the actual transverse shear stiffness the central stiffness keeps decreasing with the mesh. The transverse shear stiffnesses <code class="docutils literal notranslate"><span class="pre">A44</span></code>, <code class="docutils literal notranslate"><span class="pre">A45</span></code> and <code class="docutils literal notranslate"><span class="pre">A55</span></code> of the <code class="docutils literal notranslate"><span class="pre">ShellProp</span></code>
+<p>This shell is thick, <span class="math notranslate nohighlight">\(R/h = 25.5\)</span> and <span class="math notranslate nohighlight">\(a/h = 7.9\)</span>, and the references use shallow shell theory, which neglects the transverse shear deformation, whereas the structfea shells have the first-order shear deformation theory. Under a point load the shear deflection is singular, as explained for the cap, and with the actual transverse shear stiffness the central stiffness keeps decreasing with the mesh. The transverse shear stiffnesses <code class="docutils literal notranslate"><span class="pre">A44</span></code>, <code class="docutils literal notranslate"><span class="pre">A45</span></code> and <code class="docutils literal notranslate"><span class="pre">A55</span></code> of the <code class="docutils literal notranslate"><span class="pre">ShellProp</span></code>
 multiplied by <code class="docutils literal notranslate"><span class="pre">shear_factor</span></code> approach the Kirchhoff hypothesis of the references. The linear central stiffness against the mesh and <code class="docutils literal notranslate"><span class="pre">shear_factor</span></code>:</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[14]:
@@ -1771,7 +1771,7 @@ for form in ['von Kármán']:
         print('    w increases monotonically: %s' % np.all(np.diff(p['w']) &gt; 0))
 p = leic_paths['von Kármán', 'Kirchhoff limit, shear_factor = 1000']
 (Pu, wu), (Pl, wl) = p['limits']
-print('%-38s %10s %10s %10s' % ('Kirchhoff limit, 32x32 cells', 'pyfe3d',
+print('%-38s %10s %10s %10s' % ('Kirchhoff limit, 32x32 cells', 'structfea',
                                 'Leicester', 'rel. diff.'))
 for name, v, ref in [('upper limit load [kN]', Pu, LEICESTER_UPPER[0]),
                      ('deflection at the upper limit [mm]', wu, LEICESTER_UPPER[1]),
@@ -1791,13 +1791,13 @@ print('Kirchhoff limit at the rising-branch points of Leicester:',
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-von Kármán, Kirchhoff limit, shear_factor = 1000: 65 increments, last load factor 1.000, 33 s
+von Kármán, Kirchhoff limit, shear_factor = 1000: 65 increments, last load factor 1.000, 32 s
     linear stiffness 0.8574 kN/mm; upper limit 49.70 kN at 141.6 mm (+0.9 %), lower limit 37.61 kN at 248.0 mm (+4.5 %); largest rotation 27.2 deg
     w increases monotonically: True
-von Kármán, shear_factor = 1: 74 increments, last load factor 1.000, 56 s
+von Kármán, shear_factor = 1: 74 increments, last load factor 1.000, 54 s
     linear stiffness 0.6886 kN/mm; upper limit 47.47 kN at 156.9 mm (-3.6 %), lower limit 34.65 kN at 257.7 mm (-3.8 %); largest rotation 26.7 deg
     w increases monotonically: True
-Kirchhoff limit, 32x32 cells               pyfe3d  Leicester rel. diff.
+Kirchhoff limit, 32x32 cells            structfea  Leicester rel. diff.
 upper limit load [kN]                       49.70      49.25      +0.9 %
 deflection at the upper limit [mm]         141.57     138.00      +2.6 %
 lower limit load [kN]                       37.61      36.00      +4.5 %
@@ -1812,7 +1812,7 @@ Kirchhoff limit at the rising-branch points of Leicester: 10.92 (10), 15.94 (15)
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>fig, ax = plt.subplots(figsize=(8, 5.5))
 for (k, p), c in zip(leic_paths.items(), ['C0', 'C1', 'C2', 'C3']):
-    ax.plot(p['w'], p['F'], '-', color=c, lw=1.5, label='pyfe3d %s, %s' % k)
+    ax.plot(p['w'], p['F'], '-', color=c, lw=1.5, label='structfea %s, %s' % k)
     ax.plot([0, 100], [0, 100*p['slope']], '--', color=c, lw=1, label='linear, %s' % k[1])
 ax.plot(LEICESTER_RISING[:, 1], LEICESTER_RISING[:, 0], 'ko', mfc='none',
         label='Leicester (1968), read from the figures')
@@ -1918,7 +1918,7 @@ print('total run time of the notebook: %.0f s' % (time.time() - T_START))
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-co-rotational, 16x16 Quad4R: 65 increments, 14 s
+co-rotational, 16x16 Quad4R: 65 increments, 13 s
 co-rotational, Quad4R      upper limit 50.38 kN at 136.7 mm (+2.3 %), lower limit 37.73 kN at 240.1 mm (+4.8 %); largest rotation 26.9 deg
                            last load factor 1.000, w increases monotonically: True
 von Kármán, Quad4R         upper limit 49.95 kN at 141.8 mm (+1.4 %), lower limit 38.09 kN at 245.3 mm (+5.8 %); largest rotation 27.1 deg
@@ -1938,7 +1938,7 @@ Leicester: upper limit 49.25 kN at 138 mm, lower limit 36.00 kN at 237 mm
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-total run time of the notebook: 557 s
+total run time of the notebook: 541 s
 </pre></div></div>
 </div>
 <p>The rotations of this shell stay below 27 degrees, and the co-rotational path is close to the von Kármán one with the same element and mesh: the upper limit load 0.9 % higher, 50.38 against 49.95 kN, and the lower one 0.9 % lower, 37.73 against 38.09 kN, both within the tolerances of Leicester’s solution, +2.3 % and +4.8 %. On this shallow shell the von Kármán strains are adequate, as concluded above; the 16x16 <code class="docutils literal notranslate"><span class="pre">Quad4R</span></code> mesh is coarser than the 32x32 <code class="docutils literal notranslate"><span class="pre">Tria3R</span></code> pairs, whose von Kármán limit
@@ -1950,8 +1950,8 @@ loads are +0.9 and +4.5 %.</p>
 <thead>
 <tr class="row-odd"><th class="head"><p>case</p></th>
 <th class="head"><p>reference</p></th>
-<th class="head"><p>pyfe3d, von Kármán strains</p></th>
-<th class="head"><p>pyfe3d, co-rotational, <code class="docutils literal notranslate"><span class="pre">Quad4R</span></code></p></th>
+<th class="head"><p>structfea, von Kármán strains</p></th>
+<th class="head"><p>structfea, co-rotational, <code class="docutils literal notranslate"><span class="pre">Quad4R</span></code></p></th>
 </tr>
 </thead>
 <tbody>

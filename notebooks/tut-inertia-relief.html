@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Tutorial: static analysis with inertia relief &#8212; pyfe3d 0.12.3 documentation</title>
+    <title>Tutorial: static analysis with inertia relief &#8212; structfea 0.12.4 documentation</title>
   
   
   
@@ -39,7 +39,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=56343b9b"></script>
+    <script src="../_static/documentation_options.js?v=9dbdab56"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
@@ -122,7 +122,7 @@
   
   
   
-    <p class="title logo__title">pyfe3d 0.12.3 documentation</p>
+    <p class="title logo__title">structfea 0.12.4 documentation</p>
   
 </a></div>
     
@@ -383,7 +383,7 @@
 
 <li class=" ">
   <a class="nav-link dropdown-item nav-internal" href="ex_nonlinear_static.html">
-    Non-linear static analysis with pyfe3d.solver
+    Non-linear static analysis with structfea.solver
   </a>
 </li>
 
@@ -404,7 +404,7 @@
 
 <li class=" ">
   <a class="nav-link dropdown-item nav-internal" href="tut-opt-topology.html">
-    Tutorial: topology optimisation using pyfe3d
+    Tutorial: topology optimisation using structfea
   </a>
 </li>
 
@@ -439,7 +439,7 @@
 
 <li class=" ">
   <a class="nav-link dropdown-item nav-internal" href="tut-nonlinear-benchmarks.html">
-    Tutorial: geometrically non-linear benchmarks with pyfe3d.solver
+    Tutorial: geometrically non-linear benchmarks with structfea.solver
   </a>
 </li>
 
@@ -836,7 +836,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="ex_nonlinear_static.html">
-    Non-linear static analysis with pyfe3d.solver
+    Non-linear static analysis with structfea.solver
   </a>
 </li>
 
@@ -857,7 +857,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="tut-opt-topology.html">
-    Tutorial: topology optimisation using pyfe3d
+    Tutorial: topology optimisation using structfea
   </a>
 </li>
 
@@ -892,7 +892,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="tut-nonlinear-benchmarks.html">
-    Tutorial: geometrically non-linear benchmarks with pyfe3d.solver
+    Tutorial: geometrically non-linear benchmarks with structfea.solver
   </a>
 </li>
 
@@ -1067,9 +1067,9 @@
   <section id="Tutorial:-static-analysis-with-inertia-relief">
 <h1>Tutorial: static analysis with inertia relief<a class="headerlink" href="#Tutorial:-static-analysis-with-inertia-relief" title="Link to this heading">#</a></h1>
 <p>A structure without supports, e.g. a launch vehicle or a spacecraft in flight, can move as a rigid body: its stiffness matrix is singular and the linear static solution cannot be applied as it stands. When the loads are not balanced, the free structure accelerates, and inertia relief balances the loads with the d’Alembert (inertia) forces of this rigid-body acceleration. The displacements are then computed relative to a statically determinate reference support, whose reactions vanish.</p>
-<p>The analysis is done by <code class="docutils literal notranslate"><span class="pre">pyfe3d.solver.apply_inertia_relief</span></code>, from the assembled stiffness matrix <code class="docutils literal notranslate"><span class="pre">KC0</span></code> and the mass matrix <code class="docutils literal notranslate"><span class="pre">M</span></code> of the elements’ <code class="docutils literal notranslate"><span class="pre">update_M</span></code>, see the user guide page <a class="reference internal" href="../inertia_relief.html"><span class="doc">Inertia relief</span></a>. This notebook verifies it in four cases:</p>
+<p>The analysis is done by <code class="docutils literal notranslate"><span class="pre">structfea.solver.apply_inertia_relief</span></code>, from the assembled stiffness matrix <code class="docutils literal notranslate"><span class="pre">KC0</span></code> and the mass matrix <code class="docutils literal notranslate"><span class="pre">M</span></code> of the elements’ <code class="docutils literal notranslate"><span class="pre">update_M</span></code>, see the user guide page <a class="reference internal" href="../inertia_relief.html"><span class="doc">Inertia relief</span></a>. This notebook verifies it in four cases:</p>
 <ol class="arabic simple">
-<li><p>three nodes joined by two springs, a singular system of rank 2, with balanced and unbalanced loads, a fictitious support and inertia relief, derived symbolically and solved with pyfe3d;</p></li>
+<li><p>three nodes joined by two springs, a singular system of rank 2, with balanced and unbalanced loads, a fictitious support and inertia relief, derived symbolically and solved with structfea;</p></li>
 <li><p>a chain of springs and point masses under unbalanced loads, with two reference supports;</p></li>
 <li><p>a free-free beam of 10 <code class="docutils literal notranslate"><span class="pre">BeamC</span></code> elements under a balanced load set, its own weight balanced by two point loads and opposite axial end forces;</p></li>
 <li><p>a free-free beam and a free-free bar under an end force, against closed-form solutions derived and checked with SymPy below.</p></li>
@@ -1083,9 +1083,9 @@ relative to the reference support;</p></li>
 <li><p>Cavaliere, F., Zlotnik, S., Sevilla, R., Larráyoz, X., Díez, P., Nonintrusive reduced order model for parametric solutions of inertia relief problems, <em>International Journal for Numerical Methods in Engineering</em>, 122(16), 4270-4291, 2021, <a class="reference external" href="https://doi.org/10.1002/nme.6702">doi:10.1002/nme.6702</a>, for inertia relief in general.</p></li>
 </ul>
 <p>The models and the same checks are in <code class="docutils literal notranslate"><span class="pre">tests/test_inertia_relief.py</span></code>, from which the model builders are imported below.</p>
-<section id="The-procedure-in-pyfe3d-notation">
-<h2>The procedure in pyfe3d notation<a class="headerlink" href="#The-procedure-in-pyfe3d-notation" title="Link to this heading">#</a></h2>
-<p>The degrees of freedom are partitioned as in the linear static analysis of pyfe3d, see the overview: <code class="docutils literal notranslate"><span class="pre">bu</span></code> selects the free degrees of freedom, set <span class="math notranslate nohighlight">\(u\)</span>, and <code class="docutils literal notranslate"><span class="pre">bk</span></code> the constrained ones, set <span class="math notranslate nohighlight">\(k\)</span>, with the prescribed values <code class="docutils literal notranslate"><span class="pre">uk</span></code>. The reference degrees of freedom of inertia relief, the r-set of Barnett et al. (1995, p. 6), belong here to <span class="math notranslate nohighlight">\(k\)</span>, and the remaining ones, their l-set, to <span class="math notranslate nohighlight">\(u\)</span>. In inertia relief, <code class="docutils literal notranslate"><span class="pre">bk</span></code> contains the reference degrees of freedom <code class="docutils literal notranslate"><span class="pre">bref</span></code>, with
+<section id="The-procedure-in-structfea-notation">
+<h2>The procedure in structfea notation<a class="headerlink" href="#The-procedure-in-structfea-notation" title="Link to this heading">#</a></h2>
+<p>The degrees of freedom are partitioned as in the linear static analysis of structfea, see the overview: <code class="docutils literal notranslate"><span class="pre">bu</span></code> selects the free degrees of freedom, set <span class="math notranslate nohighlight">\(u\)</span>, and <code class="docutils literal notranslate"><span class="pre">bk</span></code> the constrained ones, set <span class="math notranslate nohighlight">\(k\)</span>, with the prescribed values <code class="docutils literal notranslate"><span class="pre">uk</span></code>. The reference degrees of freedom of inertia relief, the r-set of Barnett et al. (1995, p. 6), belong here to <span class="math notranslate nohighlight">\(k\)</span>, and the remaining ones, their l-set, to <span class="math notranslate nohighlight">\(u\)</span>. In inertia relief, <code class="docutils literal notranslate"><span class="pre">bk</span></code> contains the reference degrees of freedom <code class="docutils literal notranslate"><span class="pre">bref</span></code>, with
 <code class="docutils literal notranslate"><span class="pre">uk</span> <span class="pre">=</span> <span class="pre">0</span></code>, plus any degree of freedom that the model itself constrains (<code class="docutils literal notranslate"><span class="pre">bfix</span></code> below, e.g. the rollers of a model along a line).</p>
 <p>The <span class="math notranslate nohighlight">\(n_r\)</span> rigid-body modes are the columns of <span class="math notranslate nohighlight">\(\boldsymbol{\Phi}\)</span>, <span class="math notranslate nohighlight">\(\boldsymbol{K}_{C0} \boldsymbol{\Phi} = \boldsymbol{0}\)</span>. A static solution <span class="math notranslate nohighlight">\(\boldsymbol{K}_{C0} \boldsymbol{u} = \boldsymbol{F}_{ext}\)</span> exists only when <span class="math notranslate nohighlight">\(\boldsymbol{\Phi}^\top \boldsymbol{F}_{ext} = \boldsymbol{0}\)</span>, i.e. when the resultant forces and moments vanish. With a statically determinate reference support, unit displacements at the reference degrees of freedom,
 <span class="math notranslate nohighlight">\(\boldsymbol{\Phi}_k = \boldsymbol{I}\)</span>, give the rigid-body modes from the stiffness matrix itself (Barnett et al. 1995, p. 6, Eq. (19)):</p>
@@ -1102,13 +1102,13 @@ relative to the reference support;</p></li>
 <div class="math notranslate nohighlight">
 \[\boldsymbol{K}_{{C0}_{uu}} \boldsymbol{u}_u = \boldsymbol{F}_{{ext}_u} - \boldsymbol{M}_u \boldsymbol{\Phi} \ddot{\boldsymbol{\alpha}}, \qquad \boldsymbol{u}_k = \boldsymbol{0}\]</div>
 <p>The reactions of the reference support are the residual at the reference degrees of freedom, <span class="math notranslate nohighlight">\(\boldsymbol{R}_k = (\boldsymbol{K}_{C0} \boldsymbol{u} -
-\boldsymbol{F}_{ext} - \boldsymbol{F}_I)_k\)</span>, as in Bathe (2014), Eq. (4.45), or <span class="math notranslate nohighlight">\(\boldsymbol{F}_{{int}_k} - \boldsymbol{f}_k\)</span> in the overview of pyfe3d. Since <span class="math notranslate nohighlight">\(\boldsymbol{R}_u = \boldsymbol{0}\)</span> and <span class="math notranslate nohighlight">\(\boldsymbol{\Phi}^\top
+\boldsymbol{F}_{ext} - \boldsymbol{F}_I)_k\)</span>, as in Bathe (2014), Eq. (4.45), or <span class="math notranslate nohighlight">\(\boldsymbol{F}_{{int}_k} - \boldsymbol{f}_k\)</span> in the overview of structfea. Since <span class="math notranslate nohighlight">\(\boldsymbol{R}_u = \boldsymbol{0}\)</span> and <span class="math notranslate nohighlight">\(\boldsymbol{\Phi}^\top
 \boldsymbol{K}_{C0} = \boldsymbol{0}\)</span>, premultiplying the residual by <span class="math notranslate nohighlight">\(\boldsymbol{\Phi}^\top\)</span> gives <span class="math notranslate nohighlight">\(\boldsymbol{\Phi}_k^\top \boldsymbol{R}_k =
 -\boldsymbol{\Phi}^\top (\boldsymbol{F}_{ext} + \boldsymbol{F}_I) =
 \boldsymbol{0}\)</span>, hence <span class="math notranslate nohighlight">\(\boldsymbol{R}_k = \boldsymbol{0}\)</span>: the reference support carries no load.</p>
 <p><strong>Choice of the reference support.</strong> Any set of <span class="math notranslate nohighlight">\(n_r\)</span> degrees of freedom whose rows <span class="math notranslate nohighlight">\(\boldsymbol{\Phi}_k\)</span> form a non-singular matrix, i.e. a statically determinate support, can be chosen: it suppresses the rigid-body modes without restraining any deformation. The displacements are measured relative to it, and so they change with the choice by a rigid-body motion <span class="math notranslate nohighlight">\(\boldsymbol{\Phi} \boldsymbol{\alpha}\)</span>, whereas the strains and internal forces do not. A support with more degrees
 of freedom than <span class="math notranslate nohighlight">\(n_r\)</span> is statically indeterminate and would carry reactions; one that does not suppress all the rigid-body modes leaves <span class="math notranslate nohighlight">\(\boldsymbol{K}_{{C0}_{uu}}\)</span> singular.</p>
-<p>These steps are implemented by <code class="docutils literal notranslate"><span class="pre">pyfe3d.solver.apply_inertia_relief</span></code>, which also checks that the reference support is statically determinate. Its argument <code class="docutils literal notranslate"><span class="pre">bfix</span></code> holds the degrees of freedom constrained by the model itself, which are excluded from <span class="math notranslate nohighlight">\(\boldsymbol{\Phi}\)</span>.</p>
+<p>These steps are implemented by <code class="docutils literal notranslate"><span class="pre">structfea.solver.apply_inertia_relief</span></code>, which also checks that the reference support is statically determinate. Its argument <code class="docutils literal notranslate"><span class="pre">bfix</span></code> holds the degrees of freedom constrained by the model itself, which are excluded from <span class="math notranslate nohighlight">\(\boldsymbol{\Phi}\)</span>.</p>
 <p>The small function below collects its results in a dictionary, with the d’Alembert forces <span class="math notranslate nohighlight">\(\boldsymbol{F}_I\)</span>, for the printouts of the cases.</p>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[1]:
@@ -1125,17 +1125,17 @@ import matplotlib.pyplot as plt
 from scipy.sparse import csc_matrix
 from scipy.sparse.linalg import spsolve
 
-from pyfe3d import DOF
+from structfea import DOF
 from test_inertia_relief import (spring_chain, point_masses, spring_forces,
                                  beam_prop, beam_model, geometric_rigid_modes,
                                  beam_end_forces, reference_dofs, chain_data)
 
 
-from pyfe3d.solver import apply_inertia_relief
+from structfea.solver import apply_inertia_relief
 
 
 def run_inertia_relief(KC0, M, fext, bref, bfix=None):
-    """Results of pyfe3d.solver.apply_inertia_relief, with the d'Alembert forces"""
+    """Results of structfea.solver.apply_inertia_relief, with the d'Alembert forces"""
     u, acc, Phi, R = apply_inertia_relief(KC0, M, fext, bref, bfix,
                                           return_reactions=True)
     finertia = -(M @ (Phi @ acc))         # d'Alembert (inertia) forces
@@ -1162,7 +1162,7 @@ u_2) = F_3\)</span>, and row 2 is minus their sum. They fix the elongations of t
 \[\begin{split}\boldsymbol{u} = \begin{Bmatrix} 0 \\ -F_1/k_1 \\ -F_1/k_1 + F_3/k_2 \end{Bmatrix}
 + \alpha \begin{Bmatrix} 1 \\ 1 \\ 1 \end{Bmatrix}\end{split}\]</div>
 <p>with an arbitrary amplitude <span class="math notranslate nohighlight">\(\alpha\)</span> of the rigid translation, which does not change the spring forces.</p>
-<p><strong>Fictitious support.</strong> Prescribing <span class="math notranslate nohighlight">\(\bar{u}_1 = 0\)</span>, a statically determinate support (in pyfe3d notation, <code class="docutils literal notranslate"><span class="pre">bref</span></code>, part of <code class="docutils literal notranslate"><span class="pre">bk</span></code>, is the <span class="math notranslate nohighlight">\(x\)</span> degree of freedom of node 1, and <code class="docutils literal notranslate"><span class="pre">bu</span></code> those of the nodes 2 and 3), the partition gives</p>
+<p><strong>Fictitious support.</strong> Prescribing <span class="math notranslate nohighlight">\(\bar{u}_1 = 0\)</span>, a statically determinate support (in structfea notation, <code class="docutils literal notranslate"><span class="pre">bref</span></code>, part of <code class="docutils literal notranslate"><span class="pre">bk</span></code>, is the <span class="math notranslate nohighlight">\(x\)</span> degree of freedom of node 1, and <code class="docutils literal notranslate"><span class="pre">bu</span></code> those of the nodes 2 and 3), the partition gives</p>
 <div class="math notranslate nohighlight">
 \[\begin{split}\boldsymbol{K}_{{C0}_{uu}} = \begin{bmatrix} k_1 + k_2 &amp; -k_2 \\ -k_2 &amp; k_2 \end{bmatrix},
 \qquad \det \boldsymbol{K}_{{C0}_{uu}} = k_1 k_2 &gt; 0,
@@ -1274,8 +1274,8 @@ F3 = F: k1 u2 = F*m_1/(m_1 + m_2 + m_3) , k2 (u3 - u2) = F*(m_1 + m_2)/(m_1 + m_
 reference at node 3: u - (u(reference at node 1) - u3 phi) = [0, 0, 0]
 </pre></div></div>
 </div>
-<p>The same model with pyfe3d: two <code class="docutils literal notranslate"><span class="pre">Spring</span></code> elements with <code class="docutils literal notranslate"><span class="pre">kxe</span></code> <span class="math notranslate nohighlight">\(= k_1\)</span> and <span class="math notranslate nohighlight">\(k_2\)</span>, the other degrees of freedom constrained (<code class="docutils literal notranslate"><span class="pre">bfix</span></code>), the point masses in a diagonal <span class="math notranslate nohighlight">\(\boldsymbol{M}\)</span>, with <span class="math notranslate nohighlight">\(k_1 = 2000\)</span> N/m, <span class="math notranslate nohighlight">\(k_2 = 500\)</span> N/m, <span class="math notranslate nohighlight">\(m_1 = 1\)</span> kg, <span class="math notranslate nohighlight">\(m_2 = 2\)</span> kg, <span class="math notranslate nohighlight">\(m_3 = 3\)</span> kg. First the fictitious support alone, <code class="docutils literal notranslate"><span class="pre">bref</span></code> without inertia forces, solved as a linear static analysis: for the balanced loads <span class="math notranslate nohighlight">\(F_1 = -5\)</span> N, <span class="math notranslate nohighlight">\(F_2 = 1\)</span> N, <span class="math notranslate nohighlight">\(F_3 = 4\)</span> N
-it gives <span class="math notranslate nohighlight">\(u_2 = 2.5\)</span> mm, <span class="math notranslate nohighlight">\(u_3 = 10.5\)</span> mm and <span class="math notranslate nohighlight">\(R_1 = 0\)</span>; for <span class="math notranslate nohighlight">\(F_1 = F_2 = 0\)</span>, <span class="math notranslate nohighlight">\(F_3 = F = 12\)</span> N, <span class="math notranslate nohighlight">\(u_2 = 6\)</span> mm, <span class="math notranslate nohighlight">\(u_3 = 30\)</span> mm and <span class="math notranslate nohighlight">\(R_1 =
+<p>The same model with structfea: two <code class="docutils literal notranslate"><span class="pre">Spring</span></code> elements with <code class="docutils literal notranslate"><span class="pre">kxe</span></code> <span class="math notranslate nohighlight">\(= k_1\)</span> and <span class="math notranslate nohighlight">\(k_2\)</span>, the other degrees of freedom constrained (<code class="docutils literal notranslate"><span class="pre">bfix</span></code>), the point masses in a diagonal <span class="math notranslate nohighlight">\(\boldsymbol{M}\)</span>, with <span class="math notranslate nohighlight">\(k_1 = 2000\)</span> N/m, <span class="math notranslate nohighlight">\(k_2 = 500\)</span> N/m, <span class="math notranslate nohighlight">\(m_1 = 1\)</span> kg, <span class="math notranslate nohighlight">\(m_2 = 2\)</span> kg, <span class="math notranslate nohighlight">\(m_3 = 3\)</span> kg. First the fictitious support alone, <code class="docutils literal notranslate"><span class="pre">bref</span></code> without inertia forces, solved as a linear static analysis: for the balanced loads <span class="math notranslate nohighlight">\(F_1 = -5\)</span> N, <span class="math notranslate nohighlight">\(F_2 = 1\)</span> N,
+<span class="math notranslate nohighlight">\(F_3 = 4\)</span> N it gives <span class="math notranslate nohighlight">\(u_2 = 2.5\)</span> mm, <span class="math notranslate nohighlight">\(u_3 = 10.5\)</span> mm and <span class="math notranslate nohighlight">\(R_1 = 0\)</span>; for <span class="math notranslate nohighlight">\(F_1 = F_2 = 0\)</span>, <span class="math notranslate nohighlight">\(F_3 = F = 12\)</span> N, <span class="math notranslate nohighlight">\(u_2 = 6\)</span> mm, <span class="math notranslate nohighlight">\(u_3 = 30\)</span> mm and <span class="math notranslate nohighlight">\(R_1 =
 -12\)</span> N. Then inertia relief, with two load sets: <span class="math notranslate nohighlight">\(F_1 = F_2 = 0\)</span>, <span class="math notranslate nohighlight">\(F_3 = F =
 12\)</span> N, for which <span class="math notranslate nohighlight">\(\ddot{\alpha} = 2\)</span> m/s<span class="math notranslate nohighlight">\(^2\)</span>, <span class="math notranslate nohighlight">\(u_2 = 1\)</span> mm and <span class="math notranslate nohighlight">\(u_3 =
 13\)</span> mm; and <span class="math notranslate nohighlight">\(F_1 = 3\)</span> N, <span class="math notranslate nohighlight">\(F_2 = -4\)</span> N, <span class="math notranslate nohighlight">\(F_3 = 10\)</span> N. The rank and the null space of the <span class="math notranslate nohighlight">\(3 \times 3\)</span> stiffness matrix of the <span class="math notranslate nohighlight">\(x\)</span> degrees of freedom are computed numerically.</p>
@@ -1340,7 +1340,7 @@ for Fs in ([0., 0., 12.], [3., -4., 10.]):
                   ('k2 (u3 - u2) [N], ref. %d' % (r + 1), Nsp[1], k2_*(u3 - u2))]
         table += [('u%d [mm], ref. %d' % (i + 1, r + 1), 1e3*o['u'][DOF*i], 1e3*uref[i])
                   for i in range(3) if i != r]
-    print('  %-26s %14s %14s %10s' % ('', 'pyfe3d', 'closed form', 'rel. diff.'))
+    print('  %-26s %14s %14s %10s' % ('', 'structfea', 'closed form', 'rel. diff.'))
     for lab, v, ref in table:
         print('  %-26s %14.8f %14.8f %10.1e' % (lab, v, ref, abs(v/ref - 1)))
 </pre></div>
@@ -1365,7 +1365,7 @@ fictitious support, F = [ 0.  0. 12.] N: u = [ 0.  6. 30.] mm, R1 = -1.2e+01 N (
 F = [ 0.  0. 12.] N, closed form: alpha_dd = 2.0000 m/s2, u2 = 1.0000 mm, u3 = 13.0000 mm
   reference node 1: Phi = [1. 1. 1.], alpha_dd = 2.0000, u = [ 0.  1. 13.] mm, spring forces = [2. 6.] N, R = 0.0e+00 N, Phi^T F_tot = 0.0e+00
   reference node 3: Phi = [1. 1. 1.], alpha_dd = 2.0000, u = [-13. -12.   0.] mm, spring forces = [2. 6.] N, R = 8.9e-16 N, Phi^T F_tot = 0.0e+00
-                                     pyfe3d    closed form rel. diff.
+                                  structfea    closed form rel. diff.
   alpha_dd [m/s2], ref. 1        2.00000000     2.00000000    0.0e+00
   k1 (u2 - u1) [N], ref. 1       2.00000000     2.00000000    0.0e+00
   k2 (u3 - u2) [N], ref. 1       6.00000000     6.00000000    0.0e+00
@@ -1380,7 +1380,7 @@ F = [ 0.  0. 12.] N, closed form: alpha_dd = 2.0000 m/s2, u2 = 1.0000 mm, u3 = 1
 F = [ 3. -4. 10.] N, closed form: alpha_dd = 1.5000 m/s2, u2 = -0.7500 mm, u3 = 10.2500 mm
   reference node 1: Phi = [1. 1. 1.], alpha_dd = 1.5000, u = [ 0.   -0.75 10.25] mm, spring forces = [-1.5  5.5] N, R = 0.0e+00 N, Phi^T F_tot = 0.0e+00
   reference node 3: Phi = [1. 1. 1.], alpha_dd = 1.5000, u = [-10.25 -11.     0.  ] mm, spring forces = [-1.5  5.5] N, R = 8.9e-16 N, Phi^T F_tot = 0.0e+00
-                                     pyfe3d    closed form rel. diff.
+                                  structfea    closed form rel. diff.
   alpha_dd [m/s2], ref. 1        1.50000000     1.50000000    0.0e+00
   k1 (u2 - u1) [N], ref. 1      -1.50000000    -1.50000000    0.0e+00
   k2 (u3 - u2) [N], ref. 1       5.50000000     5.50000000    2.2e-16
@@ -1686,7 +1686,7 @@ axial elongation u(L) - u(0) = 9.5238e-06 m, P L/(E A) = 9.5238e-06 m, relative 
 \frac{6 x}{L} - 2 \right)\)</span>, e.g. <span class="math notranslate nohighlight">\(\ddot{w}(0) = -2 P/(m L)\)</span> and <span class="math notranslate nohighlight">\(\ddot{w}(L) = 4 P/(m L)\)</span>, and the inertia load per unit length is linear in <span class="math notranslate nohighlight">\(x\)</span>:</p>
 <div class="math notranslate nohighlight">
 \[q(x) = -m \ddot{w}(x) = \frac{P}{L} \left( 2 - \frac{6 x}{L} \right)\]</div>
-<p>whose resultant, <span class="math notranslate nohighlight">\(-P\)</span>, and moment, <span class="math notranslate nohighlight">\(-P L\)</span> about <span class="math notranslate nohighlight">\(x = 0\)</span>, balance the end force. In pyfe3d’s convention, the rotation <span class="math notranslate nohighlight">\(r_y\)</span> moves the point <span class="math notranslate nohighlight">\(x\)</span> of the axis by <span class="math notranslate nohighlight">\(w = -x \, r_y\)</span>, so <span class="math notranslate nohighlight">\(\ddot{r}_y = -\ddot{\theta}\)</span>.</p>
+<p>whose resultant, <span class="math notranslate nohighlight">\(-P\)</span>, and moment, <span class="math notranslate nohighlight">\(-P L\)</span> about <span class="math notranslate nohighlight">\(x = 0\)</span>, balance the end force. In structfea’s convention, the rotation <span class="math notranslate nohighlight">\(r_y\)</span> moves the point <span class="math notranslate nohighlight">\(x\)</span> of the axis by <span class="math notranslate nohighlight">\(w = -x \, r_y\)</span>, so <span class="math notranslate nohighlight">\(\ddot{r}_y = -\ddot{\theta}\)</span>.</p>
 <p>The deflection relative to the reference support follows from the Timoshenko beam with the strains of <code class="docutils literal notranslate"><span class="pre">BeamC</span></code>, curvature <span class="math notranslate nohighlight">\(r_y'\)</span> and shear strain <span class="math notranslate nohighlight">\(\gamma
 = w' + r_y\)</span>. The stationarity of <span class="math notranslate nohighlight">\(\Pi = \int_0^L \left[ \frac{E I}{2}
 r_y'^2 + \frac{G A}{2} (w' + r_y)^2 - q w \right] dx - P w(L)\)</span> gives, with the shear force <span class="math notranslate nohighlight">\(Q = G A (w' + r_y)\)</span>,</p>
@@ -1820,7 +1820,7 @@ for choice in ('clamp', 'pin-roller'):
     else:
         ne = [('w_dd(0) [m/s2]', out['acc'][2], -2*P4/(m4*L4)),
               ('w_dd(L) [m/s2]', out['acc'][5], 4*P4/(m4*L4))]
-    print('  %-18s %12s %12s %10s' % ('', 'pyfe3d', 'Newton-Euler', 'rel. diff.'))
+    print('  %-18s %12s %12s %10s' % ('', 'structfea', 'Newton-Euler', 'rel. diff.'))
     for lab, v, ref in ne:
         print('  %-18s %12.6f %12.6f %10.1e' % (lab, v, ref, abs(v/ref - 1)))
 print('\nshear deflection max |M/(G A)| / max |w_clamp| = %.1e'
@@ -1849,7 +1849,7 @@ reference support: clamp
     1.80     0.45965417     0.45965417    16.200000    16.200000
     2.00     0.60952381     0.60952381    -0.000000    -0.000000
   relative error: w 1.1e-13, M 1.4e-13
-                           pyfe3d Newton-Euler rel. diff.
+                        structfea Newton-Euler rel. diff.
   w_dd(0) [m/s2]       -12.738854   -12.738854    1.0e-14
   ry_dd(0) [rad/s2]    -19.108280   -19.108280    4.5e-14
 reference support: pin-roller
@@ -1868,7 +1868,7 @@ reference support: pin-roller
     1.80    -0.08891726    -0.08891726    16.200000    16.200000
     2.00     0.00000000    -0.00000000     0.000000    -0.000000
   relative error: w 3.1e-14, M 4.2e-14
-                           pyfe3d Newton-Euler rel. diff.
+                        structfea Newton-Euler rel. diff.
   w_dd(0) [m/s2]       -12.738854   -12.738854    5.3e-14
   w_dd(L) [m/s2]        25.477707    25.477707    4.0e-14
 
@@ -1991,7 +1991,7 @@ relative difference: u_dd 1.1e-16, u 2.2e-16, N_e 2.9e-15, N at the nodes (end f
 <section id="Summary">
 <h2>Summary<a class="headerlink" href="#Summary" title="Link to this heading">#</a></h2>
 <ul class="simple">
-<li><p>The inertia-relief procedure, built from <code class="docutils literal notranslate"><span class="pre">KC0</span></code> and <code class="docutils literal notranslate"><span class="pre">M</span></code> with the partition <code class="docutils literal notranslate"><span class="pre">bu</span></code>/<code class="docutils literal notranslate"><span class="pre">bk</span></code> of pyfe3d, reproduces the closed form of the three-node example, its rigid-body acceleration <span class="math notranslate nohighlight">\((F_1 + F_2 + F_3)/(m_1 + m_2 + m_3)\)</span> and its displacements, to round-off; with balanced loads, the fictitious support alone gives the same solution and no reaction, with unbalanced loads a reaction equal to minus the resultant.</p></li>
+<li><p>The inertia-relief procedure, built from <code class="docutils literal notranslate"><span class="pre">KC0</span></code> and <code class="docutils literal notranslate"><span class="pre">M</span></code> with the partition <code class="docutils literal notranslate"><span class="pre">bu</span></code>/<code class="docutils literal notranslate"><span class="pre">bk</span></code> of structfea, reproduces the closed form of the three-node example, its rigid-body acceleration <span class="math notranslate nohighlight">\((F_1 + F_2 + F_3)/(m_1 + m_2 + m_3)\)</span> and its displacements, to round-off; with balanced loads, the fictitious support alone gives the same solution and no reaction, with unbalanced loads a reaction equal to minus the resultant.</p></li>
 <li><p>In every case, the loads with the d’Alembert forces satisfy <span class="math notranslate nohighlight">\(\boldsymbol{\Phi}^\top \boldsymbol{F}_{tot} = \boldsymbol{0}\)</span> and the reference support carries no reaction.</p></li>
 <li><p>For a balanced load set (case 3), the rigid-body accelerations vanish and inertia relief is the fictitious-support solution of the singular static problem.</p></li>
 <li><p>The displacements depend on the reference support, by a rigid-body motion; the spring forces, bending moments and axial forces do not (cases 1, 2 and 3).</p></li>
@@ -2047,7 +2047,7 @@ relative difference: u_dd 1.1e-16, u 2.2e-16, N_e 2.9e-15, N at the nodes (end f
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#The-procedure-in-pyfe3d-notation">The procedure in pyfe3d notation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#The-procedure-in-structfea-notation">The procedure in structfea notation</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Case-1:-three-nodes-joined-by-two-springs">Case 1: three nodes joined by two springs</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Case-2:-a-chain-of-springs-and-point-masses">Case 2: a chain of springs and point masses</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Case-3:-a-free-free-beam-under-a-balanced-load-set">Case 3: a free-free beam under a balanced load set</a></li>

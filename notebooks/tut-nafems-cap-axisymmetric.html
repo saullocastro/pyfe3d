@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Tutorial: NAFEMS spherical cap restricted to axisymmetric deformations &#8212; pyfe3d 0.12.3 documentation</title>
+    <title>Tutorial: NAFEMS spherical cap restricted to axisymmetric deformations &#8212; structfea 0.12.4 documentation</title>
   
   
   
@@ -39,7 +39,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=56343b9b"></script>
+    <script src="../_static/documentation_options.js?v=9dbdab56"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
@@ -122,7 +122,7 @@
   
   
   
-    <p class="title logo__title">pyfe3d 0.12.3 documentation</p>
+    <p class="title logo__title">structfea 0.12.4 documentation</p>
   
 </a></div>
     
@@ -383,7 +383,7 @@
 
 <li class=" ">
   <a class="nav-link dropdown-item nav-internal" href="ex_nonlinear_static.html">
-    Non-linear static analysis with pyfe3d.solver
+    Non-linear static analysis with structfea.solver
   </a>
 </li>
 
@@ -404,7 +404,7 @@
 
 <li class=" ">
   <a class="nav-link dropdown-item nav-internal" href="tut-opt-topology.html">
-    Tutorial: topology optimisation using pyfe3d
+    Tutorial: topology optimisation using structfea
   </a>
 </li>
 
@@ -439,7 +439,7 @@
 
 <li class=" ">
   <a class="nav-link dropdown-item nav-internal" href="tut-nonlinear-benchmarks.html">
-    Tutorial: geometrically non-linear benchmarks with pyfe3d.solver
+    Tutorial: geometrically non-linear benchmarks with structfea.solver
   </a>
 </li>
 
@@ -836,7 +836,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="ex_nonlinear_static.html">
-    Non-linear static analysis with pyfe3d.solver
+    Non-linear static analysis with structfea.solver
   </a>
 </li>
 
@@ -857,7 +857,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="tut-opt-topology.html">
-    Tutorial: topology optimisation using pyfe3d
+    Tutorial: topology optimisation using structfea
   </a>
 </li>
 
@@ -892,7 +892,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="tut-nonlinear-benchmarks.html">
-    Tutorial: geometrically non-linear benchmarks with pyfe3d.solver
+    Tutorial: geometrically non-linear benchmarks with structfea.solver
   </a>
 </li>
 
@@ -1074,7 +1074,7 @@ co-rotational shell elements are restricted to the axisymmetric deformations wit
 <a class="reference external" href="https://doc.comsol.com/6.4/doc/com.comsol.help.models.sme.spherical_cap_with_central_point_load/models.sme.spherical_cap_with_central_point_load.pdf">doc.comsol.com</a>: the problem on p. 2, a 2D axisymmetric model (Model Wizard, p. 9), the parameters and nondimensional variables on p. 9, the reference and COMSOL shell results in Tables 3 and 4, p. 7, and the COMSOL shell with 16 elements in Fig. 3, p. 5, whose annotations give the crown load at the crown displacements -4.7, -5.2 and -5.8 m
 (Results, pp. 21-22). The shell of COMSOL has the mid-surface radius <span class="math notranslate nohighlight">\(a + t_h/2\)</span>: its arc has the radius <span class="math notranslate nohighlight">\(a + t_h\)</span> with a layer of thickness <span class="math notranslate nohighlight">\(t_h\)</span> inwards (Geometry 1, p. 10), and the shell is offset to put its top surface on that arc (Thickness and Offset 1, pp. 13-14).</p></li>
 <li><p>Riks, E., An incremental approach to the solution of snapping and buckling problems, <em>International Journal of Solids and Structures</em>, 15(7), 529-551, 1979, <a class="reference external" href="https://doi.org/10.1016/0020-7683(79)90081-7">doi:10.1016/0020-7683(79)90081-7</a>, the arc-length method.</p></li>
-<li><p>Felippa, C. A. and Haugen, B., A unified formulation of small-strain corotational finite elements: I. Theory, <em>Computer Methods in Applied Mechanics and Engineering</em>, 194(21-24), 2285-2335, 2005, <a class="reference external" href="https://doi.org/10.1016/j.cma.2004.07.035">doi:10.1016/j.cma.2004.07.035</a>, the co-rotational formulation of <code class="docutils literal notranslate"><span class="pre">pyfe3d.corotational</span></code>, whose nodal rotations are total rotation vectors.</p></li>
+<li><p>Felippa, C. A. and Haugen, B., A unified formulation of small-strain corotational finite elements: I. Theory, <em>Computer Methods in Applied Mechanics and Engineering</em>, 194(21-24), 2285-2335, 2005, <a class="reference external" href="https://doi.org/10.1016/j.cma.2004.07.035">doi:10.1016/j.cma.2004.07.035</a>, the co-rotational formulation of <code class="docutils literal notranslate"><span class="pre">structfea.corotational</span></code>, whose nodal rotations are total rotation vectors.</p></li>
 </ul>
 <p>The model is built by the functions <code class="docutils literal notranslate"><span class="pre">polar_cap</span></code>, <code class="docutils literal notranslate"><span class="pre">axisymmetric_T</span></code>, <code class="docutils literal notranslate"><span class="pre">Restricted</span></code> and <code class="docutils literal notranslate"><span class="pre">run_cap_axisymmetric</span></code> of <code class="docutils literal notranslate"><span class="pre">tests/test_dome_prescribed_displacement.py</span></code>, which also runs the main comparisons of this notebook as tests. The cells below run in about three minutes.</p>
 <div class="nbinput nblast docutils container">
@@ -1092,9 +1092,9 @@ import numpy as np
 import matplotlib.pyplot as plt
 from scipy.sparse.linalg import spsolve
 
-import pyfe3d
-from pyfe3d import DOF
-from pyfe3d.corotational import CorotationalModel, expso3
+import structfea
+from structfea import DOF
+from structfea.corotational import CorotationalModel, expso3
 from test_dome_prescribed_displacement import (CAP, FIG3_SHELL_COMSOL16,
     TABLE_SHELL_REF, TABLE_SHELL_COMSOL16, polar_cap, axisymmetric_T,
     Restricted, run_cap_axisymmetric, run_cap_corotational,
@@ -1181,7 +1181,7 @@ for all the nodes of a ring:</p>
 \end{bmatrix}
 \begin{pmatrix} u_r \\ u_z \\ \theta \end{pmatrix}\end{split}\]</div>
 <p>These blocks, assembled for all the nodes, are the columns of <span class="math notranslate nohighlight">\(\boldsymbol{T}\)</span> (<code class="docutils literal notranslate"><span class="pre">axisymmetric_T</span></code>). At the crown only <span class="math notranslate nohighlight">\(u_z\)</span> is kept, the prescribed deflection, with <span class="math notranslate nohighlight">\(u_r = \theta = 0\)</span>; the last ring is clamped and has no column.</p>
-<p><strong>Why the map is exact for finite rotations.</strong> The rotational dofs of <code class="docutils literal notranslate"><span class="pre">CorotationalModel</span></code> are total rotation vectors <span class="math notranslate nohighlight">\(\boldsymbol{\psi}\)</span>, with the nodal rotation matrix <span class="math notranslate nohighlight">\(\boldsymbol{R} = \exp(\mathrm{Spin}(\boldsymbol{\psi}))\)</span> (module notes of <code class="docutils literal notranslate"><span class="pre">pyfe3d.corotational</span></code>). A rotation by <span class="math notranslate nohighlight">\(\theta\)</span> about a fixed axis <span class="math notranslate nohighlight">\(\boldsymbol{e}_\varphi\)</span> has the rotation vector <span class="math notranslate nohighlight">\(\theta \boldsymbol{e}_\varphi\)</span> exactly, for any <span class="math notranslate nohighlight">\(|\theta| &lt; 2\pi\)</span>, so the map is linear in
+<p><strong>Why the map is exact for finite rotations.</strong> The rotational dofs of <code class="docutils literal notranslate"><span class="pre">CorotationalModel</span></code> are total rotation vectors <span class="math notranslate nohighlight">\(\boldsymbol{\psi}\)</span>, with the nodal rotation matrix <span class="math notranslate nohighlight">\(\boldsymbol{R} = \exp(\mathrm{Spin}(\boldsymbol{\psi}))\)</span> (module notes of <code class="docutils literal notranslate"><span class="pre">structfea.corotational</span></code>). A rotation by <span class="math notranslate nohighlight">\(\theta\)</span> about a fixed axis <span class="math notranslate nohighlight">\(\boldsymbol{e}_\varphi\)</span> has the rotation vector <span class="math notranslate nohighlight">\(\theta \boldsymbol{e}_\varphi\)</span> exactly, for any <span class="math notranslate nohighlight">\(|\theta| &lt; 2\pi\)</span>, so the map is linear in
 <span class="math notranslate nohighlight">\(\theta\)</span> without approximation. The drilling component, along the shell normal, is zero: the normal lies in the meridian plane, to which <span class="math notranslate nohighlight">\(\boldsymbol{e}_\varphi\)</span> is normal, before and after the rotation. Because the map is linear, the restricted model has the internal force <span class="math notranslate nohighlight">\(\boldsymbol{T}^T \boldsymbol{f}_{int}(\boldsymbol{T}\boldsymbol{q})\)</span> and the tangent stiffness matrix <span class="math notranslate nohighlight">\(\boldsymbol{T}^T \boldsymbol{K}_T(\boldsymbol{T}\boldsymbol{q}) \boldsymbol{T}\)</span>, the exact
 gradient and Hessian of the strain energy on the subspace; the class <code class="docutils literal notranslate"><span class="pre">Restricted</span></code> gives them to <code class="docutils literal notranslate"><span class="pre">Analysis</span></code> with the interface of a model.</p>
 <p>The rows of <span class="math notranslate nohighlight">\(\boldsymbol{T}\)</span> of one node, and a check of the rotation: the normal of the sphere at that node, rotated with <code class="docutils literal notranslate"><span class="pre">expso3</span></code> by <span class="math notranslate nohighlight">\(\theta \boldsymbol{e}_\varphi\)</span>, <span class="math notranslate nohighlight">\(\theta = 1.2\)</span> rad, is the normal at the polar angle <span class="math notranslate nohighlight">\(\beta + \theta\)</span> of the same meridian.</p>
@@ -1265,7 +1265,7 @@ print('last load factor: unrestricted %.3f, restricted %.3f'
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-unrestricted quarter: 360 free dofs, 4.2 s; restricted sector: 45 free dofs, 1.4 s
+unrestricted quarter: 360 free dofs, 4.0 s; restricted sector: 45 free dofs, 1.4 s
 largest load difference 4.6e-07 of the largest load, F_n = 1.8289 at w/th = 20.0
 last load factor: unrestricted 1.000, restricted 1.000
 </pre></div></div>
@@ -1306,10 +1306,10 @@ for deg in [0.5, 4., 16.]:
 <div class="output_area docutils container">
 <div class="highlight"><pre>
     dphi  limit F_n     w/th aspect, ring 1-2     aspect, edge     time
-   0.5 deg     1.8348    23.21             76.4             1.99    3.7 s
-   1.0 deg     1.8350    23.21             38.2             0.99    3.6 s
-   4.0 deg     1.8371    23.21              9.6             0.25    3.7 s
-  16.0 deg     1.8543    23.16              2.4             0.06    3.7 s
+   0.5 deg     1.8348    23.21             76.4             1.99    3.3 s
+   1.0 deg     1.8350    23.21             38.2             0.99    3.4 s
+   4.0 deg     1.8371    23.21              9.6             0.25    3.4 s
+  16.0 deg     1.8543    23.16              2.4             0.06    3.4 s
 limit load with  0.5 deg relative to 1 deg: -1.4e-04
 limit load with  4.0 deg relative to 1 deg: +1.1e-03
 limit load with 16.0 deg relative to 1 deg: +1.1e-02
@@ -1361,14 +1361,14 @@ print('last load factor of all the runs:',
 <div class="output_area docutils container">
 <div class="highlight"><pre>
 R         rings  shear |  limit F_n, w/th |    minimum after | mono | F(23.06) F(25.51) | w(2.787) | t [s]
-a + th/2     32      1 |  1.8579 at 23.06 |  1.7342 at 25.73 | True |  1.8578  1.7379 |   28.518 |   4.2
-a + th/2     64      1 |  1.8350 at 23.21 |  1.7332 at 25.75 | True |  1.8348  1.7363 |   28.613 |   6.8
-a + th/2    128      1 |  1.8293 at 23.30 |  1.7329 at 25.83 | True |  1.8284  1.7366 |   28.687 |  12.2
-a + th/2    256      1 |  1.8278 at 23.33 |  1.7324 at 25.84 | True |  1.8265  1.7375 |   28.740 |  21.8
-a            64      1 |  1.8387 at 22.91 |  1.7403 at 25.46 | True |  1.8383  1.7410 |   28.318 |   6.7
-a           128      1 |  1.8331 at 23.00 |  1.7399 at 25.54 | True |  1.8329  1.7399 |   28.391 |  11.7
-a           256      1 |  1.8316 at 23.04 |  1.7395 at 25.55 | True |  1.8316  1.7396 |   28.444 |  21.8
-a + th/2    128   1000 |  1.8690 at 22.86 |  1.7098 at 25.73 | True |  1.8676  1.7136 |   28.397 |  11.3
+a + th/2     32      1 |  1.8579 at 23.06 |  1.7342 at 25.73 | True |  1.8578  1.7379 |   28.518 |   4.1
+a + th/2     64      1 |  1.8350 at 23.21 |  1.7332 at 25.75 | True |  1.8348  1.7363 |   28.613 |   7.0
+a + th/2    128      1 |  1.8293 at 23.30 |  1.7329 at 25.83 | True |  1.8284  1.7366 |   28.687 |  12.5
+a + th/2    256      1 |  1.8278 at 23.33 |  1.7324 at 25.84 | True |  1.8265  1.7375 |   28.740 |  23.9
+a            64      1 |  1.8387 at 22.91 |  1.7403 at 25.46 | True |  1.8383  1.7410 |   28.318 |   7.4
+a           128      1 |  1.8331 at 23.00 |  1.7399 at 25.54 | True |  1.8329  1.7399 |   28.391 |  13.0
+a           256      1 |  1.8316 at 23.04 |  1.7395 at 25.55 | True |  1.8316  1.7396 |   28.444 |  23.3
+a + th/2    128   1000 |  1.8690 at 22.86 |  1.7098 at 25.73 | True |  1.8676  1.7136 |   28.397 |  11.8
 COMSOL, 16 shell elements, Fig. 3: 1.806 at 23.06, 1.717 at 25.51, 2.787 at 28.45
 last load factor of all the runs: [1.0]
 </pre></div></div>
@@ -1390,7 +1390,7 @@ k = runs['a + th/2', 128, 1000.]
 print('Kirchhoff limit, 128 rings: limit F_n %.4f, %+.1f %% on the 128 rings '
       'with transverse shear' % (k['lim'][0],
       100*(k['lim'][0]/runs['a + th/2', 128, 1.]['lim'][0] - 1)))
-print('%-36s %10s %10s %10s' % ('Kirchhoff limit, 128 rings', 'pyfe3d',
+print('%-36s %10s %10s %10s' % ('Kirchhoff limit, 128 rings', 'structfea',
                                 'COMSOL 16', 'rel. diff.'))
 for name, v, ref in [('minimum F_n after the limit', k['min'][0],
                       FIG3_SHELL_COMSOL16[1, 0]),
@@ -1409,7 +1409,7 @@ limit F_n with 64, 128 and 256 rings: 1.8350, 1.8293, 1.8278
 differences 0.0058 and 0.0014, ratio 4.0
 256 rings: 1.8278, +1.2 % on 1.806, COMSOL, 16 shell elements, Fig. 3
 Kirchhoff limit, 128 rings: limit F_n 1.8690, +2.2 % on the 128 rings with transverse shear
-Kirchhoff limit, 128 rings               pyfe3d  COMSOL 16 rel. diff.
+Kirchhoff limit, 128 rings            structfea  COMSOL 16 rel. diff.
 minimum F_n after the limit              1.7098     1.7170      -0.4 %
 w/th at F_n = 2.787                     28.3965    28.4540      -0.2 %
 </pre></div></div>
@@ -1481,7 +1481,7 @@ last increment with the actual shear stiffness relative to the derived one: +1.5
 </section>
 <section id="Comparison-with-COMSOL-and-with-an-independent-axisymmetric-shell">
 <h1>Comparison with COMSOL and with an independent axisymmetric shell<a class="headerlink" href="#Comparison-with-COMSOL-and-with-an-independent-axisymmetric-shell" title="Link to this heading">#</a></h1>
-<p>As an independent check, written for this comparison and not part of pyfe3d, a geometrically exact axisymmetric shell was coded separately (derived here): Reissner kinematics of the meridian, with the stretching <span class="math notranslate nohighlight">\(\varepsilon_s\)</span>, the hoop strain <span class="math notranslate nohighlight">\(r/r_0 - 1\)</span>, the meridional and hoop curvatures and the transverse shear strain of a meridian of rotating sections, small strains, two-node elements with one-point integration, 160 elements refined towards the crown with
+<p>As an independent check, written for this comparison and not part of structfea, a geometrically exact axisymmetric shell was coded separately (derived here): Reissner kinematics of the meridian, with the stretching <span class="math notranslate nohighlight">\(\varepsilon_s\)</span>, the hoop strain <span class="math notranslate nohighlight">\(r/r_0 - 1\)</span>, the meridional and hoop curvatures and the transverse shear strain of a meridian of rotating sections, small strains, two-node elements with one-point integration, 160 elements refined towards the crown with
 <span class="math notranslate nohighlight">\(\beta = \alpha \xi^{1.5}\)</span>, the same nondimensional variables, traced by pseudo-arc-length continuation. Its results:</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
@@ -1520,14 +1520,14 @@ last increment with the actual shear stiffness relative to the derived one: +1.5
 </tbody>
 </table>
 </div>
-<p>The same grading of the rings, 160 rings with <code class="docutils literal notranslate"><span class="pre">grading=1.5</span></code>, in the restricted pyfe3d model:</p>
+<p>The same grading of the rings, 160 rings with <code class="docutils literal notranslate"><span class="pre">grading=1.5</span></code>, in the restricted structfea model:</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[9]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>AXI = {1.: (1.8308, 23.61, 1.7327, 26.12, 29.29),
        1000.: (1.8696, 22.85, 1.7095, 25.71, 28.41)}
-print('%-7s %-22s %10s %14s %10s' % ('shear', 'quantity', 'pyfe3d',
+print('%-7s %-22s %10s %14s %10s' % ('shear', 'quantity', 'structfea',
                                      'axisym. shell', 'rel. diff.'))
 for shear in (1., 1000.):
     w, Fn, an = run_cap_axisymmetric(160, a + th/2, shear_factor=shear,
@@ -1550,7 +1550,7 @@ for shear in (1., 1000.):
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-shear   quantity                   pyfe3d  axisym. shell rel. diff.
+shear   quantity                structfea  axisym. shell rel. diff.
 x1      limit F_n                  1.8301         1.8308     -0.04 %
 x1      w/th at the limit         23.3951        23.6100     -0.91 %
 x1      minimum F_n                1.7328         1.7327     +0.01 %
@@ -1564,8 +1564,8 @@ x1000   w/th at F_n = 2.787       28.4058        28.4100     -0.01 %
 </pre></div></div>
 </div>
 <ul class="simple">
-<li><p>In the Kirchhoff limit the restricted pyfe3d model and the independent axisymmetric shell coincide: limit loads 1.8697 at <span class="math notranslate nohighlight">\(w/t_h = 22.92\)</span> against 1.8696 at 22.85, minima 1.7103 at 25.65 against 1.7095 at 25.71 (sampled points of the pyfe3d path, interpolated extrema of the independent shell), and the deflection at the load 2.787, 28.41 in both.</p></li>
-<li><p>With the transverse shear the loads still agree within 0.05 %, 1.8301 and 1.7328 against 1.8308 and 1.7327, but the pyfe3d path lies 0.2 to 0.45 to the left in <span class="math notranslate nohighlight">\(w/t_h\)</span>, at the same crown grading: the two crown elements, a <code class="docutils literal notranslate"><span class="pre">Tria3R</span></code> fan and a two-node axisymmetric element, resolve the singular shear deflection differently. The difference vanishes in the Kirchhoff limit, so it is the shear singularity, not the large rotations.</p></li>
+<li><p>In the Kirchhoff limit the restricted structfea model and the independent axisymmetric shell coincide: limit loads 1.8697 at <span class="math notranslate nohighlight">\(w/t_h = 22.92\)</span> against 1.8696 at 22.85, minima 1.7103 at 25.65 against 1.7095 at 25.71 (sampled points of the structfea path, interpolated extrema of the independent shell), and the deflection at the load 2.787, 28.41 in both.</p></li>
+<li><p>With the transverse shear the loads still agree within 0.05 %, 1.8301 and 1.7328 against 1.8308 and 1.7327, but the structfea path lies 0.2 to 0.45 to the left in <span class="math notranslate nohighlight">\(w/t_h\)</span>, at the same crown grading: the two crown elements, a <code class="docutils literal notranslate"><span class="pre">Tria3R</span></code> fan and a two-node axisymmetric element, resolve the singular shear deflection differently. The difference vanishes in the Kirchhoff limit, so it is the shear singularity, not the large rotations.</p></li>
 </ul>
 <p>Against COMSOL’s shell with 16 elements, Fig. 3: at <span class="math notranslate nohighlight">\(w/t_h = 23.06\)</span> the load with transverse shear is 1.827 (256 rings), 1.1 % above 1.806, and in the Kirchhoff limit 1.868, 3.4 % above; at 25.51 the load is 1.738 with shear, 1.2 % above 1.717, and 1.714 in the Kirchhoff limit, 0.2 % below. The deflections of COMSOL at the loads of Table 4 on the rising branch, 2.445 to 21.64, are within 0.5 % of those of the restricted model with transverse shear and 256 rings (next cell). The COMSOL
 values are those of a 16-element mesh, whose element order is not stated in the model document; its limit load is not converged to better than the 1 % found here.</p>
@@ -1586,7 +1586,7 @@ rows += [('limit F_n; Fig. 3 at w/th = %.2f' % FIG3_SHELL_COMSOL16[0, 1],
           p['F_C'][1], FIG3_SHELL_COMSOL16[1, 0]),
          ('w/th at F_n = %.3f, Fig. 3' % FIG3_SHELL_COMSOL16[2, 0],
           p['w_3'], FIG3_SHELL_COMSOL16[2, 1])]
-print('%-36s %10s %10s %10s' % ('quantity', 'pyfe3d', 'COMSOL 16',
+print('%-36s %10s %10s %10s' % ('quantity', 'structfea', 'COMSOL 16',
                                 'rel. diff.'))
 for name, v, ref in rows:
     print('%-36s %10.4f %10.4f %+9.1f %%' % (name, v, ref, 100*(v/ref - 1)))
@@ -1598,7 +1598,7 @@ for name, v, ref in rows:
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-quantity                                 pyfe3d  COMSOL 16 rel. diff.
+quantity                              structfea  COMSOL 16 rel. diff.
 w/th at F_n = 0.332, Table 4             2.4478     2.4450      +0.1 %
 w/th at F_n = 0.580, Table 4             6.7827     6.8000      -0.3 %
 w/th at F_n = 0.994, Table 4            13.7845    13.8000      -0.1 %
@@ -1679,7 +1679,7 @@ print('total run time of the notebook: %.0f s' % (time.time() - T_START))
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-unrestricted quarter, 8x8 cells per block: 222 increments, 48 s; limit load 1.9555 at w/th = 23.50; w/th decreases after 23.93 and increases again from 26.03
+unrestricted quarter, 8x8 cells per block: 222 increments, 47 s; limit load 1.9555 at w/th = 23.50; w/th decreases after 23.93 and increases again from 26.03
 </pre></div></div>
 </div>
 <div class="nboutput docutils container">
@@ -1701,7 +1701,7 @@ unrestricted quarter, 8x8 cells per block: 222 increments, 48 s; limit load 1.95
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-total run time of the notebook: 193 s
+total run time of the notebook: 196 s
 </pre></div></div>
 </div>
 <section id="Summary">

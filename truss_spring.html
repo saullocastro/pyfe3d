@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Truss and spring elements &#8212; pyfe3d 0.12.3 documentation</title>
+    <title>Truss and spring elements &#8212; structfea 0.12.4 documentation</title>
   
   
   
@@ -38,7 +38,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="_static/documentation_options.js?v=56343b9b"></script>
+    <script src="_static/documentation_options.js?v=9dbdab56"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
@@ -121,7 +121,7 @@
   
   
   
-    <p class="title logo__title">pyfe3d 0.12.3 documentation</p>
+    <p class="title logo__title">structfea 0.12.4 documentation</p>
   
 </a></div>
     
@@ -382,7 +382,7 @@
 
 <li class=" ">
   <a class="nav-link dropdown-item nav-internal" href="notebooks/ex_nonlinear_static.html">
-    Non-linear static analysis with pyfe3d.solver
+    Non-linear static analysis with structfea.solver
   </a>
 </li>
 
@@ -403,7 +403,7 @@
 
 <li class=" ">
   <a class="nav-link dropdown-item nav-internal" href="notebooks/tut-opt-topology.html">
-    Tutorial: topology optimisation using pyfe3d
+    Tutorial: topology optimisation using structfea
   </a>
 </li>
 
@@ -438,7 +438,7 @@
 
 <li class=" ">
   <a class="nav-link dropdown-item nav-internal" href="notebooks/tut-nonlinear-benchmarks.html">
-    Tutorial: geometrically non-linear benchmarks with pyfe3d.solver
+    Tutorial: geometrically non-linear benchmarks with structfea.solver
   </a>
 </li>
 
@@ -835,7 +835,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="notebooks/ex_nonlinear_static.html">
-    Non-linear static analysis with pyfe3d.solver
+    Non-linear static analysis with structfea.solver
   </a>
 </li>
 
@@ -856,7 +856,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="notebooks/tut-opt-topology.html">
-    Tutorial: topology optimisation using pyfe3d
+    Tutorial: topology optimisation using structfea
   </a>
 </li>
 
@@ -891,7 +891,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="notebooks/tut-nonlinear-benchmarks.html">
-    Tutorial: geometrically non-linear benchmarks with pyfe3d.solver
+    Tutorial: geometrically non-linear benchmarks with structfea.solver
   </a>
 </li>
 
@@ -1065,10 +1065,10 @@
                   
   <section id="truss-and-spring-elements">
 <h1>Truss and spring elements<a class="headerlink" href="#truss-and-spring-elements" title="Link to this heading">#</a></h1>
-<p>Besides the beams of <a class="reference internal" href="beam_theory.html"><span class="doc">Beam theory and the beam elements</span></a>, pyfe3d has two simpler two-node
+<p>Besides the beams of <a class="reference internal" href="beam_theory.html"><span class="doc">Beam theory and the beam elements</span></a>, structfea has two simpler two-node
 elements with the six degrees of freedom per node of every element:
-<a class="reference internal" href="truss.html#pyfe3d.truss.Truss" title="pyfe3d.truss.Truss"><code class="xref py py-class docutils literal notranslate"><span class="pre">Truss</span></code></a>, a bar with axial and torsional stiffness, and
-<a class="reference internal" href="spring.html#pyfe3d.spring.Spring" title="pyfe3d.spring.Spring"><code class="xref py py-class docutils literal notranslate"><span class="pre">Spring</span></code></a>, six uncoupled springs between two nodes. Both share the
+<a class="reference internal" href="truss.html#structfea.truss.Truss" title="structfea.truss.Truss"><code class="xref py py-class docutils literal notranslate"><span class="pre">Truss</span></code></a>, a bar with axial and torsional stiffness, and
+<a class="reference internal" href="spring.html#structfea.spring.Spring" title="structfea.spring.Spring"><code class="xref py py-class docutils literal notranslate"><span class="pre">Spring</span></code></a>, six uncoupled springs between two nodes. Both share the
 nodes of the other elements and the transformation <span class="math notranslate nohighlight">\(\boldsymbol{K} =
 \boldsymbol{T} \boldsymbol{K}_e \boldsymbol{T}^\top\)</span>, <span class="math notranslate nohighlight">\(\boldsymbol{F} =
 \boldsymbol{T} \boldsymbol{F}_e\)</span> of <a class="reference internal" href="conventions.html"><span class="doc">Conventions</span></a>.</p>
@@ -1077,19 +1077,19 @@ nodes of the other elements and the transformation <span class="math notranslate
 <p><strong>Kinematics and energy.</strong> The element <span class="math notranslate nohighlight">\(x\)</span> axis goes from node 1 to node 2;
 the <span class="math notranslate nohighlight">\(z\)</span> axis is normal to <span class="math notranslate nohighlight">\(x\)</span> and to the cyclic permutation of its
 components, and <span class="math notranslate nohighlight">\(y\)</span> completes the right-handed system, see
-<a class="reference internal" href="truss.html#pyfe3d.truss.Truss.update_rotation_matrix" title="pyfe3d.truss.Truss.update_rotation_matrix"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Truss.update_rotation_matrix()</span></code></a>. The axial displacement <span class="math notranslate nohighlight">\(u\)</span> and the
+<a class="reference internal" href="truss.html#structfea.truss.Truss.update_rotation_matrix" title="structfea.truss.Truss.update_rotation_matrix"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Truss.update_rotation_matrix()</span></code></a>. The axial displacement <span class="math notranslate nohighlight">\(u\)</span> and the
 twist <span class="math notranslate nohighlight">\(r_x\)</span> are interpolated linearly, and the strain energy is</p>
 <div class="math notranslate nohighlight" id="equation-truss-energy">
 <span class="eqno">(1)<a class="headerlink" href="#equation-truss-energy" title="Link to this equation">#</a></span>\[U = \frac{1}{2} \int_0^L \left( E A \, u_{,x}^2 + G J \, {r_x}_{,x}^2
 \right) dx\]</div>
 <p>with <span class="math notranslate nohighlight">\(E A\)</span> and <span class="math notranslate nohighlight">\(G J\)</span> the entries <code class="docutils literal notranslate"><span class="pre">C[0,</span> <span class="pre">0]</span></code> and <code class="docutils literal notranslate"><span class="pre">C[3,</span> <span class="pre">3]</span></code> of the
-sectional stiffness matrix of the <a class="reference internal" href="beamprop.html#pyfe3d.beamprop.BeamProp" title="pyfe3d.beamprop.BeamProp"><code class="xref py py-class docutils literal notranslate"><span class="pre">BeamProp</span></code></a>, i.e. <code class="docutils literal notranslate"><span class="pre">E*A</span></code> and
+sectional stiffness matrix of the <a class="reference internal" href="beamprop.html#structfea.beamprop.BeamProp" title="structfea.beamprop.BeamProp"><code class="xref py py-class docutils literal notranslate"><span class="pre">BeamProp</span></code></a>, i.e. <code class="docutils literal notranslate"><span class="pre">E*A</span></code> and
 <code class="docutils literal notranslate"><span class="pre">GJ</span></code> when <code class="docutils literal notranslate"><span class="pre">C</span></code> is not set; the other entries, couplings included, are not
 read. In element coordinates the stiffness matrix has the entries <span class="math notranslate nohighlight">\(\pm E
 A/L\)</span> between the axial translations and <span class="math notranslate nohighlight">\(\pm G J/L\)</span> between the twist
 rotations of the two nodes, and the internal forces are, e.g., <span class="math notranslate nohighlight">\(E A (u_2 -
-u_1)/L\)</span> at node 2, see <a class="reference internal" href="truss.html#pyfe3d.truss.Truss.update_KC0" title="pyfe3d.truss.Truss.update_KC0"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Truss.update_KC0()</span></code></a> and
-<a class="reference internal" href="truss.html#pyfe3d.truss.Truss.update_probe_finte" title="pyfe3d.truss.Truss.update_probe_finte"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Truss.update_probe_finte()</span></code></a>. The transverse translations <span class="math notranslate nohighlight">\(v\)</span>, <span class="math notranslate nohighlight">\(w\)</span> and
+u_1)/L\)</span> at node 2, see <a class="reference internal" href="truss.html#structfea.truss.Truss.update_KC0" title="structfea.truss.Truss.update_KC0"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Truss.update_KC0()</span></code></a> and
+<a class="reference internal" href="truss.html#structfea.truss.Truss.update_probe_finte" title="structfea.truss.Truss.update_probe_finte"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Truss.update_probe_finte()</span></code></a>. The transverse translations <span class="math notranslate nohighlight">\(v\)</span>, <span class="math notranslate nohighlight">\(w\)</span> and
 the rotations <span class="math notranslate nohighlight">\(r_y\)</span>, <span class="math notranslate nohighlight">\(r_z\)</span> have no stiffness: a node connected only to
 trusses must have them supported, by other elements or by boundary
 conditions.</p>
@@ -1101,21 +1101,21 @@ linear, whose kinetic energy is</p>
 - 2 m_z \dot{v} \dot{r}_x + 2 m_y \dot{w} \dot{r}_x
 + (m_{yy} + m_{zz}) \dot{r}_x^2 \Big] dx\]</div>
 <p>with the mass integrals of <a class="reference internal" href="beam_properties.html"><span class="doc">Beam properties</span></a>. The consistent mass
-matrix, <code class="docutils literal notranslate"><span class="pre">mtype=0</span></code> of <a class="reference internal" href="truss.html#pyfe3d.truss.Truss.update_M" title="pyfe3d.truss.Truss.update_M"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Truss.update_M()</span></code></a>, is its exact Hessian, <span class="math notranslate nohighlight">\(L
+matrix, <code class="docutils literal notranslate"><span class="pre">mtype=0</span></code> of <a class="reference internal" href="truss.html#structfea.truss.Truss.update_M" title="structfea.truss.Truss.update_M"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Truss.update_M()</span></code></a>, is its exact Hessian, <span class="math notranslate nohighlight">\(L
 m/6\)</span> times <span class="math notranslate nohighlight">\([2, 1; 1, 2]\)</span> for each translation; the lumped one, <code class="docutils literal notranslate"><span class="pre">mtype=1</span></code>,
 the two-point Gauss-Lobatto quadrature, diagonal, without the couplings of
 <span class="math notranslate nohighlight">\(m_y\)</span> and <span class="math notranslate nohighlight">\(m_z\)</span>. The rotations <span class="math notranslate nohighlight">\(r_y\)</span> and <span class="math notranslate nohighlight">\(r_z\)</span> have no inertia.</p>
 <p><strong>Limits.</strong> The element has no geometric stiffness matrix, hence no linear
 buckling analysis, and its internal forces are linear; for large
-displacements it is wrapped by <a class="reference internal" href="corotational.html#pyfe3d.corotational.CorotationalTruss" title="pyfe3d.corotational.CorotationalTruss"><code class="xref py py-class docutils literal notranslate"><span class="pre">CorotationalTruss</span></code></a>, which gives the
+displacements it is wrapped by <a class="reference internal" href="corotational.html#structfea.corotational.CorotationalTruss" title="structfea.corotational.CorotationalTruss"><code class="xref py py-class docutils literal notranslate"><span class="pre">CorotationalTruss</span></code></a>, which gives the
 co-rotational truss of Crisfield (1991), see
-<a class="reference internal" href="corotational_formulation.html"><span class="doc">Co-rotational formulation for large rotations</span></a>. The module <a class="reference internal" href="truss.html#module-pyfe3d.truss" title="pyfe3d.truss"><code class="xref py py-mod docutils literal notranslate"><span class="pre">pyfe3d.truss</span></code></a> recommends
-<a class="reference internal" href="beamc.html#pyfe3d.beamc.BeamC" title="pyfe3d.beamc.BeamC"><code class="xref py py-class docutils literal notranslate"><span class="pre">BeamC</span></code></a> for its better physical representation; the beam also has
+<a class="reference internal" href="corotational_formulation.html"><span class="doc">Co-rotational formulation for large rotations</span></a>. The module <a class="reference internal" href="truss.html#module-structfea.truss" title="structfea.truss"><code class="xref py py-mod docutils literal notranslate"><span class="pre">structfea.truss</span></code></a> recommends
+<a class="reference internal" href="beamc.html#structfea.beamc.BeamC" title="structfea.beamc.BeamC"><code class="xref py py-class docutils literal notranslate"><span class="pre">BeamC</span></code></a> for its better physical representation; the beam also has
 geometric stiffness and non-linear internal forces.</p>
 </section>
 <section id="spring">
 <h2>Spring<a class="headerlink" href="#spring" title="Link to this heading">#</a></h2>
-<p><strong>Energy.</strong> <a class="reference internal" href="spring.html#pyfe3d.spring.Spring" title="pyfe3d.spring.Spring"><code class="xref py py-class docutils literal notranslate"><span class="pre">Spring</span></code></a> connects the same degree of freedom of two
+<p><strong>Energy.</strong> <a class="reference internal" href="spring.html#structfea.spring.Spring" title="structfea.spring.Spring"><code class="xref py py-class docutils literal notranslate"><span class="pre">Spring</span></code></a> connects the same degree of freedom of two
 nodes with the six stiffnesses <code class="docutils literal notranslate"><span class="pre">kxe</span></code>, <code class="docutils literal notranslate"><span class="pre">kye</span></code>, <code class="docutils literal notranslate"><span class="pre">kze</span></code>, <code class="docutils literal notranslate"><span class="pre">krxe</span></code>,
 <code class="docutils literal notranslate"><span class="pre">krye</span></code>, <code class="docutils literal notranslate"><span class="pre">krze</span></code>, <span class="math notranslate nohighlight">\(k_1, \ldots, k_6\)</span>, in the element coordinate system:</p>
 <div class="math notranslate nohighlight" id="equation-spring-energy">
@@ -1125,12 +1125,12 @@ nodes with the six stiffnesses <code class="docutils literal notranslate"><span 
 -\boldsymbol{k} &amp; \boldsymbol{k} \end{bmatrix}, \qquad
 \boldsymbol{k} = \mathrm{diag}(k_1, \ldots, k_6)\end{split}\]</div>
 <p>with <span class="math notranslate nohighlight">\(d_{a,i}\)</span> the six displacements <span class="math notranslate nohighlight">\(u, v, w, r_x, r_y, r_z\)</span> of node <span class="math notranslate nohighlight">\(a\)</span>
-in element coordinates, see <a class="reference internal" href="spring.html#pyfe3d.spring.Spring.update_KC0" title="pyfe3d.spring.Spring.update_KC0"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Spring.update_KC0()</span></code></a>. There is no coupling
+in element coordinates, see <a class="reference internal" href="spring.html#structfea.spring.Spring.update_KC0" title="structfea.spring.Spring.update_KC0"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Spring.update_KC0()</span></code></a>. There is no coupling
 between translations and rotations, no mass and no geometric stiffness
 matrix. The element axes are not taken from the nodes, which may coincide:
 the <span class="math notranslate nohighlight">\(x\)</span> axis is the vector <code class="docutils literal notranslate"><span class="pre">xi,</span> <span class="pre">xj,</span> <span class="pre">xk</span></code> and the <span class="math notranslate nohighlight">\(z\)</span> axis is <span class="math notranslate nohighlight">\(x \times
 v_{xy}\)</span>, with the vector <code class="docutils literal notranslate"><span class="pre">vxyi,</span> <span class="pre">vxyj,</span> <span class="pre">vxyk</span></code> of
-<a class="reference internal" href="spring.html#pyfe3d.spring.Spring.update_rotation_matrix" title="pyfe3d.spring.Spring.update_rotation_matrix"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Spring.update_rotation_matrix()</span></code></a>; by default they are the global axes.</p>
+<a class="reference internal" href="spring.html#structfea.spring.Spring.update_rotation_matrix" title="structfea.spring.Spring.update_rotation_matrix"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Spring.update_rotation_matrix()</span></code></a>; by default they are the global axes.</p>
 <p><strong>Rigid motions.</strong> A rigid translation and equal rotations of the two nodes
 give no internal forces. Since the nodal coordinates are not used, a rigid
 rotation <span class="math notranslate nohighlight">\(\boldsymbol{\theta}\)</span> of two nodes at different positions
@@ -1142,7 +1142,7 @@ nodes: the linear element does not balance the moment of its transverse
 forces. A spring is therefore invariant to rigid rotations only when its
 nodes coincide, e.g. elastic supports and connections, or when it is an
 axial spring, <code class="docutils literal notranslate"><span class="pre">kye</span> <span class="pre">=</span> <span class="pre">kze</span> <span class="pre">=</span> <span class="pre">0</span></code>, with its <span class="math notranslate nohighlight">\(x\)</span> axis along the line of its
-nodes. The co-rotational wrapper <a class="reference internal" href="corotational.html#pyfe3d.corotational.CorotationalSpring" title="pyfe3d.corotational.CorotationalSpring"><code class="xref py py-class docutils literal notranslate"><span class="pre">CorotationalSpring</span></code></a>
+nodes. The co-rotational wrapper <a class="reference internal" href="corotational.html#structfea.corotational.CorotationalSpring" title="structfea.corotational.CorotationalSpring"><code class="xref py py-class docutils literal notranslate"><span class="pre">CorotationalSpring</span></code></a>
 adds the missing moment through its projector, see
 <a class="reference internal" href="corotational_formulation.html"><span class="doc">Co-rotational formulation for large rotations</span></a>.</p>
 </section>

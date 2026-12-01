@@ -6,7 +6,7 @@ section through the sectional stiffness matrix ``C`` of a
 :class:`.BeamProp`, which by default is built from the integrals of a
 rigid cross section, with the torsional stiffness ``GJ`` and the shear
 moduli ``G12`` and ``G13``, and their correction factors, given by the
-user, see :doc:`beam_properties`. The module :mod:`pyfe3d.vabs`
+user, see :doc:`beam_properties`. The module :mod:`structfea.vabs`
 computes these stiffnesses, and the couplings between them, for an
 arbitrary cross section made of anisotropic and non-homogeneous materials,
 with the variational asymptotic beam sectional analysis (VABS) of Cesnik
@@ -92,7 +92,7 @@ the last three defined in the same way with `\boldsymbol{\Gamma}_l
 \boldsymbol{S}`, Eqs. (76) and (89) of Yu et al. (2012). They are
 integrated with Gauss rules over 3- and 6-node triangles and 4-, 8- and
 9-node quadrilaterals and assembled by the kernel ``_integrate`` of
-:mod:`pyfe3d.vabs`.
+:mod:`structfea.vabs`.
 
 **Asymptotic ordering.** The variational asymptotic method of Cesnik and
 Hodges (1997) orders the terms of the energy by the small parameter `h/l`,
@@ -233,12 +233,12 @@ Steps of an analysis
    correction factors and the location of the shear centre, which are not
    assumed. The theory of these two steps is in the notes of
    :meth:`.CrossSection.calc_stiffness`, and the discretization in those
-   of the kernel ``_integrate`` of :mod:`pyfe3d.vabs`.
+   of the kernel ``_integrate`` of :mod:`structfea.vabs`.
 5. **Derived quantities.** The flexibilities ``Fc`` and ``Ft``, the tension
    and shear centres, and, with :meth:`.CrossSection.calc_mass`, the mass
    matrix and the mass integrals of :class:`.BeamProp`.
-6. **Use in the beam elements.** :func:`.yu_to_pyfe3d` converts the
-   matrices to the convention of pyfe3d, and :func:`.beamprop_from_vabs`
+6. **Use in the beam elements.** :func:`.yu_to_structfea` converts the
+   matrices to the convention of structfea, and :func:`.beamprop_from_vabs`
    creates the :class:`.BeamProp` with the full `6 \times 6` matrix, see
    below.
 7. **Generalized Vlasov model.** For thin-walled open sections,
@@ -296,7 +296,7 @@ The matrices of :class:`.CrossSection` are written in the convention of
 the VABS literature, which orders the strains as `\{\gamma_{11},
 2\gamma_{12}, 2\gamma_{13}, \kappa_1, \kappa_2, \kappa_3\}` and defines
 the curvatures as the components of the curvature vector, i.e. the rates
-of rotation about `x_1`, `x_2` and `x_3`. The beam elements of pyfe3d use
+of rotation about `x_1`, `x_2` and `x_3`. The beam elements of structfea use
 `\{\bar{\varepsilon}, \bar{\gamma}_y, \bar{\gamma}_z, \kappa_x, \kappa_y,
 \kappa_z\}`, with `\kappa_y` and `\kappa_z` named after the coordinate
 they multiply in the axial strain, see the notes of :class:`.BeamC`. The
@@ -305,7 +305,7 @@ two agree on the extension, the shear strains and the twist, while
 M_y` and `M_3 = -M_z`. Hence, when the reference axis is offset from the
 centroid by `d_2` along `x_2`, the coupling of the extension with
 `\kappa_3` is `-E A d_2` in ``Kt`` and the coupling with `\kappa_y` is `E
-A d_2 = E Q_z` after :func:`.yu_to_pyfe3d`, as in the rigid section of
+A d_2 = E Q_z` after :func:`.yu_to_structfea`, as in the rigid section of
 :class:`.BeamC`; this is checked in ``tests/test_vabs_isotropic.py``.
 
 The ordering of the classical model is the same without the shear
@@ -319,7 +319,7 @@ From the sectional matrix to the beam elements
 
 The sectional stiffness matrix ``C`` of :class:`.BeamProp` has the 21
 independent entries of a symmetric `6 \times 6` matrix, in the order of
-pyfe3d, i.e. ``C = yu_to_pyfe3d(sec.Kt)``:
+structfea, i.e. ``C = yu_to_structfea(sec.Kt)``:
 
 .. list-table::
    :header-rows: 1
@@ -331,7 +331,7 @@ pyfe3d, i.e. ``C = yu_to_pyfe3d(sec.Kt)``:
      - 3
      - 4
      - 5
-   * - Strain of pyfe3d
+   * - Strain of structfea
      - `\bar{\varepsilon}`
      - `\bar{\gamma}_y`
      - `\bar{\gamma}_z`
@@ -439,9 +439,9 @@ equal for I- and channel sections. For the cases of ``tests/test_vabs_vlasov.py`
      - thin-walled `E \Gamma` = 911.458
 
 The torsional warping `w_1` per unit twist rate is the same for both. No
-beam element of pyfe3d has a
+beam element of structfea has a
 warping degree-of-freedom: ``Kv`` is an output for one-dimensional
-Vlasov beam analyses outside pyfe3d, such as that of Section 3 of Yu et
+Vlasov beam analyses outside structfea, such as that of Section 3 of Yu et
 al. (2005).
 
 
@@ -452,7 +452,7 @@ After :meth:`.CrossSection.calc_stiffness`, :meth:`.CrossSection.warping`
 returns the warping displacements `w_1, w_2, w_3` of the nodes for given
 strains of the beam, and :meth:`.CrossSection.triangles` a triangulation of
 the mesh through all its nodes, from which the warping can be drawn with
-any plotting library; pyfe3d depends on none. The warping satisfies
+any plotting library; structfea depends on none. The warping satisfies
 the constraints chosen in :meth:`.CrossSection.calc_stiffness`, among them
 zero average, and it is the warping relative to the rigid motion of the
 section about the reference axis. In the tested cases, the two sets of
@@ -561,7 +561,7 @@ Limitations
   5.3, and no recovery of the three-dimensional strains and stresses,
   although the warping is available, see :meth:`.CrossSection.warping`.
 - The generalized Vlasov model is not used by any beam element of
-  pyfe3d.
+  structfea.
 
 
 References

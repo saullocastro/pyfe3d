@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Tutorial: large rotations with the co-rotational kinematics &#8212; pyfe3d 0.12.3 documentation</title>
+    <title>Tutorial: large rotations with the co-rotational kinematics &#8212; structfea 0.12.4 documentation</title>
   
   
   
@@ -39,7 +39,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=56343b9b"></script>
+    <script src="../_static/documentation_options.js?v=9dbdab56"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
@@ -50,7 +50,7 @@
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="Tutorial: prescribed displacement at the tip of a cantilever" href="tut-prescribed-displacement-cantilever.html" />
-    <link rel="prev" title="Tutorial: geometrically non-linear benchmarks with pyfe3d.solver" href="tut-nonlinear-benchmarks.html" />
+    <link rel="prev" title="Tutorial: geometrically non-linear benchmarks with structfea.solver" href="tut-nonlinear-benchmarks.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
@@ -122,7 +122,7 @@
   
   
   
-    <p class="title logo__title">pyfe3d 0.12.3 documentation</p>
+    <p class="title logo__title">structfea 0.12.4 documentation</p>
   
 </a></div>
     
@@ -383,7 +383,7 @@
 
 <li class=" ">
   <a class="nav-link dropdown-item nav-internal" href="ex_nonlinear_static.html">
-    Non-linear static analysis with pyfe3d.solver
+    Non-linear static analysis with structfea.solver
   </a>
 </li>
 
@@ -404,7 +404,7 @@
 
 <li class=" ">
   <a class="nav-link dropdown-item nav-internal" href="tut-opt-topology.html">
-    Tutorial: topology optimisation using pyfe3d
+    Tutorial: topology optimisation using structfea
   </a>
 </li>
 
@@ -439,7 +439,7 @@
 
 <li class=" ">
   <a class="nav-link dropdown-item nav-internal" href="tut-nonlinear-benchmarks.html">
-    Tutorial: geometrically non-linear benchmarks with pyfe3d.solver
+    Tutorial: geometrically non-linear benchmarks with structfea.solver
   </a>
 </li>
 
@@ -836,7 +836,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="ex_nonlinear_static.html">
-    Non-linear static analysis with pyfe3d.solver
+    Non-linear static analysis with structfea.solver
   </a>
 </li>
 
@@ -857,7 +857,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="tut-opt-topology.html">
-    Tutorial: topology optimisation using pyfe3d
+    Tutorial: topology optimisation using structfea
   </a>
 </li>
 
@@ -892,7 +892,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="tut-nonlinear-benchmarks.html">
-    Tutorial: geometrically non-linear benchmarks with pyfe3d.solver
+    Tutorial: geometrically non-linear benchmarks with structfea.solver
   </a>
 </li>
 
@@ -1067,7 +1067,7 @@
   <section id="Tutorial:-large-rotations-with-the-co-rotational-kinematics">
 <h1>Tutorial: large rotations with the co-rotational kinematics<a class="headerlink" href="#Tutorial:-large-rotations-with-the-co-rotational-kinematics" title="Link to this heading">#</a></h1>
 <p>Author: Saullo G. P. Castro</p>
-<p>The elements of pyfe3d use either their own von Kármán strains, valid for small strains and moderate rotations, or, through <code class="docutils literal notranslate"><span class="pre">pyfe3d.corotational.CorotationalModel</span></code>, the element-independent co-rotational (EICR) formulation, valid for large displacements and large rotations with small strains. This notebook compares the three non-linear kinematics of <code class="docutils literal notranslate"><span class="pre">CorotationalModel.add()</span></code> on three benchmarks of Sze, Liu and Lo [1]:</p>
+<p>The elements of structfea use either their own von Kármán strains, valid for small strains and moderate rotations, or, through <code class="docutils literal notranslate"><span class="pre">structfea.corotational.CorotationalModel</span></code>, the element-independent co-rotational (EICR) formulation, valid for large displacements and large rotations with small strains. This notebook compares the three non-linear kinematics of <code class="docutils literal notranslate"><span class="pre">CorotationalModel.add()</span></code> on three benchmarks of Sze, Liu and Lo [1]:</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
 <tr class="row-odd"><th class="head"><p><code class="docutils literal notranslate"><span class="pre">kinematics</span></code></p></th>
@@ -1091,7 +1091,7 @@
 </tbody>
 </table>
 </div>
-<p>In the CR frame the von Kármán terms of the shells (<code class="docutils literal notranslate"><span class="pre">Quad4R</span></code> here) and of <code class="docutils literal notranslate"><span class="pre">BeamLR</span></code> vanish, and <code class="docutils literal notranslate"><span class="pre">'corotational_von_karman'</span></code> gives the results of <code class="docutils literal notranslate"><span class="pre">'corotational'</span></code> for them, to round-off; it changes the results of <code class="docutils literal notranslate"><span class="pre">BeamC</span></code> only, whose von Kármán axial strain is averaged over the element, see the Notes of <code class="docutils literal notranslate"><span class="pre">pyfe3d.corotational.CorotationalBeam</span></code> and Crisfield [4], Section 17.1.5, Eqs. (17.56a-b).</p>
+<p>In the CR frame the von Kármán terms of the shells (<code class="docutils literal notranslate"><span class="pre">Quad4R</span></code> here) and of <code class="docutils literal notranslate"><span class="pre">BeamLR</span></code> vanish, and <code class="docutils literal notranslate"><span class="pre">'corotational_von_karman'</span></code> gives the results of <code class="docutils literal notranslate"><span class="pre">'corotational'</span></code> for them, to round-off; it changes the results of <code class="docutils literal notranslate"><span class="pre">BeamC</span></code> only, whose von Kármán axial strain is averaged over the element, see the Notes of <code class="docutils literal notranslate"><span class="pre">structfea.corotational.CorotationalBeam</span></code> and Crisfield [4], Section 17.1.5, Eqs. (17.56a-b).</p>
 <p>The cases, with the figures and tables of [1] that give their data and reference values:</p>
 <ol class="arabic simple">
 <li><p>Section 3.1, Fig. 2a, Table 2a (p. 1556): cantilever under an end shear force, <code class="docutils literal notranslate"><span class="pre">BeamC</span></code> and <code class="docutils literal notranslate"><span class="pre">Quad4R</span></code>, Newton-Raphson;</p></li>
@@ -1113,9 +1113,9 @@ cells below run in less than half a minute.</p>
 </section>
 <section id="Two-settings-of-the-co-rotational-models">
 <h2>Two settings of the co-rotational models<a class="headerlink" href="#Two-settings-of-the-co-rotational-models" title="Link to this heading">#</a></h2>
-<p><strong>Rotations below one revolution.</strong> The rotational degrees-of-freedom of the nodes of co-rotational elements are total rotation vectors <span class="math notranslate nohighlight">\(\boldsymbol{\psi}_a\)</span>, the nodal rotation matrix being <span class="math notranslate nohighlight">\(\boldsymbol{R}_a = \exp(\mathrm{Spin}(\boldsymbol{\psi}_a))\)</span>; no state is kept between the evaluations, and the solvers of <code class="docutils literal notranslate"><span class="pre">pyfe3d.solver</span></code> add the rotation vectors like the translations. The map from the variation of <span class="math notranslate nohighlight">\(\boldsymbol{\psi}\)</span> to the spin,
-<span class="math notranslate nohighlight">\(\boldsymbol{\Lambda}(\boldsymbol{\psi})\)</span> (<code class="docutils literal notranslate"><span class="pre">pyfe3d.corotational.Lambda</span></code>), is singular at <span class="math notranslate nohighlight">\(|\boldsymbol{\psi}| = 2 k \pi\)</span>, <span class="math notranslate nohighlight">\(k \ge 1\)</span>: each nodal rotation must stay below one full revolution, <span class="math notranslate nohighlight">\(|\boldsymbol{\psi}_a| &lt; 2 \pi\)</span>. The cantilever of case 2 reaches this limit, its tip turning by <span class="math notranslate nohighlight">\(2 \pi\)</span> at the last load level, and cannot be continued beyond it.</p>
-<p><strong>Convergence criterion.</strong> The co-rotational kinematics take the nodal positions relative to the centroid of each element, so that the default convergence criterion of <code class="docutils literal notranslate"><span class="pre">pyfe3d.solver</span></code> suffices, without <code class="docutils literal notranslate"><span class="pre">absTOL</span></code>.</p>
+<p><strong>Rotations below one revolution.</strong> The rotational degrees-of-freedom of the nodes of co-rotational elements are total rotation vectors <span class="math notranslate nohighlight">\(\boldsymbol{\psi}_a\)</span>, the nodal rotation matrix being <span class="math notranslate nohighlight">\(\boldsymbol{R}_a = \exp(\mathrm{Spin}(\boldsymbol{\psi}_a))\)</span>; no state is kept between the evaluations, and the solvers of <code class="docutils literal notranslate"><span class="pre">structfea.solver</span></code> add the rotation vectors like the translations. The map from the variation of <span class="math notranslate nohighlight">\(\boldsymbol{\psi}\)</span> to the spin,
+<span class="math notranslate nohighlight">\(\boldsymbol{\Lambda}(\boldsymbol{\psi})\)</span> (<code class="docutils literal notranslate"><span class="pre">structfea.corotational.Lambda</span></code>), is singular at <span class="math notranslate nohighlight">\(|\boldsymbol{\psi}| = 2 k \pi\)</span>, <span class="math notranslate nohighlight">\(k \ge 1\)</span>: each nodal rotation must stay below one full revolution, <span class="math notranslate nohighlight">\(|\boldsymbol{\psi}_a| &lt; 2 \pi\)</span>. The cantilever of case 2 reaches this limit, its tip turning by <span class="math notranslate nohighlight">\(2 \pi\)</span> at the last load level, and cannot be continued beyond it.</p>
+<p><strong>Convergence criterion.</strong> The co-rotational kinematics take the nodal positions relative to the centroid of each element, so that the default convergence criterion of <code class="docutils literal notranslate"><span class="pre">structfea.solver</span></code> suffices, without <code class="docutils literal notranslate"><span class="pre">absTOL</span></code>.</p>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[1]:
 </pre></div>
@@ -1129,8 +1129,8 @@ sys.path.insert(0, os.path.join('..', 'tests'))
 import numpy as np
 import matplotlib.pyplot as plt
 
-import pyfe3d
-from pyfe3d import DOF
+import structfea
+from structfea import DOF
 from test_nonlinear_benchmarks_sze2004 import (CANTILEVER, TABLE_3A_EXACT,
     TABLE_9A, elastica_tip, von_karman_tip, run_hinged_roof,
     compare_with_table_9a, limit_points)
@@ -1304,15 +1304,15 @@ for element, inc in [('BeamC', 0.05), ('Quad4R', 0.025)]:
 polygon of 16 chords against the exact circle: largest |difference| 0.00078 L, 0.00111 L
 BeamC   von_karman               0.1 s; at M_max -U/L 6.57974, W/L 3.14159, tip rotation -2.000000 pi
     largest |W/L - von Kármán| 6.6e-12, |U/U_vk - 1| 4.8e-12
-BeamC   corotational             0.2 s; at M_max -U/L 1.00000, W/L -0.00000, tip rotation -2.000000 pi
+BeamC   corotational             0.3 s; at M_max -U/L 1.00000, W/L -0.00000, tip rotation -2.000000 pi
     largest |difference| from the polygon 6.7e-16, 8.3e-16; from the exact circle 7.8e-04, 1.1e-03; from the S4R columns of Table 3a 0.0005, 0.0005
-BeamC   corotational_von_karman  0.5 s; at M_max -U/L 1.00000, W/L 0.00000, tip rotation -2.000000 pi
+BeamC   corotational_von_karman  0.6 s; at M_max -U/L 1.00000, W/L 0.00000, tip rotation -2.000000 pi
     largest |difference| from the polygon 7.8e-04, 1.1e-03; from the exact circle 9.8e-07, 8.9e-07; from the S4R columns of Table 3a 0.0095, 0.0137
-Quad4R  von_karman               0.1 s; at M_max -U/L 6.57331, W/L 3.14159, tip rotation -2.000000 pi
+Quad4R  von_karman               0.2 s; at M_max -U/L 6.57331, W/L 3.14159, tip rotation -2.000000 pi
     largest |W/L - von Kármán| 6.9e-10, |U/U_vk - 1| 9.8e-04
-Quad4R  corotational             0.7 s; at M_max -U/L 1.00000, W/L 0.00000, tip rotation -2.000000 pi
+Quad4R  corotational             0.8 s; at M_max -U/L 1.00000, W/L 0.00000, tip rotation -2.000000 pi
     largest |difference| from the polygon 2.9e-15, 4.1e-15; from the exact circle 7.8e-04, 1.1e-03; from the S4R columns of Table 3a 0.0005, 0.0005
-Quad4R  corotational_von_karman  1.3 s; at M_max -U/L 1.00000, W/L 0.00000, tip rotation -2.000000 pi
+Quad4R  corotational_von_karman  1.4 s; at M_max -U/L 1.00000, W/L 0.00000, tip rotation -2.000000 pi
     largest |difference| from the polygon 3.3e-15, 3.9e-15; from the exact circle 7.8e-04, 1.1e-03; from the S4R columns of Table 3a 0.0005, 0.0005
 </pre></div></div>
 </div>
@@ -1434,9 +1434,9 @@ print('total time of the notebook %.0f s' % (time.time() - T_START))
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-von_karman               83 increments, 2.7 s
-corotational             82 increments, 3.4 s
-corotational_von_karman  82 increments, 7.3 s
+von_karman               83 increments, 3.3 s
+corotational             82 increments, 4.1 s
+corotational_von_karman  82 increments, 6.8 s
 von_karman               upper limit 0.74293 (+0.11 %), lower limit 0.17183 (-0.62 %), at -W_C = 29.374: 1.0800
 corotational             upper limit 0.74211 (+0.00 %), lower limit 0.17306 (+0.09 %), at -W_C = 29.374: 1.1003
 corotational_von_karman  upper limit 0.74211 (+0.00 %), lower limit 0.17306 (+0.09 %), at -W_C = 29.374: 1.1003
@@ -1457,7 +1457,7 @@ corotational_von_karman - corotational: 8.4e-15 in P/P_max
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-total time of the notebook 20 s
+total time of the notebook 21 s
 </pre></div></div>
 </div>
 <p>The rotations of the roof stay small, and the two kinematics agree within 0.001 <span class="math notranslate nohighlight">\(P_{max}\)</span> up to the upper limit point, <span class="math notranslate nohighlight">\(-W_C \approx 11\)</span>; they then part, by up to 0.02 <span class="math notranslate nohighlight">\(P_{max}\)</span> at the end of Table 9a, <span class="math notranslate nohighlight">\(-W_C = 29.4\)</span>, where the deflection is about two thicknesses. On this 8x8 mesh the co-rotational path is 1.5 % above Table 9a at its last point and the von Kármán one 0.3 % below. Measured in <code class="docutils literal notranslate"><span class="pre">test_hinged_roof_thick_corotational</span></code> with the 16x16 mesh of Table 9a: 0.4 %
@@ -1515,7 +1515,7 @@ above and 1.4 % below, i.e. S4R, whose kinematics are those of finite rotations,
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">Tutorial: geometrically non-linear benchmarks with pyfe3d.solver</p>
+        <p class="prev-next-title">Tutorial: geometrically non-linear benchmarks with structfea.solver</p>
       </div>
     </a>
     <a class="right-next"

@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Shell properties &#8212; pyfe3d 0.12.3 documentation</title>
+    <title>Shell properties &#8212; structfea 0.12.4 documentation</title>
   
   
   
@@ -38,7 +38,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="_static/documentation_options.js?v=56343b9b"></script>
+    <script src="_static/documentation_options.js?v=9dbdab56"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
@@ -121,7 +121,7 @@
   
   
   
-    <p class="title logo__title">pyfe3d 0.12.3 documentation</p>
+    <p class="title logo__title">structfea 0.12.4 documentation</p>
   
 </a></div>
     
@@ -382,7 +382,7 @@
 
 <li class=" ">
   <a class="nav-link dropdown-item nav-internal" href="notebooks/ex_nonlinear_static.html">
-    Non-linear static analysis with pyfe3d.solver
+    Non-linear static analysis with structfea.solver
   </a>
 </li>
 
@@ -403,7 +403,7 @@
 
 <li class=" ">
   <a class="nav-link dropdown-item nav-internal" href="notebooks/tut-opt-topology.html">
-    Tutorial: topology optimisation using pyfe3d
+    Tutorial: topology optimisation using structfea
   </a>
 </li>
 
@@ -438,7 +438,7 @@
 
 <li class=" ">
   <a class="nav-link dropdown-item nav-internal" href="notebooks/tut-nonlinear-benchmarks.html">
-    Tutorial: geometrically non-linear benchmarks with pyfe3d.solver
+    Tutorial: geometrically non-linear benchmarks with structfea.solver
   </a>
 </li>
 
@@ -835,7 +835,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="notebooks/ex_nonlinear_static.html">
-    Non-linear static analysis with pyfe3d.solver
+    Non-linear static analysis with structfea.solver
   </a>
 </li>
 
@@ -856,7 +856,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="notebooks/tut-opt-topology.html">
-    Tutorial: topology optimisation using pyfe3d
+    Tutorial: topology optimisation using structfea
   </a>
 </li>
 
@@ -891,7 +891,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="notebooks/tut-nonlinear-benchmarks.html">
-    Tutorial: geometrically non-linear benchmarks with pyfe3d.solver
+    Tutorial: geometrically non-linear benchmarks with structfea.solver
   </a>
 </li>
 
@@ -1066,9 +1066,9 @@
   <section id="shell-properties">
 <h1>Shell properties<a class="headerlink" href="#shell-properties" title="Link to this heading">#</a></h1>
 <p>The shell elements read their constitutive matrices and mass integrals
-from a <a class="reference internal" href="shellprop.html#pyfe3d.shellprop.ShellProp" title="pyfe3d.shellprop.ShellProp"><code class="xref py py-class docutils literal notranslate"><span class="pre">ShellProp</span></code></a>, module <a class="reference internal" href="shellprop.html#module-pyfe3d.shellprop" title="pyfe3d.shellprop"><code class="xref py py-mod docutils literal notranslate"><span class="pre">pyfe3d.shellprop</span></code></a>, passed to every
+from a <a class="reference internal" href="shellprop.html#structfea.shellprop.ShellProp" title="structfea.shellprop.ShellProp"><code class="xref py py-class docutils literal notranslate"><span class="pre">ShellProp</span></code></a>, module <a class="reference internal" href="shellprop.html#module-structfea.shellprop" title="structfea.shellprop"><code class="xref py py-mod docutils literal notranslate"><span class="pre">structfea.shellprop</span></code></a>, passed to every
 <code class="docutils literal notranslate"><span class="pre">update_*</span></code> method that needs it; the functions of
-<a class="reference internal" href="shellprop_utils.html#module-pyfe3d.shellprop_utils" title="pyfe3d.shellprop_utils"><code class="xref py py-mod docutils literal notranslate"><span class="pre">pyfe3d.shellprop_utils</span></code></a> create it from the ply data. This chapter
+<a class="reference internal" href="shellprop_utils.html#module-structfea.shellprop_utils" title="structfea.shellprop_utils"><code class="xref py py-mod docutils literal notranslate"><span class="pre">structfea.shellprop_utils</span></code></a> create it from the ply data. This chapter
 gives the equivalent single-layer theory behind these classes: the
 stiffnesses of a ply, their integration through the thickness, the offset
 of the reference surface, the transverse shear stiffness with its
@@ -1077,11 +1077,11 @@ parameters. The use of these matrices by the elements is described in
 <a class="reference internal" href="shell_formulation.html"><span class="doc">Shell elements: kinematics and formulation</span></a>; the beam properties in <a class="reference internal" href="beam_properties.html"><span class="doc">Beam properties</span></a>.</p>
 <section id="stiffness-of-a-ply">
 <h2>Stiffness of a ply<a class="headerlink" href="#stiffness-of-a-ply" title="Link to this heading">#</a></h2>
-<p>A ply is described by a <a class="reference internal" href="shellprop.html#pyfe3d.shellprop.MatLamina" title="pyfe3d.shellprop.MatLamina"><code class="xref py py-class docutils literal notranslate"><span class="pre">MatLamina</span></code></a>, usually created by
-<a class="reference internal" href="shellprop_utils.html#pyfe3d.shellprop_utils.read_laminaprop" title="pyfe3d.shellprop_utils.read_laminaprop"><code class="xref py py-func docutils literal notranslate"><span class="pre">read_laminaprop()</span></code></a> from <code class="docutils literal notranslate"><span class="pre">laminaprop</span> <span class="pre">=</span> <span class="pre">(E11,</span> <span class="pre">E22,</span> <span class="pre">nu12,</span> <span class="pre">G12,</span> <span class="pre">G13,</span>
+<p>A ply is described by a <a class="reference internal" href="shellprop.html#structfea.shellprop.MatLamina" title="structfea.shellprop.MatLamina"><code class="xref py py-class docutils literal notranslate"><span class="pre">MatLamina</span></code></a>, usually created by
+<a class="reference internal" href="shellprop_utils.html#structfea.shellprop_utils.read_laminaprop" title="structfea.shellprop_utils.read_laminaprop"><code class="xref py py-func docutils literal notranslate"><span class="pre">read_laminaprop()</span></code></a> from <code class="docutils literal notranslate"><span class="pre">laminaprop</span> <span class="pre">=</span> <span class="pre">(E11,</span> <span class="pre">E22,</span> <span class="pre">nu12,</span> <span class="pre">G12,</span> <span class="pre">G13,</span>
 <span class="pre">G23)</span></code>, <code class="docutils literal notranslate"><span class="pre">(E,</span> <span class="pre">nu)</span></code> for an isotropic material, for which <span class="math notranslate nohighlight">\(G = E/(2(1 +
 \nu))\)</span>, or nine entries with <code class="docutils literal notranslate"><span class="pre">E33</span></code>, <code class="docutils literal notranslate"><span class="pre">nu13</span></code> and <code class="docutils literal notranslate"><span class="pre">nu23</span></code>, and by a
-<a class="reference internal" href="shellprop.html#pyfe3d.shellprop.Lamina" title="pyfe3d.shellprop.Lamina"><code class="xref py py-class docutils literal notranslate"><span class="pre">Lamina</span></code></a> with its thickness and angle. The shell elements use the
+<a class="reference internal" href="shellprop.html#structfea.shellprop.Lamina" title="structfea.shellprop.Lamina"><code class="xref py py-class docutils literal notranslate"><span class="pre">Lamina</span></code></a> with its thickness and angle. The shell elements use the
 plane-stress reduced stiffnesses, <span class="math notranslate nohighlight">\(\sigma_{33} = 0\)</span>, in the material axes
 1, 2 of the ply (Reddy, 2003, Eq. (2.4.4); Jones, 1999, Eq. (2.66)),</p>
 <div class="math notranslate nohighlight" id="equation-sh-ply-q">
@@ -1092,7 +1092,7 @@ Q_{66} = G_{12}, \quad Q_{44} = G_{23}, \quad Q_{55} = G_{13}\]</div>
 <p>with <span class="math notranslate nohighlight">\(\nu_{21} = \nu_{12} E_{22}/E_{11}\)</span>, which depend on <code class="docutils literal notranslate"><span class="pre">E11</span></code>,
 <code class="docutils literal notranslate"><span class="pre">E22</span></code>, <code class="docutils literal notranslate"><span class="pre">nu12</span></code>, <code class="docutils literal notranslate"><span class="pre">G12</span></code>, <code class="docutils literal notranslate"><span class="pre">G13</span></code> and <code class="docutils literal notranslate"><span class="pre">G23</span></code> only, also when
 <code class="docutils literal notranslate"><span class="pre">laminaprop</span></code> gives <code class="docutils literal notranslate"><span class="pre">E33</span></code>, <code class="docutils literal notranslate"><span class="pre">nu13</span></code> and <code class="docutils literal notranslate"><span class="pre">nu23</span></code>, see
-<a class="reference internal" href="shellprop.html#pyfe3d.shellprop.Lamina.rebuild" title="pyfe3d.shellprop.Lamina.rebuild"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Lamina.rebuild()</span></code></a> and <a class="reference internal" href="shellprop.html#pyfe3d.shellprop.MatLamina.rebuild" title="pyfe3d.shellprop.MatLamina.rebuild"><code class="xref py py-meth docutils literal notranslate"><span class="pre">MatLamina.rebuild()</span></code></a>. With the ply angle
+<a class="reference internal" href="shellprop.html#structfea.shellprop.Lamina.rebuild" title="structfea.shellprop.Lamina.rebuild"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Lamina.rebuild()</span></code></a> and <a class="reference internal" href="shellprop.html#structfea.shellprop.MatLamina.rebuild" title="structfea.shellprop.MatLamina.rebuild"><code class="xref py py-meth docutils literal notranslate"><span class="pre">MatLamina.rebuild()</span></code></a>. With the ply angle
 <span class="math notranslate nohighlight">\(\theta\)</span> measured from the laminate <span class="math notranslate nohighlight">\(x\)</span> axis to the fibre direction 1, <span class="math notranslate nohighlight">\(c
 = \cos\theta\)</span> and <span class="math notranslate nohighlight">\(s = \sin\theta\)</span>, the stiffnesses in the laminate axes
 are (Reddy, 2003)</p>
@@ -1125,10 +1125,10 @@ u_3 = \frac{Q_{11} + Q_{22} - 2 Q_{12} - 4 Q_{66}}{8}, \quad
 u_4 = \frac{Q_{11} + Q_{22} + 6 Q_{12} - 4 Q_{66}}{8}\]</div>
 <p>with <span class="math notranslate nohighlight">\(u_5 = (u_1 - u_4)/2\)</span>, and the transverse shear invariants <span class="math notranslate nohighlight">\(u_6 =
 (Q_{44} + Q_{55})/2\)</span>, <span class="math notranslate nohighlight">\(u_7 = (Q_{44} - Q_{55})/2\)</span>, the attributes <code class="docutils literal notranslate"><span class="pre">u1</span></code>
-to <code class="docutils literal notranslate"><span class="pre">u7</span></code> of <a class="reference internal" href="shellprop.html#pyfe3d.shellprop.MatLamina" title="pyfe3d.shellprop.MatLamina"><code class="xref py py-class docutils literal notranslate"><span class="pre">MatLamina</span></code></a>, which give the stiffnesses of the
+to <code class="docutils literal notranslate"><span class="pre">u7</span></code> of <a class="reference internal" href="shellprop.html#structfea.shellprop.MatLamina" title="structfea.shellprop.MatLamina"><code class="xref py py-class docutils literal notranslate"><span class="pre">MatLamina</span></code></a>, which give the stiffnesses of the
 lamination parameters below. <code class="docutils literal notranslate"><span class="pre">MatLamina.rebuild(plane_stress=False)</span></code>
 gives the three-dimensional stiffnesses and invariants instead, e.g. for
-continuum shell elements of other codes; the shell elements of <code class="docutils literal notranslate"><span class="pre">pyfe3d</span></code>
+continuum shell elements of other codes; the shell elements of <code class="docutils literal notranslate"><span class="pre">structfea</span></code>
 do not use them. Thermal expansion is not modelled. A zero modulus is
 admitted as the limit of a positive-definite material, e.g. the antiplane
 core <code class="docutils literal notranslate"><span class="pre">laminaprop</span> <span class="pre">=</span> <span class="pre">(0,</span> <span class="pre">0,</span> <span class="pre">nu12,</span> <span class="pre">0,</span> <span class="pre">G13,</span> <span class="pre">G23)</span></code>, which adds only
@@ -1136,11 +1136,11 @@ transverse shear stiffness to a laminate.</p>
 </section>
 <section id="stiffness-of-the-laminate">
 <h2>Stiffness of the laminate<a class="headerlink" href="#stiffness-of-the-laminate" title="Link to this heading">#</a></h2>
-<p>With the plies of a <a class="reference internal" href="shellprop.html#pyfe3d.shellprop.ShellProp" title="pyfe3d.shellprop.ShellProp"><code class="xref py py-class docutils literal notranslate"><span class="pre">ShellProp</span></code></a> stacked from the bottom, ply <span class="math notranslate nohighlight">\(k\)</span>
+<p>With the plies of a <a class="reference internal" href="shellprop.html#structfea.shellprop.ShellProp" title="structfea.shellprop.ShellProp"><code class="xref py py-class docutils literal notranslate"><span class="pre">ShellProp</span></code></a> stacked from the bottom, ply <span class="math notranslate nohighlight">\(k\)</span>
 occupying <span class="math notranslate nohighlight">\(z_k \le z \le z_{k+1}\)</span>, <span class="math notranslate nohighlight">\(z_1 = -h/2 + e\)</span> and <span class="math notranslate nohighlight">\(z_{N+1} = h/2 +
 e\)</span>, <span class="math notranslate nohighlight">\(h\)</span> the total thickness and <span class="math notranslate nohighlight">\(e\)</span> = <code class="docutils literal notranslate"><span class="pre">offset</span></code>, the stiffnesses of
 <a class="reference internal" href="shell_formulation.html#equation-sh-abd">(4)</a> and the mass integrals are, see
-<a class="reference internal" href="shellprop.html#pyfe3d.shellprop.ShellProp.calc_constitutive_matrix" title="pyfe3d.shellprop.ShellProp.calc_constitutive_matrix"><code class="xref py py-meth docutils literal notranslate"><span class="pre">ShellProp.calc_constitutive_matrix()</span></code></a>,</p>
+<a class="reference internal" href="shellprop.html#structfea.shellprop.ShellProp.calc_constitutive_matrix" title="structfea.shellprop.ShellProp.calc_constitutive_matrix"><code class="xref py py-meth docutils literal notranslate"><span class="pre">ShellProp.calc_constitutive_matrix()</span></code></a>,</p>
 <div class="math notranslate nohighlight" id="equation-sh-laminate">
 <span class="eqno">(4)<a class="headerlink" href="#equation-sh-laminate" title="Link to this equation">#</a></span>\[(A_{ij}, B_{ij}, D_{ij}) = \sum_k \int_{z_k}^{z_{k+1}} q_{ijL}^{(k)}
 (1, z, z^2) \, dz, \qquad
@@ -1149,16 +1149,16 @@ e\)</span>, <span class="math notranslate nohighlight">\(h\)</span> the total th
 <p>for <span class="math notranslate nohighlight">\(ij = 11, 12, 16, 22, 26, 66\)</span>, the attributes <code class="docutils literal notranslate"><span class="pre">A11</span></code> to <code class="docutils literal notranslate"><span class="pre">D66</span></code>,
 <code class="docutils literal notranslate"><span class="pre">intrho</span></code>, <code class="docutils literal notranslate"><span class="pre">intrhoz</span></code> and <code class="docutils literal notranslate"><span class="pre">intrhoz2</span></code>. A property is created by:</p>
 <ul class="simple">
-<li><p><a class="reference internal" href="shellprop_utils.html#pyfe3d.shellprop_utils.isotropic_plate" title="pyfe3d.shellprop_utils.isotropic_plate"><code class="xref py py-func docutils literal notranslate"><span class="pre">isotropic_plate()</span></code></a>, from <code class="docutils literal notranslate"><span class="pre">thickness</span></code>, <code class="docutils literal notranslate"><span class="pre">E</span></code>, <code class="docutils literal notranslate"><span class="pre">nu</span></code> and,
+<li><p><a class="reference internal" href="shellprop_utils.html#structfea.shellprop_utils.isotropic_plate" title="structfea.shellprop_utils.isotropic_plate"><code class="xref py py-func docutils literal notranslate"><span class="pre">isotropic_plate()</span></code></a>, from <code class="docutils literal notranslate"><span class="pre">thickness</span></code>, <code class="docutils literal notranslate"><span class="pre">E</span></code>, <code class="docutils literal notranslate"><span class="pre">nu</span></code> and,
 optionally, <code class="docutils literal notranslate"><span class="pre">rho</span></code>, <code class="docutils literal notranslate"><span class="pre">offset</span></code> and <code class="docutils literal notranslate"><span class="pre">shear_correction</span></code>;</p></li>
-<li><p><a class="reference internal" href="shellprop_utils.html#pyfe3d.shellprop_utils.laminated_plate" title="pyfe3d.shellprop_utils.laminated_plate"><code class="xref py py-func docutils literal notranslate"><span class="pre">laminated_plate()</span></code></a>, from the stacking sequence <code class="docutils literal notranslate"><span class="pre">stack</span></code>, the ply
+<li><p><a class="reference internal" href="shellprop_utils.html#structfea.shellprop_utils.laminated_plate" title="structfea.shellprop_utils.laminated_plate"><code class="xref py py-func docutils literal notranslate"><span class="pre">laminated_plate()</span></code></a>, from the stacking sequence <code class="docutils literal notranslate"><span class="pre">stack</span></code>, the ply
 angles in degrees from the bottom to the top ply, the ply thickness
 <code class="docutils literal notranslate"><span class="pre">plyt</span></code> or <code class="docutils literal notranslate"><span class="pre">plyts</span></code>, and <code class="docutils literal notranslate"><span class="pre">laminaprop</span></code> or <code class="docutils literal notranslate"><span class="pre">laminaprops</span></code>;</p></li>
-<li><p><a class="reference internal" href="shellprop.html#pyfe3d.shellprop.shellprop_from_LaminationParameters" title="pyfe3d.shellprop.shellprop_from_LaminationParameters"><code class="xref py py-func docutils literal notranslate"><span class="pre">shellprop_from_LaminationParameters()</span></code></a>, from the thickness, a
-<a class="reference internal" href="shellprop.html#pyfe3d.shellprop.MatLamina" title="pyfe3d.shellprop.MatLamina"><code class="xref py py-class docutils literal notranslate"><span class="pre">MatLamina</span></code></a> and the <a class="reference internal" href="shellprop.html#pyfe3d.shellprop.LaminationParameters" title="pyfe3d.shellprop.LaminationParameters"><code class="xref py py-class docutils literal notranslate"><span class="pre">LaminationParameters</span></code></a>, see below.</p></li>
+<li><p><a class="reference internal" href="shellprop.html#structfea.shellprop.shellprop_from_LaminationParameters" title="structfea.shellprop.shellprop_from_LaminationParameters"><code class="xref py py-func docutils literal notranslate"><span class="pre">shellprop_from_LaminationParameters()</span></code></a>, from the thickness, a
+<a class="reference internal" href="shellprop.html#structfea.shellprop.MatLamina" title="structfea.shellprop.MatLamina"><code class="xref py py-class docutils literal notranslate"><span class="pre">MatLamina</span></code></a> and the <a class="reference internal" href="shellprop.html#structfea.shellprop.LaminationParameters" title="structfea.shellprop.LaminationParameters"><code class="xref py py-class docutils literal notranslate"><span class="pre">LaminationParameters</span></code></a>, see below.</p></li>
 </ul>
 <p>The equivalent moduli <code class="docutils literal notranslate"><span class="pre">e1</span></code>, <code class="docutils literal notranslate"><span class="pre">e2</span></code>, <code class="docutils literal notranslate"><span class="pre">g12</span></code>, <code class="docutils literal notranslate"><span class="pre">nu12</span></code>, <code class="docutils literal notranslate"><span class="pre">nu21</span></code> of
-<a class="reference internal" href="shellprop.html#pyfe3d.shellprop.ShellProp.calc_equivalent_properties" title="pyfe3d.shellprop.ShellProp.calc_equivalent_properties"><code class="xref py py-meth docutils literal notranslate"><span class="pre">ShellProp.calc_equivalent_properties()</span></code></a> are those of the membrane
+<a class="reference internal" href="shellprop.html#structfea.shellprop.ShellProp.calc_equivalent_properties" title="structfea.shellprop.ShellProp.calc_equivalent_properties"><code class="xref py py-meth docutils literal notranslate"><span class="pre">ShellProp.calc_equivalent_properties()</span></code></a> are those of the membrane
 compliance with zero moments, e.g. <span class="math notranslate nohighlight">\(e_1 = 1/(h a_{11})\)</span> with <span class="math notranslate nohighlight">\(\boldsymbol{a}
 = [[\boldsymbol{A}, \boldsymbol{B}], [\boldsymbol{B},
 \boldsymbol{D}]]^{-1}\)</span>.</p>
@@ -1195,10 +1195,10 @@ thickness, whereas the transverse shear stresses of a bent plate vanish at
 its faces, and the stiffness <span class="math notranslate nohighlight">\(\bar{\boldsymbol{A}}_{ts} = \sum_k
 \boldsymbol{C}_s^{(k)} h_k\)</span>, with <span class="math notranslate nohighlight">\(\boldsymbol{C}_s^{(k)} = [[q_{44L},
 q_{45L}], [q_{45L}, q_{55L}]]\)</span>, overestimates the shear stiffness. The
-attributes <code class="docutils literal notranslate"><span class="pre">A44</span></code>, <code class="docutils literal notranslate"><span class="pre">A45</span></code> and <code class="docutils literal notranslate"><span class="pre">A55</span></code> of a <a class="reference internal" href="shellprop.html#pyfe3d.shellprop.ShellProp" title="pyfe3d.shellprop.ShellProp"><code class="xref py py-class docutils literal notranslate"><span class="pre">ShellProp</span></code></a> are the
+attributes <code class="docutils literal notranslate"><span class="pre">A44</span></code>, <code class="docutils literal notranslate"><span class="pre">A45</span></code> and <code class="docutils literal notranslate"><span class="pre">A55</span></code> of a <a class="reference internal" href="shellprop.html#structfea.shellprop.ShellProp" title="structfea.shellprop.ShellProp"><code class="xref py py-class docutils literal notranslate"><span class="pre">ShellProp</span></code></a> are the
 stiffnesses used by the elements <strong>with the correction already applied</strong>,
 and the elements apply no other factor. The correction is selected with
-<code class="docutils literal notranslate"><span class="pre">shear_correction</span></code>, see <a class="reference internal" href="shellprop.html#pyfe3d.shellprop.ShellProp.calc_transverse_shear_stiffness" title="pyfe3d.shellprop.ShellProp.calc_transverse_shear_stiffness"><code class="xref py py-meth docutils literal notranslate"><span class="pre">ShellProp.calc_transverse_shear_stiffness()</span></code></a>.</p>
+<code class="docutils literal notranslate"><span class="pre">shear_correction</span></code>, see <a class="reference internal" href="shellprop.html#structfea.shellprop.ShellProp.calc_transverse_shear_stiffness" title="structfea.shellprop.ShellProp.calc_transverse_shear_stiffness"><code class="xref py py-meth docutils literal notranslate"><span class="pre">ShellProp.calc_transverse_shear_stiffness()</span></code></a>.</p>
 <p><strong>Equilibrium approach of Rohwer (1988), the default</strong> <code class="docutils literal notranslate"><span class="pre">'rohwer'</span></code>. The
 transverse shear stresses are obtained from the equilibrium of two
 cylindrical bending states with constant membrane forces, one with the
@@ -1219,7 +1219,7 @@ for arbitrary anisotropic and unsymmetric laminates, gives the full <span class=
 \times 2\)</span> matrix and does not depend on <code class="docutils literal notranslate"><span class="pre">offset</span></code>. It is not invariant to
 a rotation of the axes, because the two bending states are tied to <span class="math notranslate nohighlight">\(x\)</span> and
 <span class="math notranslate nohighlight">\(y\)</span>: the elements use it re-evaluated with the plies rotated to their own
-axes, see <a class="reference internal" href="shellprop.html#pyfe3d.shellprop.ShellProp.calc_Ats_element" title="pyfe3d.shellprop.ShellProp.calc_Ats_element"><code class="xref py py-meth docutils literal notranslate"><span class="pre">ShellProp.calc_Ats_element()</span></code></a>. The compliance in a frame
+axes, see <a class="reference internal" href="shellprop.html#structfea.shellprop.ShellProp.calc_Ats_element" title="structfea.shellprop.ShellProp.calc_Ats_element"><code class="xref py py-meth docutils literal notranslate"><span class="pre">ShellProp.calc_Ats_element()</span></code></a>. The compliance in a frame
 rotated by <span class="math notranslate nohighlight">\(\theta\)</span> is a trigonometric polynomial of degree 10 with a
 period of 180 degrees,</p>
 <div class="math notranslate nohighlight" id="equation-sh-rohwer-fourier">
@@ -1263,7 +1263,7 @@ tensor. The constant-strain <code class="docutils literal notranslate"><span cla
 constant-stress <span class="math notranslate nohighlight">\(\bar{\bar{\boldsymbol{A}}}_{ts} = h^2 [\sum_k
 (\boldsymbol{C}_s^{(k)})^{-1} h_k]^{-1}\)</span>, <code class="docutils literal notranslate"><span class="pre">Abarbar44</span></code>, <code class="docutils literal notranslate"><span class="pre">Abarbar45</span></code>,
 <code class="docutils literal notranslate"><span class="pre">Abarbar55</span></code>, are kept for comparison, and <code class="docutils literal notranslate"><span class="pre">scf_k13</span></code>, <code class="docutils literal notranslate"><span class="pre">scf_k23</span></code> are
-the resulting ratios, informative only. A <a class="reference internal" href="shellprop.html#pyfe3d.shellprop.ShellProp" title="pyfe3d.shellprop.ShellProp"><code class="xref py py-class docutils literal notranslate"><span class="pre">ShellProp</span></code></a> created from
+the resulting ratios, informative only. A <a class="reference internal" href="shellprop.html#structfea.shellprop.ShellProp" title="structfea.shellprop.ShellProp"><code class="xref py py-class docutils literal notranslate"><span class="pre">ShellProp</span></code></a> created from
 lamination parameters has no plies and no correction; <code class="docutils literal notranslate"><span class="pre">A44</span></code>, <code class="docutils literal notranslate"><span class="pre">A45</span></code>,
 <code class="docutils literal notranslate"><span class="pre">A55</span></code> can then be set directly.</p>
 <p><strong>Sandwich sections.</strong> For stiff faces on a soft core the factor <span class="math notranslate nohighlight">\(5/6\)</span> is
@@ -1281,13 +1281,13 @@ with the stated lay-up, see the docstring of
 <span class="math notranslate nohighlight">\(\boldsymbol{C}_s \boldsymbol{\gamma}^{(0)}\)</span>, are constant in each ply and
 non-zero at the faces. The stresses for e.g. a failure criterion are
 recovered from the shear forces with the distribution of Rohwer,
-<a class="reference internal" href="shellprop.html#pyfe3d.shellprop.ShellProp.calc_transverse_shear_stress" title="pyfe3d.shellprop.ShellProp.calc_transverse_shear_stress"><code class="xref py py-meth docutils literal notranslate"><span class="pre">ShellProp.calc_transverse_shear_stress()</span></code></a>, which for a homogeneous
+<a class="reference internal" href="shellprop.html#structfea.shellprop.ShellProp.calc_transverse_shear_stress" title="structfea.shellprop.ShellProp.calc_transverse_shear_stress"><code class="xref py py-meth docutils literal notranslate"><span class="pre">ShellProp.calc_transverse_shear_stress()</span></code></a>, which for a homogeneous
 plate is the parabola <span class="math notranslate nohighlight">\(\tau_{xz} = 3 Q_x/(2h) (1 - 4 \bar{z}^2/h^2)\)</span>, or
 from the derivatives of the generalised strains of a solution, by
 integrating the three-dimensional equilibrium equations through the
-thickness, <a class="reference internal" href="shellprop.html#pyfe3d.shellprop.ShellProp.calc_equilibrium_transverse_shear" title="pyfe3d.shellprop.ShellProp.calc_equilibrium_transverse_shear"><code class="xref py py-meth docutils literal notranslate"><span class="pre">ShellProp.calc_equilibrium_transverse_shear()</span></code></a>, as in the
+thickness, <a class="reference internal" href="shellprop.html#structfea.shellprop.ShellProp.calc_equilibrium_transverse_shear" title="structfea.shellprop.ShellProp.calc_equilibrium_transverse_shear"><code class="xref py py-meth docutils literal notranslate"><span class="pre">ShellProp.calc_equilibrium_transverse_shear()</span></code></a>, as in the
 a posteriori approach of Noor and Peters (1989), whose energy is given by
-<a class="reference internal" href="shellprop.html#pyfe3d.shellprop.ShellProp.calc_aposteriori_energy" title="pyfe3d.shellprop.ShellProp.calc_aposteriori_energy"><code class="xref py py-meth docutils literal notranslate"><span class="pre">ShellProp.calc_aposteriori_energy()</span></code></a>.</p>
+<a class="reference internal" href="shellprop.html#structfea.shellprop.ShellProp.calc_aposteriori_energy" title="structfea.shellprop.ShellProp.calc_aposteriori_energy"><code class="xref py py-meth docutils literal notranslate"><span class="pre">ShellProp.calc_aposteriori_energy()</span></code></a>.</p>
 </section>
 <section id="constitutive-matrices-in-the-element-axes">
 <h2>Constitutive matrices in the element axes<a class="headerlink" href="#constitutive-matrices-in-the-element-axes" title="Link to this heading">#</a></h2>
@@ -1309,8 +1309,8 @@ m_{11} \end{bmatrix}\end{split}\]</div>
 <p>and the same for <span class="math notranslate nohighlight">\(\boldsymbol{B}\)</span> and <span class="math notranslate nohighlight">\(\boldsymbol{D}\)</span>; with
 <code class="docutils literal notranslate"><span class="pre">'rohwer'</span></code> and plies, <span class="math notranslate nohighlight">\(\boldsymbol{A}_{ts,e}\)</span> is <a class="reference internal" href="#equation-sh-rohwer-fourier">(8)</a>
 instead. The rotated matrices are given by
-<a class="reference internal" href="shellprop.html#pyfe3d.shellprop.ShellProp.calc_constitutive_element" title="pyfe3d.shellprop.ShellProp.calc_constitutive_element"><code class="xref py py-meth docutils literal notranslate"><span class="pre">ShellProp.calc_constitutive_element()</span></code></a> and
-<a class="reference internal" href="shellprop.html#pyfe3d.shellprop.ShellProp.calc_Ats_element" title="pyfe3d.shellprop.ShellProp.calc_Ats_element"><code class="xref py py-meth docutils literal notranslate"><span class="pre">ShellProp.calc_Ats_element()</span></code></a>: a ply at 0 degrees seen in an element
+<a class="reference internal" href="shellprop.html#structfea.shellprop.ShellProp.calc_constitutive_element" title="structfea.shellprop.ShellProp.calc_constitutive_element"><code class="xref py py-meth docutils literal notranslate"><span class="pre">ShellProp.calc_constitutive_element()</span></code></a> and
+<a class="reference internal" href="shellprop.html#structfea.shellprop.ShellProp.calc_Ats_element" title="structfea.shellprop.ShellProp.calc_Ats_element"><code class="xref py py-meth docutils literal notranslate"><span class="pre">ShellProp.calc_Ats_element()</span></code></a>: a ply at 0 degrees seen in an element
 whose material direction is at <span class="math notranslate nohighlight">\(\theta\)</span> from its <span class="math notranslate nohighlight">\(x\)</span> axis has the
 stiffnesses of a ply at <span class="math notranslate nohighlight">\(\theta\)</span>.</p>
 </section>
@@ -1318,7 +1318,7 @@ stiffnesses of a ply at <span class="math notranslate nohighlight">\(\theta\)</s
 <h2>Lamination parameters<a class="headerlink" href="#lamination-parameters" title="Link to this heading">#</a></h2>
 <p>With <span class="math notranslate nohighlight">\(\bar{z} = z/h\)</span> measured from the reference surface and the ply angle
 <span class="math notranslate nohighlight">\(\theta(\bar{z})\)</span>, the lamination parameters of
-<a class="reference internal" href="shellprop.html#pyfe3d.shellprop.ShellProp.calc_lamination_parameters" title="pyfe3d.shellprop.ShellProp.calc_lamination_parameters"><code class="xref py py-meth docutils literal notranslate"><span class="pre">ShellProp.calc_lamination_parameters()</span></code></a> are</p>
+<a class="reference internal" href="shellprop.html#structfea.shellprop.ShellProp.calc_lamination_parameters" title="structfea.shellprop.ShellProp.calc_lamination_parameters"><code class="xref py py-meth docutils literal notranslate"><span class="pre">ShellProp.calc_lamination_parameters()</span></code></a> are</p>
 <div class="math notranslate nohighlight" id="equation-sh-lamination-parameters">
 <span class="eqno">(11)<a class="headerlink" href="#equation-sh-lamination-parameters" title="Link to this equation">#</a></span>\[\{\xi_{A1}, \xi_{A2}, \xi_{A3}, \xi_{A4}\} = \int \{\cos 2\theta,
 \sin 2\theta, \cos 4\theta, \sin 4\theta\} \, d\bar{z}, \qquad
@@ -1335,26 +1335,26 @@ A_{16} = h \left( \frac{u_2}{2} \xi_{A2} + u_3 \xi_{A4} \right), \quad
 \bar{A}_{44} = h (u_6 + u_7 \xi_{Ats,1}), \quad
 D_{11} = \frac{h^3}{12} \left( (1 + 12 \bar{e}^2) u_1 + u_2 \xi_{D1} +
 u_3 \xi_{D3} \right)\]</div>
-<p>with <span class="math notranslate nohighlight">\(\bar{e} = e/h\)</span>, see <a class="reference internal" href="shellprop.html#pyfe3d.shellprop.shellprop_from_LaminationParameters" title="pyfe3d.shellprop.shellprop_from_LaminationParameters"><code class="xref py py-func docutils literal notranslate"><span class="pre">shellprop_from_LaminationParameters()</span></code></a>,
+<p>with <span class="math notranslate nohighlight">\(\bar{e} = e/h\)</span>, see <a class="reference internal" href="shellprop.html#structfea.shellprop.shellprop_from_LaminationParameters" title="structfea.shellprop.shellprop_from_LaminationParameters"><code class="xref py py-func docutils literal notranslate"><span class="pre">shellprop_from_LaminationParameters()</span></code></a>,
 whose Notes give all the terms, and whose transverse shear stiffness is the
 uncorrected one, the distribution of the plies being unknown. The
 lamination parameters include the offset, and
-<a class="reference internal" href="shellprop.html#pyfe3d.shellprop.shellprop_from_LaminationParameters" title="pyfe3d.shellprop.shellprop_from_LaminationParameters"><code class="xref py py-func docutils literal notranslate"><span class="pre">shellprop_from_LaminationParameters()</span></code></a> needs the same <code class="docutils literal notranslate"><span class="pre">offset</span></code> to
-give back the stiffnesses. <a class="reference internal" href="shellprop.html#pyfe3d.shellprop.GradABD" title="pyfe3d.shellprop.GradABD"><code class="xref py py-class docutils literal notranslate"><span class="pre">GradABD</span></code></a> gives the derivatives of the
+<a class="reference internal" href="shellprop.html#structfea.shellprop.shellprop_from_LaminationParameters" title="structfea.shellprop.shellprop_from_LaminationParameters"><code class="xref py py-func docutils literal notranslate"><span class="pre">shellprop_from_LaminationParameters()</span></code></a> needs the same <code class="docutils literal notranslate"><span class="pre">offset</span></code> to
+give back the stiffnesses. <a class="reference internal" href="shellprop.html#structfea.shellprop.GradABD" title="structfea.shellprop.GradABD"><code class="xref py py-class docutils literal notranslate"><span class="pre">GradABD</span></code></a> gives the derivatives of the
 stiffnesses with respect to the thickness and the lamination parameters,
 e.g. for the optimisation of the stiffness distribution.</p>
-<p><strong>Idealised laminates.</strong> After <a class="reference internal" href="shellprop.html#pyfe3d.shellprop.ShellProp.calc_constitutive_matrix" title="pyfe3d.shellprop.ShellProp.calc_constitutive_matrix"><code class="xref py py-meth docutils literal notranslate"><span class="pre">ShellProp.calc_constitutive_matrix()</span></code></a>,
-<a class="reference internal" href="shellprop.html#pyfe3d.shellprop.ShellProp.make_balanced" title="pyfe3d.shellprop.ShellProp.make_balanced"><code class="xref py py-meth docutils literal notranslate"><span class="pre">ShellProp.make_balanced()</span></code></a>, <a class="reference internal" href="shellprop.html#pyfe3d.shellprop.ShellProp.make_orthotropic" title="pyfe3d.shellprop.ShellProp.make_orthotropic"><code class="xref py py-meth docutils literal notranslate"><span class="pre">ShellProp.make_orthotropic()</span></code></a> and
-<a class="reference internal" href="shellprop.html#pyfe3d.shellprop.ShellProp.make_symmetric" title="pyfe3d.shellprop.ShellProp.make_symmetric"><code class="xref py py-meth docutils literal notranslate"><span class="pre">ShellProp.make_symmetric()</span></code></a> set to zero the stiffnesses that vanish
+<p><strong>Idealised laminates.</strong> After <a class="reference internal" href="shellprop.html#structfea.shellprop.ShellProp.calc_constitutive_matrix" title="structfea.shellprop.ShellProp.calc_constitutive_matrix"><code class="xref py py-meth docutils literal notranslate"><span class="pre">ShellProp.calc_constitutive_matrix()</span></code></a>,
+<a class="reference internal" href="shellprop.html#structfea.shellprop.ShellProp.make_balanced" title="structfea.shellprop.ShellProp.make_balanced"><code class="xref py py-meth docutils literal notranslate"><span class="pre">ShellProp.make_balanced()</span></code></a>, <a class="reference internal" href="shellprop.html#structfea.shellprop.ShellProp.make_orthotropic" title="structfea.shellprop.ShellProp.make_orthotropic"><code class="xref py py-meth docutils literal notranslate"><span class="pre">ShellProp.make_orthotropic()</span></code></a> and
+<a class="reference internal" href="shellprop.html#structfea.shellprop.ShellProp.make_symmetric" title="structfea.shellprop.ShellProp.make_symmetric"><code class="xref py py-meth docutils literal notranslate"><span class="pre">ShellProp.make_symmetric()</span></code></a> set to zero the stiffnesses that vanish
 for a balanced laminate, <span class="math notranslate nohighlight">\(A_{16}\)</span>, <span class="math notranslate nohighlight">\(A_{26}\)</span> and <span class="math notranslate nohighlight">\(\bar{A}_{45}\)</span>, for an
 orthotropic one, all the terms 16, 26 and 45, or for a symmetric one,
-<span class="math notranslate nohighlight">\(\boldsymbol{B}\)</span>, and <a class="reference internal" href="shellprop.html#pyfe3d.shellprop.ShellProp.make_smeared" title="pyfe3d.shellprop.ShellProp.make_smeared"><code class="xref py py-meth docutils literal notranslate"><span class="pre">ShellProp.make_smeared()</span></code></a> replaces
+<span class="math notranslate nohighlight">\(\boldsymbol{B}\)</span>, and <a class="reference internal" href="shellprop.html#structfea.shellprop.ShellProp.make_smeared" title="structfea.shellprop.ShellProp.make_smeared"><code class="xref py py-meth docutils literal notranslate"><span class="pre">ShellProp.make_smeared()</span></code></a> replaces
 <span class="math notranslate nohighlight">\(\boldsymbol{D}\)</span> by <span class="math notranslate nohighlight">\(h^2 \boldsymbol{A}/12\)</span> and <span class="math notranslate nohighlight">\(\boldsymbol{B}\)</span> by zero;
 they require <code class="docutils literal notranslate"><span class="pre">offset</span> <span class="pre">=</span> <span class="pre">0</span></code>. In a balanced laminate <span class="math notranslate nohighlight">\(B_{16}\)</span>, <span class="math notranslate nohighlight">\(B_{26}\)</span>,
 <span class="math notranslate nohighlight">\(D_{16}\)</span> and <span class="math notranslate nohighlight">\(D_{26}\)</span> depend on the positions of the plies and do not
 vanish in general, and with <code class="docutils literal notranslate"><span class="pre">'rohwer'</span></code> <code class="docutils literal notranslate"><span class="pre">A45</span></code> neither. The functions
-<a class="reference internal" href="shellprop.html#pyfe3d.shellprop.make_balanced_LP" title="pyfe3d.shellprop.make_balanced_LP"><code class="xref py py-func docutils literal notranslate"><span class="pre">make_balanced_LP()</span></code></a>, <a class="reference internal" href="shellprop.html#pyfe3d.shellprop.make_orthotropic_LP" title="pyfe3d.shellprop.make_orthotropic_LP"><code class="xref py py-func docutils literal notranslate"><span class="pre">make_orthotropic_LP()</span></code></a> and
-<a class="reference internal" href="shellprop.html#pyfe3d.shellprop.make_symmetric_LP" title="pyfe3d.shellprop.make_symmetric_LP"><code class="xref py py-func docutils literal notranslate"><span class="pre">make_symmetric_LP()</span></code></a> do the same with the lamination parameters.</p>
+<a class="reference internal" href="shellprop.html#structfea.shellprop.make_balanced_LP" title="structfea.shellprop.make_balanced_LP"><code class="xref py py-func docutils literal notranslate"><span class="pre">make_balanced_LP()</span></code></a>, <a class="reference internal" href="shellprop.html#structfea.shellprop.make_orthotropic_LP" title="structfea.shellprop.make_orthotropic_LP"><code class="xref py py-func docutils literal notranslate"><span class="pre">make_orthotropic_LP()</span></code></a> and
+<a class="reference internal" href="shellprop.html#structfea.shellprop.make_symmetric_LP" title="structfea.shellprop.make_symmetric_LP"><code class="xref py py-func docutils literal notranslate"><span class="pre">make_symmetric_LP()</span></code></a> do the same with the lamination parameters.</p>
 </section>
 <section id="limits-of-validity">
 <h2>Limits of validity<a class="headerlink" href="#limits-of-validity" title="Link to this heading">#</a></h2>
@@ -1369,7 +1369,7 @@ one-dimensional equilibrium along each direction, exact only for
 specially orthotropic plies, and their <code class="docutils literal notranslate"><span class="pre">A45</span></code> is an average that cannot
 represent the coupling of angle-ply laminates with <code class="docutils literal notranslate"><span class="pre">Abar45</span> <span class="pre">=</span> <span class="pre">0</span></code>.</p></li>
 <li><p>Linear elastic plies, without thermal strains; the strengths of
-<a class="reference internal" href="shellprop.html#pyfe3d.shellprop.MatLamina" title="pyfe3d.shellprop.MatLamina"><code class="xref py py-class docutils literal notranslate"><span class="pre">MatLamina</span></code></a> are stored and not used.</p></li>
+<a class="reference internal" href="shellprop.html#structfea.shellprop.MatLamina" title="structfea.shellprop.MatLamina"><code class="xref py py-class docutils literal notranslate"><span class="pre">MatLamina</span></code></a> are stored and not used.</p></li>
 </ul>
 </section>
 <section id="references">

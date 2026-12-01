@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Repository structure &#8212; pyfe3d 0.12.3 documentation</title>
+    <title>Repository structure &#8212; structfea 0.12.4 documentation</title>
   
   
   
@@ -38,7 +38,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="_static/documentation_options.js?v=56343b9b"></script>
+    <script src="_static/documentation_options.js?v=9dbdab56"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
@@ -119,7 +119,7 @@
   
   
   
-    <p class="title logo__title">pyfe3d 0.12.3 documentation</p>
+    <p class="title logo__title">structfea 0.12.4 documentation</p>
   
 </a></div>
     
@@ -380,7 +380,7 @@
 
 <li class=" ">
   <a class="nav-link dropdown-item nav-internal" href="notebooks/ex_nonlinear_static.html">
-    Non-linear static analysis with pyfe3d.solver
+    Non-linear static analysis with structfea.solver
   </a>
 </li>
 
@@ -401,7 +401,7 @@
 
 <li class=" ">
   <a class="nav-link dropdown-item nav-internal" href="notebooks/tut-opt-topology.html">
-    Tutorial: topology optimisation using pyfe3d
+    Tutorial: topology optimisation using structfea
   </a>
 </li>
 
@@ -436,7 +436,7 @@
 
 <li class=" ">
   <a class="nav-link dropdown-item nav-internal" href="notebooks/tut-nonlinear-benchmarks.html">
-    Tutorial: geometrically non-linear benchmarks with pyfe3d.solver
+    Tutorial: geometrically non-linear benchmarks with structfea.solver
   </a>
 </li>
 
@@ -833,7 +833,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="notebooks/ex_nonlinear_static.html">
-    Non-linear static analysis with pyfe3d.solver
+    Non-linear static analysis with structfea.solver
   </a>
 </li>
 
@@ -854,7 +854,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="notebooks/tut-opt-topology.html">
-    Tutorial: topology optimisation using pyfe3d
+    Tutorial: topology optimisation using structfea
   </a>
 </li>
 
@@ -889,7 +889,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="notebooks/tut-nonlinear-benchmarks.html">
-    Tutorial: geometrically non-linear benchmarks with pyfe3d.solver
+    Tutorial: geometrically non-linear benchmarks with structfea.solver
   </a>
 </li>
 
@@ -1063,17 +1063,17 @@
                   
   <section id="repository-structure">
 <h1>Repository structure<a class="headerlink" href="#repository-structure" title="Link to this heading">#</a></h1>
-<p>The <code class="docutils literal notranslate"><span class="pre">pyfe3d</span></code> repository provides a general-purpose finite element solver
+<p>The <code class="docutils literal notranslate"><span class="pre">structfea</span></code> repository provides a general-purpose finite element solver
 implemented in Python and Cython. This overview describes the layout of the
 repository and where each kind of resource lives.</p>
 <section id="overall-layout">
 <h2>Overall layout<a class="headerlink" href="#overall-layout" title="Link to this heading">#</a></h2>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>pyfe3d/
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>structfea/
 ├── README.md
 ├── CITATION.cff
 ├── LICENSE
 ├── AUTHORS
-├── pyfe3d/                 # library: elements and properties (Cython),
+├── structfea/                 # library: elements and properties (Cython),
 │   └── solver/             #   solvers (Python)
 ├── tests/                  # tests, verifications against the literature
 ├── benchmarks/             # timing scripts of the element methods
@@ -1090,12 +1090,12 @@ repository and where each kind of resource lives.</p>
 <li><p><strong>README and citation</strong> - an introduction to the solver and the citation
 information, also in <code class="docutils literal notranslate"><span class="pre">CITATION.cff</span></code>.</p></li>
 <li><p><strong>Library modules (Cython)</strong> - the element, property and co-rotational
-modules live in <code class="docutils literal notranslate"><span class="pre">pyfe3d</span></code> as <code class="docutils literal notranslate"><span class="pre">.pyx</span></code> files compiled with Cython, with
+modules live in <code class="docutils literal notranslate"><span class="pre">structfea</span></code> as <code class="docutils literal notranslate"><span class="pre">.pyx</span></code> files compiled with Cython, with
 the declaration files <code class="docutils literal notranslate"><span class="pre">beamprop.pxd</span></code> and <code class="docutils literal notranslate"><span class="pre">shellprop.pxd</span></code>;
 <code class="docutils literal notranslate"><span class="pre">setup.py</span></code> collects these extensions and generates
-<code class="docutils literal notranslate"><span class="pre">pyfe3d/version.py</span></code> during the build, see <a class="reference internal" href="installation.html"><span class="doc">Installation and building</span></a>.
-<a class="reference internal" href="shellprop_utils.html#module-pyfe3d.shellprop_utils" title="pyfe3d.shellprop_utils"><code class="xref py py-mod docutils literal notranslate"><span class="pre">pyfe3d.shellprop_utils</span></code></a> is pure Python.</p></li>
-<li><p><strong>Solvers (Python)</strong> - the package <a class="reference internal" href="solver.html#module-pyfe3d.solver" title="pyfe3d.solver"><code class="xref py py-mod docutils literal notranslate"><span class="pre">pyfe3d.solver</span></code></a>, with the linear,
+<code class="docutils literal notranslate"><span class="pre">structfea/version.py</span></code> during the build, see <a class="reference internal" href="installation.html"><span class="doc">Installation and building</span></a>.
+<a class="reference internal" href="shellprop_utils.html#module-structfea.shellprop_utils" title="structfea.shellprop_utils"><code class="xref py py-mod docutils literal notranslate"><span class="pre">structfea.shellprop_utils</span></code></a> is pure Python.</p></li>
+<li><p><strong>Solvers (Python)</strong> - the package <a class="reference internal" href="solver.html#module-structfea.solver" title="structfea.solver"><code class="xref py py-mod docutils literal notranslate"><span class="pre">structfea.solver</span></code></a>, with the linear,
 non-linear and eigenvalue solvers, see <a class="reference internal" href="nonlinear_analyses.html"><span class="doc">Non-linear static analyses</span></a> and
 <a class="reference internal" href="eigenvalue_solvers.html"><span class="doc">Eigenvalue solvers and their verification</span></a>.</p></li>
 <li><p><strong>Tests</strong> - the files <code class="docutils literal notranslate"><span class="pre">tests/test_*.py</span></code>, run with pytest, verify the

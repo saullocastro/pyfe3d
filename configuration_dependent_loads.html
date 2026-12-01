@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Load- and configuration-dependent loads &#8212; pyfe3d 0.12.3 documentation</title>
+    <title>Load- and configuration-dependent loads &#8212; structfea 0.12.4 documentation</title>
   
   
   
@@ -38,7 +38,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="_static/documentation_options.js?v=56343b9b"></script>
+    <script src="_static/documentation_options.js?v=9dbdab56"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
@@ -121,7 +121,7 @@
   
   
   
-    <p class="title logo__title">pyfe3d 0.12.3 documentation</p>
+    <p class="title logo__title">structfea 0.12.4 documentation</p>
   
 </a></div>
     
@@ -382,7 +382,7 @@
 
 <li class=" ">
   <a class="nav-link dropdown-item nav-internal" href="notebooks/ex_nonlinear_static.html">
-    Non-linear static analysis with pyfe3d.solver
+    Non-linear static analysis with structfea.solver
   </a>
 </li>
 
@@ -403,7 +403,7 @@
 
 <li class=" ">
   <a class="nav-link dropdown-item nav-internal" href="notebooks/tut-opt-topology.html">
-    Tutorial: topology optimisation using pyfe3d
+    Tutorial: topology optimisation using structfea
   </a>
 </li>
 
@@ -438,7 +438,7 @@
 
 <li class=" ">
   <a class="nav-link dropdown-item nav-internal" href="notebooks/tut-nonlinear-benchmarks.html">
-    Tutorial: geometrically non-linear benchmarks with pyfe3d.solver
+    Tutorial: geometrically non-linear benchmarks with structfea.solver
   </a>
 </li>
 
@@ -835,7 +835,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="notebooks/ex_nonlinear_static.html">
-    Non-linear static analysis with pyfe3d.solver
+    Non-linear static analysis with structfea.solver
   </a>
 </li>
 
@@ -856,7 +856,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="notebooks/tut-opt-topology.html">
-    Tutorial: topology optimisation using pyfe3d
+    Tutorial: topology optimisation using structfea
   </a>
 </li>
 
@@ -891,7 +891,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="notebooks/tut-nonlinear-benchmarks.html">
-    Tutorial: geometrically non-linear benchmarks with pyfe3d.solver
+    Tutorial: geometrically non-linear benchmarks with structfea.solver
   </a>
 </li>
 
@@ -1074,8 +1074,8 @@ stiffness matrix to the tangent stiffness matrix, and the arc-length
 methods must follow the load vector of the current configuration. A load
 vector may also depend on the load factor, which is how prescribed
 displacements are imposed exactly. This page gives the theory and how such
-loads are passed to <a class="reference internal" href="solver_analysis.html#pyfe3d.solver.analysis.Analysis" title="pyfe3d.solver.analysis.Analysis"><code class="xref py py-class docutils literal notranslate"><span class="pre">Analysis</span></code></a>, through the optional keyword
-arguments of <a class="reference internal" href="solver_callbacks.html#module-pyfe3d.solver.callbacks" title="pyfe3d.solver.callbacks"><code class="xref py py-mod docutils literal notranslate"><span class="pre">pyfe3d.solver.callbacks</span></code></a>.</p>
+loads are passed to <a class="reference internal" href="solver_analysis.html#structfea.solver.analysis.Analysis" title="structfea.solver.analysis.Analysis"><code class="xref py py-class docutils literal notranslate"><span class="pre">Analysis</span></code></a>, through the optional keyword
+arguments of <a class="reference internal" href="solver_callbacks.html#module-structfea.solver.callbacks" title="structfea.solver.callbacks"><code class="xref py py-mod docutils literal notranslate"><span class="pre">structfea.solver.callbacks</span></code></a>.</p>
 <section id="the-load-stiffness-matrix">
 <h2>The load stiffness matrix<a class="headerlink" href="#the-load-stiffness-matrix" title="Link to this heading">#</a></h2>
 <p>With a load <span class="math notranslate nohighlight">\(\lambda \boldsymbol{F}(\boldsymbol{u})\)</span> proportional to the load factor,
@@ -1109,7 +1109,7 @@ zero on the whole boundary; at least two displacement components are
 prescribed at the edge; the edge is restrained normal to a continuous
 surface, e.g. the undeformed surface, <span class="math notranslate nohighlight">\(w = 0\)</span> for a plate on the <span class="math notranslate nohighlight">\(XY\)</span>
 plane; or the boundary terms add up to zero.</p>
-<p>pyfe3d does not symmetrise <span class="math notranslate nohighlight">\(\boldsymbol{K}_F\)</span>. The solvers factorize the tangent
+<p>structfea does not symmetrise <span class="math notranslate nohighlight">\(\boldsymbol{K}_F\)</span>. The solvers factorize the tangent
 stiffness matrix with a sparse LU factorization, which accepts unsymmetric
 matrices, such that a consistent <span class="math notranslate nohighlight">\(\boldsymbol{K}_F\)</span> keeps the quadratic
 convergence of the Newton-Raphson method, verified by
@@ -1120,16 +1120,16 @@ residual alone, with a linear convergence.</p>
 </section>
 <section id="passing-the-load-to-the-solvers">
 <h2>Passing the load to the solvers<a class="headerlink" href="#passing-the-load-to-the-solvers" title="Link to this heading">#</a></h2>
-<p>The callables of <a class="reference internal" href="solver_analysis.html#pyfe3d.solver.analysis.Analysis" title="pyfe3d.solver.analysis.Analysis"><code class="xref py py-class docutils literal notranslate"><span class="pre">Analysis</span></code></a> may declare three optional keyword
+<p>The callables of <a class="reference internal" href="solver_analysis.html#structfea.solver.analysis.Analysis" title="structfea.solver.analysis.Analysis"><code class="xref py py-class docutils literal notranslate"><span class="pre">Analysis</span></code></a> may declare three optional keyword
 arguments, which the solvers pass only to the callables that declare them
 explicitly in their signature, see
-<a class="reference internal" href="solver_callbacks.html#pyfe3d.solver.callbacks.accepts_kwarg" title="pyfe3d.solver.callbacks.accepts_kwarg"><code class="xref py py-func docutils literal notranslate"><span class="pre">pyfe3d.solver.callbacks.accepts_kwarg()</span></code></a>; a <code class="docutils literal notranslate"><span class="pre">**kwargs</span></code> does not
+<a class="reference internal" href="solver_callbacks.html#structfea.solver.callbacks.accepts_kwarg" title="structfea.solver.callbacks.accepts_kwarg"><code class="xref py py-func docutils literal notranslate"><span class="pre">structfea.solver.callbacks.accepts_kwarg()</span></code></a>; a <code class="docutils literal notranslate"><span class="pre">**kwargs</span></code> does not
 count, and the simplest callables are called with the minimum set of
 arguments:</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">inc</span></code>, the current load factor, passed to <code class="docutils literal notranslate"><span class="pre">calc_fint</span></code>, <code class="docutils literal notranslate"><span class="pre">calc_kC</span></code>
-and <code class="docutils literal notranslate"><span class="pre">calc_kG</span></code>, see <a class="reference internal" href="solver_callbacks.html#pyfe3d.solver.callbacks.calc_fint" title="pyfe3d.solver.callbacks.calc_fint"><code class="xref py py-func docutils literal notranslate"><span class="pre">pyfe3d.solver.callbacks.calc_fint()</span></code></a> and
-<a class="reference internal" href="solver_callbacks.html#pyfe3d.solver.callbacks.calc_kT" title="pyfe3d.solver.callbacks.calc_kT"><code class="xref py py-func docutils literal notranslate"><span class="pre">pyfe3d.solver.callbacks.calc_kT()</span></code></a>. <code class="docutils literal notranslate"><span class="pre">calc_fint(c,</span> <span class="pre">inc=lbd)</span></code>
+and <code class="docutils literal notranslate"><span class="pre">calc_kG</span></code>, see <a class="reference internal" href="solver_callbacks.html#structfea.solver.callbacks.calc_fint" title="structfea.solver.callbacks.calc_fint"><code class="xref py py-func docutils literal notranslate"><span class="pre">structfea.solver.callbacks.calc_fint()</span></code></a> and
+<a class="reference internal" href="solver_callbacks.html#structfea.solver.callbacks.calc_kT" title="structfea.solver.callbacks.calc_kT"><code class="xref py py-func docutils literal notranslate"><span class="pre">structfea.solver.callbacks.calc_kT()</span></code></a>. <code class="docutils literal notranslate"><span class="pre">calc_fint(c,</span> <span class="pre">inc=lbd)</span></code>
 then contains the configuration-dependent part of the load, <span class="math notranslate nohighlight">\(-\lambda
 (\boldsymbol{F}(\boldsymbol{c}) - \boldsymbol{F}_{ext})\)</span>, with <span class="math notranslate nohighlight">\(\boldsymbol{F}_{ext}\)</span> the vector
 of <code class="docutils literal notranslate"><span class="pre">calc_fext(inc=1.)</span></code>, and <code class="docutils literal notranslate"><span class="pre">calc_kC</span> <span class="pre">+</span> <span class="pre">calc_kG</span></code> its derivative, the
@@ -1139,15 +1139,15 @@ load stiffness matrix <span class="math notranslate nohighlight">\(\boldsymbol{K
 <li><p><code class="docutils literal notranslate"><span class="pre">c</span></code>, the current configuration, passed to <code class="docutils literal notranslate"><span class="pre">calc_fext</span></code>, which then
 returns the load vector of that configuration for a unit load factor,
 <span class="math notranslate nohighlight">\(\boldsymbol{F}(\boldsymbol{c}) = -\partial \boldsymbol{R}/\partial \lambda\)</span>, see
-<a class="reference internal" href="solver_callbacks.html#pyfe3d.solver.callbacks.calc_load_vector" title="pyfe3d.solver.callbacks.calc_load_vector"><code class="xref py py-func docutils literal notranslate"><span class="pre">pyfe3d.solver.callbacks.calc_load_vector()</span></code></a> and
-<a class="reference internal" href="solver_callbacks.html#pyfe3d.solver.callbacks.is_load_configuration_dependent" title="pyfe3d.solver.callbacks.is_load_configuration_dependent"><code class="xref py py-func docutils literal notranslate"><span class="pre">pyfe3d.solver.callbacks.is_load_configuration_dependent()</span></code></a>. The
+<a class="reference internal" href="solver_callbacks.html#structfea.solver.callbacks.calc_load_vector" title="structfea.solver.callbacks.calc_load_vector"><code class="xref py py-func docutils literal notranslate"><span class="pre">structfea.solver.callbacks.calc_load_vector()</span></code></a> and
+<a class="reference internal" href="solver_callbacks.html#structfea.solver.callbacks.is_load_configuration_dependent" title="structfea.solver.callbacks.is_load_configuration_dependent"><code class="xref py py-func docutils literal notranslate"><span class="pre">structfea.solver.callbacks.is_load_configuration_dependent()</span></code></a>. The
 arc-length methods use it in the predictor and in the bordered system of
 each iteration, see <a class="reference internal" href="arc_length_methods.html"><span class="doc">Arc-length methods</span></a>, and the linear analysis
 uses it in its load correction iterations, see <a class="reference internal" href="linear_analyses.html"><span class="doc">Linear static analyses</span></a>.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">lbd</span></code>, the current load factor, passed to <code class="docutils literal notranslate"><span class="pre">calc_fext</span></code> together with
 <code class="docutils literal notranslate"><span class="pre">c</span></code>, for a vector <span class="math notranslate nohighlight">\(-\partial \boldsymbol{R}/\partial \lambda\)</span> that also
 depends on the load factor, see
-<a class="reference internal" href="solver_callbacks.html#pyfe3d.solver.callbacks.is_load_factor_dependent" title="pyfe3d.solver.callbacks.is_load_factor_dependent"><code class="xref py py-func docutils literal notranslate"><span class="pre">pyfe3d.solver.callbacks.is_load_factor_dependent()</span></code></a>. <code class="docutils literal notranslate"><span class="pre">inc</span></code> keeps
+<a class="reference internal" href="solver_callbacks.html#structfea.solver.callbacks.is_load_factor_dependent" title="structfea.solver.callbacks.is_load_factor_dependent"><code class="xref py py-func docutils literal notranslate"><span class="pre">structfea.solver.callbacks.is_load_factor_dependent()</span></code></a>. <code class="docutils literal notranslate"><span class="pre">inc</span></code> keeps
 its meaning, the factor that multiplies the returned vector. The vector
 is then evaluated together with the tangent stiffness matrix, at the same
 configuration and load factor, right after <code class="docutils literal notranslate"><span class="pre">calc_kC</span></code> and <code class="docutils literal notranslate"><span class="pre">calc_kG</span></code>,
@@ -1158,7 +1158,7 @@ the first Newton-Raphson increment and the scaling of the arc length, and
 <a class="reference internal" href="convergence_criteria.html"><span class="doc">Convergence criteria</span></a>. The linear analysis never passes <code class="docutils literal notranslate"><span class="pre">lbd</span></code>.</p></li>
 </ul>
 <p>With the elements, <code class="docutils literal notranslate"><span class="pre">inc</span></code> and <code class="docutils literal notranslate"><span class="pre">c</span></code> are the arguments of a follower load;
-<code class="docutils literal notranslate"><span class="pre">lbd</span></code> is used by <a class="reference internal" href="solver_analysis.html#pyfe3d.solver.analysis.FreeDofs" title="pyfe3d.solver.analysis.FreeDofs"><code class="xref py py-class docutils literal notranslate"><span class="pre">FreeDofs</span></code></a> for the prescribed displacements.</p>
+<code class="docutils literal notranslate"><span class="pre">lbd</span></code> is used by <a class="reference internal" href="solver_analysis.html#structfea.solver.analysis.FreeDofs" title="structfea.solver.analysis.FreeDofs"><code class="xref py py-class docutils literal notranslate"><span class="pre">FreeDofs</span></code></a> for the prescribed displacements.</p>
 </section>
 <section id="prescribed-displacements-as-a-load-factor-dependent-load">
 <h2>Prescribed displacements as a load-factor-dependent load<a class="headerlink" href="#prescribed-displacements-as-a-load-factor-dependent-load" title="Link to this heading">#</a></h2>
@@ -1177,24 +1177,24 @@ displacement alone, the reference vector <span class="math notranslate nohighlig
 internal force vector both vanish at equilibrium, and only this vector
 gives the solvers a scale. It is not the reaction: it acts on the free dofs,
 whereas the reaction is the residual of the full model at the constrained
-dofs. <a class="reference internal" href="solver_analysis.html#pyfe3d.solver.analysis.FreeDofs" title="pyfe3d.solver.analysis.FreeDofs"><code class="xref py py-class docutils literal notranslate"><span class="pre">FreeDofs</span></code></a> implements the case of <span class="math notranslate nohighlight">\(\boldsymbol{Z}\)</span> made of columns
+dofs. <a class="reference internal" href="solver_analysis.html#structfea.solver.analysis.FreeDofs" title="structfea.solver.analysis.FreeDofs"><code class="xref py py-class docutils literal notranslate"><span class="pre">FreeDofs</span></code></a> implements the case of <span class="math notranslate nohighlight">\(\boldsymbol{Z}\)</span> made of columns
 of the identity, <span class="math notranslate nohighlight">\(\boldsymbol{u}_0 = \boldsymbol{0}\)</span> and <span class="math notranslate nohighlight">\(\boldsymbol{u}_1 = \bar{\boldsymbol{u}}_k\)</span>,
 see <a class="reference internal" href="boundary_conditions.html"><span class="doc">Boundary conditions and prescribed displacements</span></a>; <code class="docutils literal notranslate"><span class="pre">tests/test_solver_load_factor_dependent_load.py</span></code>
 checks a general constraint on hardening springs in series against their
 exact solution.</p>
 </section>
-<section id="follower-loads-of-pyfe3d">
-<h2>Follower loads of pyfe3d<a class="headerlink" href="#follower-loads-of-pyfe3d" title="Link to this heading">#</a></h2>
+<section id="follower-loads-of-structfea">
+<h2>Follower loads of structfea<a class="headerlink" href="#follower-loads-of-structfea" title="Link to this heading">#</a></h2>
 <ul class="simple">
 <li><p>The aerodynamic load of the piston theory, <span class="math notranslate nohighlight">\(\lambda \beta
 \boldsymbol{K}_{A_\beta} \boldsymbol{u}\)</span>, assembled with <code class="docutils literal notranslate"><span class="pre">update_KA_beta</span></code> of
-<a class="reference internal" href="quad4.html#pyfe3d.quad4.Quad4" title="pyfe3d.quad4.Quad4"><code class="xref py py-class docutils literal notranslate"><span class="pre">Quad4</span></code></a> and <a class="reference internal" href="quad4r.html#pyfe3d.quad4r.Quad4R" title="pyfe3d.quad4r.Quad4R"><code class="xref py py-class docutils literal notranslate"><span class="pre">Quad4R</span></code></a>, is linear in the configuration and
+<a class="reference internal" href="quad4.html#structfea.quad4.Quad4" title="structfea.quad4.Quad4"><code class="xref py py-class docutils literal notranslate"><span class="pre">Quad4</span></code></a> and <a class="reference internal" href="quad4r.html#structfea.quad4r.Quad4R" title="structfea.quad4r.Quad4R"><code class="xref py py-class docutils literal notranslate"><span class="pre">Quad4R</span></code></a>, is linear in the configuration and
 gives the constant, unsymmetric load stiffness <span class="math notranslate nohighlight">\(-\beta
 \boldsymbol{K}_{A_\beta}\)</span> per unit load factor, see
 <code class="docutils literal notranslate"><span class="pre">test_piston_theory_load_unsymmetric_tangent</span></code> of
 <code class="docutils literal notranslate"><span class="pre">tests/test_solver_nonlinear_static.py</span></code>; its stability is studied with
 the eigenvalue analyses of <a class="reference internal" href="eigenvalue_analyses.html"><span class="doc">Linear buckling and natural frequencies</span></a>.</p></li>
-<li><p>The concentrated moments of <a class="reference internal" href="corotational.html#pyfe3d.corotational.CorotationalModel.add_moment" title="pyfe3d.corotational.CorotationalModel.add_moment"><code class="xref py py-meth docutils literal notranslate"><span class="pre">CorotationalModel.add_moment()</span></code></a> with
+<li><p>The concentrated moments of <a class="reference internal" href="corotational.html#structfea.corotational.CorotationalModel.add_moment" title="structfea.corotational.CorotationalModel.add_moment"><code class="xref py py-meth docutils literal notranslate"><span class="pre">CorotationalModel.add_moment()</span></code></a> with
 <code class="docutils literal notranslate"><span class="pre">kind='fixed_axes'</span></code>, about the fixed global axes, which are
 non-conservative and give an unsymmetric tangent, or
 <code class="docutils literal notranslate"><span class="pre">kind='follower'</span></code>, rotating with the nodal triad, depend on the
@@ -1274,7 +1274,7 @@ nonlinear finite element analyses, Computers &amp; Structures, 18(6),
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-load-stiffness-matrix">The load stiffness matrix</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#passing-the-load-to-the-solvers">Passing the load to the solvers</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#prescribed-displacements-as-a-load-factor-dependent-load">Prescribed displacements as a load-factor-dependent load</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#follower-loads-of-pyfe3d">Follower loads of pyfe3d</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#follower-loads-of-structfea">Follower loads of structfea</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#references">References</a></li>
 </ul>
   </nav></div>

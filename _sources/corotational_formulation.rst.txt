@@ -1,13 +1,13 @@
 Co-rotational formulation for large rotations
 =============================================
 
-The elements of pyfe3d are formulated in element axes fixed in the initial
+The elements of structfea are formulated in element axes fixed in the initial
 configuration, with linear strains or the von Kármán strains of moderate
 rotations, see :doc:`beam_theory`. Large displacements and rotations with
 small strains are obtained without changing them, with the
 element-independent co-rotational (EICR) formulation of Felippa and Haugen
 (2005) and Nour-Omid and Rankin (1991), implemented in
-:mod:`pyfe3d.corotational`: the motion of each element is split into a rigid
+:mod:`structfea.corotational`: the motion of each element is split into a rigid
 motion, followed by a co-rotational (CR) frame, and a small deformational
 motion relative to it, to which the linear element responds. This chapter
 presents the finite rotations, the kinematics of the split, the internal
@@ -170,7 +170,7 @@ Internal force and consistent tangent stiffness
 the nodal displacements and spins in the CR frame, `\delta
 \bar{\boldsymbol{v}}`, through the spin-fitter matrix `\boldsymbol{G}`,
 `\delta \boldsymbol{\omega}_R = \boldsymbol{G} \delta \bar{\boldsymbol{v}}`,
-derived in pyfe3d for each frame rule and given in the Notes of the wrappers;
+derived in structfea for each frame rule and given in the Notes of the wrappers;
 for the mean nodal triad
 
 .. math::
@@ -246,7 +246,7 @@ depends on them, and :class:`.CorotationalBeam` uses, with ``exact_KGP=True``
     \boldsymbol{z} = \boldsymbol{S}^\top \boldsymbol{p}, \qquad
     \boldsymbol{p} = \bar{\boldsymbol{H}}^\top \boldsymbol{K}_e \boldsymbol{d}
 
-derived in pyfe3d, whose first term Eq. (47) misses, a term of the order of
+derived in structfea, whose first term Eq. (47) misses, a term of the order of
 the unbalanced force (Felippa and Haugen, Eq. (48)).
 
 **Additive rotation vectors.** The force and the stiffness are transformed
@@ -273,7 +273,7 @@ the shells, the chord of the truss and, with ``exact_KGP=True``, the nodal
 triads of the beams and the springs, and unsymmetric away from equilibrium;
 its material part enters ``calc_kC`` and its geometric part ``calc_kG`` of
 the model. The steps are
-those of the kernel ``_force_tangent_c`` of :mod:`pyfe3d.corotational`, and
+those of the kernel ``_force_tangent_c`` of :mod:`structfea.corotational`, and
 each tangent is checked against central finite differences in
 ``tests/test_corotational_core.py``.
 

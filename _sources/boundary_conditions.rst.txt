@@ -145,7 +145,7 @@ deflection prescribed at their crown.
 The same reduction applies to any linear constraint `\boldsymbol{u} =
 \boldsymbol{Z} \boldsymbol{c} + \boldsymbol{u}_{0} + \lambda \boldsymbol{u}_{1}`, e.g.
 symmetry conditions or a restriction of a model to some of its modes,
-implemented by the user in the callables, see :mod:`pyfe3d.solver.callbacks`;
+implemented by the user in the callables, see :mod:`structfea.solver.callbacks`;
 :class:`.FreeDofs` is the case of `\boldsymbol{Z}` made of columns of the
 identity matrix.
 
@@ -157,7 +157,7 @@ given.
 Errors of the supports
 ----------------------
 
-The solvers of :mod:`pyfe3d.solver` do not remove null rows and columns. A
+The solvers of :mod:`structfea.solver` do not remove null rows and columns. A
 dof left without stiffness, e.g. an unattached node, an unstiffened drilling
 rotation or a missing boundary condition, is a modelling error that makes
 the matrix singular, and it raises a :class:`numpy.linalg.LinAlgError`

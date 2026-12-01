@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Arc-length methods &#8212; pyfe3d 0.12.3 documentation</title>
+    <title>Arc-length methods &#8212; structfea 0.12.4 documentation</title>
   
   
   
@@ -38,7 +38,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="_static/documentation_options.js?v=56343b9b"></script>
+    <script src="_static/documentation_options.js?v=9dbdab56"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
@@ -121,7 +121,7 @@
   
   
   
-    <p class="title logo__title">pyfe3d 0.12.3 documentation</p>
+    <p class="title logo__title">structfea 0.12.4 documentation</p>
   
 </a></div>
     
@@ -382,7 +382,7 @@
 
 <li class=" ">
   <a class="nav-link dropdown-item nav-internal" href="notebooks/ex_nonlinear_static.html">
-    Non-linear static analysis with pyfe3d.solver
+    Non-linear static analysis with structfea.solver
   </a>
 </li>
 
@@ -403,7 +403,7 @@
 
 <li class=" ">
   <a class="nav-link dropdown-item nav-internal" href="notebooks/tut-opt-topology.html">
-    Tutorial: topology optimisation using pyfe3d
+    Tutorial: topology optimisation using structfea
   </a>
 </li>
 
@@ -438,7 +438,7 @@
 
 <li class=" ">
   <a class="nav-link dropdown-item nav-internal" href="notebooks/tut-nonlinear-benchmarks.html">
-    Tutorial: geometrically non-linear benchmarks with pyfe3d.solver
+    Tutorial: geometrically non-linear benchmarks with structfea.solver
   </a>
 </li>
 
@@ -835,7 +835,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="notebooks/ex_nonlinear_static.html">
-    Non-linear static analysis with pyfe3d.solver
+    Non-linear static analysis with structfea.solver
   </a>
 </li>
 
@@ -856,7 +856,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="notebooks/tut-opt-topology.html">
-    Tutorial: topology optimisation using pyfe3d
+    Tutorial: topology optimisation using structfea
   </a>
 </li>
 
@@ -891,7 +891,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="notebooks/tut-nonlinear-benchmarks.html">
-    Tutorial: geometrically non-linear benchmarks with pyfe3d.solver
+    Tutorial: geometrically non-linear benchmarks with structfea.solver
   </a>
 </li>
 
@@ -1075,7 +1075,7 @@ length of the increment along the equilibrium path. They trace limit
 points, snap-through and snap-back. <code class="docutils literal notranslate"><span class="pre">Analysis.NL_method</span> <span class="pre">=</span>
 <span class="pre">'arc_length_riks'</span></code> and <code class="docutils literal notranslate"><span class="pre">'arc_length_crisfield'</span></code> select the methods of
 Riks (1979) and Crisfield (1981), which share the implementation of
-<a class="reference internal" href="solver_arc_length.html#pyfe3d.solver.arc_length._solver_arc_length" title="pyfe3d.solver.arc_length._solver_arc_length"><code class="xref py py-func docutils literal notranslate"><span class="pre">pyfe3d.solver.arc_length._solver_arc_length()</span></code></a> and differ only in how
+<a class="reference internal" href="solver_arc_length.html#structfea.solver.arc_length._solver_arc_length" title="structfea.solver.arc_length._solver_arc_length"><code class="xref py py-func docutils literal notranslate"><span class="pre">structfea.solver.arc_length._solver_arc_length()</span></code></a> and differ only in how
 the correction of the load factor is computed.</p>
 <section id="the-arc-length-constraint">
 <h2>The arc-length constraint<a class="headerlink" href="#the-arc-length-constraint" title="Link to this heading">#</a></h2>
@@ -1242,7 +1242,7 @@ the load factor 1.0, the independence of the units of forces and
 displacements, and a sharp peak and complex roots;
 <code class="docutils literal notranslate"><span class="pre">tests/test_solver_arc_length_fung_kaplan.py</span></code> traces the snap-through of
 the low sinusoidal arch of Fung and Kaplan (1952) through both limit
-points with <a class="reference internal" href="beamc.html#pyfe3d.beamc.BeamC" title="pyfe3d.beamc.BeamC"><code class="xref py py-class docutils literal notranslate"><span class="pre">BeamC</span></code></a> elements.</p>
+points with <a class="reference internal" href="beamc.html#structfea.beamc.BeamC" title="structfea.beamc.BeamC"><code class="xref py py-class docutils literal notranslate"><span class="pre">BeamC</span></code></a> elements.</p>
 </section>
 <section id="loads-that-depend-on-the-configuration-or-on-the-load-factor">
 <h2>Loads that depend on the configuration or on the load factor<a class="headerlink" href="#loads-that-depend-on-the-configuration-or-on-the-load-factor" title="Link to this heading">#</a></h2>

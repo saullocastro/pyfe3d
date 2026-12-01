@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Beam properties &#8212; pyfe3d 0.12.3 documentation</title>
+    <title>Beam properties &#8212; structfea 0.12.4 documentation</title>
   
   
   
@@ -38,7 +38,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="_static/documentation_options.js?v=56343b9b"></script>
+    <script src="_static/documentation_options.js?v=9dbdab56"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
@@ -121,7 +121,7 @@
   
   
   
-    <p class="title logo__title">pyfe3d 0.12.3 documentation</p>
+    <p class="title logo__title">structfea 0.12.4 documentation</p>
   
 </a></div>
     
@@ -382,7 +382,7 @@
 
 <li class=" ">
   <a class="nav-link dropdown-item nav-internal" href="notebooks/ex_nonlinear_static.html">
-    Non-linear static analysis with pyfe3d.solver
+    Non-linear static analysis with structfea.solver
   </a>
 </li>
 
@@ -403,7 +403,7 @@
 
 <li class=" ">
   <a class="nav-link dropdown-item nav-internal" href="notebooks/tut-opt-topology.html">
-    Tutorial: topology optimisation using pyfe3d
+    Tutorial: topology optimisation using structfea
   </a>
 </li>
 
@@ -438,7 +438,7 @@
 
 <li class=" ">
   <a class="nav-link dropdown-item nav-internal" href="notebooks/tut-nonlinear-benchmarks.html">
-    Tutorial: geometrically non-linear benchmarks with pyfe3d.solver
+    Tutorial: geometrically non-linear benchmarks with structfea.solver
   </a>
 </li>
 
@@ -835,7 +835,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="notebooks/ex_nonlinear_static.html">
-    Non-linear static analysis with pyfe3d.solver
+    Non-linear static analysis with structfea.solver
   </a>
 </li>
 
@@ -856,7 +856,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="notebooks/tut-opt-topology.html">
-    Tutorial: topology optimisation using pyfe3d
+    Tutorial: topology optimisation using structfea
   </a>
 </li>
 
@@ -891,7 +891,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="notebooks/tut-nonlinear-benchmarks.html">
-    Tutorial: geometrically non-linear benchmarks with pyfe3d.solver
+    Tutorial: geometrically non-linear benchmarks with structfea.solver
   </a>
 </li>
 
@@ -1065,8 +1065,8 @@
                   
   <section id="beam-properties">
 <h1>Beam properties<a class="headerlink" href="#beam-properties" title="Link to this heading">#</a></h1>
-<p>A <a class="reference internal" href="beamprop.html#pyfe3d.beamprop.BeamProp" title="pyfe3d.beamprop.BeamProp"><code class="xref py py-class docutils literal notranslate"><span class="pre">BeamProp</span></code></a> holds everything of the cross section that the elements
-<a class="reference internal" href="beamc.html#pyfe3d.beamc.BeamC" title="pyfe3d.beamc.BeamC"><code class="xref py py-class docutils literal notranslate"><span class="pre">BeamC</span></code></a>, <a class="reference internal" href="beamlr.html#pyfe3d.beamlr.BeamLR" title="pyfe3d.beamlr.BeamLR"><code class="xref py py-class docutils literal notranslate"><span class="pre">BeamLR</span></code></a> and <a class="reference internal" href="truss.html#pyfe3d.truss.Truss" title="pyfe3d.truss.Truss"><code class="xref py py-class docutils literal notranslate"><span class="pre">Truss</span></code></a> read: either the
+<p>A <a class="reference internal" href="beamprop.html#structfea.beamprop.BeamProp" title="structfea.beamprop.BeamProp"><code class="xref py py-class docutils literal notranslate"><span class="pre">BeamProp</span></code></a> holds everything of the cross section that the elements
+<a class="reference internal" href="beamc.html#structfea.beamc.BeamC" title="structfea.beamc.BeamC"><code class="xref py py-class docutils literal notranslate"><span class="pre">BeamC</span></code></a>, <a class="reference internal" href="beamlr.html#structfea.beamlr.BeamLR" title="structfea.beamlr.BeamLR"><code class="xref py py-class docutils literal notranslate"><span class="pre">BeamLR</span></code></a> and <a class="reference internal" href="truss.html#structfea.truss.Truss" title="structfea.truss.Truss"><code class="xref py py-class docutils literal notranslate"><span class="pre">Truss</span></code></a> read: either the
 integrals of a rigid, homogeneous cross section with its moduli, or a full
 sectional stiffness matrix, and the mass integrals. This chapter states what
 each attribute means in the beam model of <a class="reference internal" href="beam_theory.html"><span class="doc">Beam theory and the beam elements</span></a>, how the
@@ -1150,7 +1150,7 @@ Saint-Venant torsion constant <span class="math notranslate nohighlight">\(J\)</
 <p>Applying a correction factor to <code class="docutils literal notranslate"><span class="pre">G</span></code> instead of <code class="docutils literal notranslate"><span class="pre">G12</span></code> and <code class="docutils literal notranslate"><span class="pre">G13</span></code> also
 scales <code class="docutils literal notranslate"><span class="pre">GJ</span></code> when <code class="docutils literal notranslate"><span class="pre">GJ</span></code> is not set. For an arbitrary section, the shear
 stiffnesses, the torsional stiffness and the couplings follow from the
-cross-sectional analysis of <a class="reference internal" href="vabs.html#module-pyfe3d.vabs" title="pyfe3d.vabs"><code class="xref py py-mod docutils literal notranslate"><span class="pre">pyfe3d.vabs</span></code></a> without assumed factors, see
+cross-sectional analysis of <a class="reference internal" href="vabs.html#module-structfea.vabs" title="structfea.vabs"><code class="xref py py-mod docutils literal notranslate"><span class="pre">structfea.vabs</span></code></a> without assumed factors, see
 <a class="reference internal" href="cross_sectional_analysis.html"><span class="doc">Cross-sectional analysis of beams</span></a>.</p>
 </section>
 <section id="sectional-stiffness-matrix">
@@ -1216,28 +1216,28 @@ for <code class="docutils literal notranslate"><span class="pre">C[4,</span> <sp
 <p>A set <code class="docutils literal notranslate"><span class="pre">C</span></code> must be symmetric to <code class="docutils literal notranslate"><span class="pre">1e-10</span></code> times its largest entry, its
 symmetric part being stored, and, set or built, it must be positive
 semi-definite, since the strain energy per unit length cannot be negative.
-<a class="reference internal" href="beamc.html#pyfe3d.beamc.BeamC" title="pyfe3d.beamc.BeamC"><code class="xref py py-class docutils literal notranslate"><span class="pre">BeamC</span></code></a> and <a class="reference internal" href="beamlr.html#pyfe3d.beamlr.BeamLR" title="pyfe3d.beamlr.BeamLR"><code class="xref py py-class docutils literal notranslate"><span class="pre">BeamLR</span></code></a> check it each time they read it, with a
+<a class="reference internal" href="beamc.html#structfea.beamc.BeamC" title="structfea.beamc.BeamC"><code class="xref py py-class docutils literal notranslate"><span class="pre">BeamC</span></code></a> and <a class="reference internal" href="beamlr.html#structfea.beamlr.BeamLR" title="structfea.beamlr.BeamLR"><code class="xref py py-class docutils literal notranslate"><span class="pre">BeamLR</span></code></a> check it each time they read it, with a
 Cholesky factorization with diagonal pivoting of the matrix scaled to a unit
 diagonal, to a tolerance of <code class="docutils literal notranslate"><span class="pre">1e-10</span></code>, and raise <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> otherwise;
 zero rows, e.g. <code class="docutils literal notranslate"><span class="pre">GJ</span> <span class="pre">=</span> <span class="pre">0</span></code> in a planar model whose out-of-plane degrees of
 freedom are constrained, are allowed. With couplings other than <code class="docutils literal notranslate"><span class="pre">C[0,</span> <span class="pre">3]</span></code>,
-<a class="reference internal" href="beamc.html#pyfe3d.beamc.BeamC" title="pyfe3d.beamc.BeamC"><code class="xref py py-class docutils literal notranslate"><span class="pre">BeamC</span></code></a> inverts <code class="docutils literal notranslate"><span class="pre">C</span></code> to build its shape functions and needs it
-positive definite, see <a class="reference internal" href="beam_theory.html"><span class="doc">Beam theory and the beam elements</span></a>. <a class="reference internal" href="truss.html#pyfe3d.truss.Truss" title="pyfe3d.truss.Truss"><code class="xref py py-class docutils literal notranslate"><span class="pre">Truss</span></code></a> reads only
+<a class="reference internal" href="beamc.html#structfea.beamc.BeamC" title="structfea.beamc.BeamC"><code class="xref py py-class docutils literal notranslate"><span class="pre">BeamC</span></code></a> inverts <code class="docutils literal notranslate"><span class="pre">C</span></code> to build its shape functions and needs it
+positive definite, see <a class="reference internal" href="beam_theory.html"><span class="doc">Beam theory and the beam elements</span></a>. <a class="reference internal" href="truss.html#structfea.truss.Truss" title="structfea.truss.Truss"><code class="xref py py-class docutils literal notranslate"><span class="pre">Truss</span></code></a> reads only
 <code class="docutils literal notranslate"><span class="pre">C[0,</span> <span class="pre">0]</span></code> and <code class="docutils literal notranslate"><span class="pre">C[3,</span> <span class="pre">3]</span></code> and does not check <code class="docutils literal notranslate"><span class="pre">C</span></code>.</p>
 </section>
 <section id="from-the-cross-sectional-analysis-to-the-property">
 <h2>From the cross-sectional analysis to the property<a class="headerlink" href="#from-the-cross-sectional-analysis-to-the-property" title="Link to this heading">#</a></h2>
-<p><a class="reference internal" href="vabs.html#module-pyfe3d.vabs" title="pyfe3d.vabs"><code class="xref py py-mod docutils literal notranslate"><span class="pre">pyfe3d.vabs</span></code></a> orders the strains as <span class="math notranslate nohighlight">\(\{\gamma_{11}, 2\gamma_{12},
+<p><a class="reference internal" href="vabs.html#module-structfea.vabs" title="structfea.vabs"><code class="xref py py-mod docutils literal notranslate"><span class="pre">structfea.vabs</span></code></a> orders the strains as <span class="math notranslate nohighlight">\(\{\gamma_{11}, 2\gamma_{12},
 2\gamma_{13}, \kappa_1, \kappa_2, \kappa_3\}\)</span>, with <span class="math notranslate nohighlight">\(x_2 = y\)</span> and <span class="math notranslate nohighlight">\(x_3 = z\)</span>,
 and its curvatures are the components of the curvature vector, <span class="math notranslate nohighlight">\(\kappa_2 =
 \kappa_z\)</span> and <span class="math notranslate nohighlight">\(\kappa_3 = -\kappa_y\)</span>. Hence the VABS indices <code class="docutils literal notranslate"><span class="pre">0,</span> <span class="pre">1,</span> <span class="pre">2,</span> <span class="pre">3,</span> <span class="pre">4,</span>
 <span class="pre">5</span></code> become <code class="docutils literal notranslate"><span class="pre">0,</span> <span class="pre">1,</span> <span class="pre">2,</span> <span class="pre">3,</span> <span class="pre">5,</span> <span class="pre">4</span></code> and the entries that couple <span class="math notranslate nohighlight">\(\kappa_3\)</span> with
-another strain change sign, which <a class="reference internal" href="vabs.html#pyfe3d.vabs.yu_to_pyfe3d" title="pyfe3d.vabs.yu_to_pyfe3d"><code class="xref py py-func docutils literal notranslate"><span class="pre">yu_to_pyfe3d()</span></code></a> does.
-<a class="reference internal" href="vabs.html#pyfe3d.vabs.beamprop_from_vabs" title="pyfe3d.vabs.beamprop_from_vabs"><code class="xref py py-func docutils literal notranslate"><span class="pre">beamprop_from_vabs()</span></code></a> creates a <a class="reference internal" href="beamprop.html#pyfe3d.beamprop.BeamProp" title="pyfe3d.beamprop.BeamProp"><code class="xref py py-class docutils literal notranslate"><span class="pre">BeamProp</span></code></a> whose <code class="docutils literal notranslate"><span class="pre">C</span></code> is a
-matrix in the order of pyfe3d, e.g. <code class="docutils literal notranslate"><span class="pre">yu_to_pyfe3d(sec.Kt)</span></code>, fills its 11
+another strain change sign, which <a class="reference internal" href="vabs.html#structfea.vabs.yu_to_structfea" title="structfea.vabs.yu_to_structfea"><code class="xref py py-func docutils literal notranslate"><span class="pre">yu_to_structfea()</span></code></a> does.
+<a class="reference internal" href="vabs.html#structfea.vabs.beamprop_from_vabs" title="structfea.vabs.beamprop_from_vabs"><code class="xref py py-func docutils literal notranslate"><span class="pre">beamprop_from_vabs()</span></code></a> creates a <a class="reference internal" href="beamprop.html#structfea.beamprop.BeamProp" title="structfea.beamprop.BeamProp"><code class="xref py py-class docutils literal notranslate"><span class="pre">BeamProp</span></code></a> whose <code class="docutils literal notranslate"><span class="pre">C</span></code> is a
+matrix in the order of structfea, e.g. <code class="docutils literal notranslate"><span class="pre">yu_to_structfea(sec.Kt)</span></code>, fills its 11
 attributes from the entries of <code class="docutils literal notranslate"><span class="pre">C</span></code> for information, modulus-weighted with
-a reference Young modulus, and, given the <a class="reference internal" href="vabs.html#pyfe3d.vabs.CrossSection" title="pyfe3d.vabs.CrossSection"><code class="xref py py-class docutils literal notranslate"><span class="pre">CrossSection</span></code></a>, copies the
-mass integrals of <a class="reference internal" href="vabs.html#pyfe3d.vabs.CrossSection.calc_mass" title="pyfe3d.vabs.CrossSection.calc_mass"><code class="xref py py-meth docutils literal notranslate"><span class="pre">CrossSection.calc_mass()</span></code></a>.
+a reference Young modulus, and, given the <a class="reference internal" href="vabs.html#structfea.vabs.CrossSection" title="structfea.vabs.CrossSection"><code class="xref py py-class docutils literal notranslate"><span class="pre">CrossSection</span></code></a>, copies the
+mass integrals of <a class="reference internal" href="vabs.html#structfea.vabs.CrossSection.calc_mass" title="structfea.vabs.CrossSection.calc_mass"><code class="xref py py-meth docutils literal notranslate"><span class="pre">CrossSection.calc_mass()</span></code></a>.
 After <code class="docutils literal notranslate"><span class="pre">del</span> <span class="pre">prop.C</span></code> the 11 attributes alone represent the section: the shear
 centre is then the tension centre and the couplings are lost. See
 <a class="reference internal" href="cross_sectional_analysis.html"><span class="doc">Cross-sectional analysis of beams</span></a>.</p>

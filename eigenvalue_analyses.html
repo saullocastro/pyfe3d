@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Linear buckling and natural frequencies &#8212; pyfe3d 0.12.3 documentation</title>
+    <title>Linear buckling and natural frequencies &#8212; structfea 0.12.4 documentation</title>
   
   
   
@@ -38,7 +38,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="_static/documentation_options.js?v=56343b9b"></script>
+    <script src="_static/documentation_options.js?v=9dbdab56"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
@@ -121,7 +121,7 @@
   
   
   
-    <p class="title logo__title">pyfe3d 0.12.3 documentation</p>
+    <p class="title logo__title">structfea 0.12.4 documentation</p>
   
 </a></div>
     
@@ -382,7 +382,7 @@
 
 <li class=" ">
   <a class="nav-link dropdown-item nav-internal" href="notebooks/ex_nonlinear_static.html">
-    Non-linear static analysis with pyfe3d.solver
+    Non-linear static analysis with structfea.solver
   </a>
 </li>
 
@@ -403,7 +403,7 @@
 
 <li class=" ">
   <a class="nav-link dropdown-item nav-internal" href="notebooks/tut-opt-topology.html">
-    Tutorial: topology optimisation using pyfe3d
+    Tutorial: topology optimisation using structfea
   </a>
 </li>
 
@@ -438,7 +438,7 @@
 
 <li class=" ">
   <a class="nav-link dropdown-item nav-internal" href="notebooks/tut-nonlinear-benchmarks.html">
-    Tutorial: geometrically non-linear benchmarks with pyfe3d.solver
+    Tutorial: geometrically non-linear benchmarks with structfea.solver
   </a>
 </li>
 
@@ -835,7 +835,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="notebooks/ex_nonlinear_static.html">
-    Non-linear static analysis with pyfe3d.solver
+    Non-linear static analysis with structfea.solver
   </a>
 </li>
 
@@ -856,7 +856,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="notebooks/tut-opt-topology.html">
-    Tutorial: topology optimisation using pyfe3d
+    Tutorial: topology optimisation using structfea
   </a>
 </li>
 
@@ -891,7 +891,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="notebooks/tut-nonlinear-benchmarks.html">
-    Tutorial: geometrically non-linear benchmarks with pyfe3d.solver
+    Tutorial: geometrically non-linear benchmarks with structfea.solver
   </a>
 </li>
 
@@ -1065,16 +1065,16 @@
                   
   <section id="linear-buckling-and-natural-frequencies">
 <h1>Linear buckling and natural frequencies<a class="headerlink" href="#linear-buckling-and-natural-frequencies" title="Link to this heading">#</a></h1>
-<p>The eigenvalue analyses of pyfe3d linearize the behaviour of the structure
+<p>The eigenvalue analyses of structfea linearize the behaviour of the structure
 about a reference state: the linear buckling analysis seeks the load
 multipliers at which the stiffness of a linear pre-buckling state vanishes,
 the natural frequency analysis the free vibrations about a state at rest,
 possibly pre-stressed, and the complex frequency analysis the free
 vibrations of a damped system. They use the free-free blocks of the
 assembled matrices, e.g. <code class="docutils literal notranslate"><span class="pre">KC0uu</span> <span class="pre">=</span> <span class="pre">KC0[bu,</span> <span class="pre">:][:,</span> <span class="pre">bu]</span></code>, see
-<a class="reference internal" href="boundary_conditions.html"><span class="doc">Boundary conditions and prescribed displacements</span></a>, and are solved with <a class="reference internal" href="solver_eigen.html#pyfe3d.solver.eigen.linear_buckling" title="pyfe3d.solver.eigen.linear_buckling"><code class="xref py py-func docutils literal notranslate"><span class="pre">linear_buckling()</span></code></a>,
-<a class="reference internal" href="solver_eigen.html#pyfe3d.solver.eigen.natural_frequency" title="pyfe3d.solver.eigen.natural_frequency"><code class="xref py py-func docutils literal notranslate"><span class="pre">natural_frequency()</span></code></a> and <a class="reference internal" href="solver_eigen.html#pyfe3d.solver.eigen.complex_frequency" title="pyfe3d.solver.eigen.complex_frequency"><code class="xref py py-func docutils literal notranslate"><span class="pre">complex_frequency()</span></code></a> of
-<a class="reference internal" href="solver_eigen.html#module-pyfe3d.solver.eigen" title="pyfe3d.solver.eigen"><code class="xref py py-mod docutils literal notranslate"><span class="pre">pyfe3d.solver.eigen</span></code></a>, which return the eigenvectors with the size of
+<a class="reference internal" href="boundary_conditions.html"><span class="doc">Boundary conditions and prescribed displacements</span></a>, and are solved with <a class="reference internal" href="solver_eigen.html#structfea.solver.eigen.linear_buckling" title="structfea.solver.eigen.linear_buckling"><code class="xref py py-func docutils literal notranslate"><span class="pre">linear_buckling()</span></code></a>,
+<a class="reference internal" href="solver_eigen.html#structfea.solver.eigen.natural_frequency" title="structfea.solver.eigen.natural_frequency"><code class="xref py py-func docutils literal notranslate"><span class="pre">natural_frequency()</span></code></a> and <a class="reference internal" href="solver_eigen.html#structfea.solver.eigen.complex_frequency" title="structfea.solver.eigen.complex_frequency"><code class="xref py py-func docutils literal notranslate"><span class="pre">complex_frequency()</span></code></a> of
+<a class="reference internal" href="solver_eigen.html#module-structfea.solver.eigen" title="structfea.solver.eigen"><code class="xref py py-mod docutils literal notranslate"><span class="pre">structfea.solver.eigen</span></code></a>, which return the eigenvectors with the size of
 the matrices received, to be expanded by the user, <code class="docutils literal notranslate"><span class="pre">u[bu]</span> <span class="pre">=</span> <span class="pre">eigvecs[:,</span>
 <span class="pre">i]</span></code>. The algorithms that solve and verify them are described in
 <a class="reference internal" href="eigenvalue_solvers.html"><span class="doc">Eigenvalue solvers and their verification</span></a>.</p>
@@ -1111,7 +1111,7 @@ each element, see <a class="reference internal" href="conventions.html"><span cl
 <li><p>the eigenvalue problem <a class="reference internal" href="#equation-ev-buckling">(1)</a> of the free dofs,
 <code class="docutils literal notranslate"><span class="pre">eigvals,</span> <span class="pre">eigvecs</span> <span class="pre">=</span> <span class="pre">linear_buckling(KC0uu,</span> <span class="pre">KGuu,</span> <span class="pre">num_eigvalues=...)</span></code>.</p></li>
 </ol>
-<p><a class="reference internal" href="solver_eigen.html#pyfe3d.solver.eigen.linear_buckling" title="pyfe3d.solver.eigen.linear_buckling"><code class="xref py py-func docutils literal notranslate"><span class="pre">linear_buckling()</span></code></a> returns the positive load multipliers first, in
+<p><a class="reference internal" href="solver_eigen.html#structfea.solver.eigen.linear_buckling" title="structfea.solver.eigen.linear_buckling"><code class="xref py py-func docutils literal notranslate"><span class="pre">linear_buckling()</span></code></a> returns the positive load multipliers first, in
 increasing order, followed, when fewer than <code class="docutils literal notranslate"><span class="pre">num_eigvalues</span></code> positive ones
 exist, by the negative ones closest to zero, which are the critical load
 multipliers of the reversed reference load: a tensile reference load, which
@@ -1129,19 +1129,19 @@ stresses and the stresses of a linear pre-buckling state add up:</p>
 critical value of one load component is found with the other components
 kept constant, e.g. the compressive load of a panel under a given shear
 load. A preload beyond its own buckling load makes the first matrix
-indefinite, which <a class="reference internal" href="solver_eigen.html#pyfe3d.solver.eigen.linear_buckling" title="pyfe3d.solver.eigen.linear_buckling"><code class="xref py py-func docutils literal notranslate"><span class="pre">linear_buckling()</span></code></a> reports, see
+indefinite, which <a class="reference internal" href="solver_eigen.html#structfea.solver.eigen.linear_buckling" title="structfea.solver.eigen.linear_buckling"><code class="xref py py-func docutils literal notranslate"><span class="pre">linear_buckling()</span></code></a> reports, see
 <a class="reference internal" href="eigenvalue_solvers.html"><span class="doc">Eigenvalue solvers and their verification</span></a>.</p>
 <p><strong>Elements.</strong> The beams have <code class="docutils literal notranslate"><span class="pre">update_KG</span></code> for the axial force of the
 pre-buckling state and take the slopes of their geometric stiffness
 matrices from the interpolations of the transverse displacements, such that
 the buckling load includes the reduction due to shear deformation, Eq.
 (2-57) of Timoshenko and Gere (1961, Sec. 2.17, p. 133), see
-<a class="reference internal" href="beamc.html#pyfe3d.beamc.BeamC" title="pyfe3d.beamc.BeamC"><code class="xref py py-class docutils literal notranslate"><span class="pre">BeamC</span></code></a> and <a class="reference internal" href="beamlr.html#pyfe3d.beamlr.BeamLR" title="pyfe3d.beamlr.BeamLR"><code class="xref py py-class docutils literal notranslate"><span class="pre">BeamLR</span></code></a>; <a class="reference internal" href="truss.html#pyfe3d.truss.Truss" title="pyfe3d.truss.Truss"><code class="xref py py-class docutils literal notranslate"><span class="pre">Truss</span></code></a> and <a class="reference internal" href="spring.html#pyfe3d.spring.Spring" title="pyfe3d.spring.Spring"><code class="xref py py-class docutils literal notranslate"><span class="pre">Spring</span></code></a>
+<a class="reference internal" href="beamc.html#structfea.beamc.BeamC" title="structfea.beamc.BeamC"><code class="xref py py-class docutils literal notranslate"><span class="pre">BeamC</span></code></a> and <a class="reference internal" href="beamlr.html#structfea.beamlr.BeamLR" title="structfea.beamlr.BeamLR"><code class="xref py py-class docutils literal notranslate"><span class="pre">BeamLR</span></code></a>; <a class="reference internal" href="truss.html#structfea.truss.Truss" title="structfea.truss.Truss"><code class="xref py py-class docutils literal notranslate"><span class="pre">Truss</span></code></a> and <a class="reference internal" href="spring.html#structfea.spring.Spring" title="structfea.spring.Spring"><code class="xref py py-class docutils literal notranslate"><span class="pre">Spring</span></code></a>
 have no geometric stiffness matrix. The integration of the geometric
 stiffness matrices of the shells, the slopes at the centroid of the
 elements with reduced transverse shear and the eccentricity term of the
 rigid offsets of warped quadrilaterals are described with each element, see
-<a class="reference internal" href="quad4.html#pyfe3d.quad4.Quad4.update_KG" title="pyfe3d.quad4.Quad4.update_KG"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Quad4.update_KG()</span></code></a>, <a class="reference internal" href="quad4r.html#pyfe3d.quad4r.Quad4R.update_KG" title="pyfe3d.quad4r.Quad4R.update_KG"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Quad4R.update_KG()</span></code></a> and
+<a class="reference internal" href="quad4.html#structfea.quad4.Quad4.update_KG" title="structfea.quad4.Quad4.update_KG"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Quad4.update_KG()</span></code></a>, <a class="reference internal" href="quad4r.html#structfea.quad4r.Quad4R.update_KG" title="structfea.quad4r.Quad4R.update_KG"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Quad4R.update_KG()</span></code></a> and
 <a class="reference internal" href="element_choice.html"><span class="doc">Choosing an element</span></a>.</p>
 <p><strong>Limits.</strong> The linear pre-buckling state neglects the pre-buckling
 rotations and the change of the stresses along the path. The critical load
@@ -1162,7 +1162,7 @@ matrix:</p>
 <div class="math notranslate nohighlight" id="equation-ev-follower">
 <span class="eqno">(3)<a class="headerlink" href="#equation-ev-follower" title="Link to this equation">#</a></span>\[\left(\boldsymbol{K}_{C0} + \lambda (\boldsymbol{K}_G + \boldsymbol{K}_{F_{ref}})\right) \boldsymbol{u} = \boldsymbol{0}\]</div>
 <p>an unsymmetric problem when <span class="math notranslate nohighlight">\(\boldsymbol{K}_{F_{ref}}\)</span> is, whose load multipliers
-may be complex; <a class="reference internal" href="solver_eigen.html#pyfe3d.solver.eigen.linear_buckling" title="pyfe3d.solver.eigen.linear_buckling"><code class="xref py py-func docutils literal notranslate"><span class="pre">linear_buckling()</span></code></a> detects the unsymmetric matrices
+may be complex; <a class="reference internal" href="solver_eigen.html#structfea.solver.eigen.linear_buckling" title="structfea.solver.eigen.linear_buckling"><code class="xref py py-func docutils literal notranslate"><span class="pre">linear_buckling()</span></code></a> detects the unsymmetric matrices
 and uses its solvers of unsymmetric matrices, which find the lowest
 positive real load multiplier, the divergence load. A non-conservative
 system may lose its stability by flutter, a dynamic instability that this
@@ -1232,17 +1232,17 @@ dof, <span class="math notranslate nohighlight">\(m \lambda^2 + c \lambda + k = 
 e.g. of an overdamped mode, gives <span class="math notranslate nohighlight">\(\omega_d = 0\)</span>, and a positive
 <span class="math notranslate nohighlight">\(\mathrm{Re}(\lambda)\)</span> a growing motion, i.e. an unstable system, by
 flutter when <span class="math notranslate nohighlight">\(\lambda\)</span> is complex. With <span class="math notranslate nohighlight">\(\boldsymbol{C} = \boldsymbol{0}\)</span>, <span class="math notranslate nohighlight">\(\lambda = i
-\omega_n\)</span>, with the <span class="math notranslate nohighlight">\(\omega_n\)</span> of <a class="reference internal" href="solver_eigen.html#pyfe3d.solver.eigen.natural_frequency" title="pyfe3d.solver.eigen.natural_frequency"><code class="xref py py-func docutils literal notranslate"><span class="pre">natural_frequency()</span></code></a>. This
+\omega_n\)</span>, with the <span class="math notranslate nohighlight">\(\omega_n\)</span> of <a class="reference internal" href="solver_eigen.html#structfea.solver.eigen.natural_frequency" title="structfea.solver.eigen.natural_frequency"><code class="xref py py-func docutils literal notranslate"><span class="pre">natural_frequency()</span></code></a>. This
 <span class="math notranslate nohighlight">\(\zeta\)</span> is not the <span class="math notranslate nohighlight">\(\zeta\)</span> of the convergence criterion of the non-linear
 analyses.</p>
 <p>The damping matrix is assembled by the user, e.g. Rayleigh damping
 <span class="math notranslate nohighlight">\(\boldsymbol{C} = \alpha \boldsymbol{M} + \beta \boldsymbol{K}\)</span>, or the aerodynamic damping of
-the piston theory, <code class="docutils literal notranslate"><span class="pre">Cuu</span> <span class="pre">=</span> <span class="pre">-mu*CAuu</span></code> with <code class="docutils literal notranslate"><span class="pre">update_CA</span></code> of <a class="reference internal" href="quad4.html#pyfe3d.quad4.Quad4" title="pyfe3d.quad4.Quad4"><code class="xref py py-class docutils literal notranslate"><span class="pre">Quad4</span></code></a>
-and <a class="reference internal" href="quad4r.html#pyfe3d.quad4r.Quad4R" title="pyfe3d.quad4r.Quad4R"><code class="xref py py-class docutils literal notranslate"><span class="pre">Quad4R</span></code></a>, together with the aerodynamic stiffness in <code class="docutils literal notranslate"><span class="pre">Kuu</span> <span class="pre">=</span>
+the piston theory, <code class="docutils literal notranslate"><span class="pre">Cuu</span> <span class="pre">=</span> <span class="pre">-mu*CAuu</span></code> with <code class="docutils literal notranslate"><span class="pre">update_CA</span></code> of <a class="reference internal" href="quad4.html#structfea.quad4.Quad4" title="structfea.quad4.Quad4"><code class="xref py py-class docutils literal notranslate"><span class="pre">Quad4</span></code></a>
+and <a class="reference internal" href="quad4r.html#structfea.quad4r.Quad4R" title="structfea.quad4r.Quad4R"><code class="xref py py-class docutils literal notranslate"><span class="pre">Quad4R</span></code></a>, together with the aerodynamic stiffness in <code class="docutils literal notranslate"><span class="pre">Kuu</span> <span class="pre">=</span>
 <span class="pre">KC0uu</span> <span class="pre">-</span> <span class="pre">beta*KA_betauu</span> <span class="pre">-</span> <span class="pre">gamma*KA_gammauu</span></code>, see <code class="docutils literal notranslate"><span class="pre">update_KA_beta</span></code>. A
 flutter analysis then follows the largest <span class="math notranslate nohighlight">\(\mathrm{Re}(\lambda)\)</span> over the
 flow speed: the aerodynamic damping moves the flutter onset beyond the
-coalescence of the frequencies of <a class="reference internal" href="solver_eigen.html#pyfe3d.solver.eigen.natural_frequency" title="pyfe3d.solver.eigen.natural_frequency"><code class="xref py py-func docutils literal notranslate"><span class="pre">natural_frequency()</span></code></a>, see
+coalescence of the frequencies of <a class="reference internal" href="solver_eigen.html#structfea.solver.eigen.natural_frequency" title="structfea.solver.eigen.natural_frequency"><code class="xref py py-func docutils literal notranslate"><span class="pre">natural_frequency()</span></code></a>, see
 <code class="docutils literal notranslate"><span class="pre">tests/test_quad4_piston_theory.py</span></code>. <code class="docutils literal notranslate"><span class="pre">C</span></code> may also contain gyroscopic
 terms; <code class="docutils literal notranslate"><span class="pre">K</span></code>, <code class="docutils literal notranslate"><span class="pre">C</span></code> and <code class="docutils literal notranslate"><span class="pre">M</span></code> may be unsymmetric.</p>
 </section>
@@ -1257,23 +1257,23 @@ terms; <code class="docutils literal notranslate"><span class="pre">K</span></co
 </thead>
 <tbody>
 <tr class="row-even"><td><p>critical load of a conservative load, linear pre-buckling state</p></td>
-<td><p><a class="reference internal" href="solver_eigen.html#pyfe3d.solver.eigen.linear_buckling" title="pyfe3d.solver.eigen.linear_buckling"><code class="xref py py-func docutils literal notranslate"><span class="pre">linear_buckling()</span></code></a>, Eq. <a class="reference internal" href="#equation-ev-buckling">(1)</a></p></td>
+<td><p><a class="reference internal" href="solver_eigen.html#structfea.solver.eigen.linear_buckling" title="structfea.solver.eigen.linear_buckling"><code class="xref py py-func docutils literal notranslate"><span class="pre">linear_buckling()</span></code></a>, Eq. <a class="reference internal" href="#equation-ev-buckling">(1)</a></p></td>
 <td><p>preloads in the first matrix, Eq. <a class="reference internal" href="#equation-ev-preload">(2)</a></p></td>
 </tr>
 <tr class="row-odd"><td><p>divergence load under a follower load</p></td>
-<td><p><a class="reference internal" href="solver_eigen.html#pyfe3d.solver.eigen.linear_buckling" title="pyfe3d.solver.eigen.linear_buckling"><code class="xref py py-func docutils literal notranslate"><span class="pre">linear_buckling()</span></code></a> with <span class="math notranslate nohighlight">\(\boldsymbol{K}_G + \boldsymbol{K}_{F_{ref}}\)</span></p></td>
+<td><p><a class="reference internal" href="solver_eigen.html#structfea.solver.eigen.linear_buckling" title="structfea.solver.eigen.linear_buckling"><code class="xref py py-func docutils literal notranslate"><span class="pre">linear_buckling()</span></code></a> with <span class="math notranslate nohighlight">\(\boldsymbol{K}_G + \boldsymbol{K}_{F_{ref}}\)</span></p></td>
 <td><p>unsymmetric; does not detect flutter</p></td>
 </tr>
 <tr class="row-even"><td><p>frequencies, with or without pre-stress</p></td>
-<td><p><a class="reference internal" href="solver_eigen.html#pyfe3d.solver.eigen.natural_frequency" title="pyfe3d.solver.eigen.natural_frequency"><code class="xref py py-func docutils literal notranslate"><span class="pre">natural_frequency()</span></code></a>, Eq. <a class="reference internal" href="#equation-ev-frequency">(4)</a></p></td>
+<td><p><a class="reference internal" href="solver_eigen.html#structfea.solver.eigen.natural_frequency" title="structfea.solver.eigen.natural_frequency"><code class="xref py py-func docutils literal notranslate"><span class="pre">natural_frequency()</span></code></a>, Eq. <a class="reference internal" href="#equation-ev-frequency">(4)</a></p></td>
 <td><p>verified to miss no frequency for symmetric matrices</p></td>
 </tr>
 <tr class="row-odd"><td><p>flutter of an undamped non-conservative system</p></td>
-<td><p><a class="reference internal" href="solver_eigen.html#pyfe3d.solver.eigen.natural_frequency" title="pyfe3d.solver.eigen.natural_frequency"><code class="xref py py-func docutils literal notranslate"><span class="pre">natural_frequency()</span></code></a> over the load level</p></td>
+<td><p><a class="reference internal" href="solver_eigen.html#structfea.solver.eigen.natural_frequency" title="structfea.solver.eigen.natural_frequency"><code class="xref py py-func docutils literal notranslate"><span class="pre">natural_frequency()</span></code></a> over the load level</p></td>
 <td><p>coalescence of two frequencies</p></td>
 </tr>
 <tr class="row-even"><td><p>damped frequencies, flutter with damping</p></td>
-<td><p><a class="reference internal" href="solver_eigen.html#pyfe3d.solver.eigen.complex_frequency" title="pyfe3d.solver.eigen.complex_frequency"><code class="xref py py-func docutils literal notranslate"><span class="pre">complex_frequency()</span></code></a>, Eq. <a class="reference internal" href="#equation-ev-qep">(5)</a></p></td>
+<td><p><a class="reference internal" href="solver_eigen.html#structfea.solver.eigen.complex_frequency" title="structfea.solver.eigen.complex_frequency"><code class="xref py py-func docutils literal notranslate"><span class="pre">complex_frequency()</span></code></a>, Eq. <a class="reference internal" href="#equation-ev-qep">(5)</a></p></td>
 <td><p>growth rate <span class="math notranslate nohighlight">\(\mathrm{Re}(\lambda)\)</span>; no count of missed eigenvalues</p></td>
 </tr>
 <tr class="row-odd"><td><p>stability along a non-linear path, imperfections</p></td>

@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Inertia relief &#8212; pyfe3d 0.12.3 documentation</title>
+    <title>Inertia relief &#8212; structfea 0.12.4 documentation</title>
   
   
   
@@ -38,7 +38,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="_static/documentation_options.js?v=56343b9b"></script>
+    <script src="_static/documentation_options.js?v=9dbdab56"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
@@ -121,7 +121,7 @@
   
   
   
-    <p class="title logo__title">pyfe3d 0.12.3 documentation</p>
+    <p class="title logo__title">structfea 0.12.4 documentation</p>
   
 </a></div>
     
@@ -382,7 +382,7 @@
 
 <li class=" ">
   <a class="nav-link dropdown-item nav-internal" href="notebooks/ex_nonlinear_static.html">
-    Non-linear static analysis with pyfe3d.solver
+    Non-linear static analysis with structfea.solver
   </a>
 </li>
 
@@ -403,7 +403,7 @@
 
 <li class=" ">
   <a class="nav-link dropdown-item nav-internal" href="notebooks/tut-opt-topology.html">
-    Tutorial: topology optimisation using pyfe3d
+    Tutorial: topology optimisation using structfea
   </a>
 </li>
 
@@ -438,7 +438,7 @@
 
 <li class=" ">
   <a class="nav-link dropdown-item nav-internal" href="notebooks/tut-nonlinear-benchmarks.html">
-    Tutorial: geometrically non-linear benchmarks with pyfe3d.solver
+    Tutorial: geometrically non-linear benchmarks with structfea.solver
   </a>
 </li>
 
@@ -835,7 +835,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="notebooks/ex_nonlinear_static.html">
-    Non-linear static analysis with pyfe3d.solver
+    Non-linear static analysis with structfea.solver
   </a>
 </li>
 
@@ -856,7 +856,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="notebooks/tut-opt-topology.html">
-    Tutorial: topology optimisation using pyfe3d
+    Tutorial: topology optimisation using structfea
   </a>
 </li>
 
@@ -891,7 +891,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="notebooks/tut-nonlinear-benchmarks.html">
-    Tutorial: geometrically non-linear benchmarks with pyfe3d.solver
+    Tutorial: geometrically non-linear benchmarks with structfea.solver
   </a>
 </li>
 
@@ -1075,7 +1075,7 @@ trimmed, or the thrust of a launch vehicle, the free structure accelerates
 as a rigid body while it deforms elastically. Inertia relief balances the
 loads with the d’Alembert forces of this rigid-body acceleration and
 computes the displacements relative to a reference support, with
-<a class="reference internal" href="solver_inertia_relief.html#pyfe3d.solver.inertia_relief.apply_inertia_relief" title="pyfe3d.solver.inertia_relief.apply_inertia_relief"><code class="xref py py-func docutils literal notranslate"><span class="pre">apply_inertia_relief()</span></code></a>.</p>
+<a class="reference internal" href="solver_inertia_relief.html#structfea.solver.inertia_relief.apply_inertia_relief" title="structfea.solver.inertia_relief.apply_inertia_relief"><code class="xref py py-func docutils literal notranslate"><span class="pre">apply_inertia_relief()</span></code></a>.</p>
 <section id="solvability-of-the-singular-system">
 <h2>Solvability of the singular system<a class="headerlink" href="#solvability-of-the-singular-system" title="Link to this heading">#</a></h2>
 <p>The <span class="math notranslate nohighlight">\(n_r\)</span> rigid-body modes, six for a free structure in 3D, are the columns
@@ -1122,7 +1122,7 @@ forces added to the loads (Eqs. (23) and (24)):</p>
 the solvability condition <a class="reference internal" href="#equation-ir-solvability">(1)</a>. The mass matrix must give
 every rigid-body mode a mass, <span class="math notranslate nohighlight">\(\boldsymbol{\Phi}^\top \boldsymbol{M} \boldsymbol{\Phi}\)</span> positive
 definite: e.g. a beam needs a rotary inertia about its axis, <code class="docutils literal notranslate"><span class="pre">intrhoy2</span> <span class="pre">+</span>
-<span class="pre">intrhoz2</span></code> of <a class="reference internal" href="beamprop.html#pyfe3d.beamprop.BeamProp" title="pyfe3d.beamprop.BeamProp"><code class="xref py py-class docutils literal notranslate"><span class="pre">BeamProp</span></code></a>. A gravity field enters
+<span class="pre">intrhoz2</span></code> of <a class="reference internal" href="beamprop.html#structfea.beamprop.BeamProp" title="structfea.beamprop.BeamProp"><code class="xref py py-class docutils literal notranslate"><span class="pre">BeamProp</span></code></a>. A gravity field enters
 <span class="math notranslate nohighlight">\(\boldsymbol{F}_{ext}\)</span> as <span class="math notranslate nohighlight">\(\boldsymbol{M} \boldsymbol{a}_g\)</span>, with <span class="math notranslate nohighlight">\(\boldsymbol{a}_g\)</span> the uniform
 acceleration at the translational dofs.</p>
 </section>
@@ -1144,7 +1144,7 @@ node and one of a third node that are not aligned; with <code class="docutils li
 e.g. heave and pitch for a half model of an airplane whose plane of
 symmetry and fore-aft translation are constrained, see
 <code class="docutils literal notranslate"><span class="pre">tests/test_inertia_relief_ha144a.py</span></code>.</p>
-<p><a class="reference internal" href="solver_inertia_relief.html#pyfe3d.solver.inertia_relief.apply_inertia_relief" title="pyfe3d.solver.inertia_relief.apply_inertia_relief"><code class="xref py py-func docutils literal notranslate"><span class="pre">apply_inertia_relief()</span></code></a> checks the choice: with too few reference
+<p><a class="reference internal" href="solver_inertia_relief.html#structfea.solver.inertia_relief.apply_inertia_relief" title="structfea.solver.inertia_relief.apply_inertia_relief"><code class="xref py py-func docutils literal notranslate"><span class="pre">apply_inertia_relief()</span></code></a> checks the choice: with too few reference
 dofs, or dofs that leave a rigid-body mode free, e.g. two translations along
 the line joining their nodes, <span class="math notranslate nohighlight">\(\boldsymbol{K}_{{C0}_{uu}}\)</span> is singular, which is
 detected from the signs and the magnitudes of the pivots of its
@@ -1152,7 +1152,7 @@ factorization, see <code class="docutils literal notranslate"><span class="pre">
 the support is statically indeterminate, and a column of <span class="math notranslate nohighlight">\(\boldsymbol{\Phi}\)</span> of
 <a class="reference internal" href="#equation-ir-modes">(2)</a> is not a rigid-body mode, <span class="math notranslate nohighlight">\(\boldsymbol{K}_{C0} \boldsymbol{\Phi}_j \ne
 \boldsymbol{0}\)</span>, see <code class="docutils literal notranslate"><span class="pre">rtol</span></code>. Both raise a <code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.linalg.LinAlgError</span></code>.
-<span class="math notranslate nohighlight">\(\boldsymbol{K}_{{C0}_{uu}}\)</span> is factorized once, as in <a class="reference internal" href="solver_static.html#pyfe3d.solver.static.linear_static" title="pyfe3d.solver.static.linear_static"><code class="xref py py-func docutils literal notranslate"><span class="pre">linear_static()</span></code></a>, and
+<span class="math notranslate nohighlight">\(\boldsymbol{K}_{{C0}_{uu}}\)</span> is factorized once, as in <a class="reference internal" href="solver_static.html#structfea.solver.static.linear_static" title="structfea.solver.static.linear_static"><code class="xref py py-func docutils literal notranslate"><span class="pre">linear_static()</span></code></a>, and
 the factorization gives both <span class="math notranslate nohighlight">\(\boldsymbol{\Phi}_u\)</span> and <span class="math notranslate nohighlight">\(\boldsymbol{u}_u\)</span>.</p>
 </section>
 <section id="balanced-and-unbalanced-loads">

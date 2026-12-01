@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Overview and workflow &#8212; pyfe3d 0.12.3 documentation</title>
+    <title>Overview and workflow &#8212; structfea 0.12.4 documentation</title>
   
   
   
@@ -38,7 +38,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="_static/documentation_options.js?v=56343b9b"></script>
+    <script src="_static/documentation_options.js?v=9dbdab56"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
@@ -49,7 +49,7 @@
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
     <link rel="next" title="How the documentation is organised" href="documentation_levels.html" />
-    <link rel="prev" title="General-purpose finite element solver - pyfe3d" href="index.html" />
+    <link rel="prev" title="General-purpose finite element solver - structfea" href="index.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
@@ -121,7 +121,7 @@
   
   
   
-    <p class="title logo__title">pyfe3d 0.12.3 documentation</p>
+    <p class="title logo__title">structfea 0.12.4 documentation</p>
   
 </a></div>
     
@@ -382,7 +382,7 @@
 
 <li class=" ">
   <a class="nav-link dropdown-item nav-internal" href="notebooks/ex_nonlinear_static.html">
-    Non-linear static analysis with pyfe3d.solver
+    Non-linear static analysis with structfea.solver
   </a>
 </li>
 
@@ -403,7 +403,7 @@
 
 <li class=" ">
   <a class="nav-link dropdown-item nav-internal" href="notebooks/tut-opt-topology.html">
-    Tutorial: topology optimisation using pyfe3d
+    Tutorial: topology optimisation using structfea
   </a>
 </li>
 
@@ -438,7 +438,7 @@
 
 <li class=" ">
   <a class="nav-link dropdown-item nav-internal" href="notebooks/tut-nonlinear-benchmarks.html">
-    Tutorial: geometrically non-linear benchmarks with pyfe3d.solver
+    Tutorial: geometrically non-linear benchmarks with structfea.solver
   </a>
 </li>
 
@@ -835,7 +835,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="notebooks/ex_nonlinear_static.html">
-    Non-linear static analysis with pyfe3d.solver
+    Non-linear static analysis with structfea.solver
   </a>
 </li>
 
@@ -856,7 +856,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="notebooks/tut-opt-topology.html">
-    Tutorial: topology optimisation using pyfe3d
+    Tutorial: topology optimisation using structfea
   </a>
 </li>
 
@@ -891,7 +891,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="notebooks/tut-nonlinear-benchmarks.html">
-    Tutorial: geometrically non-linear benchmarks with pyfe3d.solver
+    Tutorial: geometrically non-linear benchmarks with structfea.solver
   </a>
 </li>
 
@@ -1065,12 +1065,12 @@
                   
   <section id="overview-and-workflow">
 <h1>Overview and workflow<a class="headerlink" href="#overview-and-workflow" title="Link to this heading">#</a></h1>
-<p><code class="docutils literal notranslate"><span class="pre">pyfe3d</span></code> gives finite elements, not a pre-processor: the model is built
+<p><code class="docutils literal notranslate"><span class="pre">structfea</span></code> gives finite elements, not a pre-processor: the model is built
 in Python, with NumPy arrays for the nodes and the boundary conditions,
 and each element writes its contributions into sparse arrays that SciPy
 turns into the structural matrices. The same arrays serve linear static,
 linear buckling, natural frequency and geometrically non-linear analyses,
-solved with <a class="reference internal" href="solver.html#module-pyfe3d.solver" title="pyfe3d.solver"><code class="xref py py-mod docutils literal notranslate"><span class="pre">pyfe3d.solver</span></code></a> or with any SciPy solver.</p>
+solved with <a class="reference internal" href="solver.html#module-structfea.solver" title="structfea.solver"><code class="xref py py-mod docutils literal notranslate"><span class="pre">structfea.solver</span></code></a> or with any SciPy solver.</p>
 <section id="the-pieces-of-a-model">
 <h2>The pieces of a model<a class="headerlink" href="#the-pieces-of-a-model" title="Link to this heading">#</a></h2>
 <div class="pst-scrollable-table-container"><table class="table">
@@ -1085,25 +1085,25 @@ solved with <a class="reference internal" href="solver.html#module-pyfe3d.solver
 <a class="reference internal" href="conventions.html"><span class="doc">Conventions</span></a></p></td>
 </tr>
 <tr class="row-odd"><td><p>property</p></td>
-<td><p><a class="reference internal" href="shellprop.html#pyfe3d.shellprop.ShellProp" title="pyfe3d.shellprop.ShellProp"><code class="xref py py-class docutils literal notranslate"><span class="pre">ShellProp</span></code></a> for the shells, created by
-<a class="reference internal" href="shellprop_utils.html#pyfe3d.shellprop_utils.isotropic_plate" title="pyfe3d.shellprop_utils.isotropic_plate"><code class="xref py py-func docutils literal notranslate"><span class="pre">isotropic_plate()</span></code></a> or <a class="reference internal" href="shellprop_utils.html#pyfe3d.shellprop_utils.laminated_plate" title="pyfe3d.shellprop_utils.laminated_plate"><code class="xref py py-func docutils literal notranslate"><span class="pre">laminated_plate()</span></code></a>, see
-<a class="reference internal" href="shell_properties.html"><span class="doc">Shell properties</span></a>; <a class="reference internal" href="beamprop.html#pyfe3d.beamprop.BeamProp" title="pyfe3d.beamprop.BeamProp"><code class="xref py py-class docutils literal notranslate"><span class="pre">BeamProp</span></code></a> for the beams and the
-truss, see <a class="reference internal" href="beam_properties.html"><span class="doc">Beam properties</span></a>; the stiffnesses of a <a class="reference internal" href="spring.html#pyfe3d.spring.Spring" title="pyfe3d.spring.Spring"><code class="xref py py-class docutils literal notranslate"><span class="pre">Spring</span></code></a> are attributes of the
+<td><p><a class="reference internal" href="shellprop.html#structfea.shellprop.ShellProp" title="structfea.shellprop.ShellProp"><code class="xref py py-class docutils literal notranslate"><span class="pre">ShellProp</span></code></a> for the shells, created by
+<a class="reference internal" href="shellprop_utils.html#structfea.shellprop_utils.isotropic_plate" title="structfea.shellprop_utils.isotropic_plate"><code class="xref py py-func docutils literal notranslate"><span class="pre">isotropic_plate()</span></code></a> or <a class="reference internal" href="shellprop_utils.html#structfea.shellprop_utils.laminated_plate" title="structfea.shellprop_utils.laminated_plate"><code class="xref py py-func docutils literal notranslate"><span class="pre">laminated_plate()</span></code></a>, see
+<a class="reference internal" href="shell_properties.html"><span class="doc">Shell properties</span></a>; <a class="reference internal" href="beamprop.html#structfea.beamprop.BeamProp" title="structfea.beamprop.BeamProp"><code class="xref py py-class docutils literal notranslate"><span class="pre">BeamProp</span></code></a> for the beams and the
+truss, see <a class="reference internal" href="beam_properties.html"><span class="doc">Beam properties</span></a>; the stiffnesses of a <a class="reference internal" href="spring.html#structfea.spring.Spring" title="structfea.spring.Spring"><code class="xref py py-class docutils literal notranslate"><span class="pre">Spring</span></code></a> are attributes of the
 element</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">*Data</span></code></p></td>
-<td><p>e.g. <a class="reference internal" href="quad4.html#pyfe3d.quad4.Quad4Data" title="pyfe3d.quad4.Quad4Data"><code class="xref py py-class docutils literal notranslate"><span class="pre">Quad4Data</span></code></a>: the number of sparse entries that one
+<td><p>e.g. <a class="reference internal" href="quad4.html#structfea.quad4.Quad4Data" title="structfea.quad4.Quad4Data"><code class="xref py py-class docutils literal notranslate"><span class="pre">Quad4Data</span></code></a>: the number of sparse entries that one
 element writes for each matrix, <code class="docutils literal notranslate"><span class="pre">KC0_SPARSE_SIZE</span></code>,
 <code class="docutils literal notranslate"><span class="pre">KCNL_SPARSE_SIZE</span></code>, <code class="docutils literal notranslate"><span class="pre">KG_SPARSE_SIZE</span></code>, <code class="docutils literal notranslate"><span class="pre">M_SPARSE_SIZE</span></code>, …</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">*Probe</span></code></p></td>
-<td><p>e.g. <a class="reference internal" href="quad4.html#pyfe3d.quad4.Quad4Probe" title="pyfe3d.quad4.Quad4Probe"><code class="xref py py-class docutils literal notranslate"><span class="pre">Quad4Probe</span></code></a>: the buffers of one element in element
+<td><p>e.g. <a class="reference internal" href="quad4.html#structfea.quad4.Quad4Probe" title="structfea.quad4.Quad4Probe"><code class="xref py py-class docutils literal notranslate"><span class="pre">Quad4Probe</span></code></a>: the buffers of one element in element
 coordinates, <code class="docutils literal notranslate"><span class="pre">xe</span></code> (coordinates), <code class="docutils literal notranslate"><span class="pre">ue</span></code> (displacements), <code class="docutils literal notranslate"><span class="pre">finte</span></code>
 (internal forces), shared by all the elements of a type and
 overwritten by each <code class="docutils literal notranslate"><span class="pre">update_probe_*</span></code> call</p></td>
 </tr>
 <tr class="row-even"><td><p>element</p></td>
-<td><p>e.g. <a class="reference internal" href="quad4.html#pyfe3d.quad4.Quad4" title="pyfe3d.quad4.Quad4"><code class="xref py py-class docutils literal notranslate"><span class="pre">Quad4</span></code></a>: the connectivity <code class="docutils literal notranslate"><span class="pre">n1,</span> <span class="pre">n2,</span> <span class="pre">...</span></code>, the
+<td><p>e.g. <a class="reference internal" href="quad4.html#structfea.quad4.Quad4" title="structfea.quad4.Quad4"><code class="xref py py-class docutils literal notranslate"><span class="pre">Quad4</span></code></a>: the connectivity <code class="docutils literal notranslate"><span class="pre">n1,</span> <span class="pre">n2,</span> <span class="pre">...</span></code>, the
 positions <code class="docutils literal notranslate"><span class="pre">c1,</span> <span class="pre">c2,</span> <span class="pre">...</span></code> of its nodes in the global vectors, the
 positions <code class="docutils literal notranslate"><span class="pre">init_k_KC0,</span> <span class="pre">init_k_KG,</span> <span class="pre">...</span></code> of its entries in the sparse
 arrays, the rotation matrix <code class="docutils literal notranslate"><span class="pre">r11,</span> <span class="pre">...,</span> <span class="pre">r33</span></code>, and the <code class="docutils literal notranslate"><span class="pre">update_*</span></code>
@@ -1120,8 +1120,8 @@ element and matrix.</p>
 <h2>Assembly of the structural matrices<a class="headerlink" href="#assembly-of-the-structural-matrices" title="Link to this heading">#</a></h2>
 <p>The structural matrices are assembled in the coordinate (COO) format: one
 array of row indices, one of column indices and one of values, each with
-<code class="docutils literal notranslate"><span class="pre">*_SPARSE_SIZE</span></code> entries per element, of the types <code class="docutils literal notranslate"><span class="pre">pyfe3d.INT</span></code> and
-<code class="docutils literal notranslate"><span class="pre">pyfe3d.DOUBLE</span></code>. An element writes its entries at the positions
+<code class="docutils literal notranslate"><span class="pre">*_SPARSE_SIZE</span></code> entries per element, of the types <code class="docutils literal notranslate"><span class="pre">structfea.INT</span></code> and
+<code class="docutils literal notranslate"><span class="pre">structfea.DOUBLE</span></code>. An element writes its entries at the positions
 <code class="docutils literal notranslate"><span class="pre">init_k_KC0</span></code> to <code class="docutils literal notranslate"><span class="pre">init_k_KC0</span> <span class="pre">+</span> <span class="pre">KC0_SPARSE_SIZE</span> <span class="pre">-</span> <span class="pre">1</span></code>, so consecutive
 elements get <code class="docutils literal notranslate"><span class="pre">init_k_KC0</span></code> incremented by <code class="docutils literal notranslate"><span class="pre">KC0_SPARSE_SIZE</span></code>. The entries
 of different elements at the same row and column are summed when the
@@ -1148,49 +1148,49 @@ block per node and per translations or rotations, see <a class="reference intern
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><a class="reference internal" href="quad4.html#pyfe3d.quad4.Quad4" title="pyfe3d.quad4.Quad4"><code class="xref py py-class docutils literal notranslate"><span class="pre">Quad4</span></code></a>, <a class="reference internal" href="quad4r.html#pyfe3d.quad4r.Quad4R" title="pyfe3d.quad4r.Quad4R"><code class="xref py py-class docutils literal notranslate"><span class="pre">Quad4R</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="quad4.html#structfea.quad4.Quad4" title="structfea.quad4.Quad4"><code class="xref py py-class docutils literal notranslate"><span class="pre">Quad4</span></code></a>, <a class="reference internal" href="quad4r.html#structfea.quad4r.Quad4R" title="structfea.quad4r.Quad4R"><code class="xref py py-class docutils literal notranslate"><span class="pre">Quad4R</span></code></a></p></td>
 <td><p>576</p></td>
 <td><p>576</p></td>
 <td><p>180</p></td>
 <td><p>480</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">KA_BETA</span></code>, <code class="docutils literal notranslate"><span class="pre">KA_GAMMA</span></code>, <code class="docutils literal notranslate"><span class="pre">CA</span></code>: 144</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="tria3dsg.html#pyfe3d.tria3dsg.Tria3DSG" title="pyfe3d.tria3dsg.Tria3DSG"><code class="xref py py-class docutils literal notranslate"><span class="pre">Tria3DSG</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="tria3dsg.html#structfea.tria3dsg.Tria3DSG" title="structfea.tria3dsg.Tria3DSG"><code class="xref py py-class docutils literal notranslate"><span class="pre">Tria3DSG</span></code></a></p></td>
 <td><p>324</p></td>
 <td><p>324</p></td>
 <td><p>81</p></td>
 <td><p>324</p></td>
 <td></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="tria3r.html#pyfe3d.tria3r.Tria3R" title="pyfe3d.tria3r.Tria3R"><code class="xref py py-class docutils literal notranslate"><span class="pre">Tria3R</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="tria3r.html#structfea.tria3r.Tria3R" title="structfea.tria3r.Tria3R"><code class="xref py py-class docutils literal notranslate"><span class="pre">Tria3R</span></code></a></p></td>
 <td><p>324</p></td>
 <td><p>324</p></td>
 <td><p>81</p></td>
 <td><p>270</p></td>
 <td></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="beamc.html#pyfe3d.beamc.BeamC" title="pyfe3d.beamc.BeamC"><code class="xref py py-class docutils literal notranslate"><span class="pre">BeamC</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="beamc.html#structfea.beamc.BeamC" title="structfea.beamc.BeamC"><code class="xref py py-class docutils literal notranslate"><span class="pre">BeamC</span></code></a></p></td>
 <td><p>144</p></td>
 <td><p>144</p></td>
 <td><p>144</p></td>
 <td><p>144</p></td>
 <td></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="beamlr.html#pyfe3d.beamlr.BeamLR" title="pyfe3d.beamlr.BeamLR"><code class="xref py py-class docutils literal notranslate"><span class="pre">BeamLR</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="beamlr.html#structfea.beamlr.BeamLR" title="structfea.beamlr.BeamLR"><code class="xref py py-class docutils literal notranslate"><span class="pre">BeamLR</span></code></a></p></td>
 <td><p>144</p></td>
 <td><p>144</p></td>
 <td><p>36</p></td>
 <td><p>144</p></td>
 <td></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="truss.html#pyfe3d.truss.Truss" title="pyfe3d.truss.Truss"><code class="xref py py-class docutils literal notranslate"><span class="pre">Truss</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="truss.html#structfea.truss.Truss" title="structfea.truss.Truss"><code class="xref py py-class docutils literal notranslate"><span class="pre">Truss</span></code></a></p></td>
 <td><p>72</p></td>
 <td></td>
 <td></td>
 <td><p>144</p></td>
 <td></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="spring.html#pyfe3d.spring.Spring" title="pyfe3d.spring.Spring"><code class="xref py py-class docutils literal notranslate"><span class="pre">Spring</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="spring.html#structfea.spring.Spring" title="structfea.spring.Spring"><code class="xref py py-class docutils literal notranslate"><span class="pre">Spring</span></code></a></p></td>
 <td><p>72</p></td>
 <td></td>
 <td><p>0</p></td>
@@ -1212,7 +1212,7 @@ stiffness matrix of the geometrically non-linear analyses;</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">KG</span></code>, the geometric stiffness matrix <span class="math notranslate nohighlight">\(\boldsymbol{K}_G(\boldsymbol{u})\)</span>, from the stress
 resultants of the displacements in the probe, or, for the shells, of
 given membrane stress resultants with <code class="docutils literal notranslate"><span class="pre">update_KG_given_stress</span></code>; 36 of
-the 180 entries of <a class="reference internal" href="quad4.html#pyfe3d.quad4.Quad4" title="pyfe3d.quad4.Quad4"><code class="xref py py-class docutils literal notranslate"><span class="pre">Quad4</span></code></a> and <a class="reference internal" href="quad4r.html#pyfe3d.quad4r.Quad4R" title="pyfe3d.quad4r.Quad4R"><code class="xref py py-class docutils literal notranslate"><span class="pre">Quad4R</span></code></a> hold the
+the 180 entries of <a class="reference internal" href="quad4.html#structfea.quad4.Quad4" title="structfea.quad4.Quad4"><code class="xref py py-class docutils literal notranslate"><span class="pre">Quad4</span></code></a> and <a class="reference internal" href="quad4r.html#structfea.quad4r.Quad4R" title="structfea.quad4r.Quad4R"><code class="xref py py-class docutils literal notranslate"><span class="pre">Quad4R</span></code></a> hold the
 eccentricity term of the rigid offsets of a warped element, on the
 rotations of each node, zero for a flat element, see
 <a class="reference internal" href="element_choice.html"><span class="doc">Choosing an element</span></a>;</p></li>
@@ -1231,8 +1231,8 @@ steps:</p>
 <ol class="arabic simple">
 <li><p>Nodes: the array <code class="docutils literal notranslate"><span class="pre">x</span></code> of the coordinates and a map from the node
 identification numbers to their positions <code class="docutils literal notranslate"><span class="pre">pos</span></code>.</p></li>
-<li><p>Properties: <a class="reference internal" href="shellprop_utils.html#pyfe3d.shellprop_utils.isotropic_plate" title="pyfe3d.shellprop_utils.isotropic_plate"><code class="xref py py-func docutils literal notranslate"><span class="pre">isotropic_plate()</span></code></a>, <a class="reference internal" href="shellprop_utils.html#pyfe3d.shellprop_utils.laminated_plate" title="pyfe3d.shellprop_utils.laminated_plate"><code class="xref py py-func docutils literal notranslate"><span class="pre">laminated_plate()</span></code></a> or a
-<a class="reference internal" href="beamprop.html#pyfe3d.beamprop.BeamProp" title="pyfe3d.beamprop.BeamProp"><code class="xref py py-class docutils literal notranslate"><span class="pre">BeamProp</span></code></a>.</p></li>
+<li><p>Properties: <a class="reference internal" href="shellprop_utils.html#structfea.shellprop_utils.isotropic_plate" title="structfea.shellprop_utils.isotropic_plate"><code class="xref py py-func docutils literal notranslate"><span class="pre">isotropic_plate()</span></code></a>, <a class="reference internal" href="shellprop_utils.html#structfea.shellprop_utils.laminated_plate" title="structfea.shellprop_utils.laminated_plate"><code class="xref py py-func docutils literal notranslate"><span class="pre">laminated_plate()</span></code></a> or a
+<a class="reference internal" href="beamprop.html#structfea.beamprop.BeamProp" title="structfea.beamprop.BeamProp"><code class="xref py py-class docutils literal notranslate"><span class="pre">BeamProp</span></code></a>.</p></li>
 <li><p>Elements: one probe and one <code class="docutils literal notranslate"><span class="pre">*Data</span></code> per element type; for each
 element, set <code class="docutils literal notranslate"><span class="pre">n1,</span> <span class="pre">n2,</span> <span class="pre">...</span></code>, <code class="docutils literal notranslate"><span class="pre">c1</span> <span class="pre">=</span> <span class="pre">DOF*pos1,</span> <span class="pre">...</span></code> and the
 <code class="docutils literal notranslate"><span class="pre">init_k_*</span></code> of the matrices needed, then call, in this order,
@@ -1248,20 +1248,20 @@ e.g. <code class="docutils literal notranslate"><span class="pre">bk[2::DOF]</sp
 <code class="docutils literal notranslate"><span class="pre">KC0uu</span> <span class="pre">=</span> <span class="pre">KC0[bu,</span> <span class="pre">:][:,</span> <span class="pre">bu]</span></code> and, for non-zero prescribed
 displacements, <code class="docutils literal notranslate"><span class="pre">KC0uk</span> <span class="pre">=</span> <span class="pre">KC0[bu,</span> <span class="pre">:][:,</span> <span class="pre">bk]</span></code>, and the solution is
 expanded, <code class="docutils literal notranslate"><span class="pre">u[bu]</span> <span class="pre">=</span> <span class="pre">uu</span></code> and <code class="docutils literal notranslate"><span class="pre">u[bk]</span> <span class="pre">=</span> <span class="pre">uk[bk]</span></code>, see
-<a class="reference internal" href="boundary_conditions.html"><span class="doc">Boundary conditions and prescribed displacements</span></a>. With <a class="reference internal" href="solver_analysis.html#pyfe3d.solver.analysis.Analysis" title="pyfe3d.solver.analysis.Analysis"><code class="xref py py-class docutils literal notranslate"><span class="pre">Analysis</span></code></a>, <code class="docutils literal notranslate"><span class="pre">bu</span></code> and <code class="docutils literal notranslate"><span class="pre">uk</span></code>
+<a class="reference internal" href="boundary_conditions.html"><span class="doc">Boundary conditions and prescribed displacements</span></a>. With <a class="reference internal" href="solver_analysis.html#structfea.solver.analysis.Analysis" title="structfea.solver.analysis.Analysis"><code class="xref py py-class docutils literal notranslate"><span class="pre">Analysis</span></code></a>, <code class="docutils literal notranslate"><span class="pre">bu</span></code> and <code class="docutils literal notranslate"><span class="pre">uk</span></code>
 are passed instead and the partition is done by the solver. A dof
 without stiffness or a missing support raises an error. A structure
 without supports is solved with inertia relief, see
 <a class="reference internal" href="inertia_relief.html"><span class="doc">Inertia relief</span></a>.</p></li>
 <li><p>Solution: the linear static system <span class="math notranslate nohighlight">\(\boldsymbol{K}_{{C0}_{uu}} \boldsymbol{u}_u =
 \boldsymbol{F}_{{ext}_u} - \boldsymbol{K}_{{C0}_{uk}} \bar{\boldsymbol{u}}_k\)</span>, with
-<a class="reference internal" href="solver_static.html#pyfe3d.solver.static.solve" title="pyfe3d.solver.static.solve"><code class="xref py py-func docutils literal notranslate"><span class="pre">solve()</span></code></a>, <a class="reference internal" href="solver_static.html#pyfe3d.solver.static.linear_static" title="pyfe3d.solver.static.linear_static"><code class="xref py py-func docutils literal notranslate"><span class="pre">linear_static()</span></code></a> or <a class="reference internal" href="solver_analysis.html#pyfe3d.solver.analysis.Analysis.static" title="pyfe3d.solver.analysis.Analysis.static"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Analysis.static()</span></code></a>, see
+<a class="reference internal" href="solver_static.html#structfea.solver.static.solve" title="structfea.solver.static.solve"><code class="xref py py-func docutils literal notranslate"><span class="pre">solve()</span></code></a>, <a class="reference internal" href="solver_static.html#structfea.solver.static.linear_static" title="structfea.solver.static.linear_static"><code class="xref py py-func docutils literal notranslate"><span class="pre">linear_static()</span></code></a> or <a class="reference internal" href="solver_analysis.html#structfea.solver.analysis.Analysis.static" title="structfea.solver.analysis.Analysis.static"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Analysis.static()</span></code></a>, see
 <a class="reference internal" href="linear_analyses.html"><span class="doc">Linear static analyses</span></a>; the eigenvalue problems with
-<a class="reference internal" href="solver_eigen.html#pyfe3d.solver.eigen.linear_buckling" title="pyfe3d.solver.eigen.linear_buckling"><code class="xref py py-func docutils literal notranslate"><span class="pre">linear_buckling()</span></code></a>, <a class="reference internal" href="solver_eigen.html#pyfe3d.solver.eigen.natural_frequency" title="pyfe3d.solver.eigen.natural_frequency"><code class="xref py py-func docutils literal notranslate"><span class="pre">natural_frequency()</span></code></a> and
-<a class="reference internal" href="solver_eigen.html#pyfe3d.solver.eigen.complex_frequency" title="pyfe3d.solver.eigen.complex_frequency"><code class="xref py py-func docutils literal notranslate"><span class="pre">complex_frequency()</span></code></a>, see <a class="reference internal" href="eigenvalue_analyses.html"><span class="doc">Linear buckling and natural frequencies</span></a> and
+<a class="reference internal" href="solver_eigen.html#structfea.solver.eigen.linear_buckling" title="structfea.solver.eigen.linear_buckling"><code class="xref py py-func docutils literal notranslate"><span class="pre">linear_buckling()</span></code></a>, <a class="reference internal" href="solver_eigen.html#structfea.solver.eigen.natural_frequency" title="structfea.solver.eigen.natural_frequency"><code class="xref py py-func docutils literal notranslate"><span class="pre">natural_frequency()</span></code></a> and
+<a class="reference internal" href="solver_eigen.html#structfea.solver.eigen.complex_frequency" title="structfea.solver.eigen.complex_frequency"><code class="xref py py-func docutils literal notranslate"><span class="pre">complex_frequency()</span></code></a>, see <a class="reference internal" href="eigenvalue_analyses.html"><span class="doc">Linear buckling and natural frequencies</span></a> and
 <a class="reference internal" href="eigenvalue_solvers.html"><span class="doc">Eigenvalue solvers and their verification</span></a>; the non-linear analyses with
-<a class="reference internal" href="solver_analysis.html#pyfe3d.solver.analysis.Analysis" title="pyfe3d.solver.analysis.Analysis"><code class="xref py py-class docutils literal notranslate"><span class="pre">Analysis</span></code></a>, see <a class="reference internal" href="nonlinear_analyses.html"><span class="doc">Non-linear static analyses</span></a>, also with the
-co-rotational elements of <a class="reference internal" href="corotational.html#pyfe3d.corotational.CorotationalModel" title="pyfe3d.corotational.CorotationalModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">CorotationalModel</span></code></a> for large
+<a class="reference internal" href="solver_analysis.html#structfea.solver.analysis.Analysis" title="structfea.solver.analysis.Analysis"><code class="xref py py-class docutils literal notranslate"><span class="pre">Analysis</span></code></a>, see <a class="reference internal" href="nonlinear_analyses.html"><span class="doc">Non-linear static analyses</span></a>, also with the
+co-rotational elements of <a class="reference internal" href="corotational.html#structfea.corotational.CorotationalModel" title="structfea.corotational.CorotationalModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">CorotationalModel</span></code></a> for large
 rotations.</p></li>
 <li><p>Post-processing: <code class="docutils literal notranslate"><span class="pre">update_probe_ue(u)</span></code> brings the displacements of an
 element to element coordinates, in <code class="docutils literal notranslate"><span class="pre">probe.ue</span></code>; <code class="docutils literal notranslate"><span class="pre">update_fint</span></code> adds
@@ -1270,7 +1270,7 @@ values at the constrained dofs are the reactions, <span class="math notranslate 
 \boldsymbol{F}_{{ext}_k}\)</span>, equal to <span class="math notranslate nohighlight">\(\boldsymbol{K}_{{C0}_{ku}} \boldsymbol{u}_u +
 \boldsymbol{K}_{{C0}_{kk}} \bar{\boldsymbol{u}}_k - \boldsymbol{F}_{{ext}_k}\)</span> in a linear
 analysis, with or without prescribed displacements; and the strains of
-<a class="reference internal" href="quad4.html#pyfe3d.quad4.Quad4" title="pyfe3d.quad4.Quad4"><code class="xref py py-class docutils literal notranslate"><span class="pre">Quad4</span></code></a> are recovered with <a class="reference internal" href="quad4.html#pyfe3d.quad4.Quad4Probe.update_BL" title="pyfe3d.quad4.Quad4Probe.update_BL"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Quad4Probe.update_BL()</span></code></a>.</p></li>
+<a class="reference internal" href="quad4.html#structfea.quad4.Quad4" title="structfea.quad4.Quad4"><code class="xref py py-class docutils literal notranslate"><span class="pre">Quad4</span></code></a> are recovered with <a class="reference internal" href="quad4.html#structfea.quad4.Quad4Probe.update_BL" title="structfea.quad4.Quad4Probe.update_BL"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Quad4Probe.update_BL()</span></code></a>.</p></li>
 </ol>
 <p>Since the probe is shared, <code class="docutils literal notranslate"><span class="pre">update_probe_xe</span></code> and <code class="docutils literal notranslate"><span class="pre">update_probe_ue</span></code>
 must be called for an element right before the methods that read the
@@ -1298,9 +1298,9 @@ linear internal force vector, <code class="docutils literal notranslate"><span c
 A load that follows the deformation adds its load stiffness matrix to
 <span class="math notranslate nohighlight">\(\boldsymbol{K}_T\)</span>, see <a class="reference internal" href="configuration_dependent_loads.html"><span class="doc">Load- and configuration-dependent loads</span></a>.</p>
 <p>These are the von Kármán strains of the elements, for small to moderate
-rotations. For large rotations, <a class="reference internal" href="corotational.html#pyfe3d.corotational.CorotationalModel" title="pyfe3d.corotational.CorotationalModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">CorotationalModel</span></code></a> adds the
+rotations. For large rotations, <a class="reference internal" href="corotational.html#structfea.corotational.CorotationalModel" title="structfea.corotational.CorotationalModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">CorotationalModel</span></code></a> adds the
 elements with co-rotational kinematics and provides the callables of
-<a class="reference internal" href="solver_analysis.html#pyfe3d.solver.analysis.Analysis" title="pyfe3d.solver.analysis.Analysis"><code class="xref py py-class docutils literal notranslate"><span class="pre">Analysis</span></code></a>, with total rotation vectors as rotational dofs, see
+<a class="reference internal" href="solver_analysis.html#structfea.solver.analysis.Analysis" title="structfea.solver.analysis.Analysis"><code class="xref py py-class docutils literal notranslate"><span class="pre">Analysis</span></code></a>, with total rotation vectors as rotational dofs, see
 <a class="reference internal" href="nonlinear_analyses.html"><span class="doc">Non-linear static analyses</span></a>.</p>
 <p>The theory of the analyses and of their solvers is given in the chapters
 <a class="reference internal" href="boundary_conditions.html"><span class="doc">Boundary conditions and prescribed displacements</span></a>, <a class="reference internal" href="linear_analyses.html"><span class="doc">Linear static analyses</span></a>,
@@ -1327,7 +1327,7 @@ elements with co-rotational kinematics and provides the callables of
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">General-purpose finite element solver - pyfe3d</p>
+        <p class="prev-next-title">General-purpose finite element solver - structfea</p>
       </div>
     </a>
     <a class="right-next"

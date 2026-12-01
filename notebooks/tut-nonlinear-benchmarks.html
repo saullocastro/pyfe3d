@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Tutorial: geometrically non-linear benchmarks with pyfe3d.solver &#8212; pyfe3d 0.12.3 documentation</title>
+    <title>Tutorial: geometrically non-linear benchmarks with structfea.solver &#8212; structfea 0.12.4 documentation</title>
   
   
   
@@ -39,7 +39,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=56343b9b"></script>
+    <script src="../_static/documentation_options.js?v=9dbdab56"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
@@ -122,7 +122,7 @@
   
   
   
-    <p class="title logo__title">pyfe3d 0.12.3 documentation</p>
+    <p class="title logo__title">structfea 0.12.4 documentation</p>
   
 </a></div>
     
@@ -383,7 +383,7 @@
 
 <li class=" ">
   <a class="nav-link dropdown-item nav-internal" href="ex_nonlinear_static.html">
-    Non-linear static analysis with pyfe3d.solver
+    Non-linear static analysis with structfea.solver
   </a>
 </li>
 
@@ -404,7 +404,7 @@
 
 <li class=" ">
   <a class="nav-link dropdown-item nav-internal" href="tut-opt-topology.html">
-    Tutorial: topology optimisation using pyfe3d
+    Tutorial: topology optimisation using structfea
   </a>
 </li>
 
@@ -439,7 +439,7 @@
 
 <li class=" current active">
   <a class="nav-link dropdown-item nav-internal" href="#" aria-current="page">
-    Tutorial: geometrically non-linear benchmarks with pyfe3d.solver
+    Tutorial: geometrically non-linear benchmarks with structfea.solver
   </a>
 </li>
 
@@ -836,7 +836,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="ex_nonlinear_static.html">
-    Non-linear static analysis with pyfe3d.solver
+    Non-linear static analysis with structfea.solver
   </a>
 </li>
 
@@ -857,7 +857,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="tut-opt-topology.html">
-    Tutorial: topology optimisation using pyfe3d
+    Tutorial: topology optimisation using structfea
   </a>
 </li>
 
@@ -892,7 +892,7 @@
 
 <li class="nav-item current active">
   <a class="nav-link nav-internal" href="#" aria-current="page">
-    Tutorial: geometrically non-linear benchmarks with pyfe3d.solver
+    Tutorial: geometrically non-linear benchmarks with structfea.solver
   </a>
 </li>
 
@@ -1047,7 +1047,7 @@
         <i class="fa-solid fa-house"></i>
       </a>
     </li>
-    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Tutorial: geometrically non-linear benchmarks with pyfe3d.solver</span></li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Tutorial: geometrically non-linear benchmarks with structfea.solver</span></li>
   </ul>
 </nav>
 </div>
@@ -1064,15 +1064,15 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section id="Tutorial:-geometrically-non-linear-benchmarks-with-pyfe3d.solver">
-<h1>Tutorial: geometrically non-linear benchmarks with pyfe3d.solver<a class="headerlink" href="#Tutorial:-geometrically-non-linear-benchmarks-with-pyfe3d.solver" title="Link to this heading">#</a></h1>
-<p>Two benchmarks of Sze, K. Y., Liu, X. H. and Lo, S. H., Popular benchmark problems for geometric nonlinear analysis of shells, <em>Finite Elements in Analysis and Design</em>, 40(11), 1551-1569, 2004, <a class="reference external" href="https://doi.org/10.1016/j.finel.2003.11.001">doi:10.1016/j.finel.2003.11.001</a>, solved with the non-linear static analyses of <code class="docutils literal notranslate"><span class="pre">pyfe3d.solver.Analysis</span></code>:</p>
+  <section id="Tutorial:-geometrically-non-linear-benchmarks-with-structfea.solver">
+<h1>Tutorial: geometrically non-linear benchmarks with structfea.solver<a class="headerlink" href="#Tutorial:-geometrically-non-linear-benchmarks-with-structfea.solver" title="Link to this heading">#</a></h1>
+<p>Two benchmarks of Sze, K. Y., Liu, X. H. and Lo, S. H., Popular benchmark problems for geometric nonlinear analysis of shells, <em>Finite Elements in Analysis and Design</em>, 40(11), 1551-1569, 2004, <a class="reference external" href="https://doi.org/10.1016/j.finel.2003.11.001">doi:10.1016/j.finel.2003.11.001</a>, solved with the non-linear static analyses of <code class="docutils literal notranslate"><span class="pre">structfea.solver.Analysis</span></code>:</p>
 <ul class="simple">
 <li><p>cantilever under an end moment (Section 3.2, Fig. 3, Table 3), with the Newton-Raphson method;</p></li>
 <li><p>hinged cylindrical roof under a central point load (Section 3.8, Fig. 9, Tables 9a and 9d), whose snap-through, and snap-back for the thinner roof, are traced with the arc-length methods.</p></li>
 </ul>
-<p>Sze et al. (2004) computed their reference values with ABAQUS’s S4R element, a finite-strain shell element with an updated Lagrangian formulation (their Table 1). The elements of pyfe3d use the von Kármán strains, valid for small strains and moderate rotations, in a total Lagrangian formulation whose element coordinate systems are not updated. The convergence of every increment is checked with Crisfield’s criterion, the default of <code class="docutils literal notranslate"><span class="pre">Analysis</span></code> (<code class="docutils literal notranslate"><span class="pre">convergence='crisfield'</span></code>, <code class="docutils literal notranslate"><span class="pre">relTOL=1e-9</span></code>).</p>
-<p>The models are those of <code class="docutils literal notranslate"><span class="pre">tests/test_nonlinear_benchmarks_sze2004.py</span></code>, whose <code class="docutils literal notranslate"><span class="pre">Model</span></code> class, from <code class="docutils literal notranslate"><span class="pre">tests/test_solver_nonlinear_static.py</span></code>, provides the callables <code class="docutils literal notranslate"><span class="pre">calc_fext</span></code>, <code class="docutils literal notranslate"><span class="pre">calc_fint</span></code>, <code class="docutils literal notranslate"><span class="pre">calc_kC</span></code> and <code class="docutils literal notranslate"><span class="pre">calc_kG</span></code> of <code class="docutils literal notranslate"><span class="pre">Analysis</span></code> for a list of pyfe3d elements. A further section measures the sensitivity of the roof to the physical stabilisation of <code class="docutils literal notranslate"><span class="pre">Quad4R</span></code>, and a last one traces the snap-through of Williams’ toggle frame with <code class="docutils literal notranslate"><span class="pre">BeamC</span></code> elements. The cells below run in about six
+<p>Sze et al. (2004) computed their reference values with ABAQUS’s S4R element, a finite-strain shell element with an updated Lagrangian formulation (their Table 1). The elements of structfea use the von Kármán strains, valid for small strains and moderate rotations, in a total Lagrangian formulation whose element coordinate systems are not updated. The convergence of every increment is checked with Crisfield’s criterion, the default of <code class="docutils literal notranslate"><span class="pre">Analysis</span></code> (<code class="docutils literal notranslate"><span class="pre">convergence='crisfield'</span></code>, <code class="docutils literal notranslate"><span class="pre">relTOL=1e-9</span></code>).</p>
+<p>The models are those of <code class="docutils literal notranslate"><span class="pre">tests/test_nonlinear_benchmarks_sze2004.py</span></code>, whose <code class="docutils literal notranslate"><span class="pre">Model</span></code> class, from <code class="docutils literal notranslate"><span class="pre">tests/test_solver_nonlinear_static.py</span></code>, provides the callables <code class="docutils literal notranslate"><span class="pre">calc_fext</span></code>, <code class="docutils literal notranslate"><span class="pre">calc_fint</span></code>, <code class="docutils literal notranslate"><span class="pre">calc_kC</span></code> and <code class="docutils literal notranslate"><span class="pre">calc_kG</span></code> of <code class="docutils literal notranslate"><span class="pre">Analysis</span></code> for a list of structfea elements. A further section measures the sensitivity of the roof to the physical stabilisation of <code class="docutils literal notranslate"><span class="pre">Quad4R</span></code>, and a last one traces the snap-through of Williams’ toggle frame with <code class="docutils literal notranslate"><span class="pre">BeamC</span></code> elements. The cells below run in about six
 minutes.</p>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[1]:
@@ -1301,7 +1301,7 @@ print('Newton-Raphson: %d increments, stops at P/Pmax %.4f, -W_C %.3f'
 P_calc = compare_with_table_9a(P16, W16)
 P_riks_calc = compare_with_table_9a(P_riks, W_riks)
 print()
-print('%8s %10s %10s %10s %10s' % ('-W_C', 'Table 9a', 'pyfe3d', 'diff',
+print('%8s %10s %10s %10s %10s' % ('-W_C', 'Table 9a', 'structfea', 'diff',
                                    'diff %'))
 for (Pr, Wr), Pc in zip(TABLE_9A, P_calc):
     print('%8.3f %10.4f %10.4f %+10.4f %+10.2f'
@@ -1309,7 +1309,7 @@ for (Pr, Wr), Pc in zip(TABLE_9A, P_calc):
 print()
 (Pa, Wa), (Pb, Wb) = limit_points(P16, W16, 15.)
 (Pa_r, Wa_r), (Pb_r, Wb_r) = limit_points(TABLE_9A[:, 0], TABLE_9A[:, 1], 15.)
-print('%-18s %16s %16s' % ('', 'Table 9a', 'pyfe3d'))
+print('%-18s %16s %16s' % ('', 'Table 9a', 'structfea'))
 print('%-18s %7.4f at %5.2f %7.4f at %5.2f %+6.2f %%'
       % ('upper limit point', Pa_r, Wa_r, Pa, Wa, 100*(Pa/Pa_r - 1)))
 print('%-18s %7.4f at %5.2f %7.4f at %5.2f %+6.2f %%'
@@ -1329,7 +1329,7 @@ Crisfield&#39;s arc-length method: 83 increments, P/Pmax 1.200 at -W_C 30.110
 Riks&#39; arc-length method: 83 increments, P/Pmax 1.200 at -W_C 30.110
 Newton-Raphson: 20 increments, stops at P/Pmax 0.7420, -W_C 10.793
 
-    -W_C   Table 9a     pyfe3d       diff     diff %
+    -W_C   Table 9a  structfea       diff     diff %
    0.693     0.0877     0.0876    -0.0001      -0.16
    1.638     0.1980     0.1980    +0.0000      +0.02
    3.087     0.3473     0.3473    -0.0000      -0.01
@@ -1367,16 +1367,16 @@ Newton-Raphson: 20 increments, stops at P/Pmax 0.7420, -W_C 10.793
   28.663     0.9643     0.9487    -0.0156      -1.62
   29.374     1.0835     1.0679    -0.0156      -1.44
 
-                           Table 9a           pyfe3d
+                           Table 9a        structfea
 upper limit point   0.7421 at 11.29  0.7421 at 10.90  -0.01 %
 lower limit point   0.1729 at 19.85  0.1683 at 19.42  -2.65 %
 
 check: Riks&#39; and Crisfield&#39;s methods, max difference of P/Pmax at the deflections of Table 9a 1.8e-09
 </pre></div></div>
 </div>
-<p>The pyfe3d values are interpolated linearly along the computed path at the deflections of Table 9a, and the limit points of Table 9a are its largest and smallest tabulated loads (the table samples the path, the limit points may lie between its points). Both arc-length methods trace the same path, and the Newton-Raphson method stops at the upper limit point.</p>
+<p>The structfea values are interpolated linearly along the computed path at the deflections of Table 9a, and the limit points of Table 9a are its largest and smallest tabulated loads (the table samples the path, the limit points may lie between its points). Both arc-length methods trace the same path, and the Newton-Raphson method stops at the upper limit point.</p>
 <p>The upper limit load agrees with Table 9a within 0.1 %, and the path within 0.016 <span class="math notranslate nohighlight">\(P_{max}\)</span>, -0.2 % at its first point; the lower limit load is 2.7 % below Table 9a, and moves away from it with the mesh, as with <code class="docutils literal notranslate"><span class="pre">Tria3DSG</span></code>, Table 9a being itself a <span class="math notranslate nohighlight">\(16 \times 16\)</span> S4R result, see <code class="docutils literal notranslate"><span class="pre">test_hinged_roof_thick</span></code>. The sensitivity of these results to the physical stabilisation of <code class="docutils literal notranslate"><span class="pre">Quad4R</span></code> is measured in the <a class="reference internal" href="#Sensitivity-to-the-physical-stabilisation-of-Quad4R"><span class="std std-ref">last section</span></a>. The mesh
-convergence of the pyfe3d path is shown below, comparing <span class="math notranslate nohighlight">\(8 \times 8\)</span>, <span class="math notranslate nohighlight">\(16 \times 16\)</span> and <span class="math notranslate nohighlight">\(32 \times 32\)</span> meshes, the last one with a larger arc-length increment.</p>
+convergence of the structfea path is shown below, comparing <span class="math notranslate nohighlight">\(8 \times 8\)</span>, <span class="math notranslate nohighlight">\(16 \times 16\)</span> and <span class="math notranslate nohighlight">\(32 \times 32\)</span> meshes, the last one with a larger arc-length increment.</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[7]:
 </pre></div>
@@ -1445,7 +1445,7 @@ print('turning points of -W_C (snap-back): %s' % ', '.join(
 (Pa_r, Wa_r), _ = limit_points(TABLE_9D[:, 0], TABLE_9D[:, 1], 13.5)
 i_min, i_min_r = np.argmin(P), np.argmin(TABLE_9D[:, 0])
 print()
-print('%-18s %16s %16s' % ('', 'Table 9d', 'pyfe3d'))
+print('%-18s %16s %16s' % ('', 'Table 9d', 'structfea'))
 print('%-18s %7.4f at %5.2f %7.4f at %5.2f %+6.2f %%'
       % ('upper limit point', Pa_r, Wa_r, Pa, Wa, 100*(Pa/Pa_r - 1)))
 print('%-18s %7.4f at %5.2f %7.4f at %5.2f %+6.2f %%'
@@ -1474,7 +1474,7 @@ plt.show()
 Crisfield&#39;s arc-length method: 116 increments, P/Pmax 1.100 at -W_C 38.971
 turning points of -W_C (snap-back): P/Pmax 0.0114 at -W_C 17.076, P/Pmax -0.1116 at -W_C 14.556
 
-                           Table 9d           pyfe3d
+                           Table 9d        structfea
 upper limit point   0.1953 at 12.89  0.1954 at 13.34  +0.06 %
 lower limit point  -0.1288 at 15.78 -0.1292 at 16.21  +0.33 %
 </pre></div></div>
@@ -1491,8 +1491,8 @@ lower limit point  -0.1288 at 15.78 -0.1292 at 16.21  +0.33 %
 <section id="Sensitivity-to-the-physical-stabilisation-of-Quad4R">
 <h2>Sensitivity to the physical stabilisation of Quad4R<a class="headerlink" href="#Sensitivity-to-the-physical-stabilisation-of-Quad4R" title="Link to this heading">#</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">Quad4R</span></code> integrates its stiffness with one point at the centroid. Its bending and its transverse shear, the assumed shear strains of Dvorkin and Bathe, have the physical stabilisation of Belytschko, T. and Leviathan, I., Physical stabilization of the 4-node shell element with one point quadrature, <em>Computer Methods in Applied Mechanics and Engineering</em>, 113(3-4), 321-350, 1994, <a class="reference external" href="https://doi.org/10.1016/0045-7825(94)90052-3">doi:10.1016/0045-7825(94)90052-3</a>, the nonconstant parts of their
-strains integrated with the stiffness of the shell, without parameter, which controls the hourglass modes of <span class="math notranslate nohighlight">\(w\)</span>, <span class="math notranslate nohighlight">\(r_x\)</span> and <span class="math notranslate nohighlight">\(r_y\)</span>; <code class="docutils literal notranslate"><span class="pre">hgfactor_physical</span></code> multiplies it, <code class="docutils literal notranslate"><span class="pre">1</span></code> by default, see the Notes of <code class="docutils literal notranslate"><span class="pre">pyfe3d.quad4r</span></code>. A uniform twist has no nonconstant strain, so the stabilisation leaves it free, which the constant-twist patch test checks (<code class="docutils literal notranslate"><span class="pre">test_constant_twist_patch_test</span></code> in <code class="docutils literal notranslate"><span class="pre">tests/test_quad4r_hourglass_control.py</span></code>). The values of <code class="docutils literal notranslate"><span class="pre">hgfactor_physical</span></code> below measure the
-sensitivity of this problem only: none of them is a recommendation.</p>
+strains integrated with the stiffness of the shell, without parameter, which controls the hourglass modes of <span class="math notranslate nohighlight">\(w\)</span>, <span class="math notranslate nohighlight">\(r_x\)</span> and <span class="math notranslate nohighlight">\(r_y\)</span>; <code class="docutils literal notranslate"><span class="pre">hgfactor_physical</span></code> multiplies it, <code class="docutils literal notranslate"><span class="pre">1</span></code> by default, see the Notes of <code class="docutils literal notranslate"><span class="pre">structfea.quad4r</span></code>. A uniform twist has no nonconstant strain, so the stabilisation leaves it free, which the constant-twist patch test checks (<code class="docutils literal notranslate"><span class="pre">test_constant_twist_patch_test</span></code> in <code class="docutils literal notranslate"><span class="pre">tests/test_quad4r_hourglass_control.py</span></code>). The values of <code class="docutils literal notranslate"><span class="pre">hgfactor_physical</span></code> below measure
+the sensitivity of this problem only: none of them is a recommendation.</p>
 <p>Two references without hourglass control are used:</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">Tria3DSG</span></code>, with the same meshes split into two triangles per quadrilateral;</p></li>
@@ -1707,8 +1707,8 @@ the curve, by about <span class="math notranslate nohighlight">\(\pm 0.02\)</spa
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[12]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>from pyfe3d import BeamC, BeamCData, BeamCProbe, DOF
-from pyfe3d.beamprop import BeamProp
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>from structfea import BeamC, BeamCData, BeamCProbe, DOF
+from structfea.beamprop import BeamProp
 from test_solver_nonlinear_static import Model
 
 # NOTE w and P of the curve "present analysis" of Fig. 7 of Karamanlidis et
@@ -1874,7 +1874,7 @@ Fig. 7            34.4 at ~0.24    32.2 at ~0.40
 <thead>
 <tr class="row-odd"><th class="head"><p>benchmark</p></th>
 <th class="head"><p>reference</p></th>
-<th class="head"><p>pyfe3d</p></th>
+<th class="head"><p>structfea</p></th>
 </tr>
 </thead>
 <tbody>

@@ -1,4 +1,4 @@
-.. automodule:: pyfe3d.solver.eigen
+.. automodule:: structfea.solver.eigen
     :members:
     :private-members:
 

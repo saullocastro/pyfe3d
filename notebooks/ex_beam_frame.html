@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Linear static analysis of beams and frames &#8212; pyfe3d 0.12.3 documentation</title>
+    <title>Linear static analysis of beams and frames &#8212; structfea 0.12.4 documentation</title>
   
   
   
@@ -39,7 +39,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=56343b9b"></script>
+    <script src="../_static/documentation_options.js?v=9dbdab56"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
@@ -122,7 +122,7 @@
   
   
   
-    <p class="title logo__title">pyfe3d 0.12.3 documentation</p>
+    <p class="title logo__title">structfea 0.12.4 documentation</p>
   
 </a></div>
     
@@ -383,7 +383,7 @@
 
 <li class=" ">
   <a class="nav-link dropdown-item nav-internal" href="ex_nonlinear_static.html">
-    Non-linear static analysis with pyfe3d.solver
+    Non-linear static analysis with structfea.solver
   </a>
 </li>
 
@@ -404,7 +404,7 @@
 
 <li class=" ">
   <a class="nav-link dropdown-item nav-internal" href="tut-opt-topology.html">
-    Tutorial: topology optimisation using pyfe3d
+    Tutorial: topology optimisation using structfea
   </a>
 </li>
 
@@ -439,7 +439,7 @@
 
 <li class=" ">
   <a class="nav-link dropdown-item nav-internal" href="tut-nonlinear-benchmarks.html">
-    Tutorial: geometrically non-linear benchmarks with pyfe3d.solver
+    Tutorial: geometrically non-linear benchmarks with structfea.solver
   </a>
 </li>
 
@@ -836,7 +836,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="ex_nonlinear_static.html">
-    Non-linear static analysis with pyfe3d.solver
+    Non-linear static analysis with structfea.solver
   </a>
 </li>
 
@@ -857,7 +857,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="tut-opt-topology.html">
-    Tutorial: topology optimisation using pyfe3d
+    Tutorial: topology optimisation using structfea
   </a>
 </li>
 
@@ -892,7 +892,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="tut-nonlinear-benchmarks.html">
-    Tutorial: geometrically non-linear benchmarks with pyfe3d.solver
+    Tutorial: geometrically non-linear benchmarks with structfea.solver
   </a>
 </li>
 
@@ -1066,7 +1066,7 @@
                   
   <section id="Linear-static-analysis-of-beams-and-frames">
 <h1>Linear static analysis of beams and frames<a class="headerlink" href="#Linear-static-analysis-of-beams-and-frames" title="Link to this heading">#</a></h1>
-<p>This example solves two linear static problems with the beam elements of pyfe3d and compares the results with closed-form solutions:</p>
+<p>This example solves two linear static problems with the beam elements of structfea and compares the results with closed-form solutions:</p>
 <ol class="arabic simple">
 <li><p>an L-shaped frame of <code class="docutils literal notranslate"><span class="pre">BeamC</span></code> elements, clamped at the base of the column and loaded at the free end of the beam, in its plane and out of its plane;</p></li>
 <li><p>the cantilever with shear deformation of Bathe (2014, Sec. 1.2), with <code class="docutils literal notranslate"><span class="pre">BeamC</span></code> and <code class="docutils literal notranslate"><span class="pre">BeamLR</span></code>.</p></li>
@@ -1081,10 +1081,10 @@ import numpy as np
 import matplotlib.pyplot as plt
 from scipy.sparse import coo_matrix
 
-from pyfe3d import (BeamC, BeamCData, BeamCProbe, BeamLR, BeamLRData,
+from structfea import (BeamC, BeamCData, BeamCProbe, BeamLR, BeamLRData,
                     BeamLRProbe, DOF, DOUBLE, INT)
-from pyfe3d.beamprop import BeamProp
-from pyfe3d.solver import solve
+from structfea.beamprop import BeamProp
+from structfea.solver import solve
 </pre></div>
 </div>
 </div>
@@ -1211,7 +1211,7 @@ v_ref = -1.760820e-02 m, u_ref = 1.080000e-02 m, rz_ref = -9.600000e-03 rad, w_r
 </section>
 <section id="Boundary-conditions-and-solution">
 <h3>Boundary conditions and solution<a class="headerlink" href="#Boundary-conditions-and-solution" title="Link to this heading">#</a></h3>
-<p>The six dofs of the first node, the base of the column, are constrained: the Boolean array <code class="docutils literal notranslate"><span class="pre">bk</span></code> marks the known dofs and <code class="docutils literal notranslate"><span class="pre">bu</span></code> the unknown ones, and the system <span class="math notranslate nohighlight">\(\boldsymbol{K}_{C0_{uu}} \boldsymbol{u}_u = \boldsymbol{f}_u\)</span> is solved with <code class="docutils literal notranslate"><span class="pre">pyfe3d.solver.solve</span></code>. The last node is the free end, whose dofs start at <code class="docutils literal notranslate"><span class="pre">N</span> <span class="pre">-</span> <span class="pre">DOF</span></code>. Both load cases are solved with 1 and 4 elements per member:</p>
+<p>The six dofs of the first node, the base of the column, are constrained: the Boolean array <code class="docutils literal notranslate"><span class="pre">bk</span></code> marks the known dofs and <code class="docutils literal notranslate"><span class="pre">bu</span></code> the unknown ones, and the system <span class="math notranslate nohighlight">\(\boldsymbol{K}_{C0_{uu}} \boldsymbol{u}_u = \boldsymbol{f}_u\)</span> is solved with <code class="docutils literal notranslate"><span class="pre">structfea.solver.solve</span></code>. The last node is the free end, whose dofs start at <code class="docutils literal notranslate"><span class="pre">N</span> <span class="pre">-</span> <span class="pre">DOF</span></code>. Both load cases are solved with 1 and 4 elements per member:</p>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[5]:
 </pre></div>
@@ -1253,7 +1253,7 @@ for num_elements in [1, 4]:
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[6]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>print('%-9s %-3s %16s %16s %10s' % ('elements', 'dof', 'pyfe3d', 'reference',
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>print('%-9s %-3s %16s %16s %10s' % ('elements', 'dof', 'structfea', 'reference',
                                     'rel. diff.'))
 for num_elements, res in results.items():
     for name, ref in [('v', v_ref), ('u', u_ref), ('rz', rz_ref), ('w', w_ref)]:
@@ -1267,7 +1267,7 @@ for num_elements, res in results.items():
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-elements  dof           pyfe3d        reference rel. diff.
+elements  dof        structfea        reference rel. diff.
 1         v   -1.760820000e-02 -1.760820000e-02   -1.2e-13
 1         u    1.080000000e-02  1.080000000e-02   -1.9e-13
 1         rz  -9.600000000e-03 -9.600000000e-03   -1.1e-13

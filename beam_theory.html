@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Beam theory and the beam elements &#8212; pyfe3d 0.12.3 documentation</title>
+    <title>Beam theory and the beam elements &#8212; structfea 0.12.4 documentation</title>
   
   
   
@@ -38,7 +38,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="_static/documentation_options.js?v=56343b9b"></script>
+    <script src="_static/documentation_options.js?v=9dbdab56"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
@@ -121,7 +121,7 @@
   
   
   
-    <p class="title logo__title">pyfe3d 0.12.3 documentation</p>
+    <p class="title logo__title">structfea 0.12.4 documentation</p>
   
 </a></div>
     
@@ -382,7 +382,7 @@
 
 <li class=" ">
   <a class="nav-link dropdown-item nav-internal" href="notebooks/ex_nonlinear_static.html">
-    Non-linear static analysis with pyfe3d.solver
+    Non-linear static analysis with structfea.solver
   </a>
 </li>
 
@@ -403,7 +403,7 @@
 
 <li class=" ">
   <a class="nav-link dropdown-item nav-internal" href="notebooks/tut-opt-topology.html">
-    Tutorial: topology optimisation using pyfe3d
+    Tutorial: topology optimisation using structfea
   </a>
 </li>
 
@@ -438,7 +438,7 @@
 
 <li class=" ">
   <a class="nav-link dropdown-item nav-internal" href="notebooks/tut-nonlinear-benchmarks.html">
-    Tutorial: geometrically non-linear benchmarks with pyfe3d.solver
+    Tutorial: geometrically non-linear benchmarks with structfea.solver
   </a>
 </li>
 
@@ -835,7 +835,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="notebooks/ex_nonlinear_static.html">
-    Non-linear static analysis with pyfe3d.solver
+    Non-linear static analysis with structfea.solver
   </a>
 </li>
 
@@ -856,7 +856,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="notebooks/tut-opt-topology.html">
-    Tutorial: topology optimisation using pyfe3d
+    Tutorial: topology optimisation using structfea
   </a>
 </li>
 
@@ -891,7 +891,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="notebooks/tut-nonlinear-benchmarks.html">
-    Tutorial: geometrically non-linear benchmarks with pyfe3d.solver
+    Tutorial: geometrically non-linear benchmarks with structfea.solver
   </a>
 </li>
 
@@ -1073,9 +1073,9 @@ member and with the length over which the deformation varies along it; it
 does not hold near clamped ends, concentrated loads and abrupt changes of
 section, nor when the walls of the cross section deform or buckle locally,
 where a shell model is needed.</p>
-<p>pyfe3d has two Timoshenko beam elements, <a class="reference internal" href="beamc.html#pyfe3d.beamc.BeamC" title="pyfe3d.beamc.BeamC"><code class="xref py py-class docutils literal notranslate"><span class="pre">BeamC</span></code></a> and <a class="reference internal" href="beamlr.html#pyfe3d.beamlr.BeamLR" title="pyfe3d.beamlr.BeamLR"><code class="xref py py-class docutils literal notranslate"><span class="pre">BeamLR</span></code></a>,
+<p>structfea has two Timoshenko beam elements, <a class="reference internal" href="beamc.html#structfea.beamc.BeamC" title="structfea.beamc.BeamC"><code class="xref py py-class docutils literal notranslate"><span class="pre">BeamC</span></code></a> and <a class="reference internal" href="beamlr.html#structfea.beamlr.BeamLR" title="structfea.beamlr.BeamLR"><code class="xref py py-class docutils literal notranslate"><span class="pre">BeamLR</span></code></a>,
 which share the kinematics, the sectional stiffness matrix of a
-<a class="reference internal" href="beamprop.html#pyfe3d.beamprop.BeamProp" title="pyfe3d.beamprop.BeamProp"><code class="xref py py-class docutils literal notranslate"><span class="pre">BeamProp</span></code></a> and the degrees of freedom, and differ in the interpolation
+<a class="reference internal" href="beamprop.html#structfea.beamprop.BeamProp" title="structfea.beamprop.BeamProp"><code class="xref py py-class docutils literal notranslate"><span class="pre">BeamProp</span></code></a> and the degrees of freedom, and differ in the interpolation
 along the element. This chapter derives the beam model they implement, the
 two discretizations, their mass, geometric and non-linear stiffness matrices,
 and closes with the choice between them. The cross-section properties are
@@ -1089,12 +1089,12 @@ rotations of beams in <a class="reference internal" href="corotational_formulati
 beam axis, and its <span class="math notranslate nohighlight">\(y\)</span> axis in the plane of <span class="math notranslate nohighlight">\(x\)</span> and of the vector <code class="docutils literal notranslate"><span class="pre">vxyi,</span>
 <span class="pre">vxyj,</span> <span class="pre">vxyk</span></code> given to <code class="docutils literal notranslate"><span class="pre">update_rotation_matrix</span></code>; the cross section lies in
 the <span class="math notranslate nohighlight">\(y z\)</span> plane, see <a class="reference internal" href="conventions.html"><span class="doc">Conventions</span></a>. Each of the two nodes has the six
-degrees of freedom of every node of pyfe3d, and the element displacements, in
+degrees of freedom of every node of structfea, and the element displacements, in
 element coordinates, are ordered as</p>
 <div class="math notranslate nohighlight" id="equation-beam-ue">
 <span class="eqno">(1)<a class="headerlink" href="#equation-beam-ue" title="Link to this equation">#</a></span>\[\boldsymbol{u}_e = \{u_1, v_1, w_1, {r_x}_1, {r_y}_1, {r_z}_1,
 u_2, v_2, w_2, {r_x}_2, {r_y}_2, {r_z}_2\}^\top\]</div>
-<p>the attribute <code class="docutils literal notranslate"><span class="pre">ue</span></code> of <a class="reference internal" href="beamc.html#pyfe3d.beamc.BeamCProbe" title="pyfe3d.beamc.BeamCProbe"><code class="xref py py-class docutils literal notranslate"><span class="pre">BeamCProbe</span></code></a> and <a class="reference internal" href="beamlr.html#pyfe3d.beamlr.BeamLRProbe" title="pyfe3d.beamlr.BeamLRProbe"><code class="xref py py-class docutils literal notranslate"><span class="pre">BeamLRProbe</span></code></a>. The
+<p>the attribute <code class="docutils literal notranslate"><span class="pre">ue</span></code> of <a class="reference internal" href="beamc.html#structfea.beamc.BeamCProbe" title="structfea.beamc.BeamCProbe"><code class="xref py py-class docutils literal notranslate"><span class="pre">BeamCProbe</span></code></a> and <a class="reference internal" href="beamlr.html#structfea.beamlr.BeamLRProbe" title="structfea.beamlr.BeamLRProbe"><code class="xref py py-class docutils literal notranslate"><span class="pre">BeamLRProbe</span></code></a>. The
 element length <span class="math notranslate nohighlight">\(L\)</span> is the attribute <code class="docutils literal notranslate"><span class="pre">length</span></code>, and <span class="math notranslate nohighlight">\(\xi = x/L\)</span> is the
 coordinate along the element.</p>
 </section>
@@ -1141,7 +1141,7 @@ quadratic form of the generalized strains,</p>
 \boldsymbol{F} = \boldsymbol{C} \boldsymbol{\epsilon} =
 \{N, V_y, V_z, M_x, M_z, M_y\}^\top\]</div>
 <p>where <span class="math notranslate nohighlight">\(\boldsymbol{C}\)</span> is the <span class="math notranslate nohighlight">\(6 \times 6\)</span> sectional stiffness matrix, the
-attribute <code class="docutils literal notranslate"><span class="pre">C</span></code> of <a class="reference internal" href="beamprop.html#pyfe3d.beamprop.BeamProp" title="pyfe3d.beamprop.BeamProp"><code class="xref py py-class docutils literal notranslate"><span class="pre">BeamProp</span></code></a>, symmetric with 21 independent entries
+attribute <code class="docutils literal notranslate"><span class="pre">C</span></code> of <a class="reference internal" href="beamprop.html#structfea.beamprop.BeamProp" title="structfea.beamprop.BeamProp"><code class="xref py py-class docutils literal notranslate"><span class="pre">BeamProp</span></code></a>, symmetric with 21 independent entries
 <span class="math notranslate nohighlight">\(C_{ij}\)</span>, <span class="math notranslate nohighlight">\(i, j = 0, \ldots, 5\)</span>, in the order of
 <span class="math notranslate nohighlight">\(\boldsymbol{\epsilon}\)</span>, and <span class="math notranslate nohighlight">\(\boldsymbol{F}\)</span> the work-conjugate sectional
 forces: the axial force, the two shear forces, the twisting moment and the
@@ -1149,7 +1149,7 @@ bending moments <span class="math notranslate nohighlight">\(M_z = \int \sigma_{
 z \, dA\)</span>, both positive when they stretch the fibres at positive <span class="math notranslate nohighlight">\(y\)</span> or <span class="math notranslate nohighlight">\(z\)</span>.
 Integrating the strain energy density of the rigid cross section, with
 Eq. <a class="reference internal" href="#equation-beam-strains-point">(3)</a>, gives the matrix of the 11 cross-section
-attributes of <a class="reference internal" href="beamprop.html#pyfe3d.beamprop.BeamProp" title="pyfe3d.beamprop.BeamProp"><code class="xref py py-class docutils literal notranslate"><span class="pre">BeamProp</span></code></a> (see <a class="reference internal" href="beam_properties.html"><span class="doc">Beam properties</span></a>):</p>
+attributes of <a class="reference internal" href="beamprop.html#structfea.beamprop.BeamProp" title="structfea.beamprop.BeamProp"><code class="xref py py-class docutils literal notranslate"><span class="pre">BeamProp</span></code></a> (see <a class="reference internal" href="beam_properties.html"><span class="doc">Beam properties</span></a>):</p>
 <div class="math notranslate nohighlight" id="equation-beam-c-rigid">
 <span class="eqno">(6)<a class="headerlink" href="#equation-beam-c-rigid" title="Link to this equation">#</a></span>\[\begin{split}\boldsymbol{C} = \begin{bmatrix}
     E A &amp; 0 &amp; 0 &amp; 0 &amp; E A_y &amp; E A_z \\
@@ -1166,14 +1166,14 @@ only for circular sections; it is replaced by the torsional stiffness <span clas
 (<code class="docutils literal notranslate"><span class="pre">GJ</span></code>) given by the user. Equation <a class="reference internal" href="#equation-beam-c-rigid">(6)</a> has 11 parameters:
 the extension-shear, extension-twist, shear-shear, bending-shear and
 bending-twist couplings of an anisotropic or non-homogeneous section are
-given by setting <code class="docutils literal notranslate"><span class="pre">C</span></code> itself, e.g. with <a class="reference internal" href="vabs.html#pyfe3d.vabs.beamprop_from_vabs" title="pyfe3d.vabs.beamprop_from_vabs"><code class="xref py py-func docutils literal notranslate"><span class="pre">beamprop_from_vabs()</span></code></a>.</p>
+given by setting <code class="docutils literal notranslate"><span class="pre">C</span></code> itself, e.g. with <a class="reference internal" href="vabs.html#structfea.vabs.beamprop_from_vabs" title="structfea.vabs.beamprop_from_vabs"><code class="xref py py-func docutils literal notranslate"><span class="pre">beamprop_from_vabs()</span></code></a>.</p>
 <p>The elements apply no shear correction. In the rigid section the transverse
 shear stress is uniform, and the shear stiffnesses are <span class="math notranslate nohighlight">\(G A\)</span>, against the
 <span class="math notranslate nohighlight">\(k_y G A\)</span> and <span class="math notranslate nohighlight">\(k_z G A\)</span> of the actual, non-uniform, distributions, with the
 shear correction factors <span class="math notranslate nohighlight">\(k_y\)</span>, <span class="math notranslate nohighlight">\(k_z\)</span>, e.g. <span class="math notranslate nohighlight">\(5/6\)</span> for a rectangle. The user
 applies them to the moduli, <span class="math notranslate nohighlight">\(G_{12} = k_y G\)</span> and <span class="math notranslate nohighlight">\(G_{13} = k_z G\)</span>, which
 leaves <code class="docutils literal notranslate"><span class="pre">GJ</span></code> unchanged; for an arbitrary section the cross-sectional
-analysis of <a class="reference internal" href="vabs.html#module-pyfe3d.vabs" title="pyfe3d.vabs"><code class="xref py py-mod docutils literal notranslate"><span class="pre">pyfe3d.vabs</span></code></a> gives the shear entries, the torsional
+analysis of <a class="reference internal" href="vabs.html#module-structfea.vabs" title="structfea.vabs"><code class="xref py py-mod docutils literal notranslate"><span class="pre">structfea.vabs</span></code></a> gives the shear entries, the torsional
 stiffness and the couplings without assumed factors.</p>
 </section>
 <section id="equilibrium-of-an-element-loaded-at-its-nodes">
@@ -1191,7 +1191,7 @@ plane reduces to <span class="math notranslate nohighlight">\((C_{11} \bar{\gamm
 I_{zz} {\kappa_y}_{,x}\)</span>, and likewise for the <span class="math notranslate nohighlight">\(x z\)</span> plane with <span class="math notranslate nohighlight">\(C_{22}\)</span> and
 <span class="math notranslate nohighlight">\(C_{55}\)</span>. An interpolation that solves these equations for any nodal values
 makes one element exact for a prismatic member loaded at its nodes; this is
-the principle of <a class="reference internal" href="beamc.html#pyfe3d.beamc.BeamC" title="pyfe3d.beamc.BeamC"><code class="xref py py-class docutils literal notranslate"><span class="pre">BeamC</span></code></a>.</p>
+the principle of <a class="reference internal" href="beamc.html#structfea.beamc.BeamC" title="structfea.beamc.BeamC"><code class="xref py py-class docutils literal notranslate"><span class="pre">BeamC</span></code></a>.</p>
 <p>The ratio of the shear to the bending flexibility of an element of length
 <span class="math notranslate nohighlight">\(L\)</span> is measured by</p>
 <div class="math notranslate nohighlight" id="equation-beam-alpha">
@@ -1212,7 +1212,7 @@ higher vibration modes, whose half-wave length takes the place of <span class="m
 <h2>BeamC: consistent shape functions<a class="headerlink" href="#beamc-consistent-shape-functions" title="Link to this heading">#</a></h2>
 <p><strong>Uncoupled section.</strong> When the only coupling of <span class="math notranslate nohighlight">\(\boldsymbol{C}\)</span> is the
 extension-twist entry <span class="math notranslate nohighlight">\(C_{03}\)</span>, e.g. without <code class="docutils literal notranslate"><span class="pre">C</span></code> and with <code class="docutils literal notranslate"><span class="pre">Ay</span></code>, <code class="docutils literal notranslate"><span class="pre">Az</span></code> and
-<code class="docutils literal notranslate"><span class="pre">Iyz</span></code> zero, <a class="reference internal" href="beamc.html#pyfe3d.beamc.BeamC" title="pyfe3d.beamc.BeamC"><code class="xref py py-class docutils literal notranslate"><span class="pre">BeamC</span></code></a> uses the consistent shape functions of Luo
+<code class="docutils literal notranslate"><span class="pre">Iyz</span></code> zero, <a class="reference internal" href="beamc.html#structfea.beamc.BeamC" title="structfea.beamc.BeamC"><code class="xref py py-class docutils literal notranslate"><span class="pre">BeamC</span></code></a> uses the consistent shape functions of Luo
 (2008): <span class="math notranslate nohighlight">\(u\)</span> and <span class="math notranslate nohighlight">\(r_x\)</span> linear, and, with <span class="math notranslate nohighlight">\(\beta_y = 1/(1 - \alpha_y)\)</span>,</p>
 <div class="math notranslate nohighlight" id="equation-beamc-v">
 <span class="eqno">(9)<a class="headerlink" href="#equation-beamc-v" title="Link to this equation">#</a></span>\[v = \left[1 + \beta_y (2\xi^3 - 3\xi^2 + \alpha_y \xi)\right] v_1
@@ -1242,14 +1242,14 @@ only with the negative sign of Eq. <a class="reference internal" href="#equation
 Eq. (17) of Luo (2008) and Eq. (3.236) of Petyt (2010), whereas Eq. (21) of
 Luo (2008) prints <span class="math notranslate nohighlight">\(\alpha_y\)</span>, <span class="math notranslate nohighlight">\(\alpha_z\)</span> with the positive sign, and his Eq.
 (20) the functions of <span class="math notranslate nohighlight">\(w\)</span>, <span class="math notranslate nohighlight">\(r_y\)</span> with the signs of those of <span class="math notranslate nohighlight">\(v\)</span>, <span class="math notranslate nohighlight">\(r_z\)</span>, see
-the Notes of <a class="reference internal" href="beamc.html#pyfe3d.beamc.BeamC" title="pyfe3d.beamc.BeamC"><code class="xref py py-class docutils literal notranslate"><span class="pre">BeamC</span></code></a>. One element gives the tip deflection <span class="math notranslate nohighlight">\(P L^3/(3
+the Notes of <a class="reference internal" href="beamc.html#structfea.beamc.BeamC" title="structfea.beamc.BeamC"><code class="xref py py-class docutils literal notranslate"><span class="pre">BeamC</span></code></a>. One element gives the tip deflection <span class="math notranslate nohighlight">\(P L^3/(3
 E I_{zz}) + P L/(G_{12} A)\)</span> of a cantilever under a tip force <span class="math notranslate nohighlight">\(P\)</span>, Eq. (1.2)
-of Bathe (2014), and the stiffness matrix <code class="docutils literal notranslate"><span class="pre">KC0</span></code> of <a class="reference internal" href="beamc.html#pyfe3d.beamc.BeamC.update_KC0" title="pyfe3d.beamc.BeamC.update_KC0"><code class="xref py py-meth docutils literal notranslate"><span class="pre">BeamC.update_KC0()</span></code></a>
+of Bathe (2014), and the stiffness matrix <code class="docutils literal notranslate"><span class="pre">KC0</span></code> of <a class="reference internal" href="beamc.html#structfea.beamc.BeamC.update_KC0" title="structfea.beamc.BeamC.update_KC0"><code class="xref py py-meth docutils literal notranslate"><span class="pre">BeamC.update_KC0()</span></code></a>
 is the exact integral of Eq. <a class="reference internal" href="#equation-beam-energy">(5)</a> with these functions,
 evaluated in closed form.</p>
 <p><strong>Coupled section.</strong> With any other coupling, including those of <code class="docutils literal notranslate"><span class="pre">Ay</span></code>,
 <code class="docutils literal notranslate"><span class="pre">Az</span></code> and <code class="docutils literal notranslate"><span class="pre">Iyz</span></code>, Eqs. <a class="reference internal" href="#equation-beamc-v">(9)</a> and <a class="reference internal" href="#equation-beamc-rz">(10)</a> no longer solve the
-equilibrium equations, and <a class="reference internal" href="beamc.html#pyfe3d.beamc.BeamC" title="pyfe3d.beamc.BeamC"><code class="xref py py-class docutils literal notranslate"><span class="pre">BeamC</span></code></a> derives its shape functions from
+equilibrium equations, and <a class="reference internal" href="beamc.html#structfea.beamc.BeamC" title="structfea.beamc.BeamC"><code class="xref py py-class docutils literal notranslate"><span class="pre">BeamC</span></code></a> derives its shape functions from
 Eq. <a class="reference internal" href="#equation-beam-equilibrium">(7)</a> with the full <span class="math notranslate nohighlight">\(\boldsymbol{C}\)</span>, which must then be
 positive definite. Integrating the equilibrium equations from node 1, the
 sectional forces are</p>
@@ -1292,49 +1292,49 @@ than <span class="math notranslate nohighlight">\(C_{03}\)</span> they reduce to
 closed-form expressions are then used. Otherwise <span class="math notranslate nohighlight">\(\boldsymbol{S}\)</span>,
 <span class="math notranslate nohighlight">\(\boldsymbol{F}_c^{-1}\)</span>, <span class="math notranslate nohighlight">\(\boldsymbol{H}_f\)</span> and the coefficients of the shape
 functions are evaluated numerically for each element and call, in the C
-kernel <code class="docutils literal notranslate"><span class="pre">_coupled_fields</span></code> of <a class="reference internal" href="beamc.html#module-pyfe3d.beamc" title="pyfe3d.beamc"><code class="xref py py-mod docutils literal notranslate"><span class="pre">pyfe3d.beamc</span></code></a>, at a cost of a few
-microseconds per element. The derivation is that of pyfe3d, given step by
-step in the Notes of <a class="reference internal" href="beamc.html#pyfe3d.beamc.BeamC" title="pyfe3d.beamc.BeamC"><code class="xref py py-class docutils literal notranslate"><span class="pre">BeamC</span></code></a>.</p>
-<p>One element of <a class="reference internal" href="beamc.html#pyfe3d.beamc.BeamC" title="pyfe3d.beamc.BeamC"><code class="xref py py-class docutils literal notranslate"><span class="pre">BeamC</span></code></a> is thus exact under nodal loads for any
+kernel <code class="docutils literal notranslate"><span class="pre">_coupled_fields</span></code> of <a class="reference internal" href="beamc.html#module-structfea.beamc" title="structfea.beamc"><code class="xref py py-mod docutils literal notranslate"><span class="pre">structfea.beamc</span></code></a>, at a cost of a few
+microseconds per element. The derivation is that of structfea, given step by
+step in the Notes of <a class="reference internal" href="beamc.html#structfea.beamc.BeamC" title="structfea.beamc.BeamC"><code class="xref py py-class docutils literal notranslate"><span class="pre">BeamC</span></code></a>.</p>
+<p>One element of <a class="reference internal" href="beamc.html#structfea.beamc.BeamC" title="structfea.beamc.BeamC"><code class="xref py py-class docutils literal notranslate"><span class="pre">BeamC</span></code></a> is thus exact under nodal loads for any
 positive definite <span class="math notranslate nohighlight">\(\boldsymbol{C}\)</span>, and the axial force <span class="math notranslate nohighlight">\(N = q_0\)</span> is uniform
 along the element. The functions of Luo (2008) evaluated with the diagonal of
 a coupled <span class="math notranslate nohighlight">\(\boldsymbol{C}\)</span> would not be: for single couplings of a rectangular
 section, and for the bending-shear couplings of a composite box beam, their
 tip displacements err by up to 8.9e-2 and 0.42, see the Notes of
-<a class="reference internal" href="beamc.html#pyfe3d.beamc.BeamC" title="pyfe3d.beamc.BeamC"><code class="xref py py-class docutils literal notranslate"><span class="pre">BeamC</span></code></a> and <code class="docutils literal notranslate"><span class="pre">tests/test_beam_sectional_stiffness.py</span></code>.</p>
+<a class="reference internal" href="beamc.html#structfea.beamc.BeamC" title="structfea.beamc.BeamC"><code class="xref py py-class docutils literal notranslate"><span class="pre">BeamC</span></code></a> and <code class="docutils literal notranslate"><span class="pre">tests/test_beam_sectional_stiffness.py</span></code>.</p>
 </section>
 <section id="beamlr-linear-interpolation-and-reduced-integration">
 <h2>BeamLR: linear interpolation and reduced integration<a class="headerlink" href="#beamlr-linear-interpolation-and-reduced-integration" title="Link to this heading">#</a></h2>
-<p><a class="reference internal" href="beamlr.html#pyfe3d.beamlr.BeamLR" title="pyfe3d.beamlr.BeamLR"><code class="xref py py-class docutils literal notranslate"><span class="pre">BeamLR</span></code></a> interpolates the six displacements of the axis linearly,
+<p><a class="reference internal" href="beamlr.html#structfea.beamlr.BeamLR" title="structfea.beamlr.BeamLR"><code class="xref py py-class docutils literal notranslate"><span class="pre">BeamLR</span></code></a> interpolates the six displacements of the axis linearly,
 <span class="math notranslate nohighlight">\(d = (1 - \xi) d_1 + \xi d_2\)</span>. The axial strain, the twist and the
 curvatures are then constant in each element, and the shear strains
 <span class="math notranslate nohighlight">\(\bar{\gamma}_y = v_{,x} - r_z\)</span> and <span class="math notranslate nohighlight">\(\bar{\gamma}_z = w_{,x} + r_y\)</span> linear.
 With exact integration, the shear terms of the linear interpolation would
 lock in slender elements: a constant curvature, i.e. a linear <span class="math notranslate nohighlight">\(r_z\)</span>, cannot be
 combined with a linear <span class="math notranslate nohighlight">\(v\)</span> into a shear strain that vanishes along the
-element. <a class="reference internal" href="beamlr.html#pyfe3d.beamlr.BeamLR" title="pyfe3d.beamlr.BeamLR"><code class="xref py py-class docutils literal notranslate"><span class="pre">BeamLR</span></code></a> evaluates the strain energy at the centre of the element,</p>
+element. <a class="reference internal" href="beamlr.html#structfea.beamlr.BeamLR" title="structfea.beamlr.BeamLR"><code class="xref py py-class docutils literal notranslate"><span class="pre">BeamLR</span></code></a> evaluates the strain energy at the centre of the element,</p>
 <div class="math notranslate nohighlight" id="equation-beamlr-kc0">
 <span class="eqno">(15)<a class="headerlink" href="#equation-beamlr-kc0" title="Link to this equation">#</a></span>\[\boldsymbol{K}_{C0_e} = L \boldsymbol{B}_L^\top \boldsymbol{C}
 \boldsymbol{B}_L, \qquad \boldsymbol{\epsilon} = \boldsymbol{B}_L
 \boldsymbol{u}_e \text{ at } \xi = 1/2\]</div>
 <p>which is exact for the constant strains and imposes the shear strains only at
-the centre, see <a class="reference internal" href="beamlr.html#pyfe3d.beamlr.BeamLR.update_KC0" title="pyfe3d.beamlr.BeamLR.update_KC0"><code class="xref py py-meth docutils literal notranslate"><span class="pre">BeamLR.update_KC0()</span></code></a>. The interpolation does not
+the centre, see <a class="reference internal" href="beamlr.html#structfea.beamlr.BeamLR.update_KC0" title="structfea.beamlr.BeamLR.update_KC0"><code class="xref py py-meth docutils literal notranslate"><span class="pre">BeamLR.update_KC0()</span></code></a>. The interpolation does not
 depend on <span class="math notranslate nohighlight">\(\boldsymbol{C}\)</span>, so any <span class="math notranslate nohighlight">\(\boldsymbol{C}\)</span>, positive semi-definite,
 is used as it is, and every coupling is represented with the same
 convergence as an uncoupled section. The price is a constant curvature in
 each element: the error decreases as the square of the element length, e.g.
 8.3e-2, 5.2e-3 and 3.3e-4 with 1, 4 and 16 elements for the coupling
 <span class="math notranslate nohighlight">\(C_{15}\)</span> under a transverse tip load, against one element of
-<a class="reference internal" href="beamc.html#pyfe3d.beamc.BeamC" title="pyfe3d.beamc.BeamC"><code class="xref py py-class docutils literal notranslate"><span class="pre">BeamC</span></code></a>, see the Notes of <a class="reference internal" href="beamc.html#pyfe3d.beamc.BeamC" title="pyfe3d.beamc.BeamC"><code class="xref py py-class docutils literal notranslate"><span class="pre">BeamC</span></code></a>. Since <a class="reference internal" href="beamlr.html#pyfe3d.beamlr.BeamLR" title="pyfe3d.beamlr.BeamLR"><code class="xref py py-class docutils literal notranslate"><span class="pre">BeamLR</span></code></a>
+<a class="reference internal" href="beamc.html#structfea.beamc.BeamC" title="structfea.beamc.BeamC"><code class="xref py py-class docutils literal notranslate"><span class="pre">BeamC</span></code></a>, see the Notes of <a class="reference internal" href="beamc.html#structfea.beamc.BeamC" title="structfea.beamc.BeamC"><code class="xref py py-class docutils literal notranslate"><span class="pre">BeamC</span></code></a>. Since <a class="reference internal" href="beamlr.html#structfea.beamlr.BeamLR" title="structfea.beamlr.BeamLR"><code class="xref py py-class docutils literal notranslate"><span class="pre">BeamLR</span></code></a>
 does not use <span class="math notranslate nohighlight">\(\alpha_y\)</span>, <span class="math notranslate nohighlight">\(\alpha_z\)</span>, it is an independent check of their
 sign: refined meshes converge to the same tip deflections and frequencies as
-<a class="reference internal" href="beamc.html#pyfe3d.beamc.BeamC" title="pyfe3d.beamc.BeamC"><code class="xref py py-class docutils literal notranslate"><span class="pre">BeamC</span></code></a>, <code class="docutils literal notranslate"><span class="pre">tests/test_timoshenko_beam_literature.py</span></code>.</p>
+<a class="reference internal" href="beamc.html#structfea.beamc.BeamC" title="structfea.beamc.BeamC"><code class="xref py py-class docutils literal notranslate"><span class="pre">BeamC</span></code></a>, <code class="docutils literal notranslate"><span class="pre">tests/test_timoshenko_beam_literature.py</span></code>.</p>
 </section>
 <section id="mass-matrices">
 <h2>Mass matrices<a class="headerlink" href="#mass-matrices" title="Link to this heading">#</a></h2>
 <p>The kinetic energy of the displacement field of Eq. <a class="reference internal" href="#equation-beam-kinematics">(2)</a>,
 integrated over the cross section with the mass integrals of
-<a class="reference internal" href="beamprop.html#pyfe3d.beamprop.BeamProp" title="pyfe3d.beamprop.BeamProp"><code class="xref py py-class docutils literal notranslate"><span class="pre">BeamProp</span></code></a>, is</p>
+<a class="reference internal" href="beamprop.html#structfea.beamprop.BeamProp" title="structfea.beamprop.BeamProp"><code class="xref py py-class docutils literal notranslate"><span class="pre">BeamProp</span></code></a>, is</p>
 <div class="math notranslate nohighlight" id="equation-beam-kinetic">
 <span class="eqno">(16)<a class="headerlink" href="#equation-beam-kinetic" title="Link to this equation">#</a></span>\[T = \frac{1}{2} \int_0^L \Big[ m (\dot{u}^2 + \dot{v}^2 + \dot{w}^2)
     + m_{yy} \dot{r}_z^2 + m_{zz} \dot{r}_y^2
@@ -1344,13 +1344,13 @@ integrated over the cross section with the mass integrals of
     + (m_{yy} + m_{zz}) \dot{r}_x^2 \Big] dx\]</div>
 <p>with <span class="math notranslate nohighlight">\(m\)</span> = <code class="docutils literal notranslate"><span class="pre">intrho</span></code>, <span class="math notranslate nohighlight">\(m_y\)</span> = <code class="docutils literal notranslate"><span class="pre">intrhoy</span></code>, <span class="math notranslate nohighlight">\(m_z\)</span> = <code class="docutils literal notranslate"><span class="pre">intrhoz</span></code>, <span class="math notranslate nohighlight">\(m_{yy}\)</span> =
 <code class="docutils literal notranslate"><span class="pre">intrhoy2</span></code>, <span class="math notranslate nohighlight">\(m_{zz}\)</span> = <code class="docutils literal notranslate"><span class="pre">intrhoz2</span></code> and <span class="math notranslate nohighlight">\(m_{yz}\)</span> = <code class="docutils literal notranslate"><span class="pre">intrhoyz</span></code>. The
-consistent mass matrix, <code class="docutils literal notranslate"><span class="pre">mtype=0</span></code> of <a class="reference internal" href="beamc.html#pyfe3d.beamc.BeamC.update_M" title="pyfe3d.beamc.BeamC.update_M"><code class="xref py py-meth docutils literal notranslate"><span class="pre">BeamC.update_M()</span></code></a> and
-<a class="reference internal" href="beamlr.html#pyfe3d.beamlr.BeamLR.update_M" title="pyfe3d.beamlr.BeamLR.update_M"><code class="xref py py-meth docutils literal notranslate"><span class="pre">BeamLR.update_M()</span></code></a>, is the Hessian of <span class="math notranslate nohighlight">\(T\)</span> with respect to the nodal
+consistent mass matrix, <code class="docutils literal notranslate"><span class="pre">mtype=0</span></code> of <a class="reference internal" href="beamc.html#structfea.beamc.BeamC.update_M" title="structfea.beamc.BeamC.update_M"><code class="xref py py-meth docutils literal notranslate"><span class="pre">BeamC.update_M()</span></code></a> and
+<a class="reference internal" href="beamlr.html#structfea.beamlr.BeamLR.update_M" title="structfea.beamlr.BeamLR.update_M"><code class="xref py py-meth docutils literal notranslate"><span class="pre">BeamLR.update_M()</span></code></a>, is the Hessian of <span class="math notranslate nohighlight">\(T\)</span> with respect to the nodal
 velocities, with the shape functions of each element, integrated exactly and
-with the rotary inertia: for <a class="reference internal" href="beamc.html#pyfe3d.beamc.BeamC" title="pyfe3d.beamc.BeamC"><code class="xref py py-class docutils literal notranslate"><span class="pre">BeamC</span></code></a> it is the matrix of Petyt
+with the rotary inertia: for <a class="reference internal" href="beamc.html#structfea.beamc.BeamC" title="structfea.beamc.BeamC"><code class="xref py py-class docutils literal notranslate"><span class="pre">BeamC</span></code></a> it is the matrix of Petyt
 (2010), Sections 3.3, 3.4 and 3.9, in each plane of bending, and with
 couplings it uses the shape functions of Eq. <a class="reference internal" href="#equation-beamc-coupled">(14)</a>; for
-<a class="reference internal" href="beamlr.html#pyfe3d.beamlr.BeamLR" title="pyfe3d.beamlr.BeamLR"><code class="xref py py-class docutils literal notranslate"><span class="pre">BeamLR</span></code></a>, e.g. <span class="math notranslate nohighlight">\(L m/6\)</span> times <span class="math notranslate nohighlight">\([2, 1; 1, 2]\)</span> for each translation.
+<a class="reference internal" href="beamlr.html#structfea.beamlr.BeamLR" title="structfea.beamlr.BeamLR"><code class="xref py py-class docutils literal notranslate"><span class="pre">BeamLR</span></code></a>, e.g. <span class="math notranslate nohighlight">\(L m/6\)</span> times <span class="math notranslate nohighlight">\([2, 1; 1, 2]\)</span> for each translation.
 The lumped mass matrix, <code class="docutils literal notranslate"><span class="pre">mtype=1</span></code>, is the two-point Gauss-Lobatto
 quadrature of <span class="math notranslate nohighlight">\(T\)</span>, whose points are the nodes, after Brockman (1987):
 diagonal, with <span class="math notranslate nohighlight">\(L m/2\)</span> for each translation, <span class="math notranslate nohighlight">\(L (m_{yy} + m_{zz})/2\)</span> for
@@ -1372,7 +1372,7 @@ Eq. <a class="reference internal" href="#equation-beam-vonkarman">(17)</a>, and 
 Jacobian: <code class="docutils literal notranslate"><span class="pre">KG</span></code> is the geometric stiffness of the axial force of the linear
 strains, homogeneous of degree one in the displacements, and <code class="docutils literal notranslate"><span class="pre">KCNL</span></code> holds
 the constitutive terms of the non-linear part of the strain together with the
-geometric term of its axial force, see <a class="reference internal" href="beamc.html#pyfe3d.beamc.BeamC.update_KCNL" title="pyfe3d.beamc.BeamC.update_KCNL"><code class="xref py py-meth docutils literal notranslate"><span class="pre">BeamC.update_KCNL()</span></code></a>. The
+geometric term of its axial force, see <a class="reference internal" href="beamc.html#structfea.beamc.BeamC.update_KCNL" title="structfea.beamc.BeamC.update_KCNL"><code class="xref py py-meth docutils literal notranslate"><span class="pre">BeamC.update_KCNL()</span></code></a>. The
 splitting keeps <code class="docutils literal notranslate"><span class="pre">KG</span></code> suitable for the linear buckling problem
 <span class="math notranslate nohighlight">\((\boldsymbol{K}_{C0} + \lambda \boldsymbol{K}_G) \boldsymbol{u} =
 \boldsymbol{0}\)</span>, see <a class="reference internal" href="eigenvalue_analyses.html"><span class="doc">Linear buckling and natural frequencies</span></a>.</p>
@@ -1380,7 +1380,7 @@ splitting keeps <code class="docutils literal notranslate"><span class="pre">KG<
 <span class="math notranslate nohighlight">\(v\)</span>, <span class="math notranslate nohighlight">\(w\)</span>, the pointwise <span class="math notranslate nohighlight">\((v_{,x}^2 + w_{,x}^2)/2\)</span> is of degree four in <span class="math notranslate nohighlight">\(x\)</span>,
 which the constant <span class="math notranslate nohighlight">\(u_{,x}\)</span> cannot balance: the axial strain cannot vanish in
 inextensional bending and coarse meshes are too stiff, the membrane locking
-of Crisfield (1991), Section 7.1.3. <a class="reference internal" href="beamc.html#pyfe3d.beamc.BeamC" title="pyfe3d.beamc.BeamC"><code class="xref py py-class docutils literal notranslate"><span class="pre">BeamC</span></code></a> replaces the non-linear
+of Crisfield (1991), Section 7.1.3. <a class="reference internal" href="beamc.html#structfea.beamc.BeamC" title="structfea.beamc.BeamC"><code class="xref py py-class docutils literal notranslate"><span class="pre">BeamC</span></code></a> replaces the non-linear
 part by its element mean,</p>
 <div class="math notranslate nohighlight" id="equation-beamc-mean">
 <span class="eqno">(18)<a class="headerlink" href="#equation-beamc-mean" title="Link to this equation">#</a></span>\[\epsilon_{xx} = u_{,x} + \bar{\epsilon}_{NL} + y \kappa_y + z \kappa_z,
@@ -1396,17 +1396,17 @@ geometric stiffness carries the element mean <span class="math notranslate nohig
 <span class="eqno">(19)<a class="headerlink" href="#equation-beamc-kg" title="Link to this equation">#</a></span>\[\boldsymbol{K}_G = L N_m \boldsymbol{H}_m\]</div>
 <p>and, since the shape functions solve the equilibrium equations, <span class="math notranslate nohighlight">\(N\)</span> is
 uniform and <span class="math notranslate nohighlight">\(N_m = N\)</span> for any <span class="math notranslate nohighlight">\(\boldsymbol{C}\)</span>; e.g. <span class="math notranslate nohighlight">\(N_m = E A (u_2 -
-u_1)/L\)</span> for a centroidal uncoupled section, see <a class="reference internal" href="beamc.html#pyfe3d.beamc.BeamC.update_KG" title="pyfe3d.beamc.BeamC.update_KG"><code class="xref py py-meth docutils literal notranslate"><span class="pre">BeamC.update_KG()</span></code></a>.</p>
-<p><strong>BeamLR: slopes of the linear interpolation.</strong> <a class="reference internal" href="beamlr.html#pyfe3d.beamlr.BeamLR" title="pyfe3d.beamlr.BeamLR"><code class="xref py py-class docutils literal notranslate"><span class="pre">BeamLR</span></code></a> takes the
+u_1)/L\)</span> for a centroidal uncoupled section, see <a class="reference internal" href="beamc.html#structfea.beamc.BeamC.update_KG" title="structfea.beamc.BeamC.update_KG"><code class="xref py py-meth docutils literal notranslate"><span class="pre">BeamC.update_KG()</span></code></a>.</p>
+<p><strong>BeamLR: slopes of the linear interpolation.</strong> <a class="reference internal" href="beamlr.html#structfea.beamlr.BeamLR" title="structfea.beamlr.BeamLR"><code class="xref py py-class docutils literal notranslate"><span class="pre">BeamLR</span></code></a> takes the
 slopes <span class="math notranslate nohighlight">\(v_{,x}\)</span> and <span class="math notranslate nohighlight">\(w_{,x}\)</span> from the linear interpolations of <span class="math notranslate nohighlight">\(v\)</span> and <span class="math notranslate nohighlight">\(w\)</span>,
 constant in each element, so that its geometric stiffness matrix is that of a
 string, <span class="math notranslate nohighlight">\(N/L\)</span> times <span class="math notranslate nohighlight">\([1, -1; -1, 1]\)</span> for <span class="math notranslate nohighlight">\(v\)</span> and for <span class="math notranslate nohighlight">\(w\)</span> of the two nodes,
-see <a class="reference internal" href="beamlr.html#pyfe3d.beamlr.BeamLR.update_KG" title="pyfe3d.beamlr.BeamLR.update_KG"><code class="xref py py-meth docutils literal notranslate"><span class="pre">BeamLR.update_KG()</span></code></a>. The axial strain can vanish in each element,
+see <a class="reference internal" href="beamlr.html#structfea.beamlr.BeamLR.update_KG" title="structfea.beamlr.BeamLR.update_KG"><code class="xref py py-meth docutils literal notranslate"><span class="pre">BeamLR.update_KG()</span></code></a>. The axial strain can vanish in each element,
 and the element is free of membrane locking without averaging. Because the
 slopes, not the rotations, enter the axial strain, the buckling load includes
 the shear deformation and converges, as the square of the element length, to
 <span class="math notranslate nohighlight">\(P_e/(1 + P_e/(k G A))\)</span>, Eq. (2-57) of Timoshenko and Gere (1961), instead of
-the Euler load <span class="math notranslate nohighlight">\(P_e\)</span>, see the Notes of <a class="reference internal" href="beamlr.html#pyfe3d.beamlr.BeamLR" title="pyfe3d.beamlr.BeamLR"><code class="xref py py-class docutils literal notranslate"><span class="pre">BeamLR</span></code></a>; <a class="reference internal" href="beamc.html#pyfe3d.beamc.BeamC" title="pyfe3d.beamc.BeamC"><code class="xref py py-class docutils literal notranslate"><span class="pre">BeamC</span></code></a>,
+the Euler load <span class="math notranslate nohighlight">\(P_e\)</span>, see the Notes of <a class="reference internal" href="beamlr.html#structfea.beamlr.BeamLR" title="structfea.beamlr.BeamLR"><code class="xref py py-class docutils literal notranslate"><span class="pre">BeamLR</span></code></a>; <a class="reference internal" href="beamc.html#structfea.beamc.BeamC" title="structfea.beamc.BeamC"><code class="xref py py-class docutils literal notranslate"><span class="pre">BeamC</span></code></a>,
 whose slopes include the shear strains of Eq. <a class="reference internal" href="#equation-beamc-shear">(11)</a>, reproduces
 Eq. (2-57) to 4.2e-7 with 20 elements for a clamped-free column,
 <code class="docutils literal notranslate"><span class="pre">tests/test_beam_linear_buckling_3D_column.py</span></code>.</p>
@@ -1427,11 +1427,11 @@ the elements are wrapped by the co-rotational layer, see
 <ul class="simple">
 <li><p>Rigid cross section: no in-plane deformation of the section, no shear lag,
 no local buckling of the walls; the warping enters only through <code class="docutils literal notranslate"><span class="pre">GJ</span></code> or
-through a <code class="docutils literal notranslate"><span class="pre">C</span></code> computed by <a class="reference internal" href="vabs.html#module-pyfe3d.vabs" title="pyfe3d.vabs"><code class="xref py py-mod docutils literal notranslate"><span class="pre">pyfe3d.vabs</span></code></a>.</p></li>
+through a <code class="docutils literal notranslate"><span class="pre">C</span></code> computed by <a class="reference internal" href="vabs.html#module-structfea.vabs" title="structfea.vabs"><code class="xref py py-mod docutils literal notranslate"><span class="pre">structfea.vabs</span></code></a>.</p></li>
 <li><p>Saint-Venant torsion: no warping degree of freedom, hence no restrained
 warping, whose stiffness can dominate the torsion of thin-walled open
 sections; the generalized Vlasov stiffness of
-<a class="reference internal" href="vabs.html#pyfe3d.vabs.CrossSection.calc_vlasov" title="pyfe3d.vabs.CrossSection.calc_vlasov"><code class="xref py py-meth docutils literal notranslate"><span class="pre">CrossSection.calc_vlasov()</span></code></a> is not used by the elements.</p></li>
+<a class="reference internal" href="vabs.html#structfea.vabs.CrossSection.calc_vlasov" title="structfea.vabs.CrossSection.calc_vlasov"><code class="xref py py-meth docutils literal notranslate"><span class="pre">CrossSection.calc_vlasov()</span></code></a> is not used by the elements.</p></li>
 <li><p>Prismatic elements: one constant <code class="docutils literal notranslate"><span class="pre">C</span></code> per element; a tapered or curved
 member is modelled by several straight elements.</p></li>
 <li><p>Linear elasticity and small strains; with <code class="docutils literal notranslate"><span class="pre">nonlinear=1</span></code>, moderate
@@ -1444,8 +1444,8 @@ user’s choice unless <code class="docutils literal notranslate"><span class="p
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Aspect</p></th>
-<th class="head"><p><a class="reference internal" href="beamc.html#pyfe3d.beamc.BeamC" title="pyfe3d.beamc.BeamC"><code class="xref py py-class docutils literal notranslate"><span class="pre">BeamC</span></code></a></p></th>
-<th class="head"><p><a class="reference internal" href="beamlr.html#pyfe3d.beamlr.BeamLR" title="pyfe3d.beamlr.BeamLR"><code class="xref py py-class docutils literal notranslate"><span class="pre">BeamLR</span></code></a></p></th>
+<th class="head"><p><a class="reference internal" href="beamc.html#structfea.beamc.BeamC" title="structfea.beamc.BeamC"><code class="xref py py-class docutils literal notranslate"><span class="pre">BeamC</span></code></a></p></th>
+<th class="head"><p><a class="reference internal" href="beamlr.html#structfea.beamlr.BeamLR" title="structfea.beamlr.BeamLR"><code class="xref py py-class docutils literal notranslate"><span class="pre">BeamLR</span></code></a></p></th>
 </tr>
 </thead>
 <tbody>
@@ -1457,7 +1457,7 @@ user’s choice unless <code class="docutils literal notranslate"><span class="p
 <td><p>exact with one element per member, for any <code class="docutils literal notranslate"><span class="pre">C</span></code></p></td>
 <td><p>converges as the square of the element length</p></td>
 </tr>
-<tr class="row-even"><td><p>Coupled <code class="docutils literal notranslate"><span class="pre">C</span></code> (e.g. from <a class="reference internal" href="vabs.html#module-pyfe3d.vabs" title="pyfe3d.vabs"><code class="xref py py-mod docutils literal notranslate"><span class="pre">pyfe3d.vabs</span></code></a>)</p></td>
+<tr class="row-even"><td><p>Coupled <code class="docutils literal notranslate"><span class="pre">C</span></code> (e.g. from <a class="reference internal" href="vabs.html#module-structfea.vabs" title="structfea.vabs"><code class="xref py py-mod docutils literal notranslate"><span class="pre">structfea.vabs</span></code></a>)</p></td>
 <td><p>positive definite required; exact, a few microseconds more per
 element and call</p></td>
 <td><p>positive semi-definite suffices; same convergence as uncoupled</p></td>
@@ -1480,13 +1480,13 @@ length</p></td>
 </tbody>
 </table>
 </div>
-<p><a class="reference internal" href="beamc.html#pyfe3d.beamc.BeamC" title="pyfe3d.beamc.BeamC"><code class="xref py py-class docutils literal notranslate"><span class="pre">BeamC</span></code></a> is the recommended beam element: it needs the fewest
+<p><a class="reference internal" href="beamc.html#structfea.beamc.BeamC" title="structfea.beamc.BeamC"><code class="xref py py-class docutils literal notranslate"><span class="pre">BeamC</span></code></a> is the recommended beam element: it needs the fewest
 elements, and with a coupled sectional stiffness matrix it remains exact
-under nodal loads. <a class="reference internal" href="beamlr.html#pyfe3d.beamlr.BeamLR" title="pyfe3d.beamlr.BeamLR"><code class="xref py py-class docutils literal notranslate"><span class="pre">BeamLR</span></code></a> is the choice when <code class="docutils literal notranslate"><span class="pre">C</span></code> is only positive
-semi-definite with couplings, as an independent check of a <a class="reference internal" href="beamc.html#pyfe3d.beamc.BeamC" title="pyfe3d.beamc.BeamC"><code class="xref py py-class docutils literal notranslate"><span class="pre">BeamC</span></code></a>
+under nodal loads. <a class="reference internal" href="beamlr.html#structfea.beamlr.BeamLR" title="structfea.beamlr.BeamLR"><code class="xref py py-class docutils literal notranslate"><span class="pre">BeamLR</span></code></a> is the choice when <code class="docutils literal notranslate"><span class="pre">C</span></code> is only positive
+semi-definite with couplings, as an independent check of a <a class="reference internal" href="beamc.html#structfea.beamc.BeamC" title="structfea.beamc.BeamC"><code class="xref py py-class docutils literal notranslate"><span class="pre">BeamC</span></code></a>
 model, or where a simple element with constant strains is preferred. Both
 can be mixed with the shells, the truss and the springs in one model, and
-both are wrapped by <a class="reference internal" href="corotational.html#pyfe3d.corotational.CorotationalBeam" title="pyfe3d.corotational.CorotationalBeam"><code class="xref py py-class docutils literal notranslate"><span class="pre">CorotationalBeam</span></code></a> for large rotations, see
+both are wrapped by <a class="reference internal" href="corotational.html#structfea.corotational.CorotationalBeam" title="structfea.corotational.CorotationalBeam"><code class="xref py py-class docutils literal notranslate"><span class="pre">CorotationalBeam</span></code></a> for large rotations, see
 <a class="reference internal" href="corotational_formulation.html"><span class="doc">Co-rotational formulation for large rotations</span></a> and <a class="reference internal" href="element_choice.html"><span class="doc">Choosing an element</span></a>.</p>
 </section>
 <section id="references">

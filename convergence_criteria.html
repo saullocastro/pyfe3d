@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Convergence criteria &#8212; pyfe3d 0.12.3 documentation</title>
+    <title>Convergence criteria &#8212; structfea 0.12.4 documentation</title>
   
   
   
@@ -38,7 +38,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="_static/documentation_options.js?v=56343b9b"></script>
+    <script src="_static/documentation_options.js?v=9dbdab56"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
@@ -121,7 +121,7 @@
   
   
   
-    <p class="title logo__title">pyfe3d 0.12.3 documentation</p>
+    <p class="title logo__title">structfea 0.12.4 documentation</p>
   
 </a></div>
     
@@ -382,7 +382,7 @@
 
 <li class=" ">
   <a class="nav-link dropdown-item nav-internal" href="notebooks/ex_nonlinear_static.html">
-    Non-linear static analysis with pyfe3d.solver
+    Non-linear static analysis with structfea.solver
   </a>
 </li>
 
@@ -403,7 +403,7 @@
 
 <li class=" ">
   <a class="nav-link dropdown-item nav-internal" href="notebooks/tut-opt-topology.html">
-    Tutorial: topology optimisation using pyfe3d
+    Tutorial: topology optimisation using structfea
   </a>
 </li>
 
@@ -438,7 +438,7 @@
 
 <li class=" ">
   <a class="nav-link dropdown-item nav-internal" href="notebooks/tut-nonlinear-benchmarks.html">
-    Tutorial: geometrically non-linear benchmarks with pyfe3d.solver
+    Tutorial: geometrically non-linear benchmarks with structfea.solver
   </a>
 </li>
 
@@ -835,7 +835,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="notebooks/ex_nonlinear_static.html">
-    Non-linear static analysis with pyfe3d.solver
+    Non-linear static analysis with structfea.solver
   </a>
 </li>
 
@@ -856,7 +856,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="notebooks/tut-opt-topology.html">
-    Tutorial: topology optimisation using pyfe3d
+    Tutorial: topology optimisation using structfea
   </a>
 </li>
 
@@ -891,7 +891,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="notebooks/tut-nonlinear-benchmarks.html">
-    Tutorial: geometrically non-linear benchmarks with pyfe3d.solver
+    Tutorial: geometrically non-linear benchmarks with structfea.solver
   </a>
 </li>
 
@@ -1071,8 +1071,8 @@
 the residual, the actual imbalance of forces, and not on the size of the
 corrections, which measures only how far the last iteration moved.
 <code class="docutils literal notranslate"><span class="pre">Analysis.convergence</span></code> selects one of the two criteria of
-<a class="reference internal" href="solver_convergence.html#module-pyfe3d.solver.convergence" title="pyfe3d.solver.convergence"><code class="xref py py-mod docutils literal notranslate"><span class="pre">pyfe3d.solver.convergence</span></code></a>, applied by
-<a class="reference internal" href="solver_convergence.html#pyfe3d.solver.convergence.check_convergence" title="pyfe3d.solver.convergence.check_convergence"><code class="xref py py-func docutils literal notranslate"><span class="pre">pyfe3d.solver.convergence.check_convergence()</span></code></a>: <code class="docutils literal notranslate"><span class="pre">'crisfield'</span></code>, the
+<a class="reference internal" href="solver_convergence.html#module-structfea.solver.convergence" title="structfea.solver.convergence"><code class="xref py py-mod docutils literal notranslate"><span class="pre">structfea.solver.convergence</span></code></a>, applied by
+<a class="reference internal" href="solver_convergence.html#structfea.solver.convergence.check_convergence" title="structfea.solver.convergence.check_convergence"><code class="xref py py-func docutils literal notranslate"><span class="pre">structfea.solver.convergence.check_convergence()</span></code></a>: <code class="docutils literal notranslate"><span class="pre">'crisfield'</span></code>, the
 default, or <code class="docutils literal notranslate"><span class="pre">'relative'</span></code>.</p>
 <section id="why-the-residual-must-be-scaled">
 <h2>Why the residual must be scaled<a class="headerlink" href="#why-the-residual-must-be-scaled" title="Link to this heading">#</a></h2>
@@ -1090,8 +1090,8 @@ stiffness matrix of the free dofs,</p>
 <div class="math notranslate nohighlight" id="equation-cc-scaled-norm">
 <span class="eqno">(1)<a class="headerlink" href="#equation-cc-scaled-norm" title="Link to this equation">#</a></span>\[d_j = K_{{C0}_{jj}}, \qquad
 \|\boldsymbol{v}\|_{\boldsymbol{d}} = \sqrt{\sum_{j=1}^{n} \frac{v_j^2}{|d_j|}}\]</div>
-<p>with <span class="math notranslate nohighlight">\(n\)</span> the number of free dofs, see <a class="reference internal" href="solver_convergence.html#pyfe3d.solver.convergence.crisfield_weights" title="pyfe3d.solver.convergence.crisfield_weights"><code class="xref py py-func docutils literal notranslate"><span class="pre">crisfield_weights()</span></code></a> and
-<a class="reference internal" href="solver_convergence.html#pyfe3d.solver.convergence.scaled_norm" title="pyfe3d.solver.convergence.scaled_norm"><code class="xref py py-func docutils literal notranslate"><span class="pre">pyfe3d.solver.convergence.scaled_norm()</span></code></a>. <span class="math notranslate nohighlight">\(d_j\)</span> is a stiffness, of the
+<p>with <span class="math notranslate nohighlight">\(n\)</span> the number of free dofs, see <a class="reference internal" href="solver_convergence.html#structfea.solver.convergence.crisfield_weights" title="structfea.solver.convergence.crisfield_weights"><code class="xref py py-func docutils literal notranslate"><span class="pre">crisfield_weights()</span></code></a> and
+<a class="reference internal" href="solver_convergence.html#structfea.solver.convergence.scaled_norm" title="structfea.solver.convergence.scaled_norm"><code class="xref py py-func docutils literal notranslate"><span class="pre">structfea.solver.convergence.scaled_norm()</span></code></a>. <span class="math notranslate nohighlight">\(d_j\)</span> is a stiffness, of the
 units of the generalized force of the dof <span class="math notranslate nohighlight">\(j\)</span> divided by those of its
 generalized displacement, such that each term <span class="math notranslate nohighlight">\(v_j^2/|d_j|\)</span> has the units
 of energy, whether the dof is a translation or a rotation: the scaled norm
@@ -1111,7 +1111,7 @@ relative criterion is then the alternative.</p>
 \|\lambda \, \partial \boldsymbol{R}/\partial \lambda\|_{\boldsymbol{d}}\right)}
 \le \epsilon\]</div>
 <p>with <span class="math notranslate nohighlight">\(\epsilon\)</span> = <code class="docutils literal notranslate"><span class="pre">Analysis.relTOL</span></code>, <span class="math notranslate nohighlight">\(10^{-9}\)</span> by default, see
-<a class="reference internal" href="solver_convergence.html#pyfe3d.solver.convergence.crisfield_zeta" title="pyfe3d.solver.convergence.crisfield_zeta"><code class="xref py py-func docutils literal notranslate"><span class="pre">crisfield_zeta()</span></code></a>. The third reference applies only to the
+<a class="reference internal" href="solver_convergence.html#structfea.solver.convergence.crisfield_zeta" title="structfea.solver.convergence.crisfield_zeta"><code class="xref py py-func docutils literal notranslate"><span class="pre">crisfield_zeta()</span></code></a>. The third reference applies only to the
 arc-length methods, with <span class="math notranslate nohighlight">\(\Delta\lambda\)</span> the increment of the load factor
 of the current step, and the fourth only to load vectors that depend on the
 load factor, e.g. prescribed displacements imposed exactly, see
@@ -1198,7 +1198,7 @@ fails. An iteration has therefore also converged when</p>
 <span class="eqno">(4)<a class="headerlink" href="#equation-cc-roundoff" title="Link to this equation">#</a></span>\[\|\boldsymbol{R}_i\|_{\boldsymbol{d}} \le C \, \varepsilon \,
 \| |\boldsymbol{K}_{C0}| \, |\boldsymbol{u}_i| \|_{\boldsymbol{d}}, \qquad C = 3\]</div>
 <p>with <span class="math notranslate nohighlight">\(C\)</span> = <code class="docutils literal notranslate"><span class="pre">ROUNDOFF_FACTOR</span></code> and the Euclidean norm with the relative
-criterion, see <a class="reference internal" href="solver_convergence.html#pyfe3d.solver.convergence.roundoff_floor" title="pyfe3d.solver.convergence.roundoff_floor"><code class="xref py py-func docutils literal notranslate"><span class="pre">pyfe3d.solver.convergence.roundoff_floor()</span></code></a>. Like
+criterion, see <a class="reference internal" href="solver_convergence.html#structfea.solver.convergence.roundoff_floor" title="structfea.solver.convergence.roundoff_floor"><code class="xref py py-func docutils literal notranslate"><span class="pre">structfea.solver.convergence.roundoff_floor()</span></code></a>. Like
 <code class="docutils literal notranslate"><span class="pre">absTOL</span></code>, the floor is an alternative to <code class="docutils literal notranslate"><span class="pre">relTOL</span></code>; it does not change
 <span class="math notranslate nohighlight">\(\zeta_i\)</span>, which may then be larger than <span class="math notranslate nohighlight">\(\epsilon\)</span>, and the log marks the
 iterations converged at the round-off floor. <span class="math notranslate nohighlight">\(|\boldsymbol{K}_{C0}|\)</span> is computed
@@ -1211,7 +1211,7 @@ arc-length methods and both criteria with <span class="math notranslate nohighli
 analyses stop close to the null load between the two limit points without
 the floor, with residuals at 0.29 to 0.47 times <span class="math notranslate nohighlight">\(\varepsilon \| |\boldsymbol{K}_{C0}|
 \, |\boldsymbol{u}| \|\)</span>, and all of them reach the load factor 1.0 with it, see
-the module documentation of <a class="reference internal" href="solver_convergence.html#module-pyfe3d.solver.convergence" title="pyfe3d.solver.convergence"><code class="xref py py-mod docutils literal notranslate"><span class="pre">pyfe3d.solver.convergence</span></code></a> and
+the module documentation of <a class="reference internal" href="solver_convergence.html#module-structfea.solver.convergence" title="structfea.solver.convergence"><code class="xref py py-mod docutils literal notranslate"><span class="pre">structfea.solver.convergence</span></code></a> and
 <code class="docutils literal notranslate"><span class="pre">tests/test_solver_arc_length_fung_kaplan.py</span></code>.</p>
 <p>The floor assumes that <code class="docutils literal notranslate"><span class="pre">calc_fint</span></code> computes the internal forces from the
 displacements, whose round-off is then of the order of <span class="math notranslate nohighlight">\(\varepsilon
@@ -1219,7 +1219,7 @@ displacements, whose round-off is then of the order of <span class="math notrans
 nodal coordinates <span class="math notranslate nohighlight">\(\boldsymbol{X}\)</span>, e.g. of current positions computed as
 <span class="math notranslate nohighlight">\(\boldsymbol{X} + \boldsymbol{u}\)</span>, since a translation of the origin changes none of the
 quantities the criterion receives. Such a model should compute the
-positions relative to a nearby point, as <a class="reference internal" href="corotational.html#module-pyfe3d.corotational" title="pyfe3d.corotational"><code class="xref py py-mod docutils literal notranslate"><span class="pre">pyfe3d.corotational</span></code></a> does
+positions relative to a nearby point, as <a class="reference internal" href="corotational.html#module-structfea.corotational" title="structfea.corotational"><code class="xref py py-mod docutils literal notranslate"><span class="pre">structfea.corotational</span></code></a> does
 with the base centroid of each element, or else set <code class="docutils literal notranslate"><span class="pre">absTOL</span></code>.</p>
 </section>
 <section id="references">

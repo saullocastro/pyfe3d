@@ -1,4 +1,4 @@
-.. automodule:: pyfe3d.tria3dsg
+.. automodule:: structfea.tria3dsg
     :members:
 
 .. seealso:: The theory of the element, :doc:`shell_tria3dsg`, and of the

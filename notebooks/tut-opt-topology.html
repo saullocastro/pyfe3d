@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Tutorial: topology optimisation using pyfe3d &#8212; pyfe3d 0.12.3 documentation</title>
+    <title>Tutorial: topology optimisation using structfea &#8212; structfea 0.12.4 documentation</title>
   
   
   
@@ -39,7 +39,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=56343b9b"></script>
+    <script src="../_static/documentation_options.js?v=9dbdab56"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
@@ -122,7 +122,7 @@
   
   
   
-    <p class="title logo__title">pyfe3d 0.12.3 documentation</p>
+    <p class="title logo__title">structfea 0.12.4 documentation</p>
   
 </a></div>
     
@@ -383,7 +383,7 @@
 
 <li class=" ">
   <a class="nav-link dropdown-item nav-internal" href="ex_nonlinear_static.html">
-    Non-linear static analysis with pyfe3d.solver
+    Non-linear static analysis with structfea.solver
   </a>
 </li>
 
@@ -404,7 +404,7 @@
 
 <li class=" current active">
   <a class="nav-link dropdown-item nav-internal" href="#" aria-current="page">
-    Tutorial: topology optimisation using pyfe3d
+    Tutorial: topology optimisation using structfea
   </a>
 </li>
 
@@ -439,7 +439,7 @@
 
 <li class=" ">
   <a class="nav-link dropdown-item nav-internal" href="tut-nonlinear-benchmarks.html">
-    Tutorial: geometrically non-linear benchmarks with pyfe3d.solver
+    Tutorial: geometrically non-linear benchmarks with structfea.solver
   </a>
 </li>
 
@@ -836,7 +836,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="ex_nonlinear_static.html">
-    Non-linear static analysis with pyfe3d.solver
+    Non-linear static analysis with structfea.solver
   </a>
 </li>
 
@@ -857,7 +857,7 @@
 
 <li class="nav-item current active">
   <a class="nav-link nav-internal" href="#" aria-current="page">
-    Tutorial: topology optimisation using pyfe3d
+    Tutorial: topology optimisation using structfea
   </a>
 </li>
 
@@ -892,7 +892,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="tut-nonlinear-benchmarks.html">
-    Tutorial: geometrically non-linear benchmarks with pyfe3d.solver
+    Tutorial: geometrically non-linear benchmarks with structfea.solver
   </a>
 </li>
 
@@ -1047,7 +1047,7 @@
         <i class="fa-solid fa-house"></i>
       </a>
     </li>
-    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Tutorial: topology optimisation using pyfe3d</span></li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Tutorial: topology optimisation using structfea</span></li>
   </ul>
 </nav>
 </div>
@@ -1064,8 +1064,8 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section id="Tutorial:-topology-optimisation-using-pyfe3d">
-<h1>Tutorial: topology optimisation using pyfe3d<a class="headerlink" href="#Tutorial:-topology-optimisation-using-pyfe3d" title="Link to this heading">#</a></h1>
+  <section id="Tutorial:-topology-optimisation-using-structfea">
+<h1>Tutorial: topology optimisation using structfea<a class="headerlink" href="#Tutorial:-topology-optimisation-using-structfea" title="Link to this heading">#</a></h1>
 <p>Author: Saullo G. P. Castro</p>
 <p>Cite this tutorial as:</p>
 <p>Saullo G. P. Castro. General-purpose finite element solver based on Python and Cython. Zenodo. DOI: <a class="reference external" href="https://doi.org/10.5281/zenodo.6573489">https://doi.org/10.5281/zenodo.6573489</a>.</p>
@@ -1089,8 +1089,8 @@ from scipy.sparse.linalg import cg
 from scipy.sparse import coo_matrix
 from scipy.optimize import minimize
 
-from pyfe3d.shellprop_utils import isotropic_plate
-from pyfe3d import Quad4R, Quad4RData, Quad4RProbe, INT, DOUBLE, DOF
+from structfea.shellprop_utils import isotropic_plate
+from structfea import Quad4R, Quad4RData, Quad4RProbe, INT, DOUBLE, DOF
 </pre></div>
 </div>
 </div>
@@ -1346,104 +1346,104 @@ topopt = minimize(objective, rho, jac=jac, method='SLSQP',
 compliance 0.03383225280019338
 compliance 0.550820821357927
 compliance 0.3505638968840433
-compliance 0.3212972099984732
-compliance 0.2604066999697311
-compliance 0.2449358707007304
-compliance 0.2207526669252464
-compliance 0.2105376634578916
-compliance 0.20059942392158422
-compliance 0.1901929303467065
-compliance 0.1856132463246563
-compliance 0.17594774544939462
-compliance 0.16935534563377092
-compliance 0.1661074113261276
-compliance 0.16023009903080015
-compliance 0.15688031306221503
-compliance 0.15425393308205945
-compliance 0.15064723350832035
-compliance 0.1475650823301396
-compliance 0.14366810935461793
-compliance 0.14161602483902336
-compliance 0.13902123744445302
-compliance 0.13749939285024526
-compliance 0.13467578038853345
-compliance 0.13153433642764722
-compliance 0.12835842812808312
-compliance 0.12315970442675833
-compliance 0.1193632055667833
-compliance 0.11431383349589287
-compliance 0.11246600627780394
-compliance 0.11058875163918698
-compliance 0.10828265766336094
-compliance 0.1056400235944694
-compliance 0.1042410000454613
-compliance 0.10235753038668532
-compliance 0.1001601720832954
-compliance 0.09750817901788793
-compliance 0.09616053379110272
-compliance 0.09494766462317637
-compliance 0.09406402015307325
-compliance 0.09295932866079541
-compliance 0.09171498549467313
-compliance 0.09071509680335299
-compliance 0.08972312145831932
-compliance 0.08841894652553701
-compliance 0.08749595693886603
-compliance 0.08650416159627389
-compliance 0.08531343247294963
-compliance 0.08402062118526808
-compliance 0.08314131438476813
-compliance 0.0821707073216727
-compliance 0.08124319645617256
-compliance 0.08020175408922893
-compliance 0.07926202747445434
-compliance 0.07825569096786626
-compliance 0.0776038347522127
-compliance 0.07691123358524625
-compliance 0.0762557276027214
-compliance 0.07538313792116588
-compliance 0.07462292708323341
-compliance 0.07375130019825693
-compliance 0.07320463044552072
-compliance 0.07259328298404095
-compliance 0.0720104564650251
-compliance 0.07162482490396904
-compliance 0.0711266868825094
-compliance 0.07051530987926352
-compliance 0.07007183940584037
-compliance 0.06936024750592792
-compliance 0.06885899445223574
-compliance 0.06845169223762987
-compliance 0.06811593179971731
-compliance 0.0676995759253951
-compliance 0.06716920430589389
-compliance 0.06673826359698799
-compliance 0.0663782700500393
-compliance 0.06588245572840841
-compliance 0.06546951325667803
-compliance 0.0649968225509733
-compliance 0.06470148499566644
-compliance 0.06440489206138825
-compliance 0.06411772235001241
-compliance 0.06380576582411131
-compliance 0.06355798804454588
-compliance 0.06334306398624491
-compliance 0.06317420481144108
-compliance 0.06298377385177258
-compliance 0.06279171855463266
-compliance 0.06260644881558448
-compliance 0.06237809148852987
-compliance 0.06211843759768584
-compliance 0.061925533977256406
-compliance 0.06169649444698307
-compliance 0.061501831603985854
-compliance 0.06129543706151796
-compliance 0.06114976363650381
-compliance 0.060852699139092505
-compliance 0.06068907491580123
-compliance 0.060412425607812764
-compliance 0.06024727338935431
-compliance 0.060032252501507115
+compliance 0.32130668356894426
+compliance 0.26043922507979655
+compliance 0.24492970799217506
+compliance 0.22077159839167812
+compliance 0.21053402048656888
+compliance 0.2005847361657363
+compliance 0.190243279482539
+compliance 0.18564211169581507
+compliance 0.1759417540491384
+compliance 0.16932400397920516
+compliance 0.16611815578105593
+compliance 0.1602069081328862
+compliance 0.1569087053646178
+compliance 0.15427709952108196
+compliance 0.15071399729949073
+compliance 0.1475615563059305
+compliance 0.1436210582685398
+compliance 0.14157510160636189
+compliance 0.13909168522341503
+compliance 0.1375895812086768
+compliance 0.13478601481845126
+compliance 0.13171535702181636
+compliance 0.1283898252350652
+compliance 0.12299877561075966
+compliance 0.11929994172458125
+compliance 0.11449273941551141
+compliance 0.11253231031255001
+compliance 0.11066073959207486
+compliance 0.10839585437600242
+compliance 0.10584273583502743
+compliance 0.10430562327219259
+compliance 0.10241433114552381
+compliance 0.10028003206137576
+compliance 0.09773891279412787
+compliance 0.09621219524140309
+compliance 0.09494219901025658
+compliance 0.09409845663554511
+compliance 0.09309008576484118
+compliance 0.09188210389192476
+compliance 0.09079752552801554
+compliance 0.08971187916416162
+compliance 0.08835008435134978
+compliance 0.08737344654746068
+compliance 0.08645136743295276
+compliance 0.08530625478065598
+compliance 0.08399289145440925
+compliance 0.08311936821696782
+compliance 0.08213885250612622
+compliance 0.08124382843278259
+compliance 0.08025786658198115
+compliance 0.0791029404688389
+compliance 0.07826053774476772
+compliance 0.07754239595524093
+compliance 0.07684355900523665
+compliance 0.07612069707094249
+compliance 0.07535938951723294
+compliance 0.0745944603360613
+compliance 0.07382068519686805
+compliance 0.0731952905773516
+compliance 0.07256151599079526
+compliance 0.07201715050930957
+compliance 0.07170820603115231
+compliance 0.07125266544904096
+compliance 0.07048997497734207
+compliance 0.07001731166092276
+compliance 0.06933125802833277
+compliance 0.06889194325412135
+compliance 0.06839176025767872
+compliance 0.06805937605863369
+compliance 0.06765407151490356
+compliance 0.06713268257450525
+compliance 0.06669831743830795
+compliance 0.06633402577086589
+compliance 0.06591248918540361
+compliance 0.06543346822192575
+compliance 0.06505742558436792
+compliance 0.06471381521566844
+compliance 0.06436682647729236
+compliance 0.0641455774271735
+compliance 0.0638570475360049
+compliance 0.06361912478420297
+compliance 0.06342017671661616
+compliance 0.06325292459082774
+compliance 0.06307699550532839
+compliance 0.06284894995787678
+compliance 0.06261030226390961
+compliance 0.06239622237870474
+compliance 0.06209076333506107
+compliance 0.061848230329852434
+compliance 0.06164587706106595
+compliance 0.061461056099937926
+compliance 0.06126755552194031
+compliance 0.06100873823764771
+compliance 0.06083538354338194
+compliance 0.060657581573009406
+compliance 0.0604235297845178
+compliance 0.06021782837385118
+compliance 0.05999268887479371
 </pre></div></div>
 </div>
 </section>
@@ -1494,9 +1494,9 @@ plt.show()
 <div class="highlight"><pre>
 success: False - Iteration limit reached
 iterations: 100
-final compliance: 0.060032252501507115
+final compliance: 0.05999268887479371
 volume fraction: 0.3999999999999999
-fraction of elements with rho &gt; 0.9: 0.17105263157894737
+fraction of elements with rho &gt; 0.9: 0.1731301939058172
 fraction of elements with rho &lt; 0.1: 0.389196675900277
 </pre></div></div>
 </div>

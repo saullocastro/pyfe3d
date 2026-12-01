@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Non-linear static analysis with pyfe3d.solver &#8212; pyfe3d 0.12.3 documentation</title>
+    <title>Non-linear static analysis with structfea.solver &#8212; structfea 0.12.4 documentation</title>
   
   
   
@@ -39,7 +39,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=56343b9b"></script>
+    <script src="../_static/documentation_options.js?v=9dbdab56"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
@@ -122,7 +122,7 @@
   
   
   
-    <p class="title logo__title">pyfe3d 0.12.3 documentation</p>
+    <p class="title logo__title">structfea 0.12.4 documentation</p>
   
 </a></div>
     
@@ -383,7 +383,7 @@
 
 <li class=" current active">
   <a class="nav-link dropdown-item nav-internal" href="#" aria-current="page">
-    Non-linear static analysis with pyfe3d.solver
+    Non-linear static analysis with structfea.solver
   </a>
 </li>
 
@@ -404,7 +404,7 @@
 
 <li class=" ">
   <a class="nav-link dropdown-item nav-internal" href="tut-opt-topology.html">
-    Tutorial: topology optimisation using pyfe3d
+    Tutorial: topology optimisation using structfea
   </a>
 </li>
 
@@ -439,7 +439,7 @@
 
 <li class=" ">
   <a class="nav-link dropdown-item nav-internal" href="tut-nonlinear-benchmarks.html">
-    Tutorial: geometrically non-linear benchmarks with pyfe3d.solver
+    Tutorial: geometrically non-linear benchmarks with structfea.solver
   </a>
 </li>
 
@@ -836,7 +836,7 @@
 
 <li class="nav-item current active">
   <a class="nav-link nav-internal" href="#" aria-current="page">
-    Non-linear static analysis with pyfe3d.solver
+    Non-linear static analysis with structfea.solver
   </a>
 </li>
 
@@ -857,7 +857,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="tut-opt-topology.html">
-    Tutorial: topology optimisation using pyfe3d
+    Tutorial: topology optimisation using structfea
   </a>
 </li>
 
@@ -892,7 +892,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="tut-nonlinear-benchmarks.html">
-    Tutorial: geometrically non-linear benchmarks with pyfe3d.solver
+    Tutorial: geometrically non-linear benchmarks with structfea.solver
   </a>
 </li>
 
@@ -1047,7 +1047,7 @@
         <i class="fa-solid fa-house"></i>
       </a>
     </li>
-    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Non-linear static analysis with pyfe3d.solver</span></li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Non-linear static analysis with structfea.solver</span></li>
   </ul>
 </nav>
 </div>
@@ -1064,9 +1064,9 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section id="Non-linear-static-analysis-with-pyfe3d.solver">
-<h1>Non-linear static analysis with pyfe3d.solver<a class="headerlink" href="#Non-linear-static-analysis-with-pyfe3d.solver" title="Link to this heading">#</a></h1>
-<p>The geometrically non-linear analyses of <code class="docutils literal notranslate"><span class="pre">pyfe3d.solver.Analysis</span></code> receive the callables of a model: the external and internal force vectors and the stiffness matrices. This example builds these callables for pyfe3d elements and uses them in five problems:</p>
+  <section id="Non-linear-static-analysis-with-structfea.solver">
+<h1>Non-linear static analysis with structfea.solver<a class="headerlink" href="#Non-linear-static-analysis-with-structfea.solver" title="Link to this heading">#</a></h1>
+<p>The geometrically non-linear analyses of <code class="docutils literal notranslate"><span class="pre">structfea.solver.Analysis</span></code> receive the callables of a model: the external and internal force vectors and the stiffness matrices. This example builds these callables for structfea elements and uses them in five problems:</p>
 <ol class="arabic simple">
 <li><p>a simply supported plate with immovable edges under a uniform pressure, solved with a Newton-Raphson loop written by hand and with <code class="docutils literal notranslate"><span class="pre">Analysis</span></code>;</p></li>
 <li><p>the same plate under a central point load, with the deflection prescribed instead of the load;</p></li>
@@ -1084,11 +1084,11 @@ import numpy as np
 import matplotlib.pyplot as plt
 from scipy.sparse import coo_matrix, csc_matrix
 
-from pyfe3d import (DOF, DOUBLE, INT, BeamC, BeamCData, BeamCProbe, Quad4R,
+from structfea import (DOF, DOUBLE, INT, BeamC, BeamCData, BeamCProbe, Quad4R,
                     Quad4RData, Quad4RProbe)
-from pyfe3d.beamprop import BeamProp
-from pyfe3d.shellprop_utils import isotropic_plate
-from pyfe3d.solver import (Analysis, crisfield_weights, crisfield_zeta,
+from structfea.beamprop import BeamProp
+from structfea.shellprop_utils import isotropic_plate
+from structfea.solver import (Analysis, crisfield_weights, crisfield_zeta,
                            is_symmetric, solve)
 </pre></div>
 </div>
@@ -1157,7 +1157,7 @@ from pyfe3d.solver import (Analysis, crisfield_weights, crisfield_zeta,
             elem.update_KG(self.KGr, self.KGc, v, self.prop)
         return self.sparse(self.KGr, self.KGc, v)
 
-    # callables of pyfe3d.solver.Analysis
+    # callables of structfea.solver.Analysis
     def calc_fext(self, inc=1., silent=True):
         return inc*self.fext
 

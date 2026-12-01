@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Boundary conditions and prescribed displacements &#8212; pyfe3d 0.12.3 documentation</title>
+    <title>Boundary conditions and prescribed displacements &#8212; structfea 0.12.4 documentation</title>
   
   
   
@@ -38,7 +38,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="_static/documentation_options.js?v=56343b9b"></script>
+    <script src="_static/documentation_options.js?v=9dbdab56"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
@@ -121,7 +121,7 @@
   
   
   
-    <p class="title logo__title">pyfe3d 0.12.3 documentation</p>
+    <p class="title logo__title">structfea 0.12.4 documentation</p>
   
 </a></div>
     
@@ -382,7 +382,7 @@
 
 <li class=" ">
   <a class="nav-link dropdown-item nav-internal" href="notebooks/ex_nonlinear_static.html">
-    Non-linear static analysis with pyfe3d.solver
+    Non-linear static analysis with structfea.solver
   </a>
 </li>
 
@@ -403,7 +403,7 @@
 
 <li class=" ">
   <a class="nav-link dropdown-item nav-internal" href="notebooks/tut-opt-topology.html">
-    Tutorial: topology optimisation using pyfe3d
+    Tutorial: topology optimisation using structfea
   </a>
 </li>
 
@@ -438,7 +438,7 @@
 
 <li class=" ">
   <a class="nav-link dropdown-item nav-internal" href="notebooks/tut-nonlinear-benchmarks.html">
-    Tutorial: geometrically non-linear benchmarks with pyfe3d.solver
+    Tutorial: geometrically non-linear benchmarks with structfea.solver
   </a>
 </li>
 
@@ -835,7 +835,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="notebooks/ex_nonlinear_static.html">
-    Non-linear static analysis with pyfe3d.solver
+    Non-linear static analysis with structfea.solver
   </a>
 </li>
 
@@ -856,7 +856,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="notebooks/tut-opt-topology.html">
-    Tutorial: topology optimisation using pyfe3d
+    Tutorial: topology optimisation using structfea
   </a>
 </li>
 
@@ -891,7 +891,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="notebooks/tut-nonlinear-benchmarks.html">
-    Tutorial: geometrically non-linear benchmarks with pyfe3d.solver
+    Tutorial: geometrically non-linear benchmarks with structfea.solver
   </a>
 </li>
 
@@ -1123,10 +1123,10 @@ known dofs have null displacements in the buckling and vibration modes.</p>
 </section>
 <section id="prescribed-displacements-in-the-non-linear-analyses">
 <h2>Prescribed displacements in the non-linear analyses<a class="headerlink" href="#prescribed-displacements-in-the-non-linear-analyses" title="Link to this heading">#</a></h2>
-<p><a class="reference internal" href="solver_analysis.html#pyfe3d.solver.analysis.Analysis" title="pyfe3d.solver.analysis.Analysis"><code class="xref py py-class docutils literal notranslate"><span class="pre">Analysis</span></code></a> performs the partition itself when it receives <code class="docutils literal notranslate"><span class="pre">bu</span></code>,
+<p><a class="reference internal" href="solver_analysis.html#structfea.solver.analysis.Analysis" title="structfea.solver.analysis.Analysis"><code class="xref py py-class docutils literal notranslate"><span class="pre">Analysis</span></code></a> performs the partition itself when it receives <code class="docutils literal notranslate"><span class="pre">bu</span></code>,
 and imposes the prescribed displacements <code class="docutils literal notranslate"><span class="pre">uk</span></code> exactly. The callables of
 the model then receive and return the vectors and matrices of all the
-<code class="docutils literal notranslate"><span class="pre">N</span></code> dofs, as assembled by the elements, and <a class="reference internal" href="solver_analysis.html#pyfe3d.solver.analysis.FreeDofs" title="pyfe3d.solver.analysis.FreeDofs"><code class="xref py py-class docutils literal notranslate"><span class="pre">FreeDofs</span></code></a> restricts
+<code class="docutils literal notranslate"><span class="pre">N</span></code> dofs, as assembled by the elements, and <a class="reference internal" href="solver_analysis.html#structfea.solver.analysis.FreeDofs" title="structfea.solver.analysis.FreeDofs"><code class="xref py py-class docutils literal notranslate"><span class="pre">FreeDofs</span></code></a> restricts
 them to the free dofs for the solvers. The prescribed displacements grow
 with the load factor <span class="math notranslate nohighlight">\(\lambda\)</span>, <span class="math notranslate nohighlight">\(\boldsymbol{u}_k = \lambda \bar{\boldsymbol{u}}_k\)</span>,
 with <code class="docutils literal notranslate"><span class="pre">uk[bk]</span></code> the values <span class="math notranslate nohighlight">\(\bar{\boldsymbol{u}}_k\)</span> at <span class="math notranslate nohighlight">\(\lambda = 1\)</span>, such that
@@ -1135,7 +1135,7 @@ the configuration of the full model is the null-space reduction</p>
 <span class="eqno">(4)<a class="headerlink" href="#equation-bc-null-space" title="Link to this equation">#</a></span>\[\begin{split}\boldsymbol{u} = \boldsymbol{Z} \boldsymbol{c} + \lambda \bar{\boldsymbol{u}}_k, \qquad
 \boldsymbol{Z} = \begin{bmatrix} \boldsymbol{I}_{uu} \\ \boldsymbol{0}_{ku} \end{bmatrix}\end{split}\]</div>
 <p>with <span class="math notranslate nohighlight">\(\boldsymbol{c} = \boldsymbol{u}_u\)</span> the unknowns of the solvers, see
-<a class="reference internal" href="solver_analysis.html#pyfe3d.solver.analysis.FreeDofs.full" title="pyfe3d.solver.analysis.FreeDofs.full"><code class="xref py py-meth docutils literal notranslate"><span class="pre">FreeDofs.full()</span></code></a>, and <span class="math notranslate nohighlight">\(\bar{\boldsymbol{u}}_k\)</span> placed at the known dofs.
+<a class="reference internal" href="solver_analysis.html#structfea.solver.analysis.FreeDofs.full" title="structfea.solver.analysis.FreeDofs.full"><code class="xref py py-meth docutils literal notranslate"><span class="pre">FreeDofs.full()</span></code></a>, and <span class="math notranslate nohighlight">\(\bar{\boldsymbol{u}}_k\)</span> placed at the known dofs.
 The solvers see the reduced residual, its Jacobian and its derivative with
 respect to the load factor:</p>
 <div class="math notranslate nohighlight" id="equation-bc-reduced-residual">
@@ -1146,7 +1146,7 @@ respect to the load factor:</p>
 -\frac{\partial \boldsymbol{R}_u}{\partial \lambda} = \boldsymbol{F}_{{ext}_u} - \boldsymbol{K}_{T_{uk}} \bar{\boldsymbol{u}}_k\]</div>
 <p>with <span class="math notranslate nohighlight">\(\boldsymbol{K}_T\)</span> the tangent stiffness matrix of the full model at the
 current configuration and load factor, whose blocks are returned by
-<a class="reference internal" href="solver_analysis.html#pyfe3d.solver.analysis.FreeDofs.calc_kC" title="pyfe3d.solver.analysis.FreeDofs.calc_kC"><code class="xref py py-meth docutils literal notranslate"><span class="pre">FreeDofs.calc_kC()</span></code></a> and <a class="reference internal" href="solver_analysis.html#pyfe3d.solver.analysis.FreeDofs.calc_kG" title="pyfe3d.solver.analysis.FreeDofs.calc_kG"><code class="xref py py-meth docutils literal notranslate"><span class="pre">FreeDofs.calc_kG()</span></code></a>. The last vector,
+<a class="reference internal" href="solver_analysis.html#structfea.solver.analysis.FreeDofs.calc_kC" title="structfea.solver.analysis.FreeDofs.calc_kC"><code class="xref py py-meth docutils literal notranslate"><span class="pre">FreeDofs.calc_kC()</span></code></a> and <a class="reference internal" href="solver_analysis.html#structfea.solver.analysis.FreeDofs.calc_kG" title="structfea.solver.analysis.FreeDofs.calc_kG"><code class="xref py py-meth docutils literal notranslate"><span class="pre">FreeDofs.calc_kG()</span></code></a>. The last vector,
 the out-of-balance force that a unit increment of the load factor produces
 at the free dofs held fixed, depends on the configuration and on the load
 factor. It is passed to the solvers as a load vector that depends on the
@@ -1158,7 +1158,7 @@ the arc length and a reference of the convergence criteria, see
 <a class="reference internal" href="newton_raphson_method.html"><span class="doc">The Newton-Raphson method</span></a>, <a class="reference internal" href="arc_length_methods.html"><span class="doc">Arc-length methods</span></a> and
 <a class="reference internal" href="convergence_criteria.html"><span class="doc">Convergence criteria</span></a>. In the linear analysis, with
 <span class="math notranslate nohighlight">\(\boldsymbol{K}_T = \boldsymbol{K}_{C0}\)</span>, the system solved is
-<a class="reference internal" href="#equation-bc-free">(2)</a>, with the right-hand side of <a class="reference internal" href="solver_analysis.html#pyfe3d.solver.analysis.FreeDofs.linear_fext" title="pyfe3d.solver.analysis.FreeDofs.linear_fext"><code class="xref py py-meth docutils literal notranslate"><span class="pre">FreeDofs.linear_fext()</span></code></a>.</p>
+<a class="reference internal" href="#equation-bc-free">(2)</a>, with the right-hand side of <a class="reference internal" href="solver_analysis.html#structfea.solver.analysis.FreeDofs.linear_fext" title="structfea.solver.analysis.FreeDofs.linear_fext"><code class="xref py py-meth docutils literal notranslate"><span class="pre">FreeDofs.linear_fext()</span></code></a>.</p>
 <p>The prescribed values are imposed exactly at every iteration: the
 corrections of the solvers vanish at the known dofs, and the norms of the
 convergence criteria are evaluated over the free dofs only. At a converged
@@ -1167,7 +1167,7 @@ configuration the reactions are the residual at the known dofs,</p>
 <span class="eqno">(6)<a class="headerlink" href="#equation-bc-reactions-nl" title="Link to this equation">#</a></span>\[\boldsymbol{R}_k = \boldsymbol{F}_{{int}_k}(\boldsymbol{u}) - \lambda \boldsymbol{F}_{{ext}_k}\]</div>
 <p>given by the <code class="docutils literal notranslate"><span class="pre">calc_fint</span></code> of the full model, which reduces to
 <a class="reference internal" href="#equation-bc-reactions">(3)</a> in a linear analysis. The solution vectors <code class="docutils literal notranslate"><span class="pre">an.cs</span></code>
-of <a class="reference internal" href="solver_analysis.html#pyfe3d.solver.analysis.Analysis.static" title="pyfe3d.solver.analysis.Analysis.static"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Analysis.static()</span></code></a> have size <code class="docutils literal notranslate"><span class="pre">N</span></code>, with <span class="math notranslate nohighlight">\(\lambda
+of <a class="reference internal" href="solver_analysis.html#structfea.solver.analysis.Analysis.static" title="structfea.solver.analysis.Analysis.static"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Analysis.static()</span></code></a> have size <code class="docutils literal notranslate"><span class="pre">N</span></code>, with <span class="math notranslate nohighlight">\(\lambda
 \bar{\boldsymbol{u}}_k\)</span> at the known dofs. A model without load,
 <code class="docutils literal notranslate"><span class="pre">calc_fext</span></code> returning zeros, and with a prescribed displacement is
 displacement controlled: the load factor then measures the prescribed
@@ -1179,8 +1179,8 @@ deflection prescribed at their crown.</p>
 <p>The same reduction applies to any linear constraint <span class="math notranslate nohighlight">\(\boldsymbol{u} =
 \boldsymbol{Z} \boldsymbol{c} + \boldsymbol{u}_{0} + \lambda \boldsymbol{u}_{1}\)</span>, e.g.
 symmetry conditions or a restriction of a model to some of its modes,
-implemented by the user in the callables, see <a class="reference internal" href="solver_callbacks.html#module-pyfe3d.solver.callbacks" title="pyfe3d.solver.callbacks"><code class="xref py py-mod docutils literal notranslate"><span class="pre">pyfe3d.solver.callbacks</span></code></a>;
-<a class="reference internal" href="solver_analysis.html#pyfe3d.solver.analysis.FreeDofs" title="pyfe3d.solver.analysis.FreeDofs"><code class="xref py py-class docutils literal notranslate"><span class="pre">FreeDofs</span></code></a> is the case of <span class="math notranslate nohighlight">\(\boldsymbol{Z}\)</span> made of columns of the
+implemented by the user in the callables, see <a class="reference internal" href="solver_callbacks.html#module-structfea.solver.callbacks" title="structfea.solver.callbacks"><code class="xref py py-mod docutils literal notranslate"><span class="pre">structfea.solver.callbacks</span></code></a>;
+<a class="reference internal" href="solver_analysis.html#structfea.solver.analysis.FreeDofs" title="structfea.solver.analysis.FreeDofs"><code class="xref py py-class docutils literal notranslate"><span class="pre">FreeDofs</span></code></a> is the case of <span class="math notranslate nohighlight">\(\boldsymbol{Z}\)</span> made of columns of the
 identity matrix.</p>
 <p>Without <code class="docutils literal notranslate"><span class="pre">bu</span></code>, the callables return the vectors and matrices of the free
 dofs only, and the partition is done by the user; <code class="docutils literal notranslate"><span class="pre">uk</span></code> then cannot be
@@ -1188,17 +1188,17 @@ given.</p>
 </section>
 <section id="errors-of-the-supports">
 <h2>Errors of the supports<a class="headerlink" href="#errors-of-the-supports" title="Link to this heading">#</a></h2>
-<p>The solvers of <a class="reference internal" href="solver.html#module-pyfe3d.solver" title="pyfe3d.solver"><code class="xref py py-mod docutils literal notranslate"><span class="pre">pyfe3d.solver</span></code></a> do not remove null rows and columns. A
+<p>The solvers of <a class="reference internal" href="solver.html#module-structfea.solver" title="structfea.solver"><code class="xref py py-mod docutils literal notranslate"><span class="pre">structfea.solver</span></code></a> do not remove null rows and columns. A
 dof left without stiffness, e.g. an unattached node, an unstiffened drilling
 rotation or a missing boundary condition, is a modelling error that makes
 the matrix singular, and it raises a <code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.linalg.LinAlgError</span></code>
-naming the dofs, see <a class="reference internal" href="solver_sparseutils.html#pyfe3d.solver.sparseutils.check_null_rows_cols" title="pyfe3d.solver.sparseutils.check_null_rows_cols"><code class="xref py py-func docutils literal notranslate"><span class="pre">check_null_rows_cols()</span></code></a>. Insufficient supports
+naming the dofs, see <a class="reference internal" href="solver_sparseutils.html#structfea.solver.sparseutils.check_null_rows_cols" title="structfea.solver.sparseutils.check_null_rows_cols"><code class="xref py py-func docutils literal notranslate"><span class="pre">check_null_rows_cols()</span></code></a>. Insufficient supports
 that leave a rigid-body mode free, a mechanism, or distorted elements, e.g.
 re-entrant quadrilaterals, leave <span class="math notranslate nohighlight">\(\boldsymbol{K}_{{C0}_{uu}}\)</span> with a null or a
 negative eigenvalue. For a symmetric matrix this is detected from the
 signs of the pivots of its factorization, by Sylvester’s law of inertia
-(<a class="reference internal" href="solver_eigen.html#pyfe3d.solver.eigen.is_positive_definite" title="pyfe3d.solver.eigen.is_positive_definite"><code class="xref py py-func docutils literal notranslate"><span class="pre">is_positive_definite()</span></code></a>), and <a class="reference internal" href="solver_static.html#pyfe3d.solver.static.linear_static" title="pyfe3d.solver.static.linear_static"><code class="xref py py-func docutils literal notranslate"><span class="pre">linear_static()</span></code></a>, the linear
-<a class="reference internal" href="solver_analysis.html#pyfe3d.solver.analysis.Analysis.static" title="pyfe3d.solver.analysis.Analysis.static"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Analysis.static()</span></code></a> and <a class="reference internal" href="solver_eigen.html#pyfe3d.solver.eigen.linear_buckling" title="pyfe3d.solver.eigen.linear_buckling"><code class="xref py py-func docutils literal notranslate"><span class="pre">linear_buckling()</span></code></a> raise a
+(<a class="reference internal" href="solver_eigen.html#structfea.solver.eigen.is_positive_definite" title="structfea.solver.eigen.is_positive_definite"><code class="xref py py-func docutils literal notranslate"><span class="pre">is_positive_definite()</span></code></a>), and <a class="reference internal" href="solver_static.html#structfea.solver.static.linear_static" title="structfea.solver.static.linear_static"><code class="xref py py-func docutils literal notranslate"><span class="pre">linear_static()</span></code></a>, the linear
+<a class="reference internal" href="solver_analysis.html#structfea.solver.analysis.Analysis.static" title="structfea.solver.analysis.Analysis.static"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Analysis.static()</span></code></a> and <a class="reference internal" href="solver_eigen.html#structfea.solver.eigen.linear_buckling" title="structfea.solver.eigen.linear_buckling"><code class="xref py py-func docutils literal notranslate"><span class="pre">linear_buckling()</span></code></a> raise a
 <code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.linalg.LinAlgError</span></code> that names these likely causes, see
 <a class="reference internal" href="linear_analyses.html"><span class="doc">Linear static analyses</span></a>. A singular matrix whose round-off pivots all come
 out positive is not detected by this test.</p>

@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Linear buckling analysis of a cylinder under torsion &#8212; pyfe3d 0.12.3 documentation</title>
+    <title>Linear buckling analysis of a cylinder under torsion &#8212; structfea 0.12.4 documentation</title>
   
   
   
@@ -39,7 +39,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=56343b9b"></script>
+    <script src="../_static/documentation_options.js?v=9dbdab56"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
@@ -122,7 +122,7 @@
   
   
   
-    <p class="title logo__title">pyfe3d 0.12.3 documentation</p>
+    <p class="title logo__title">structfea 0.12.4 documentation</p>
   
 </a></div>
     
@@ -383,7 +383,7 @@
 
 <li class=" ">
   <a class="nav-link dropdown-item nav-internal" href="ex_nonlinear_static.html">
-    Non-linear static analysis with pyfe3d.solver
+    Non-linear static analysis with structfea.solver
   </a>
 </li>
 
@@ -404,7 +404,7 @@
 
 <li class=" ">
   <a class="nav-link dropdown-item nav-internal" href="tut-opt-topology.html">
-    Tutorial: topology optimisation using pyfe3d
+    Tutorial: topology optimisation using structfea
   </a>
 </li>
 
@@ -439,7 +439,7 @@
 
 <li class=" ">
   <a class="nav-link dropdown-item nav-internal" href="tut-nonlinear-benchmarks.html">
-    Tutorial: geometrically non-linear benchmarks with pyfe3d.solver
+    Tutorial: geometrically non-linear benchmarks with structfea.solver
   </a>
 </li>
 
@@ -836,7 +836,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="ex_nonlinear_static.html">
-    Non-linear static analysis with pyfe3d.solver
+    Non-linear static analysis with structfea.solver
   </a>
 </li>
 
@@ -857,7 +857,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="tut-opt-topology.html">
-    Tutorial: topology optimisation using pyfe3d
+    Tutorial: topology optimisation using structfea
   </a>
 </li>
 
@@ -892,7 +892,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="tut-nonlinear-benchmarks.html">
-    Tutorial: geometrically non-linear benchmarks with pyfe3d.solver
+    Tutorial: geometrically non-linear benchmarks with structfea.solver
   </a>
 </li>
 
@@ -1071,7 +1071,7 @@
 <li><p>the cylinders Z11 and Z33 of Castro et al. (2014), two unsymmetric laminates, with the boundary conditions CC2 of that paper, compared with the pure-torsion intercepts of their Fig. 13;</p></li>
 <li><p>an isotropic cylinder with simply supported edges, compared with the critical shear stress of Batdorf, Stein and Schildcrout (1947).</p></li>
 </ol>
-<p>The membrane prestress is a uniform shear resultant given to each element with <code class="docutils literal notranslate"><span class="pre">update_KG_given_stress</span></code>, and the eigenvalue problem is solved with <code class="docutils literal notranslate"><span class="pre">pyfe3d.solver.linear_buckling</span></code>, see <a class="reference internal" href="../eigenvalue_analyses.html"><span class="doc">Linear buckling and natural frequencies</span></a>. The laminate of each element is oriented by a material direction along the axis of the cylinder, see <a class="reference internal" href="../conventions.html"><span class="doc">Conventions</span></a>; the element is described in <a class="reference internal" href="../shell_quad4.html"><span class="doc">Quad4: assumed transverse shear strains
+<p>The membrane prestress is a uniform shear resultant given to each element with <code class="docutils literal notranslate"><span class="pre">update_KG_given_stress</span></code>, and the eigenvalue problem is solved with <code class="docutils literal notranslate"><span class="pre">structfea.solver.linear_buckling</span></code>, see <a class="reference internal" href="../eigenvalue_analyses.html"><span class="doc">Linear buckling and natural frequencies</span></a>. The laminate of each element is oriented by a material direction along the axis of the cylinder, see <a class="reference internal" href="../conventions.html"><span class="doc">Conventions</span></a>; the element is described in <a class="reference internal" href="../shell_quad4.html"><span class="doc">Quad4: assumed transverse shear strains
 (MITC4)</span></a>. The full references are at the end of the notebook.</p>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[1]:
@@ -1085,9 +1085,9 @@ import matplotlib.pyplot as plt
 from numpy import isclose
 from scipy.sparse import coo_matrix
 
-from pyfe3d import DOF, DOUBLE, INT, Quad4, Quad4Data, Quad4Probe
-from pyfe3d.shellprop_utils import laminated_plate, isotropic_plate
-from pyfe3d.solver import linear_buckling
+from structfea import DOF, DOUBLE, INT, Quad4, Quad4Data, Quad4Probe
+from structfea.shellprop_utils import laminated_plate, isotropic_plate
+from structfea.solver import linear_buckling
 </pre></div>
 </div>
 </div>
@@ -1273,13 +1273,13 @@ for cyl in stacks:
 <div class="output_area docutils container">
 <div class="highlight"><pre>
 cyl. ntheta elements    T_cr (Nm)      Fig. 13 rel. diff.     time
-Z11      80     1920      18775.3      16800.0      0.118       6s
-Z11     120     4560      17549.9      16800.0      0.045      18s
-Z11     160     8000      17162.8      16800.0      0.022      38s
+Z11      80     1920      18775.3      16800.0      0.118       7s
+Z11     120     4560      17549.9      16800.0      0.045      20s
+Z11     160     8000      17162.8      16800.0      0.022      43s
 load multipliers of the finest mesh: [68.65123648 68.65123648 70.06778722 70.06778722 71.30042041 71.30042041]
-Z33      80     1920      10791.0       9200.0      0.173       6s
-Z33     120     4560       9882.6       9200.0      0.074      19s
-Z33     160     8000       9544.5       9200.0      0.037      39s
+Z33      80     1920      10791.0       9200.0      0.173       7s
+Z33     120     4560       9882.6       9200.0      0.074      22s
+Z33     160     8000       9544.5       9200.0      0.037      46s
 load multipliers of the finest mesh: [38.17802953 38.17802953 38.39505825 38.39505825 39.35266953 39.35266953]
 </pre></div></div>
 </div>
@@ -1416,8 +1416,8 @@ for ntheta in NTHETA_ISOTROPIC:
 <div class="highlight"><pre>
 ntheta elements  N_xy,cr (N/m)        Batdorf rel. diff.     time
     64     2560       613634.3       590764.7      0.039      10s
-    96     5760       595504.0       590764.7      0.008      34s
-   128    10240       589342.8       590764.7     -0.002      73s
+    96     5760       595504.0       590764.7      0.008      35s
+   128    10240       589342.8       590764.7     -0.002      75s
 </pre></div></div>
 </div>
 <p>Here <span class="math notranslate nohighlight">\(Z = 954\)</span>, and the element converges to slightly below the formula. The formula is a straight-line fit of Batdorf’s Galerkin solution of a Donnell-type equation: Table 1, p. 20, of the same report gives <span class="math notranslate nohighlight">\(k_s = 153.0\)</span> at <span class="math notranslate nohighlight">\(Z = 1000\)</span> in the second approximation, 1.2 % above the 151.2 of the straight line, so a difference of the order of 1 % is within the accuracy of the formula itself.</p>

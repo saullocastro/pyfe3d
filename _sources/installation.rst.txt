@@ -6,9 +6,9 @@ Installing
 
 Install the distributed wheels with::
 
-    python -m pip install pyfe3d
+    python -m pip install structfea
 
-or, from a clone of the `repository <https://github.com/saullocastro/pyfe3d>`_,
+or, from a clone of the `repository <https://github.com/saullocastro/structfea>`_,
 compiling the Cython modules::
 
     python -m pip install .
@@ -28,13 +28,13 @@ For development, the extensions are compiled next to their sources with::
     python -m pip install -r requirements.txt
     python setup.py build_ext --inplace
 
-which also writes ``pyfe3d/version.py`` with the version of
+which also writes ``structfea/version.py`` with the version of
 ``pyproject.toml``. Each element and property, and the co-rotational
-layer :mod:`pyfe3d.corotational`, is one extension module,
-``pyfe3d/*.pyx``, compiled as C++ with the optimization
+layer :mod:`structfea.corotational`, is one extension module,
+``structfea/*.pyx``, compiled as C++ with the optimization
 flags of ``setup.py``, ``/O2`` with MSVC and ``-O3 -fno-math-errno`` with
 GCC and Clang, without flags that change the floating-point results.
-:mod:`pyfe3d.solver` and :mod:`pyfe3d.shellprop_utils` are pure Python.
+:mod:`structfea.solver` and :mod:`structfea.shellprop_utils` are pure Python.
 
 The property classes have Cython declaration files, ``beamprop.pxd`` and
 ``shellprop.pxd``, distributed with the package, such that other Cython

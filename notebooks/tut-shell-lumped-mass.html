@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Tutorial: lumped mass matrices of the shells with an offset &#8212; pyfe3d 0.12.3 documentation</title>
+    <title>Tutorial: lumped mass matrices of the shells with an offset &#8212; structfea 0.12.4 documentation</title>
   
   
   
@@ -39,7 +39,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=56343b9b"></script>
+    <script src="../_static/documentation_options.js?v=9dbdab56"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
@@ -122,7 +122,7 @@
   
   
   
-    <p class="title logo__title">pyfe3d 0.12.3 documentation</p>
+    <p class="title logo__title">structfea 0.12.4 documentation</p>
   
 </a></div>
     
@@ -383,7 +383,7 @@
 
 <li class=" ">
   <a class="nav-link dropdown-item nav-internal" href="ex_nonlinear_static.html">
-    Non-linear static analysis with pyfe3d.solver
+    Non-linear static analysis with structfea.solver
   </a>
 </li>
 
@@ -404,7 +404,7 @@
 
 <li class=" ">
   <a class="nav-link dropdown-item nav-internal" href="tut-opt-topology.html">
-    Tutorial: topology optimisation using pyfe3d
+    Tutorial: topology optimisation using structfea
   </a>
 </li>
 
@@ -439,7 +439,7 @@
 
 <li class=" ">
   <a class="nav-link dropdown-item nav-internal" href="tut-nonlinear-benchmarks.html">
-    Tutorial: geometrically non-linear benchmarks with pyfe3d.solver
+    Tutorial: geometrically non-linear benchmarks with structfea.solver
   </a>
 </li>
 
@@ -836,7 +836,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="ex_nonlinear_static.html">
-    Non-linear static analysis with pyfe3d.solver
+    Non-linear static analysis with structfea.solver
   </a>
 </li>
 
@@ -857,7 +857,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="tut-opt-topology.html">
-    Tutorial: topology optimisation using pyfe3d
+    Tutorial: topology optimisation using structfea
   </a>
 </li>
 
@@ -892,7 +892,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="tut-nonlinear-benchmarks.html">
-    Tutorial: geometrically non-linear benchmarks with pyfe3d.solver
+    Tutorial: geometrically non-linear benchmarks with structfea.solver
   </a>
 </li>
 
@@ -1087,8 +1087,8 @@ import numpy as np
 import sympy as sp
 from scipy.sparse import coo_matrix
 
-from pyfe3d.shellprop_utils import isotropic_plate
-from pyfe3d import DOF, INT, DOUBLE
+from structfea.shellprop_utils import isotropic_plate
+from structfea import DOF, INT, DOUBLE
 from test_element_mass import (SHELLS, TRIANGLES, QUADS, area, area_rule,
                                shell_element, rotation_blocks, dense_M,
                                rigid_modes, shell_rigid_inertia, quad_N_detJ,
@@ -1098,7 +1098,7 @@ from test_element_mass import (SHELLS, TRIANGLES, QUADS, area, area_rule,
 </div>
 <section id="Kinetic-energy-of-the-shell">
 <h2>Kinetic energy of the shell<a class="headerlink" href="#Kinetic-energy-of-the-shell" title="Link to this heading">#</a></h2>
-<p>With the displacements <span class="math notranslate nohighlight">\(u + z r_y\)</span>, <span class="math notranslate nohighlight">\(v - z r_x\)</span> and <span class="math notranslate nohighlight">\(w\)</span> at the distance <span class="math notranslate nohighlight">\(z\)</span> from the reference surface, Eq. (1) of Brockman (1987) and the kinematics of the shells of <code class="docutils literal notranslate"><span class="pre">pyfe3d</span></code>, the kinetic energy per unit area, integrated through the thickness <span class="math notranslate nohighlight">\(z \in [-h/2 + e, h/2 + e]\)</span> of a reference surface at the offset <span class="math notranslate nohighlight">\(e\)</span> from the mid-surface, is</p>
+<p>With the displacements <span class="math notranslate nohighlight">\(u + z r_y\)</span>, <span class="math notranslate nohighlight">\(v - z r_x\)</span> and <span class="math notranslate nohighlight">\(w\)</span> at the distance <span class="math notranslate nohighlight">\(z\)</span> from the reference surface, Eq. (1) of Brockman (1987) and the kinematics of the shells of <code class="docutils literal notranslate"><span class="pre">structfea</span></code>, the kinetic energy per unit area, integrated through the thickness <span class="math notranslate nohighlight">\(z \in [-h/2 + e, h/2 + e]\)</span> of a reference surface at the offset <span class="math notranslate nohighlight">\(e\)</span> from the mid-surface, is</p>
 <div class="math notranslate nohighlight">
 \[\mathcal{T} = \frac{1}{2} \left[ I_\rho (\dot{u}^2 + \dot{v}^2 + \dot{w}^2) + 2 I_{\rho z} (\dot{u} \dot{r}_y - \dot{v} \dot{r}_x) + I_{\rho z^2} (\dot{r}_x^2 + \dot{r}_y^2) \right] = \frac{1}{2} \dot{\boldsymbol{d}}^\top \boldsymbol{B} \dot{\boldsymbol{d}}\]</div>
 <p>Eq. (20) of Brockman (1987), with <span class="math notranslate nohighlight">\(\boldsymbol{d} = (u, v, w, r_x, r_y, r_z)\)</span> and <span class="math notranslate nohighlight">\(I_\rho\)</span>, <span class="math notranslate nohighlight">\(I_{\rho z}\)</span>, <span class="math notranslate nohighlight">\(I_{\rho z^2}\)</span> the <code class="docutils literal notranslate"><span class="pre">intrho</span></code>, <code class="docutils literal notranslate"><span class="pre">intrhoz</span></code> and <code class="docutils literal notranslate"><span class="pre">intrhoz2</span></code> of <code class="docutils literal notranslate"><span class="pre">ShellProp</span></code>. The drilling rotation <span class="math notranslate nohighlight">\(r_z\)</span> has no inertia. SymPy gives the three integrals and the matrix <span class="math notranslate nohighlight">\(\boldsymbol{B}\)</span>, the inertia of the section:</p>
@@ -1179,7 +1179,7 @@ $\displaystyle \left[\begin{matrix}\frac{A}{6} &amp; \frac{A}{12} &amp; \frac{A}
 <div class="math notranslate nohighlight">
 \[\boldsymbol{M}_{ij} = \delta_{ij} w_i \boldsymbol{B}\]</div>
 <p>The matrix is block-diagonal per node and each block is the complete inertia of the section, coupling included: lumping acts on the shape functions, never on <span class="math notranslate nohighlight">\(\boldsymbol{B}\)</span>. The matrix is diagonal only when <span class="math notranslate nohighlight">\(I_{\rho z} = 0\)</span>, which is the condition stated by Brockman (1987), p. 2349, for his lumped matrix of the quadrilateral by Lobatto integration at the nodes. Dropping the coupling with an offset is a further approximation, not a consequence of the lumping.</p>
-<p>The rules of <code class="docutils literal notranslate"><span class="pre">pyfe3d</span></code> are the vertex rule for the triangles, <span class="math notranslate nohighlight">\(w_i = A/3\)</span>, and the two-point Gauss-Lobatto rule in each direction for the quadrilaterals, <span class="math notranslate nohighlight">\(w_i = \det J(\xi_i, \eta_i)\)</span>, the Jacobian determinant at node <span class="math notranslate nohighlight">\(i\)</span> times the weights <span class="math notranslate nohighlight">\(1 \times 1\)</span>. For the triangle, the vertex rule applied symbolically to the integrand gives:</p>
+<p>The rules of <code class="docutils literal notranslate"><span class="pre">structfea</span></code> are the vertex rule for the triangles, <span class="math notranslate nohighlight">\(w_i = A/3\)</span>, and the two-point Gauss-Lobatto rule in each direction for the quadrilaterals, <span class="math notranslate nohighlight">\(w_i = \det J(\xi_i, \eta_i)\)</span>, the Jacobian determinant at node <span class="math notranslate nohighlight">\(i\)</span> times the weights <span class="math notranslate nohighlight">\(1 \times 1\)</span>. For the triangle, the vertex rule applied symbolically to the integrand gives:</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[4]:
 </pre></div>
@@ -1290,10 +1290,10 @@ centre, Gauss-Lobatto      [2.13418 2.08955]
 centre, row-sum            [2.12806 1.94652]
 </pre></div></div>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">pyfe3d</span></code> keeps the Gauss-Lobatto weights of Brockman (1987) for the quadrilaterals: on this element they move the centre of mass, in the plane, by 7 % of the square root of the area, while row-sum lumping keeps it at the centroid. Both give the same matrix for a parallelogram.</p>
+<p><code class="docutils literal notranslate"><span class="pre">structfea</span></code> keeps the Gauss-Lobatto weights of Brockman (1987) for the quadrilaterals: on this element they move the centre of mass, in the plane, by 7 % of the square root of the area, while row-sum lumping keeps it at the centroid. Both give the same matrix for a parallelogram.</p>
 </section>
-<section id="Verification-with-the-elements-of-pyfe3d">
-<h2>Verification with the elements of pyfe3d<a class="headerlink" href="#Verification-with-the-elements-of-pyfe3d" title="Link to this heading">#</a></h2>
+<section id="Verification-with-the-elements-of-structfea">
+<h2>Verification with the elements of structfea<a class="headerlink" href="#Verification-with-the-elements-of-structfea" title="Link to this heading">#</a></h2>
 <p>Each element is placed in a generic orientation in space, with the offset <span class="math notranslate nohighlight">\(e = 0.02\)</span> of a plate of thickness <span class="math notranslate nohighlight">\(h = 0.05\)</span>, and <span class="math notranslate nohighlight">\(\boldsymbol{\Phi}^\top \boldsymbol{M} \boldsymbol{\Phi}\)</span> of its lumped matrix is compared with the exact inertia of the shell. The comparison is repeated for the same matrix without the coupling terms. The columns are the relative error of the mass, the distance in the plane between the centre of mass and the centroid of the area, over the square root of
 the area, the distance of the centre of mass from the reference surface, exact <span class="math notranslate nohighlight">\(e = 0.02\)</span>, and the ratios of the inertia about the centre of mass, about the two axes of the element in its plane and about its normal, to the exact values.</p>
 <div class="nbinput docutils container">
@@ -1528,7 +1528,7 @@ Quad4     order of convergence between n = 16 and 32: [2. 2. 2.]
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#The-consistent-mass-matrix">The consistent mass matrix</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Lumped-mass-matrix-by-nodal-quadrature">Lumped mass matrix by nodal quadrature</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Rigid-body-inertia">Rigid-body inertia</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Verification-with-the-elements-of-pyfe3d">Verification with the elements of pyfe3d</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Verification-with-the-elements-of-structfea">Verification with the elements of structfea</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Rotary-inertia-of-a-mesh">Rotary inertia of a mesh</a></li>
 </ul>
   </nav></div>

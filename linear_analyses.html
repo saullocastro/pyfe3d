@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Linear static analyses &#8212; pyfe3d 0.12.3 documentation</title>
+    <title>Linear static analyses &#8212; structfea 0.12.4 documentation</title>
   
   
   
@@ -38,7 +38,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="_static/documentation_options.js?v=56343b9b"></script>
+    <script src="_static/documentation_options.js?v=9dbdab56"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
@@ -121,7 +121,7 @@
   
   
   
-    <p class="title logo__title">pyfe3d 0.12.3 documentation</p>
+    <p class="title logo__title">structfea 0.12.4 documentation</p>
   
 </a></div>
     
@@ -382,7 +382,7 @@
 
 <li class=" ">
   <a class="nav-link dropdown-item nav-internal" href="notebooks/ex_nonlinear_static.html">
-    Non-linear static analysis with pyfe3d.solver
+    Non-linear static analysis with structfea.solver
   </a>
 </li>
 
@@ -403,7 +403,7 @@
 
 <li class=" ">
   <a class="nav-link dropdown-item nav-internal" href="notebooks/tut-opt-topology.html">
-    Tutorial: topology optimisation using pyfe3d
+    Tutorial: topology optimisation using structfea
   </a>
 </li>
 
@@ -438,7 +438,7 @@
 
 <li class=" ">
   <a class="nav-link dropdown-item nav-internal" href="notebooks/tut-nonlinear-benchmarks.html">
-    Tutorial: geometrically non-linear benchmarks with pyfe3d.solver
+    Tutorial: geometrically non-linear benchmarks with structfea.solver
   </a>
 </li>
 
@@ -835,7 +835,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="notebooks/ex_nonlinear_static.html">
-    Non-linear static analysis with pyfe3d.solver
+    Non-linear static analysis with structfea.solver
   </a>
 </li>
 
@@ -856,7 +856,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="notebooks/tut-opt-topology.html">
-    Tutorial: topology optimisation using pyfe3d
+    Tutorial: topology optimisation using structfea
   </a>
 </li>
 
@@ -891,7 +891,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="notebooks/tut-nonlinear-benchmarks.html">
-    Tutorial: geometrically non-linear benchmarks with pyfe3d.solver
+    Tutorial: geometrically non-linear benchmarks with structfea.solver
   </a>
 </li>
 
@@ -1069,7 +1069,7 @@
 linear elastic material and loads that do not change with the
 deformation. The equilibrium is then a single linear system, solved in one
 step, which is also the first iteration of every non-linear analysis. This
-page derives the system, describes how pyfe3d solves it and checks its
+page derives the system, describes how structfea solves it and checks its
 matrix, and treats the case of a load that depends on the configuration of
 a structure that otherwise remains linear.</p>
 <section id="the-linear-static-system">
@@ -1107,30 +1107,30 @@ inertia relief, see <a class="reference internal" href="inertia_relief.html"><sp
 <p>Constant terms that are not proportional to the displacements of the
 analysis belong to the matrix: e.g. the geometric stiffness matrix of a
 known preload, <code class="docutils literal notranslate"><span class="pre">KC0uu</span> <span class="pre">+</span> <span class="pre">KG0uu</span></code>, see <a class="reference internal" href="eigenvalue_analyses.html"><span class="doc">Linear buckling and natural frequencies</span></a>, or the
-aerodynamic stiffness matrix of the piston theory of <a class="reference internal" href="quad4.html#pyfe3d.quad4.Quad4" title="pyfe3d.quad4.Quad4"><code class="xref py py-class docutils literal notranslate"><span class="pre">Quad4</span></code></a> and
-<a class="reference internal" href="quad4r.html#pyfe3d.quad4r.Quad4R" title="pyfe3d.quad4r.Quad4R"><code class="xref py py-class docutils literal notranslate"><span class="pre">Quad4R</span></code></a>; a follower load affine in the displacements,
+aerodynamic stiffness matrix of the piston theory of <a class="reference internal" href="quad4.html#structfea.quad4.Quad4" title="structfea.quad4.Quad4"><code class="xref py py-class docutils literal notranslate"><span class="pre">Quad4</span></code></a> and
+<a class="reference internal" href="quad4r.html#structfea.quad4r.Quad4R" title="structfea.quad4r.Quad4R"><code class="xref py py-class docutils literal notranslate"><span class="pre">Quad4R</span></code></a>; a follower load affine in the displacements,
 <span class="math notranslate nohighlight">\(\boldsymbol{F}(\boldsymbol{u}) = \boldsymbol{F}_0 - \boldsymbol{K}_F \boldsymbol{u}\)</span>, gives the unsymmetric
 system <span class="math notranslate nohighlight">\((\boldsymbol{K}_{C0} + \boldsymbol{K}_F) \boldsymbol{u} = \boldsymbol{F}_0\)</span>, see
-<a class="reference internal" href="solver_static.html#pyfe3d.solver.static.linear_static" title="pyfe3d.solver.static.linear_static"><code class="xref py py-func docutils literal notranslate"><span class="pre">linear_static()</span></code></a> and <a class="reference internal" href="configuration_dependent_loads.html"><span class="doc">Load- and configuration-dependent loads</span></a>.</p>
+<a class="reference internal" href="solver_static.html#structfea.solver.static.linear_static" title="structfea.solver.static.linear_static"><code class="xref py py-func docutils literal notranslate"><span class="pre">linear_static()</span></code></a> and <a class="reference internal" href="configuration_dependent_loads.html"><span class="doc">Load- and configuration-dependent loads</span></a>.</p>
 </section>
 <section id="solvers">
 <h2>Solvers<a class="headerlink" href="#solvers" title="Link to this heading">#</a></h2>
 <p>Three functions solve the system <a class="reference internal" href="#equation-ls-free">(2)</a>:</p>
 <ul class="simple">
-<li><p><a class="reference internal" href="solver_static.html#pyfe3d.solver.static.solve" title="pyfe3d.solver.static.solve"><code class="xref py py-func docutils literal notranslate"><span class="pre">solve()</span></code></a> solves a sparse system with the LU factorization of
+<li><p><a class="reference internal" href="solver_static.html#structfea.solver.static.solve" title="structfea.solver.static.solve"><code class="xref py py-func docutils literal notranslate"><span class="pre">solve()</span></code></a> solves a sparse system with the LU factorization of
 <code class="xref py py-func docutils literal notranslate"><span class="pre">scipy.sparse.linalg.splu()</span></code>, symmetric or not, with a real or
 complex right-hand side, and raises a <code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.linalg.LinAlgError</span></code>
-for a null row or column, see <a class="reference internal" href="solver_sparseutils.html#pyfe3d.solver.sparseutils.check_null_rows_cols" title="pyfe3d.solver.sparseutils.check_null_rows_cols"><code class="xref py py-func docutils literal notranslate"><span class="pre">check_null_rows_cols()</span></code></a>, or for an
+for a null row or column, see <a class="reference internal" href="solver_sparseutils.html#structfea.solver.sparseutils.check_null_rows_cols" title="structfea.solver.sparseutils.check_null_rows_cols"><code class="xref py py-func docutils literal notranslate"><span class="pre">check_null_rows_cols()</span></code></a>, or for an
 exactly singular matrix, where <code class="xref py py-func docutils literal notranslate"><span class="pre">scipy.sparse.linalg.spsolve()</span></code> would
 return NaN values;</p></li>
-<li><p><a class="reference internal" href="solver_static.html#pyfe3d.solver.static.linear_static" title="pyfe3d.solver.static.linear_static"><code class="xref py py-func docutils literal notranslate"><span class="pre">linear_static()</span></code></a> solves <code class="docutils literal notranslate"><span class="pre">K</span> <span class="pre">&#64;</span> <span class="pre">u</span> <span class="pre">=</span> <span class="pre">fext</span></code> of the free dofs, after
+<li><p><a class="reference internal" href="solver_static.html#structfea.solver.static.linear_static" title="structfea.solver.static.linear_static"><code class="xref py py-func docutils literal notranslate"><span class="pre">linear_static()</span></code></a> solves <code class="docutils literal notranslate"><span class="pre">K</span> <span class="pre">&#64;</span> <span class="pre">u</span> <span class="pre">=</span> <span class="pre">fext</span></code> of the free dofs, after
 checking that a symmetric <code class="docutils literal notranslate"><span class="pre">K</span></code> is positive definite, and returns
-<code class="docutils literal notranslate"><span class="pre">[1.]</span></code> and <code class="docutils literal notranslate"><span class="pre">[u]</span></code>, the outputs of <a class="reference internal" href="solver_analysis.html#pyfe3d.solver.analysis.Analysis.static" title="pyfe3d.solver.analysis.Analysis.static"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Analysis.static()</span></code></a>;</p></li>
-<li><p><a class="reference internal" href="solver_analysis.html#pyfe3d.solver.analysis.Analysis.static" title="pyfe3d.solver.analysis.Analysis.static"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Analysis.static()</span></code></a> with <code class="docutils literal notranslate"><span class="pre">NLgeom=False</span></code> solves the same system
+<code class="docutils literal notranslate"><span class="pre">[1.]</span></code> and <code class="docutils literal notranslate"><span class="pre">[u]</span></code>, the outputs of <a class="reference internal" href="solver_analysis.html#structfea.solver.analysis.Analysis.static" title="structfea.solver.analysis.Analysis.static"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Analysis.static()</span></code></a>;</p></li>
+<li><p><a class="reference internal" href="solver_analysis.html#structfea.solver.analysis.Analysis.static" title="structfea.solver.analysis.Analysis.static"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Analysis.static()</span></code></a> with <code class="docutils literal notranslate"><span class="pre">NLgeom=False</span></code> solves the same system
 from the callables of a model, <code class="docutils literal notranslate"><span class="pre">calc_kC()</span></code> and <code class="docutils literal notranslate"><span class="pre">calc_fext()</span></code>, see
 <a class="reference internal" href="nonlinear_analyses.html"><span class="doc">Non-linear static analyses</span></a>; with <code class="docutils literal notranslate"><span class="pre">Analysis(...,</span> <span class="pre">bu=bu,</span> <span class="pre">uk=uk)</span></code> the
 callables work with all the <code class="docutils literal notranslate"><span class="pre">N</span></code> dofs, the right-hand side of
-<a class="reference internal" href="#equation-ls-free">(2)</a> is formed by <a class="reference internal" href="solver_analysis.html#pyfe3d.solver.analysis.FreeDofs.linear_fext" title="pyfe3d.solver.analysis.FreeDofs.linear_fext"><code class="xref py py-meth docutils literal notranslate"><span class="pre">FreeDofs.linear_fext()</span></code></a>, and <code class="docutils literal notranslate"><span class="pre">cs[0]</span></code>
+<a class="reference internal" href="#equation-ls-free">(2)</a> is formed by <a class="reference internal" href="solver_analysis.html#structfea.solver.analysis.FreeDofs.linear_fext" title="structfea.solver.analysis.FreeDofs.linear_fext"><code class="xref py py-meth docutils literal notranslate"><span class="pre">FreeDofs.linear_fext()</span></code></a>, and <code class="docutils literal notranslate"><span class="pre">cs[0]</span></code>
 has size <code class="docutils literal notranslate"><span class="pre">N</span></code>, with <code class="docutils literal notranslate"><span class="pre">uk[bk]</span></code> at the known dofs.</p></li>
 </ul>
 <p>The check of positive definiteness costs nothing: a symmetric matrix is
@@ -1138,14 +1138,14 @@ factorized once with a symmetric permutation and without row interchanges,
 <span class="math notranslate nohighlight">\(\boldsymbol{\Pi} \boldsymbol{K} \boldsymbol{\Pi}^\top = \boldsymbol{L} \boldsymbol{D} \boldsymbol{L}^\top\)</span>,
 whose number of negative pivots in <span class="math notranslate nohighlight">\(\boldsymbol{D}\)</span> is the number of negative
 eigenvalues of <span class="math notranslate nohighlight">\(\boldsymbol{K}\)</span> by Sylvester’s law of inertia, see
-<a class="reference internal" href="solver_eigen.html#pyfe3d.solver.eigen.is_positive_definite" title="pyfe3d.solver.eigen.is_positive_definite"><code class="xref py py-func docutils literal notranslate"><span class="pre">is_positive_definite()</span></code></a>. When all the pivots are positive, the same
+<a class="reference internal" href="solver_eigen.html#structfea.solver.eigen.is_positive_definite" title="structfea.solver.eigen.is_positive_definite"><code class="xref py py-func docutils literal notranslate"><span class="pre">is_positive_definite()</span></code></a>. When all the pivots are positive, the same
 factorization, then that of Cholesky up to the scaling of the rows, gives
-the solution, see <code class="xref py py-func docutils literal notranslate"><span class="pre">pyfe3d.solver.static._solve_linear_static()</span></code>. A
+the solution, see <code class="xref py py-func docutils literal notranslate"><span class="pre">structfea.solver.static._solve_linear_static()</span></code>. A
 negative or a zero pivot raises a <code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.linalg.LinAlgError</span></code> naming
 the likely causes: insufficient boundary conditions, a mechanism, distorted
 elements, e.g. re-entrant quadrilaterals, or a preload beyond the buckling
 load included in the matrix. An unsymmetric matrix is solved with
-<a class="reference internal" href="solver_static.html#pyfe3d.solver.static.solve" title="pyfe3d.solver.static.solve"><code class="xref py py-func docutils literal notranslate"><span class="pre">solve()</span></code></a> without this check.</p>
+<a class="reference internal" href="solver_static.html#structfea.solver.static.solve" title="structfea.solver.static.solve"><code class="xref py py-func docutils literal notranslate"><span class="pre">solve()</span></code></a> without this check.</p>
 <p>The factorization is the cost of the analysis; the reactions,
 Eq. <a class="reference internal" href="boundary_conditions.html#equation-bc-reactions">(3)</a>, and the element forces of the post-processing,
 <code class="docutils literal notranslate"><span class="pre">update_probe_ue</span></code> and <code class="docutils literal notranslate"><span class="pre">update_fint</span></code> of the elements, are products by
@@ -1158,7 +1158,7 @@ pressure normal to the deformed surface, makes the equilibrium of a
 structure that is otherwise linear, <span class="math notranslate nohighlight">\(\boldsymbol{K}_{C0} \boldsymbol{u} =
 \boldsymbol{F}_{ext}(\boldsymbol{u})\)</span>, a non-linear system. When <code class="docutils literal notranslate"><span class="pre">calc_fext</span></code>
 declares the keyword argument <code class="docutils literal notranslate"><span class="pre">c</span></code>, see
-<a class="reference internal" href="configuration_dependent_loads.html"><span class="doc">Load- and configuration-dependent loads</span></a>, <a class="reference internal" href="solver_analysis.html#pyfe3d.solver.analysis.Analysis.static" title="pyfe3d.solver.analysis.Analysis.static"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Analysis.static()</span></code></a> with
+<a class="reference internal" href="configuration_dependent_loads.html"><span class="doc">Load- and configuration-dependent loads</span></a>, <a class="reference internal" href="solver_analysis.html#structfea.solver.analysis.Analysis.static" title="structfea.solver.analysis.Analysis.static"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Analysis.static()</span></code></a> with
 <code class="docutils literal notranslate"><span class="pre">NLgeom=False</span></code> solves it with the load correction iterations</p>
 <div class="math notranslate nohighlight" id="equation-ls-load-correction">
 <span class="eqno">(3)<a class="headerlink" href="#equation-ls-load-correction" title="Link to this equation">#</a></span>\[\boldsymbol{u}_{j+1} = \boldsymbol{u}_j + \boldsymbol{K}_{C0}^{-1} \left( \boldsymbol{F}_{ext}(\boldsymbol{u}_j)
@@ -1177,22 +1177,22 @@ error is multiplied at each iteration by <span class="math notranslate nohighlig
 whose spectral radius is <span class="math notranslate nohighlight">\(1/\min|\lambda|\)</span> over the load multipliers of
 <span class="math notranslate nohighlight">\((\boldsymbol{K}_{C0} + \lambda \boldsymbol{K}_F) \boldsymbol{u} = \boldsymbol{0}\)</span>, negative and complex
 ones included: the iterations converge, linearly, below the load of the
-smallest <span class="math notranslate nohighlight">\(|\lambda|\)</span> and diverge beyond it, see <a class="reference internal" href="solver_analysis.html#pyfe3d.solver.analysis.Analysis.static" title="pyfe3d.solver.analysis.Analysis.static"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Analysis.static()</span></code></a>.
+smallest <span class="math notranslate nohighlight">\(|\lambda|\)</span> and diverge beyond it, see <a class="reference internal" href="solver_analysis.html#structfea.solver.analysis.Analysis.static" title="structfea.solver.analysis.Analysis.static"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Analysis.static()</span></code></a>.
 For an affine load whose <span class="math notranslate nohighlight">\(\boldsymbol{K}_F\)</span> is known, solving the unsymmetric
-system with <a class="reference internal" href="solver_static.html#pyfe3d.solver.static.linear_static" title="pyfe3d.solver.static.linear_static"><code class="xref py py-func docutils literal notranslate"><span class="pre">linear_static()</span></code></a> avoids the iterations; with geometric
+system with <a class="reference internal" href="solver_static.html#structfea.solver.static.linear_static" title="structfea.solver.static.linear_static"><code class="xref py py-func docutils literal notranslate"><span class="pre">linear_static()</span></code></a> avoids the iterations; with geometric
 non-linearity, the load stiffness enters the tangent stiffness matrix
 instead, see <a class="reference internal" href="configuration_dependent_loads.html"><span class="doc">Load- and configuration-dependent loads</span></a>.</p>
 </section>
 <section id="verification">
 <h2>Verification<a class="headerlink" href="#verification" title="Link to this heading">#</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">tests/test_solver_static.py</span></code> checks <a class="reference internal" href="solver_static.html#pyfe3d.solver.static.solve" title="pyfe3d.solver.static.solve"><code class="xref py py-func docutils literal notranslate"><span class="pre">solve()</span></code></a> and
-<a class="reference internal" href="solver_static.html#pyfe3d.solver.static.linear_static" title="pyfe3d.solver.static.linear_static"><code class="xref py py-func docutils literal notranslate"><span class="pre">linear_static()</span></code></a> against exact solutions of small systems and the
+<p><code class="docutils literal notranslate"><span class="pre">tests/test_solver_static.py</span></code> checks <a class="reference internal" href="solver_static.html#structfea.solver.static.solve" title="structfea.solver.static.solve"><code class="xref py py-func docutils literal notranslate"><span class="pre">solve()</span></code></a> and
+<a class="reference internal" href="solver_static.html#structfea.solver.static.linear_static" title="structfea.solver.static.linear_static"><code class="xref py py-func docutils literal notranslate"><span class="pre">linear_static()</span></code></a> against exact solutions of small systems and the
 deflection of a Ritz plate against the Navier solution of Timoshenko and
 Woinowsky-Krieger (1959), Art. 29;
 <code class="docutils literal notranslate"><span class="pre">tests/test_prescribed_displacement_linear.py</span></code> checks a cantilever with a
 prescribed tip deflection, and <code class="docutils literal notranslate"><span class="pre">tests/test_solver_analysis.py</span></code> and
 <code class="docutils literal notranslate"><span class="pre">tests/test_solver_follower_loads.py</span></code> the linear analysis of
-<a class="reference internal" href="solver_analysis.html#pyfe3d.solver.analysis.Analysis" title="pyfe3d.solver.analysis.Analysis"><code class="xref py py-class docutils literal notranslate"><span class="pre">Analysis</span></code></a> with prescribed displacements and with a
+<a class="reference internal" href="solver_analysis.html#structfea.solver.analysis.Analysis" title="structfea.solver.analysis.Analysis"><code class="xref py py-class docutils literal notranslate"><span class="pre">Analysis</span></code></a> with prescribed displacements and with a
 configuration-dependent load.</p>
 </section>
 <section id="references">

@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Benchmark: MacNeal-Harder standard problems for the shell elements &#8212; pyfe3d 0.12.3 documentation</title>
+    <title>Benchmark: MacNeal-Harder standard problems for the shell elements &#8212; structfea 0.12.4 documentation</title>
   
   
   
@@ -39,7 +39,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=56343b9b"></script>
+    <script src="../_static/documentation_options.js?v=9dbdab56"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
@@ -122,7 +122,7 @@
   
   
   
-    <p class="title logo__title">pyfe3d 0.12.3 documentation</p>
+    <p class="title logo__title">structfea 0.12.4 documentation</p>
   
 </a></div>
     
@@ -383,7 +383,7 @@
 
 <li class=" ">
   <a class="nav-link dropdown-item nav-internal" href="ex_nonlinear_static.html">
-    Non-linear static analysis with pyfe3d.solver
+    Non-linear static analysis with structfea.solver
   </a>
 </li>
 
@@ -404,7 +404,7 @@
 
 <li class=" ">
   <a class="nav-link dropdown-item nav-internal" href="tut-opt-topology.html">
-    Tutorial: topology optimisation using pyfe3d
+    Tutorial: topology optimisation using structfea
   </a>
 </li>
 
@@ -439,7 +439,7 @@
 
 <li class=" ">
   <a class="nav-link dropdown-item nav-internal" href="tut-nonlinear-benchmarks.html">
-    Tutorial: geometrically non-linear benchmarks with pyfe3d.solver
+    Tutorial: geometrically non-linear benchmarks with structfea.solver
   </a>
 </li>
 
@@ -836,7 +836,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="ex_nonlinear_static.html">
-    Non-linear static analysis with pyfe3d.solver
+    Non-linear static analysis with structfea.solver
   </a>
 </li>
 
@@ -857,7 +857,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="tut-opt-topology.html">
-    Tutorial: topology optimisation using pyfe3d
+    Tutorial: topology optimisation using structfea
   </a>
 </li>
 
@@ -892,7 +892,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="tut-nonlinear-benchmarks.html">
-    Tutorial: geometrically non-linear benchmarks with pyfe3d.solver
+    Tutorial: geometrically non-linear benchmarks with structfea.solver
   </a>
 </li>
 
@@ -1067,8 +1067,8 @@
   <section id="Benchmark:-MacNeal-Harder-standard-problems-for-the-shell-elements">
 <h1>Benchmark: MacNeal-Harder standard problems for the shell elements<a class="headerlink" href="#Benchmark:-MacNeal-Harder-standard-problems-for-the-shell-elements" title="Link to this heading">#</a></h1>
 <p>Author: Saullo G. P. Castro</p>
-<p>MacNeal and Harder [1] proposed a set of small problems that excite, with coarse and distorted meshes, the failure modes of shell and solid elements: spurious mechanisms and locking. This notebook runs the problems of that set that a flat shell element can model with the four shell elements of <code class="docutils literal notranslate"><span class="pre">pyfe3d</span></code>, <code class="docutils literal notranslate"><span class="pre">Quad4</span></code>, <code class="docutils literal notranslate"><span class="pre">Quad4R</span></code>, <code class="docutils literal notranslate"><span class="pre">Tria3R</span></code> and <code class="docutils literal notranslate"><span class="pre">Tria3DSG</span></code>, every element with its default attributes, and compares the normalised results with the theoretical values of the paper and with the results
-of the MSC/NASTRAN QUAD4 element tabulated there.</p>
+<p>MacNeal and Harder [1] proposed a set of small problems that excite, with coarse and distorted meshes, the failure modes of shell and solid elements: spurious mechanisms and locking. This notebook runs the problems of that set that a flat shell element can model with the four shell elements of <code class="docutils literal notranslate"><span class="pre">structfea</span></code>, <code class="docutils literal notranslate"><span class="pre">Quad4</span></code>, <code class="docutils literal notranslate"><span class="pre">Quad4R</span></code>, <code class="docutils literal notranslate"><span class="pre">Tria3R</span></code> and <code class="docutils literal notranslate"><span class="pre">Tria3DSG</span></code>, every element with its default attributes, and compares the normalised results with the theoretical values of the paper and with the
+results of the MSC/NASTRAN QUAD4 element tabulated there.</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Problem of [1]</p></th>
@@ -1120,8 +1120,8 @@ of the MSC/NASTRAN QUAD4 element tabulated there.</p>
 from scipy.sparse import coo_matrix
 from scipy.sparse.linalg import spsolve
 
-from pyfe3d.shellprop_utils import isotropic_plate
-from pyfe3d import (Quad4, Quad4Data, Quad4Probe, Quad4R, Quad4RData,
+from structfea.shellprop_utils import isotropic_plate
+from structfea import (Quad4, Quad4Data, Quad4Probe, Quad4R, Quad4RData,
                     Quad4RProbe, Tria3R, Tria3RData, Tria3RProbe, Tria3DSG,
                     Tria3DSGData, Tria3DSGProbe, INT, DOUBLE, DOF)
 
@@ -1217,11 +1217,11 @@ def grade(normalised):
 <p>The patch of Fig. 2 of [1] is a rectangle of 0.24 by 0.12 divided into five quadrilaterals by four interior nodes at (0.04, 0.02), (0.18, 0.03), (0.16, 0.08) and (0.08, 0.08), with <span class="math notranslate nohighlight">\(t = 0.001\)</span>, <span class="math notranslate nohighlight">\(E = 10^6\)</span> and <span class="math notranslate nohighlight">\(\nu = 0.25\)</span>. The displacements of the exact field of Table 2 of [1] are prescribed at the four corner nodes and the interior nodes are free:</p>
 <ul class="simple">
 <li><p>membrane: <span class="math notranslate nohighlight">\(u = 10^{-3}(x + y/2)\)</span>, <span class="math notranslate nohighlight">\(v = 10^{-3}(y + x/2)\)</span>, a state of constant strain <span class="math notranslate nohighlight">\(\epsilon_x = \epsilon_y = \gamma_{xy} = 10^{-3}\)</span>;</p></li>
-<li><p>bending: <span class="math notranslate nohighlight">\(w = 10^{-3}(x^2 + xy + y^2)/2\)</span>, with the rotations of zero transverse shear, which in the convention of <code class="docutils literal notranslate"><span class="pre">pyfe3d</span></code> are <span class="math notranslate nohighlight">\(r_x = \partial w/\partial y\)</span> and <span class="math notranslate nohighlight">\(r_y = -\partial w/\partial x\)</span>, a state of constant curvature.</p></li>
+<li><p>bending: <span class="math notranslate nohighlight">\(w = 10^{-3}(x^2 + xy + y^2)/2\)</span>, with the rotations of zero transverse shear, which in the convention of <code class="docutils literal notranslate"><span class="pre">structfea</span></code> are <span class="math notranslate nohighlight">\(r_x = \partial w/\partial y\)</span> and <span class="math notranslate nohighlight">\(r_y = -\partial w/\partial x\)</span>, a state of constant curvature.</p></li>
 </ul>
 <p>The out-of-plane degrees-of-freedom are fixed in the membrane test, and <span class="math notranslate nohighlight">\(u\)</span>, <span class="math notranslate nohighlight">\(v\)</span> and <span class="math notranslate nohighlight">\(r_z\)</span> in the bending test. The table of [1] prescribes <span class="math notranslate nohighlight">\(u\)</span> and <span class="math notranslate nohighlight">\(v\)</span> only, for elements without drilling rotations. <code class="docutils literal notranslate"><span class="pre">Quad4</span></code> and <code class="docutils literal notranslate"><span class="pre">Tria3R</span></code> enrich their in-plane displacements with the drilling rotations [2], so that the displacement of a boundary edge depends on <span class="math notranslate nohighlight">\(r_z\)</span> at its nodes, and the drilling rotation of the boundary nodes is prescribed as well, to the in-plane rotation
 of the exact field, <span class="math notranslate nohighlight">\((v_{,x} - u_{,y})/2 = 0\)</span>. Left free, it lets the boundary edges deform beyond the prescribed field.</p>
-<p>[1] records the maximum error of the stresses (Table 7). Stresses are recovered differently by each element of <code class="docutils literal notranslate"><span class="pre">pyfe3d</span></code>, so the measures here are the maximum error of the displacements of the interior nodes, relative to the largest value of the exact field, and the error of the strain energy <span class="math notranslate nohighlight">\(U = \frac{1}{2} \boldsymbol{u}^\top \boldsymbol{K} \boldsymbol{u}\)</span> against the exact <span class="math notranslate nohighlight">\(\frac{1}{2} \boldsymbol{\epsilon}^\top \boldsymbol{A} \boldsymbol{\epsilon}\)</span> (membrane) or
+<p>[1] records the maximum error of the stresses (Table 7). Stresses are recovered differently by each element of <code class="docutils literal notranslate"><span class="pre">structfea</span></code>, so the measures here are the maximum error of the displacements of the interior nodes, relative to the largest value of the exact field, and the error of the strain energy <span class="math notranslate nohighlight">\(U = \frac{1}{2} \boldsymbol{u}^\top \boldsymbol{K} \boldsymbol{u}\)</span> against the exact <span class="math notranslate nohighlight">\(\frac{1}{2} \boldsymbol{\epsilon}^\top \boldsymbol{A} \boldsymbol{\epsilon}\)</span> (membrane) or
 <span class="math notranslate nohighlight">\(\frac{1}{2} \boldsymbol{\kappa}^\top \boldsymbol{D} \boldsymbol{\kappa}\)</span> (bending) times the area. Both are zero, to round-off, when the element passes.</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[2]:
@@ -1450,9 +1450,9 @@ out-of-plane       0.942     0.943     0.760     0.760     0.951
 <section id="Twisted-beam">
 <h2>Twisted beam<a class="headerlink" href="#Twisted-beam" title="Link to this heading">#</a></h2>
 <p>Fig. 6 of [1]: length 12.0, width 1.1, thickness 0.32, twisted by 90 degrees from root to tip, <span class="math notranslate nohighlight">\(E = 29 \times 10^6\)</span>, <span class="math notranslate nohighlight">\(\nu = 0.22\)</span>, a 12 by 2 mesh clamped at the root, with unit forces at the tip. The reference surface is a helicoid, so every quadrilateral is warped, by 7.5 degrees according to [1] (p. 11). At the tip the width lies along <span class="math notranslate nohighlight">\(z\)</span>: the in-plane load is along <span class="math notranslate nohighlight">\(z\)</span> and the out-of-plane load along <span class="math notranslate nohighlight">\(y\)</span>.</p>
-<p>The quadrilaterals of <code class="docutils literal notranslate"><span class="pre">pyfe3d</span></code> take their normal from the cross product of the two diagonals, and their matrices are those of the projected facet, the flat element whose nodes are the projections of the four nodes onto the mean plane, parallel to both diagonals (<code class="docutils literal notranslate"><span class="pre">update_rotation_matrix()</span></code> and <code class="docutils literal notranslate"><span class="pre">update_probe_xe()</span></code>). The nodes lie at the offsets <span class="math notranslate nohighlight">\(\tilde{z}_1 = -\tilde{z}_2 = \tilde{z}_3 = -\tilde{z}_4 = d_w\)</span> above and below the mean plane, and the warping is measured by
+<p>The quadrilaterals of <code class="docutils literal notranslate"><span class="pre">structfea</span></code> take their normal from the cross product of the two diagonals, and their matrices are those of the projected facet, the flat element whose nodes are the projections of the four nodes onto the mean plane, parallel to both diagonals (<code class="docutils literal notranslate"><span class="pre">update_rotation_matrix()</span></code> and <code class="docutils literal notranslate"><span class="pre">update_probe_xe()</span></code>). The nodes lie at the offsets <span class="math notranslate nohighlight">\(\tilde{z}_1 = -\tilde{z}_2 = \tilde{z}_3 = -\tilde{z}_4 = d_w\)</span> above and below the mean plane, and the warping is measured by
 <span class="math notranslate nohighlight">\(d_w/\ell\)</span>, with <span class="math notranslate nohighlight">\(\ell = \sqrt{A_e}\)</span> and <span class="math notranslate nohighlight">\(A_e\)</span> the area of the projected facet. Alone, the projected facet does not represent the rigid rotations of the warped nodes and is too stiff. With the attribute <code class="docutils literal notranslate"><span class="pre">warp_offsets</span> <span class="pre">=</span> <span class="pre">1</span></code> of <code class="docutils literal notranslate"><span class="pre">Quad4</span></code> and <code class="docutils literal notranslate"><span class="pre">Quad4R</span></code>, the default, the projected facet is linked to each node by the rigid offset <span class="math notranslate nohighlight">\(\tilde{z}_a\)</span> along the normal: in element coordinates <span class="math notranslate nohighlight">\(u^f_a = u_a - \tilde{z}_a r_{y,a}\)</span> and <span class="math notranslate nohighlight">\(v^f_a = v_a + \tilde{z}_a r_{x,a}\)</span>, and
-the element matrices become <span class="math notranslate nohighlight">\(\boldsymbol{J}^\top \boldsymbol{K}_{C0} \boldsymbol{J}\)</span> (see the Notes of <code class="docutils literal notranslate"><span class="pre">pyfe3d.quad4.Quad4</span></code>). With <code class="docutils literal notranslate"><span class="pre">warp_offsets</span> <span class="pre">=</span> <span class="pre">0</span></code> the projected facet is used alone. MacNeal [4], one of the two references given for the QUAD4 in Table 6 of [1], corrects the warped element differently: the moment of the in-plane forces transferred over the offsets is balanced by forces normal to the element (p. 180), not by nodal moments. A triangle is flat by construction.</p>
+the element matrices become <span class="math notranslate nohighlight">\(\boldsymbol{J}^\top \boldsymbol{K}_{C0} \boldsymbol{J}\)</span> (see the Notes of <code class="docutils literal notranslate"><span class="pre">structfea.quad4.Quad4</span></code>). With <code class="docutils literal notranslate"><span class="pre">warp_offsets</span> <span class="pre">=</span> <span class="pre">0</span></code> the projected facet is used alone. MacNeal [4], one of the two references given for the QUAD4 in Table 6 of [1], corrects the warped element differently: the moment of the in-plane forces transferred over the offsets is balanced by forces normal to the element (p. 180), not by nodal moments. A triangle is flat by construction.</p>
 <p>Both settings are run below, <code class="docutils literal notranslate"><span class="pre">twisted_beam()</span></code> returning the tip displacement along the load and <span class="math notranslate nohighlight">\(d_w/\ell\)</span>, which is the same for every element of a mesh of the helicoid. The mesh is refined beyond the one of [1] to show the convergence of the projected facet alone, whose warping decreases with the element size. For the mesh of [1], the tip displacements are then compared with the reference of Table 3 of [1], with their relative difference; <code class="docutils literal notranslate"><span class="pre">tests/test_quad_warp_offsets.py</span></code> checks the
 same results.</p>
 <div class="nbinput docutils container">
@@ -1523,7 +1523,7 @@ for nx, ny in ((12, 2), (48, 4), (192, 8), (768, 16)):
 # mesh of [1]: tip displacement, reference of Table 3 of [1], relative difference
 print()
 print('mesh 12x2 of [1]')
-print('%-14s %-16s %12s %12s %10s' % ('load', 'element', 'pyfe3d', 'reference', 'diff %'))
+print('%-14s %-16s %12s %12s %10s' % ('load', 'element', 'structfea', 'reference', 'diff %'))
 for load, ref in TWISTED_REF.items():
     for name, w in COLUMNS:
         r = (twisted if w else twisted_off)[name, 12, load]
@@ -1549,7 +1549,7 @@ mesh        d_w/l load                Quad4  Quad4 w/o     Quad4R Quad4R w/o    
 768x16     0.0011 out-of-plane        0.999      0.978      1.000      0.994      0.999      0.997
 
 mesh 12x2 of [1]
-load           element                pyfe3d    reference     diff %
+load           element             structfea    reference     diff %
 in-plane       Quad4                0.005404     0.005424      -0.37
 in-plane       Quad4 w/o            0.001368     0.005424     -74.78
 in-plane       Quad4R               0.005374     0.005424      -0.92
@@ -1794,9 +1794,9 @@ test                                             Quad4    Quad4R    Tria3R  Tria
 failed tests (D and F)                               1         3         6         6         1
 </pre></div></div>
 </div>
-<p>With their default attributes, the four elements of <code class="docutils literal notranslate"><span class="pre">pyfe3d</span></code> fail between one and six of these twelve tests, against one for the QUAD4 of [1]. <code class="docutils literal notranslate"><span class="pre">Quad4R</span></code> fails three tests: the in-plane bending of the straight and curved beams. The only failure of <code class="docutils literal notranslate"><span class="pre">Quad4</span></code> is the in-plane bending of the distorted straight beam (D, where the QUAD4 of [1] gets an F). With the rigid offsets of the warped quadrilaterals, the default, the twisted beam gets an A with <code class="docutils literal notranslate"><span class="pre">Quad4</span></code> and a B with <code class="docutils literal notranslate"><span class="pre">Quad4R</span></code>; with
-<code class="docutils literal notranslate"><span class="pre">warp_offsets</span> <span class="pre">=</span> <span class="pre">0</span></code>, the projected facet alone, both get an F. <code class="docutils literal notranslate"><span class="pre">Quad4R</span></code> and the two triangles lock in in-plane bending on these one-element-deep meshes, and the four elements pass both patch tests. With the same transverse shear field, <code class="docutils literal notranslate"><span class="pre">Tria3R</span></code> differs from <code class="docutils literal notranslate"><span class="pre">Tria3DSG</span></code> by the drilling enrichment of its membrane, which gives it the better grades on the twisted beam and is one of the reasons it is the recommended triangle of <code class="docutils literal notranslate"><span class="pre">pyfe3d</span></code>. Several failures are confined to the coarse meshes that
-[1] prescribes on purpose: the refinements above show the twisted beam converging for every element, also without the offsets, and the locked plates of the triangles recovering.</p>
+<p>With their default attributes, the four elements of <code class="docutils literal notranslate"><span class="pre">structfea</span></code> fail between one and six of these twelve tests, against one for the QUAD4 of [1]. <code class="docutils literal notranslate"><span class="pre">Quad4R</span></code> fails three tests: the in-plane bending of the straight and curved beams. The only failure of <code class="docutils literal notranslate"><span class="pre">Quad4</span></code> is the in-plane bending of the distorted straight beam (D, where the QUAD4 of [1] gets an F). With the rigid offsets of the warped quadrilaterals, the default, the twisted beam gets an A with <code class="docutils literal notranslate"><span class="pre">Quad4</span></code> and a B with <code class="docutils literal notranslate"><span class="pre">Quad4R</span></code>; with
+<code class="docutils literal notranslate"><span class="pre">warp_offsets</span> <span class="pre">=</span> <span class="pre">0</span></code>, the projected facet alone, both get an F. <code class="docutils literal notranslate"><span class="pre">Quad4R</span></code> and the two triangles lock in in-plane bending on these one-element-deep meshes, and the four elements pass both patch tests. With the same transverse shear field, <code class="docutils literal notranslate"><span class="pre">Tria3R</span></code> differs from <code class="docutils literal notranslate"><span class="pre">Tria3DSG</span></code> by the drilling enrichment of its membrane, which gives it the better grades on the twisted beam and is one of the reasons it is the recommended triangle of <code class="docutils literal notranslate"><span class="pre">structfea</span></code>. Several failures are confined to the coarse meshes
+that [1] prescribes on purpose: the refinements above show the twisted beam converging for every element, also without the offsets, and the locked plates of the triangles recovering.</p>
 <p>The Scordelis-Lo roof and the spherical shell of [1] are run, with Tables 13 and 14 of [1], in the notebook of the shell obstacle course.</p>
 </section>
 <section id="References">

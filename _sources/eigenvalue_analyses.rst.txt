@@ -1,7 +1,7 @@
 Linear buckling and natural frequencies
 =======================================
 
-The eigenvalue analyses of pyfe3d linearize the behaviour of the structure
+The eigenvalue analyses of structfea linearize the behaviour of the structure
 about a reference state: the linear buckling analysis seeks the load
 multipliers at which the stiffness of a linear pre-buckling state vanishes,
 the natural frequency analysis the free vibrations about a state at rest,
@@ -10,7 +10,7 @@ vibrations of a damped system. They use the free-free blocks of the
 assembled matrices, e.g. ``KC0uu = KC0[bu, :][:, bu]``, see
 :doc:`boundary_conditions`, and are solved with :func:`.linear_buckling`,
 :func:`.natural_frequency` and :func:`.complex_frequency` of
-:mod:`pyfe3d.solver.eigen`, which return the eigenvectors with the size of
+:mod:`structfea.solver.eigen`, which return the eigenvectors with the size of
 the matrices received, to be expanded by the user, ``u[bu] = eigvecs[:,
 i]``. The algorithms that solve and verify them are described in
 :doc:`eigenvalue_solvers`.
