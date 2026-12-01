@@ -1,6 +1,8 @@
 # Changelog
 
-## 0.12.3 (2026-11-30)
+## 0.12.4 (2026-12-01)
+
+The package and the repository are renamed from pyfe3d to structfea.
 
 ### New features
 
